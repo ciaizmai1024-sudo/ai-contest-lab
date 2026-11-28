@@ -121,3 +121,16 @@
 | 回归 37 项 (unit + phase1 + unified + releases + locale) | PASS | reports/sprint1/regression_with_locale.log |
 | 浏览器中实际截图核对界面文字 | NOT RUN | 无可用浏览器自动化环境, 仅验证服务端配置与翻译包 |
 | JupyterHub 登录页中文化 | NOT DONE | JupyterHub 6.2 镜像内无 zh_CN 翻译资源, 登录页仍为英文 (已在 KNOWN_ISSUES 记录) |
+
+## 单点登录 (学生只登录一次)
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 门户登录后打开 /hub/ 无需再输入 Hub 密码 | PASS | test_phase1.hub_login (门户登录) + test_gateway_security.test_05 (Hub 登录页无密码表单) |
+| 未登录访问 /hub/ 与 /user/ 被转到门户登录页 | PASS | test_gateway_security.test_01 |
+| 伪造 X-Remote-User (匿名) 无效 | PASS | test_02 |
+| 已登录学生伪造他人身份无效 | PASS | test_03 |
+| 学生容器直连 Hub 端口, 无密钥/错误密钥无法登录 | PASS | test_04 |
+| 门户登出后, 原 Notebook 访问失效 | PASS | test_06 |
+| 回归 43 项 | PASS | reports/sprint1/regression_sso.log |
+| 教师/服务 API (Token) 不受门户校验影响 | PASS | 测试 tearDown 中的 stop_via_hub 使用 API Token |
+| GPU 权限变更即时生效 | NOT DONE | 需重新登录 (KNOWN_ISSUES 21) |

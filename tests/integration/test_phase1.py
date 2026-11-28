@@ -143,21 +143,21 @@ class Phase1(unittest.TestCase):
 
     # ---- hub login / spawn -------------------------------------------
     def hub_login(self, user, pw=PW):
+        """Single sign-on: the student logs in ONCE at the portal. Opening the hub afterwards
+        logs in automatically through nginx auth_request + the gateway authenticator."""
         op, jar = client()
-        with op.open(BASE + "/hub/login", timeout=20) as r:
-            xsrf = next((c.value for c in jar if c.name == "_xsrf"), None)
-            html = r.read().decode()
-        if not xsrf:
-            m = re.search(r'name="_xsrf" value="([^"]+)"', html)
-            xsrf = m.group(1) if m else ""
-        code, url, body = form_post(op, BASE + "/hub/login?next=",
-                                    {"username": user, "password": pw, "_xsrf": xsrf})
+        with op.open(BASE + "/", timeout=20) as r:
+            csrf = re.search(r'name="csrf" value="([^"]+)"', r.read().decode()).group(1)
+        code, url, body = form_post(op, BASE + "/login", {
+            "username": user, "password": pw, "csrf": csrf, "next": "/hub/"})
         return op, jar, code, url, body
 
     def test_05_hub_rejects_bad_password(self):
+        # Wrong password fails at the portal (the only login form), so the hub is never reached.
         _, _, code, url, body = self.hub_login("itest_a", "wrong-password")
-        self.assertNotIn("/user/itest_a", url)
-        self.assertIn("Invalid username or password", body)
+        self.assertEqual(code, 401)
+        self.assertNotIn("/hub/", url)
+        self.assertIn("账号或密码错误", body)
 
     def test_06_hub_login_and_spawn_cpu_notebook(self):
         op, _, code, url, body = self.hub_login("itest_a")

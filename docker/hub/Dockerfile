@@ -11,7 +11,7 @@ RUN ln -s /usr/local/lib/node_modules/configurable-http-proxy/bin/configurable-h
 COPY docker/hub/requirements.txt /tmp/requirements.txt
 RUN pip install -r /tmp/requirements.txt && rm /tmp/requirements.txt
 WORKDIR /srv/hub
-COPY hub/authenticator/portal_auth.py /srv/hub/portal_auth.py
+COPY hub/authenticator/gateway_auth.py /srv/hub/gateway_auth.py
 COPY hub/jupyterhub_config.py /srv/hub/jupyterhub_config.py
 COPY hub/services /srv/hub/services
 COPY curriculum/welcome /srv/hub/welcome

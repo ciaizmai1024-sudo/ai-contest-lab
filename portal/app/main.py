@@ -3,7 +3,7 @@ import secrets
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Form, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -94,7 +94,7 @@ def healthz():
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request, user=Depends(current_user)):
     if user is None:
-        return render(request, "login.html", error=None)
+        return render(request, "login.html", error=None, next=safe_next(request.query_params.get("next", "/")))
     if user.role in ("teacher", "admin"):
         return RedirectResponse("/teacher/", status_code=303)
     return RedirectResponse("/student/", status_code=303)
@@ -102,7 +102,7 @@ def index(request: Request, user=Depends(current_user)):
 
 @app.post("/login", response_class=HTMLResponse)
 def login(request: Request, username: str = Form(""), password: str = Form(""),
-          csrf: str = Form(""), db: Session = Depends(get_db)):
+          csrf: str = Form(""), next: str = Form("/"), db: Session = Depends(get_db)):
     try:
         check_csrf(request, csrf)
     except PermissionError:
@@ -126,7 +126,7 @@ def login(request: Request, username: str = Form(""), password: str = Form(""),
     db.commit()
     if user.must_change_password:
         return RedirectResponse("/password", status_code=303)
-    return RedirectResponse("/", status_code=303)
+    return RedirectResponse(safe_next(next), status_code=303)
 
 
 @app.post("/logout")
@@ -265,6 +265,28 @@ def teacher_toggle_user(username: str, request: Request, csrf: str = Form(""),
         audit(db, user.username, "user_enable" if target.active else "user_disable", username)
         db.commit()
     return RedirectResponse("/teacher/", status_code=303)
+
+
+@app.get("/internal/whoami")
+def internal_whoami(request: Request, db: Session = Depends(get_db)):
+    """Called by nginx (auth_request) before every /hub/ request. Only the portal session cookie
+    is checked. nginx hides /internal/ from clients, so only the gateway can reach this."""
+    uid = request.session.get("uid")
+    user = db.get(models.User, uid) if uid else None
+    if user is None or not user.active:
+        return Response(status_code=401)
+    return Response(status_code=204, headers={
+        "X-Portal-User": user.username,
+        "X-Portal-Role": user.role,
+        "X-Portal-GPU": "1" if user.gpu_allowed else "0",
+    })
+
+
+def safe_next(value: str) -> str:
+    """Only allow local paths (prevents open redirects)."""
+    if not value or not value.startswith("/") or value.startswith("//") or "\\" in value:
+        return "/"
+    return value
 
 
 @app.post("/internal/verify")

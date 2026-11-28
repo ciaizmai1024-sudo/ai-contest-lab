@@ -64,6 +64,8 @@ services:
       IDLE_TIMEOUT: ${IDLE_TIMEOUT:-3600}
       PORTAL_INTERNAL_URL: http://portal:8000
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:?set in .env}
+      PORTAL_LOGIN_URL: /
       JUPYTERHUB_CRYPT_KEY: ${JUPYTERHUB_CRYPT_KEY:?set in .env}
       CONFIGPROXY_AUTH_TOKEN: ${PROXY_AUTH_TOKEN:?set in .env}
       NB_CPU_MEM_LIMIT: ${NB_CPU_MEM_LIMIT:-2G}
@@ -86,8 +88,11 @@ services:
     depends_on: [portal, jupyterhub]
     ports:
       - "${HTTP_PORT:-80}:80"
+    environment:
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:?set in .env}
+      NGINX_ENVSUBST_FILTER: "^GATEWAY_"
     volumes:
-      - ./config/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./config/nginx/templates/default.conf.template:/etc/nginx/templates/default.conf.template:ro
     networks: [ai-contest-network]
 
 

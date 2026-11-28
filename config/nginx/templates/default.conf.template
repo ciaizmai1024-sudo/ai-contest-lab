@@ -1,0 +1,97 @@
+# Public LAN entry. Rendered by the official nginx entrypoint; only ${GATEWAY_TOKEN} is substituted
+# (NGINX_ENVSUBST_FILTER=GATEWAY_), nginx variables such as $host are left untouched.
+upstream portal { server portal:8000; }
+upstream hub { server jupyterhub:8000; }
+
+server {
+    listen 80 default_server;
+    server_name _;
+    client_max_body_size 50m;
+    server_tokens off;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Referrer-Policy same-origin always;
+
+    # Never exposed to clients.
+    location /internal/ { return 404; }
+
+    # Session check for JupyterHub: the portal answers 204 (+ identity headers) or 401.
+    location = /_portal_auth {
+        internal;
+        proxy_pass http://portal/internal/whoami;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Cookie $http_cookie;
+        proxy_set_header Host $host;
+    }
+
+    # JupyterHub: students log in once at the portal. The identity is passed to the hub
+    # together with a gateway secret that only nginx knows (notebook containers cannot forge it).
+    location /hub/ {
+        auth_request /_portal_auth;
+        auth_request_set $portal_user $upstream_http_x_portal_user;
+        auth_request_set $portal_gpu $upstream_http_x_portal_gpu;
+        error_page 401 = @portal_login;
+
+        proxy_pass http://hub;
+        proxy_set_header X-Remote-User $portal_user;
+        proxy_set_header X-Portal-GPU $portal_gpu;
+        proxy_set_header X-Gateway-Token "${GATEWAY_TOKEN}";
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+    }
+
+    # Hub REST API: authenticated by API token or hub cookie, not by the portal session.
+    # Identity headers are cleared so that clients cannot inject them.
+    location /hub/api/ {
+        proxy_pass http://hub;
+        proxy_set_header X-Remote-User "";
+        proxy_set_header X-Portal-GPU "";
+        proxy_set_header X-Gateway-Token "";
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 3600s;
+    }
+
+    location @portal_login { return 302 /?next=/hub/; }
+
+    # Notebook servers are reached through the hub proxy. Client-supplied identity headers are cleared.
+    # Notebook servers: also require a live portal session, so a portal logout ends notebook access.
+    location /user/ {
+        auth_request /_portal_auth;
+        error_page 401 = @portal_login;
+        proxy_pass http://hub;
+        proxy_set_header X-Remote-User "";
+        proxy_set_header X-Portal-GPU "";
+        proxy_set_header X-Gateway-Token "";
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+    }
+
+    location / {
+        proxy_pass http://portal;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+    }
+}

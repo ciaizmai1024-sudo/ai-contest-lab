@@ -3,6 +3,7 @@
 {% if error %}<p class="err">{{ error }}</p>{% endif %}
 <form method="post" action="/login">
 <input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="next" value="{{ next or '/' }}">
 <label>账号<input name="username" autocomplete="username" required autofocus></label>
 <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
 <button>登录</button></form>

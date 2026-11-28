@@ -15,7 +15,7 @@ USERS_DIR = os.path.join(DATA_DIR, "users")
 NB_UID = int(os.environ.get("NOTEBOOK_UID", "1000"))
 NB_GID = int(os.environ.get("NOTEBOOK_GID", "1000"))
 
-c.JupyterHub.authenticator_class = "portal_auth.PortalAuthenticator"
+c.JupyterHub.authenticator_class = "gateway_auth.GatewayAuthenticator"
 # Authorization is decided by the portal (active flag + password). No second allow-list here.
 c.Authenticator.allow_all = True
 c.Authenticator.enable_auth_state = True   # carries gpu_allowed from the portal

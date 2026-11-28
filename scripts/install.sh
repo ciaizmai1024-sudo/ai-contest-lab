@@ -21,6 +21,7 @@ PORTAL_SECRET_KEY=$(openssl rand -hex 32)
 INTERNAL_TOKEN=$(openssl rand -hex 32)
 PROXY_AUTH_TOKEN=$(openssl rand -hex 32)
 JUPYTERHUB_CRYPT_KEY=$(openssl rand -hex 32)
+GATEWAY_TOKEN=$(openssl rand -hex 32)
 NB_CPU_MEM_LIMIT=2G
 NB_CPU_LIMIT=2
 ENV

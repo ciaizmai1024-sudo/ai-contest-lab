@@ -128,7 +128,7 @@ def gpu_probe(image, timeout=8):
 class ResourceMonitor:
     def __init__(self, *, data_dir, notebook_image, min_memory_mb=4096,
                  warning_memory_mb=8192, min_gpu_free_mb=2048,
-                 disk_warning_percent=90, disk_critical_percent=95):
+                 disk_warning_percent=90, disk_critical_percent=98):
         self.data_dir = data_dir
         self.notebook_image = notebook_image
         self.min_memory_mb = int(min_memory_mb)

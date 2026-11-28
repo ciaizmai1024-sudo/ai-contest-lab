@@ -77,3 +77,6 @@
 
 ## 43. PyTorch/OpenCV data and reported performance are synthetic
 Module3 lessons and `sample-student-m2-v1` generate their own small images. Module2 report logs record actual CUDA and CPU workflow execution but the generated 4-class icon metrics are not real-weather performance or official competition results.
+
+## 44. 磁盘阈值已按用户要求调整
+2026-11-28按用户要求将新Notebook磁盘准入临界值从95%调整为98%，保留90%预警。实测95.64%时新启动和模式切换PASS；此前#40所述95%拒绝属于历史记录。根盘仍接近满额，应及时扩容或迁移。

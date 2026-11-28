@@ -82,7 +82,7 @@ RESOURCE_MONITOR = ResourceMonitor(
     warning_memory_mb=int(os.environ.get("HOST_MEMORY_WARNING_MB", "8192")),
     min_gpu_free_mb=int(os.environ.get("MIN_GPU_FREE_MEMORY_MB", "2048")),
     disk_warning_percent=float(os.environ.get("DISK_WARNING_PERCENT", "90")),
-    disk_critical_percent=float(os.environ.get("DISK_CRITICAL_PERCENT", "95")))
+    disk_critical_percent=float(os.environ.get("DISK_CRITICAL_PERCENT", "98")))
 
 
 # Course delivery: curriculum/ is bind mounted read only and listed in curriculum/manifest.json.

@@ -304,3 +304,8 @@ Student sample notebook was actually clean-kernel executed with CUDA on RTX 3080
 
 ## V0.3 full-report binding for earlier Module1 releases
 After adding report metadata (`release tree SHA256`, test report SHA256, execution time, notebook image ID), Day01–Day09 full course gates were re-run sequentially and all report `PASS` (9/9); their manifest entries were updated to bind the matching current report and release checksum. `tools/publish_course.py --check` validates all 22 published release checksums.
+
+## 用户要求的98%磁盘准入阈值调整
+- PASS：资源监控单元测试6项，包括96%允许启动并预警、98%拒绝启动。
+- PASS：Hub实际环境变量`DISK_CRITICAL_PERCENT=98`，实测使用率95.64%、critical=false；Hub healthy。
+- PASS：`tests.integration.test_unified_env.UnifiedEnv.test_06_mode_switch_keeps_files`（隔离测试账号，CPU→GPU及文件保留）。

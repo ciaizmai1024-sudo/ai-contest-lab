@@ -6,7 +6,7 @@
 - [x] Add Chinese `/user/` startup retry page for expected backend readiness 502/503/504.
 - [x] Add host memory/disk admission, ephemeral GPU telemetry probe, VRAM floor, CPU fallback reason and GPU reservation release on start success/failure.
 - [x] Teacher-only aggregate resource view and current snapshot storage.
-- [ ] **Admin action required:** root disk 95.38% critical currently blocks all new Notebook spawns; expand/relocate or make safe capacity before allowing new student starts. No prune/unknown data deletion.
+- [ ] **Admin action required:** root disk is around 96%; per user request critical threshold is now 98% and new starts work, but expand/relocate promptly. No prune/unknown data deletion.
 - [ ] After disk remediation: repeat 10 sequential start/stop, failed-start retry, Hub/Portal restart, reconnect, and a controlled concurrency suite. No load test during current capacity condition.
 - [ ] Add periodic host metrics sampler and spawn-state reconciliation (current snapshots update when spawn admission runs; no continuous scheduler).
 - [ ] Verify student-facing restart recovery across a real network disconnect/browser session.

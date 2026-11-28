@@ -34,6 +34,18 @@ class ResourceMonitorTests(unittest.TestCase):
             with self.assertRaisesRegex(ResourceProbeError, "可用内存仅4095MB"):
                 m.admit_cpu()
 
+    def test_default_disk_threshold_is_98_percent(self):
+        m = self.monitor()
+        self.assertEqual(m.disk_critical_percent, 98)
+        disk = {"path": "/tmp", "total_bytes": 100, "free_bytes": 4,
+                "available_bytes": 4, "used_percent_including_reserved": 96.0}
+        with patch("hub.services.resource_monitor._mem_available_mb", return_value=9000), \
+             patch("hub.services.resource_monitor._disk", return_value=disk):
+            self.assertTrue(m.admit_cpu()["disk_warning"])
+            disk["used_percent_including_reserved"] = 98.0
+            with self.assertRaises(ResourceProbeError):
+                m.admit_cpu()
+
     def test_disk_critical_blocks_new_cpu_spawn(self):
         m = self.monitor(disk_critical_percent=95)
         with patch("hub.services.resource_monitor._mem_available_mb", return_value=9000), \

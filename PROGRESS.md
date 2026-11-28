@@ -89,3 +89,7 @@
 - Unified CPU/GPU integration: 7 tests passed before the disk threshold crossed critical. A later run was refused at admission due to current disk critical threshold; do not treat as GPU failure.
 - Full 40-test mixed integration passed before the current disk-critical state. At the current 95.18% disk occupancy, do not rerun suites that create Notebook containers; new starts are intentionally gated.
 - Formal Module1 variants/180-minute exam, username→UUID migration, strict network isolation, private repo/history cleanup and credential rotation remain unresolved/admin-dependent.
+
+## 磁盘阈值调整（用户要求）
+- 磁盘准入临界值由95%调整为98%，90%预警保留；Hub已重建且健康。实测使用率95.64%，critical=false。
+- 隔离账号CPU→GPU模式切换及文件保留测试：PASS（1项）。根盘仍约96%，扩容或迁移仍是运维待办。

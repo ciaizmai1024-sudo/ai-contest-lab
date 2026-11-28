@@ -11,12 +11,12 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 | Public | `https://858144.xyz/healthz` returned 200 | Health endpoint only |
 | Existing Notebook | Active student server(s) left running | No current student containers were stopped by this work |
 | JupyterHub health | `/hub/health` Docker healthcheck enabled | Container healthy after latest rebuild |
-| New Notebook admission | **Currently blocked at root disk critical threshold** | user-available disk 23.6GB; root usage including reserved blocks 95.38%; configured critical 95% |
+| New Notebook admission | 已恢复：临界值按用户要求调整为98% | 最近实测磁盘使用率95.64%（含保留块），仍高于90%预警水位 |
 | Student session data | Existing student work dirs not migrated or deleted | No UUID/identity migration performed |
 
 ## Host resources (current snapshot)
 
-- Root volume: 457G; available to user about 23G; usage 95.38% including reserved blocks. Do not build large images, prune, or delete unknown data.
+- Root volume: 457G，用户可用约20G；使用率约95.64%（含保留块），仍需扩容或迁移。不要构建大型镜像、prune或删除未知数据。
 - Memory: about 60GB MemAvailable; host memory threshold is not currently the bottleneck.
 - RTX 3080: current `nvidia-smi` snapshot ~11.9GiB free, 0% utilization. A disposable GPU telemetry probe has successfully returned model/VRAM/utilization/temperature.
 - Docker build cache ~13GB; not assumed safe to delete. Old images/other projects were not removed.
@@ -40,7 +40,7 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - During startup a new user server can briefly return proxy 503 while the Jupyter Server port is not ready. Nginx now returns a Chinese retry page for `/user/` 502/503/504. JH healthcheck is enabled. Historical logs also contain a 120s API readiness timeout that could not be reproduced in the most recent successful 40-test run; this remains PARTIAL, not declared fully fixed.
 - `tests.integration.test_course_day` (6) passed after making the login-delivery assertion tolerate the documented startup 503 page. The new server readiness path is separately polled by the spawn helper.
 - One mixed integration run: 40 tests PASS before the host disk entered critical state. A later `test_unified_env` run was refused by resource admission when available root space measured 95.38% critical; no GPU fault was implicated.
-- Resource gate denies **new** CPU/GPU notebook starts at critical disk or below the configured minimum memory. Existing servers are not killed. A controlled test confirmed Chinese error response and teacher-visible snapshot.
+- Resource gate denies **new** CPU/GPU notebook starts at 98% disk usage or below the configured minimum memory. Existing servers are not killed. After the threshold change, an isolated CPU→GPU mode-switch and file-persistence test passed.
 - Seeder descriptor leak regression is retained; Hub fd count stayed low in sampled runs.
 
 ## Unresolved admin/security items

@@ -1,0 +1,10 @@
+test_01_day01_and_day02_delivered (tests.integration.test_course_day.CourseDelivery.test_01_day01_and_day02_delivered) ... ok
+test_02_no_teacher_material_in_student_workspace (tests.integration.test_course_day.CourseDelivery.test_02_no_teacher_material_in_student_workspace) ... ok
+test_03_hub_image_has_no_teacher_material (tests.integration.test_course_day.CourseDelivery.test_03_hub_image_has_no_teacher_material) ... ok
+test_04_student_lesson_runs_in_container (tests.integration.test_course_day.CourseDelivery.test_04_student_lesson_runs_in_container) ... ok
+test_05_release_leak_check (tests.integration.test_course_day.CourseDelivery.test_05_release_leak_check) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 13.060s
+
+OK

@@ -164,11 +164,24 @@ def password_change(request: Request, old_password: str = Form(""), new_password
     return render(request, "password.html", user=user, error=None, ok="密码已修改")
 
 
+MODULE1_SCHEDULE = [
+    ("Day01", "NumPy 基础", "day01-numpy-v1", True),
+    ("Day02", "Pandas 基础", "day02-pandas-v1", True),
+    ("Day03", "数据质量分析与缺失值处理", None, False),
+    ("Day04", "布尔索引与 IQR 异常值", None, False),
+    ("Day05", "特征工程（apply / lambda / map）", None, False),
+    ("Day06", "Matplotlib 基础图表", None, False),
+    ("Day07", "Seaborn 统计图表", None, False),
+    ("Day08", "Scikit-learn：编码、标准化、随机森林", None, False),
+    ("Day09", "模块一完整限时模拟", None, False),
+]
+
+
 @app.get("/student/", response_class=HTMLResponse)
 def student_home(request: Request, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
-    return render(request, "student_home.html", user=user)
+    return render(request, "student_home.html", user=user, schedule=MODULE1_SCHEDULE)
 
 
 ROLE_LABEL = {"student": "学生", "teacher": "教师", "admin": "管理员"}

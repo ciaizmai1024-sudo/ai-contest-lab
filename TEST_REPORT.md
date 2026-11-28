@@ -145,3 +145,20 @@
 | 导航栏提供"修改密码"入口 | PASS | test_14 |
 | 删除账号时学生工作目录保留 | PASS (设计) | 删除接口不删除 data/users/* |
 | 删除后已运行的 Notebook 停止 (服务器立即停止) | NOT DONE | 仅阻断门户访问 (auth_request), 容器在空闲回收 (默认 3600 秒) 后停止 |
+
+## 模块一专项训练 Day01 / Day02 (2026 冲刺版)
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| Day01/Day02 讲解可从干净内核执行 | PASS | reports/course/ 与 tools/execute_notebook.py |
+| 填空质量门 (9 / 10 空) | PASS | check_notebooks, 6/6 项各一次 |
+| 实训 (5 / 6 空) 与限时测试 (6 空) 质量门 | PASS | check_notebooks |
+| 错误修复 5+5 个错误, 错误真实报错、修正后通过 | PASS | check_bugfix.py |
+| 跨文件答案泄露检查 | PASS | check_course_release.py |
+| 学生登录后自动获得课程文件, 不含教师材料 | PASS | test_course_day.py 01-03 |
+| 学生首页显示 9 天课程表 (Day01/02 已发布) | PASS | 人工 HTTP 检查 (临时账号, 已删除) |
+| 回归: releases 4 + gateway 6 + course 5 | PASS | reports/course/regression.log |
+| Day03–Day09 课程 | NOT DONE | |
+| 165 道专项练习 (NumPy 25 / Pandas 80 / Matplotlib 20 / Seaborn 20 / sklearn 20) | NOT DONE | 当前仅 Day01/02 内的练习 |
+| 每天 30 分钟限时测试 | PARTIAL | 仅 Day01、Day02 各一份 |
+| 模块一三套变式 (银行、电商) 与 1 套无提示模拟版 | NOT DONE | |
+| 教师答案 与 学生资源隔离 | PASS | test_course_day.py 02-03 |

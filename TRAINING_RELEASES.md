@@ -17,3 +17,14 @@ sample-student-m3-v1: 8 空 / 无答案泄露 / 教师答案填空后可运行 /
 
 ## 质量门 sample-student-m1-v1 (reports/sprint1/m1_quality_gate.txt)
 53 空 / 无答案泄露 / 填空后可运行 / 教师版干净内核执行 (41 单元格, 0 错误) / 输出一致 -> 6/6 PASS
+
+## 模块一专项训练 (2026 冲刺版, 按 9 天计划)
+| 发布ID | 课程 | 学生可见内容 | 教师内容 (隔离) | 状态 |
+|---|---|---|---|---|
+| day01-numpy-v1 | Day01 NumPy 基础 | 01 讲解, 03 填空(9), 05 错误修复(5), 06 独立实训(5 空), 07 限时测试(6 空), README, data/day01_scores.csv | 02 教师演示, 03/05/06/07 答案 | 已发布 |
+| day02-pandas-v1 | Day02 Pandas 基础 | 01 讲解, 03 填空(10), 05 错误修复(5), 06 独立实训(6 空), 07 限时测试(6 空), README, data/day02_students.csv | 02 教师演示, 03/05/06/07 答案 | 已发布 |
+| Day03–Day09 | 数据质量、IQR、特征工程、Matplotlib、Seaborn、Scikit-learn、模块一模拟 | - | - | 未开始 |
+
+质量门 (全部在镜像内实跑):
+- Day01 / Day02: 三对填空/实训/测试 各 6/6 PASS (tools/check_notebooks.py); 错误修复 5/5 (tools/check_bugfix.py: 错误代码真实报错, 修正代码通过); 跨文件泄露检查 PASS (tools/check_course_release.py); 讲解与教师演示可从干净内核执行。
+- 端到端: 新学生登录后 work/模块一专项训练/ 下获得学生文件 (tests/integration/test_course_day.py 5/5 PASS)。

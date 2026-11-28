@@ -4,7 +4,7 @@
 <table><tr><th>学生</th><th>提交次数</th><th>已练题数</th><th>首次正确</th><th>最近一次正确</th><th>独立答对题数</th><th>提示/答案查看</th><th>待复习</th><th>最近提交 UTC</th></tr>
 {% for s in rows %}<tr><td>{{ s.display_name or s.username }}</td><td>{{ s.submissions or 0 }}</td><td>{{ s.attempted or 0 }}</td>
 <td>{{ s.first_correct or 0 }} / {{ s.attempted or 0 }}</td><td>{{ s.final_correct or 0 }} / {{ s.attempted or 0 }}</td>
-<td>{{ s.independent_correct or 0 }}</td><td>{{ s.hints or 0 }}</td><td>{{ s.due or 0 }}</td><td>{{ s.last.strftime('%Y-%m-%d %H:%M') if s.last else '尚未提交' }}</td></tr>{% endfor %}</table>
+<td>{{ s.independent_correct or 0 }}</td><td>{{ s.hints or 0 }}</td><td>{{ s.due or 0 }}</td><td>{{ s.last|local if s.last else '尚未提交' }}</td></tr>{% endfor %}</table>
 <h3>易错题（按错误提交次数）</h3>
 {% if hard %}<table><tr><th>题号</th><th>知识点</th><th>错误次数</th></tr>
 {% for h in hard %}<tr><td>{{ h.qid }}</td><td>{{ h.topic }}</td><td>{{ h.count }}</td></tr>{% endfor %}</table>{% else %}<p>还没有新系统错误记录。</p>{% endif %}

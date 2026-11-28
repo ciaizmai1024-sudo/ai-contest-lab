@@ -20,4 +20,4 @@
 | 教师任务、作业、考试 | PARTIAL | 教师布置已发布课程及人工确认已实现并通过HTTP测试；作业提交（`.ipynb`+截图不可覆盖快照、SHA256、教师人工评分、CSV导出）与180分钟**练习模拟**考试（服务端deadline、Portal重启不变、过期拒绝）已实现并通过HTTP集成测试；正式保密考试（隔离工作目录、自动收集最新Notebook、idle-culler豁免、审计）未实现。详见`reports/v04/homework_exam.md` |
 | UI浏览器与截图 | BLOCKED | 本机缺Playwright与Chromium，未生成截图；未安装宿主依赖 |
 | 提交快照存储 | PASS | Portal独占volume`ai-contest-lab_assignment_files`；快照目录/文件只读，学生仅能读自己的提交（第二学生404已验证）；Portal不执行Notebook代码；卷归档见`data/backups/assignment_files_*.tar` |
-| 自动化测试 | PASS | 单元33项（新增`tests/unit/test_submissions` 4项、`test_timeutil` 3项）；集成`test_phase1`/`test_session_security`/`test_course_day`/`test_practice`/`test_course_materials`共43项PASS（须在仓库根目录运行，`test_session_security`需`PYTHONPATH=tests/integration`）。备份恢复演练见`review_progress_restore.md`、`homework_exam.md` |
+| 自动化测试 | PASS | 单元34项（新增`tests/unit/test_submissions` 4项、`test_timeutil` 4项）；集成`test_phase1`/`test_session_security`/`test_course_day`/`test_practice`/`test_course_materials`共43项PASS（须在仓库根目录运行，`test_session_security`需`PYTHONPATH=tests/integration`）。备份恢复演练见`review_progress_restore.md`、`homework_exam.md` |

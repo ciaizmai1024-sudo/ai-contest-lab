@@ -3,7 +3,7 @@
 <p><a href="/teacher/">返回教师后台</a></p>
 {% if error %}<p class="err">{{ error }}</p>{% endif %}
 {% if data %}
-<p><b>采样时间:</b> {{ data.observed_at|int }} (Unix秒)；此快照仅供准入参考，不是资源硬隔离承诺。</p>
+<p><b>采样时间:</b> {{ data.observed_at|int }} Unix秒（北京时间 {{ data.observed_at|local_from_epoch }}）；此快照仅供准入参考，不是资源硬隔离承诺。</p>
 <table><tr><th>指标</th><th>值</th></tr>
 <tr><td>CPU利用率（短采样）</td><td>{{ data.cpu_utilization_percent }}%</td></tr>
 <tr><td>CPU逻辑核数 / Load average</td><td>{{ data.cpu_count }} / {{ data.load_average }}</td></tr>

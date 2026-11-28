@@ -16,6 +16,10 @@ class LocalTimeTests(unittest.TestCase):
         self.assertEqual(due.utcoffset().total_seconds(), 0)
         self.assertIsNone(t.from_local("  "))
 
+    def test_epoch_converts_for_teacher_view(self):
+        self.assertEqual(t.to_local_epoch(1780000000), t.to_local(datetime.fromtimestamp(1780000000, timezone.utc)))
+        self.assertEqual(t.to_local_epoch(None), "")
+
     def test_bad_format_rejected(self):
         for bad in ("2026/06/01 20:00", "晚上八点", "2026-06-01 20"):
             with self.assertRaises(ValueError):

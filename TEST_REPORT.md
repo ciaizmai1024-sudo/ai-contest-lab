@@ -331,7 +331,7 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - NOT RUN：跨1/3/7天实时时钟测试、教师调复习间隔、完整UUID/Hub/工作目录迁移、考试提交与严格考试隔离。详见`reports/v04/review_progress_restore.md`。
 
 ## V0.4 作业提交与180分钟练习模拟考试（本轮）
-- PASS: `python3 -m unittest discover -s tests/unit` 33项（新增`tests/unit/test_submissions` 4项：版本不可覆盖+只读权限、Notebook格式/唯一文件名校验、每用户配额、路径穿越拒绝、快照SHA256篡改/缺失检测；新增`tests/unit/test_timeutil` 3项：UTC存储→北京时间显示、教师输入解析为UTC、非法格式拒绝）。
+- PASS: `python3 -m unittest discover -s tests/unit` 34项（新增`tests/unit/test_submissions` 4项：版本不可覆盖+只读权限、Notebook格式/唯一文件名校验、每用户配额、路径穿越拒绝、快照SHA256篡改/缺失检测；新增`tests/unit/test_timeutil` 4项：UTC存储→北京时间显示、教师输入解析为UTC、非法格式拒绝）。
 - PASS: `tests.integration.test_phase1 test_session_security test_course_day test_practice test_course_materials` 共43项（须在仓库根目录运行；`test_session_security`需`PYTHONPATH=tests/integration`）。
 - PASS: 批量作业与截止计时用例：一次给2名学生布置同一课程（各自只见自己的任务，任务ID不同）；教师列表按北京时间显示截止；已过截止时间与`practice_exam`填固定截止均返400；把某学生任务`due_at`改到过去后该生提交返409且页面隐藏提交表单，另一学生提交200。
 - PASS: 新增作业/考试HTTP集成用例：临时教师+学生布置作业→上传`.ipynb`+PNG→下载v1→再提交生成v2且v1旧快照内容不变→第二个学生访问该作业与快照文件均404→教师下载/人工评分87.5→`/teacher/assignment-grades.csv`含该分数；`python -m app.cli verify-assignments`先返`PASS`，向已存快照文件追加一字节后返`FAIL`并打印`MISMATCH`。

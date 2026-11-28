@@ -18,6 +18,14 @@ def to_local(dt):
     return dt.astimezone(LOCAL_TZ).strftime("%Y-%m-%d %H:%M")
 
 
+def to_local_epoch(seconds):
+    """Unix seconds (Hub resource snapshot timestamps) -> teaching-timezone text."""
+    try:
+        return datetime.fromtimestamp(float(seconds), timezone.utc).astimezone(LOCAL_TZ).strftime("%Y-%m-%d %H:%M")
+    except (TypeError, ValueError, OSError):
+        return ""
+
+
 def from_local(value):
     """'YYYY-MM-DDTHH:MM' (or with space) in the teaching timezone -> UTC-aware datetime."""
     value = (value or "").strip()

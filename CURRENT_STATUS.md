@@ -73,10 +73,11 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 学生可上传`.ipynb`+PNG/JPEG截图；Portal不执行学生代码。快照存Portal独占volume `ai-contest-lab_assignment_files`（不在Notebook容器、不在Git），快照目录只读、文件带SHA256清单，重复提交生成新版本不覆盖旧快照。
 - 教师可布置、下载快照、人工评分0–100（保留多次评分）与导出CSV（公式注入前缀防护）；学生只见自己的提交，第二个学生访问他人作业/文件404。
 - `practice_exam`模式固定180分钟且需三模块已发布课程；deadline由服务端写入并在Portal重启后保持不变，未开始/过期提交409。当前标注为“练习模拟模式”，正式保密考试（隔离工作目录、自动抓取最新Notebook、idle-culler豁免、审计）仍未实现。
-- 测试：unit 33项PASS（含新增`test_submissions`4项、`test_timeutil`3项）；集成43项PASS（`test_phase1`/`test_session_security`/`test_course_day`/`test_practice`/`test_course_materials`）；`test_unified_env` 7项中3项FAIL，原因是宿主GPU被其他项目占满，平台按设计CPU降级（KNOWN_ISSUES #45）。详见`reports/v04/homework_exam.md`。
+- 测试：unit 34项PASS（含新增`test_submissions`4项、`test_timeutil`4项）；集成43项PASS（`test_phase1`/`test_session_security`/`test_course_day`/`test_practice`/`test_course_materials`）；`test_unified_env` 7项中3项FAIL，原因是宿主GPU被其他项目占满，平台按设计CPU降级（KNOWN_ISSUES #45）。详见`reports/v04/homework_exam.md`。
 
 ## V0.4 作业批量布置与截止计时（本轮）
 - 教师可一次为多名学生（≤60）布置同一课程任务；普通作业支持按北京时间输入的固定截止（存UTC），过期后服务端拒绝提交并在页面隐藏提交入口；练习模拟考试拒绝固定截止，只用“开始后180分钟”。
 - 时间显示统一通过`local`过滤器按Asia/Shanghai（可用`TEACHING_TIMEZONE`覆盖）渲染，数据库仍存UTC；仅作业/考试页面与考试CSV已接入，其他页面仍显示UTC原始值（已记入TODO）。
 - CSV导出列：任务/类型/学生账号/截止/提交版本/提交时间/分数/评语（均北京时间显示，UTC存储）。
-- 测试：unit 33项PASS、集成43项PASS（含新增批量布置与截止计时用例）。详见`reports/v04/homework_exam.md`。
+- `local`/`local_from_epoch`过滤器已覆盖练习历史、复习到期、教师练习统计、教师资源采样时间与作业/考试页面；判定仍按服务端UTC，显示只是换算。
+- 测试：unit 34项PASS、集成43项PASS（含新增批量布置与截止计时用例）。详见`reports/v04/homework_exam.md`。

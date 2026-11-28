@@ -30,6 +30,7 @@ from .services import timeutil  # noqa: E402  (the filter registration needs the
 # PostgreSQL/Hub timestamps are stored UTC; the class works in Beijing time, so the UI converts
 # explicitly rather than trusting whatever TZ the container happens to run with.
 templates.env.filters["local"] = timeutil.to_local
+templates.env.filters["local_from_epoch"] = timeutil.to_local_epoch
 INTERNAL_TOKEN = os.environ.get("INTERNAL_TOKEN", "")
 SECRET_KEY = os.environ["PORTAL_SECRET_KEY"]
 

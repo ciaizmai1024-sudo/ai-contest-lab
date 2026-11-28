@@ -9,7 +9,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -512,31 +512,42 @@ def _question_ctx(q_row) -> dict:
 
 
 @app.get("/practice/", response_class=HTMLResponse)
-def practice_list(request: Request, day: int = 0, topic: str = "", user=Depends(current_user)):
+def practice_list(request: Request, day: int = 0, topic: str = "", level: str = "",
+                  page: int = 1, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
     with SessionLocal() as db:
-        stmt = select(models.Question).order_by(models.Question.qid)
+        Q, A = models.Question, models.PracticeAction
+        stmt = select(Q)
         if day:
-            stmt = stmt.where(models.Question.day == day)
+            stmt = stmt.where(Q.day == day)
         if topic:
-            stmt = stmt.where(models.Question.topic == topic)
-        questions = list(db.scalars(stmt))
-        attempts = list(db.scalars(select(models.PracticeAttempt)
-                                   .where(models.PracticeAttempt.username == user.username)))
-        best = {}
-        for a in attempts:
-            best[a.qid] = True if (best.get(a.qid) or a.correct) else best.get(a.qid)
-        tried = {a.qid for a in attempts}
-        all_q = list(db.scalars(select(models.Question)))
-        days = sorted({q.day for q in all_q})
-        topics = sorted({q.topic for q in all_q})
-        rows = [{**_question_ctx(q), "state": "对" if best.get(q.qid) else ("错" if q.qid in tried else "未做")}
-                for q in questions]
-        return render(request, "practice_list.html", user=user,
-                      rows=rows, days=days, topics=topics, day=day, topic=topic,
-                      done=len(tried), total=len(all_q),
-                      correct=sum(1 for v in best.values() if v))
+            stmt = stmt.where(Q.topic == topic)
+        if level:
+            stmt = stmt.where(Q.level == level)
+        filtered_total = db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
+        page_size = 25
+        pages = max(1, (filtered_total + page_size - 1) // page_size)
+        page = max(1, min(page, pages))
+        questions = list(db.scalars(stmt.order_by(Q.qid).offset((page - 1) * page_size).limit(page_size)))
+        ids = [q.qid for q in questions]
+        status = db.execute(select(A.qid, func.max(case((A.correct.is_(True), 1), else_=0)).label("best"))
+                            .where(A.user_id == user.id, A.action == "submit", A.qid.in_(ids))
+                            .group_by(A.qid))
+        best = {qid: bool(correct) for qid, correct in status}
+        done = db.scalar(select(func.count(func.distinct(A.qid))).where(A.user_id == user.id,
+                                                                           A.action == "submit")) or 0
+        correct = db.scalar(select(func.count(func.distinct(A.qid))).where(A.user_id == user.id,
+                                       A.action == "submit", A.correct.is_(True))) or 0
+        total = db.scalar(select(func.count()).select_from(Q)) or 0
+        days = list(db.scalars(select(Q.day).distinct().order_by(Q.day)))
+        topics = list(db.scalars(select(Q.topic).distinct().order_by(Q.topic)))
+        levels = list(db.scalars(select(Q.level).distinct().order_by(Q.level)))
+        rows = [{**_question_ctx(q), "state": "对" if best.get(q.qid) else
+                 ("错" if q.qid in best else "未做")} for q in questions]
+        return render(request, "practice_list.html", user=user, rows=rows, days=days, topics=topics,
+                      levels=levels, day=day, topic=topic, level=level, page=page, pages=pages,
+                      filtered_total=filtered_total, done=done, total=total, correct=correct)
 
 
 @app.get("/practice/next", response_class=HTMLResponse)
@@ -544,16 +555,16 @@ def practice_next(request: Request, day: int = 0, topic: str = "", user=Depends(
     if user is None:
         return RedirectResponse("/", status_code=303)
     with SessionLocal() as db:
-        tried = set(db.scalars(select(models.PracticeAttempt.qid)
-                               .where(models.PracticeAttempt.username == user.username)))
-        stmt = select(models.Question).order_by(models.Question.qid)
+        tried = select(models.PracticeAction.qid).where(
+            models.PracticeAction.user_id == user.id, models.PracticeAction.action == "submit")
+        stmt = select(models.Question).where(models.Question.qid.not_in(tried)).order_by(models.Question.qid)
         if day:
             stmt = stmt.where(models.Question.day == day)
         if topic:
             stmt = stmt.where(models.Question.topic == topic)
-        for q in db.scalars(stmt):
-            if q.qid not in tried:
-                return RedirectResponse(f"/practice/{q.qid}")
+        q = db.scalar(stmt.limit(1))
+        if q:
+            return RedirectResponse(f"/practice/{q.qid}", status_code=303)
     return RedirectResponse("/practice/")
 
 
@@ -563,21 +574,13 @@ def practice_mistakes(request: Request, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
     with SessionLocal() as db:
-        attempts = list(db.scalars(select(models.PracticeAttempt)
-                                   .where(models.PracticeAttempt.username == user.username)
-                                   .order_by(models.PracticeAttempt.created_at)))
-        wrong = {}
-        for a in attempts:
-            if a.correct:
-                wrong.pop(a.qid, None)
-            else:
-                wrong.setdefault(a.qid, []).append(a.given)
-        rows = []
-        for qid, givens in wrong.items():
-            q = db.get(models.Question, qid)
-            if q:
-                rows.append({**_question_ctx(q), "tries": givens[-3:]})
-        rows.sort(key=lambda r: r["qid"])
+        # Only current account ID-bound states are exposed. Legacy username-only records are
+        # retained in the database but cannot safely be attributed after account recreation.
+        results = db.execute(select(models.ReviewState, models.Question).join(
+            models.Question, models.Question.qid == models.ReviewState.qid).where(
+            models.ReviewState.user_id == user.id, models.ReviewState.state == "new")
+            .order_by(models.ReviewState.qid))
+        rows = [{**_question_ctx(q)} for _, q in results]
         return render(request, "practice_mistakes.html", user=user, rows=rows)
 
 
@@ -589,10 +592,13 @@ def practice_question(request: Request, qid: str, user=Depends(current_user)):
         q = db.get(models.Question, qid)
         if q is None:
             raise HTTPException(status_code=404)
-        history = list(db.scalars(select(models.PracticeAttempt)
-                                  .where(models.PracticeAttempt.username == user.username,
-                                         models.PracticeAttempt.qid == qid)
-                                  .order_by(models.PracticeAttempt.created_at.desc(), models.PracticeAttempt.id.desc())))
+        # Username-only historical records are not safe to expose to a recreated account.
+        history = list(db.scalars(select(models.PracticeAction)
+                                  .where(models.PracticeAction.user_id == user.id,
+                                         models.PracticeAction.qid == qid,
+                                         models.PracticeAction.action == "submit")
+                                  .order_by(models.PracticeAction.created_at.desc(), models.PracticeAction.id.desc())
+                                  .limit(5)))
         # Independent practice never reveals answers merely because an answer was wrong.
         # Learning-mode answer display requires an explicit CSRF-protected POST and is kept
         # in the signed session for this question only. Feedback comes from stored attempts,
@@ -645,15 +651,29 @@ def practice_submit(qid: str, request: Request, answer: str = Form(""), csrf: st
             state.state, state.streak, state.due_at = "new", 0, now
         elif assisted:
             state.state, state.streak, state.due_at = "corrected", 0, now
-        elif (state.streak or 0) == 0 or state.due_at <= now:
-            state.streak = (state.streak or 0) + 1
-            if state.streak >= 5:
-                state.state, state.due_at = "mastered", now
-            else:
-                state.state = "corrected" if state.streak == 1 else "review_passed"
-                state.due_at = now + timedelta(days=(0, 1, 3, 7)[state.streak - 1])
-        # Correct answers before due time are recorded but do not advance the review schedule.
+        elif state.state == "new":
+            # The first unassisted correction starts today's review; re-answering this same
+            # question does not prove mastery. Advancement requires a same-topic variant.
+            state.streak, state.state, state.due_at = 1, "corrected", now
         state.updated_at = now
+
+        challenge = request.session.pop("review_challenge", {})
+        if challenge.get("variant") == qid and challenge.get("source") != qid:
+            source_id = challenge.get("source", "")
+            source = db.get(models.ReviewState, (user.id, source_id))
+            source_q = db.get(models.Question, source_id)
+            # Recheck due time/topic at submission, not just when the link was generated.
+            if source and source_q and source_q.topic == q.topic and source.state != "mastered" and source.due_at <= now:
+                if ok and not assisted:
+                    source.streak = (source.streak or 0) + 1
+                    if source.streak >= 5:
+                        source.state, source.due_at = "mastered", now
+                    else:
+                        source.state = "corrected" if source.streak == 1 else "review_passed"
+                        source.due_at = now + timedelta(days=(0, 1, 3, 7)[source.streak - 1])
+                else:
+                    source.state, source.streak, source.due_at = "corrected", 0, now
+                source.updated_at = now
         db.commit()
     return RedirectResponse(f"/practice/{qid}", status_code=303)
 
@@ -694,6 +714,30 @@ def practice_hint(qid: str, request: Request, level: int = Form(...), csrf: str 
         db.commit()
     request.session["practice_hint"] = {"qid": qid, "level": level}
     return RedirectResponse(f"/practice/{qid}", status_code=303)
+
+
+@app.post("/review/{source_id}/start")
+def start_review_variant(source_id: str, request: Request, csrf: str = Form(""),
+                         user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    with SessionLocal() as db:
+        source = db.get(models.ReviewState, (user.id, source_id))
+        question = db.get(models.Question, source_id)
+        now = datetime.now(timezone.utc)
+        if source is None or question is None:
+            raise HTTPException(status_code=404)
+        if source.state == "mastered" or source.due_at > now:
+            raise HTTPException(status_code=409, detail="当前题目尚未到复习时间")
+        variants = list(db.scalars(select(models.Question.qid).where(
+            models.Question.topic == question.topic, models.Question.qid != source_id)
+            .order_by(models.Question.qid)))
+        if not variants:
+            raise HTTPException(status_code=409, detail="此知识点暂无可用变式题，请联系教师")
+        variant = variants[(source.streak or 0) % len(variants)]
+    request.session["review_challenge"] = {"source": source_id, "variant": variant}
+    return RedirectResponse(f"/practice/{variant}", status_code=303)
 
 
 @app.get("/review/", response_class=HTMLResponse)
@@ -789,29 +833,45 @@ def teacher_resource_status(request: Request, user=Depends(current_user)):
 def teacher_practice(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
     if not _require_teacher(user):
         return RedirectResponse("/", status_code=303)
-    attempts = list(db.scalars(select(models.PracticeAttempt)))
-    stats: dict[str, dict] = {}
-    for a in attempts:
-        s = stats.setdefault(a.username, {"username": a.username, "total": 0, "correct": 0,
-                                          "mistakes": set(), "last": a.created_at})
-        s["total"] += 1
-        s["correct"] += 1 if a.correct else 0
-        (s["mistakes"].discard(a.qid) if a.correct else s["mistakes"].add(a.qid))
-        s["last"] = max(s["last"], a.created_at)
-    wrong_count: dict[str, int] = {}
-    for a in attempts:
-        if not a.correct:
-            wrong_count[a.qid] = wrong_count.get(a.qid, 0) + 1
-    hard = sorted(wrong_count.items(), key=lambda kv: -kv[1])[:10]
-    hard_rows = []
-    for qid, n in hard:
-        q = db.get(models.Question, qid)
-        if q:
-            hard_rows.append({"qid": qid, "topic": q.topic, "count": n, "answer": q.answer})
-    total_q = len(list(db.scalars(select(models.Question))))
-    return render(request, "teacher_practice.html", user=user, rows=sorted(stats.values(),
-                                                                           key=lambda s: s["username"]),
-                  hard=hard_rows, total_q=total_q)
+    A, U, R = models.PracticeAction, models.User, models.ReviewState
+    # First and latest are determined by monotonic event ID, not an unordered table scan.
+    first = (select(A.user_id.label("user_id"), A.qid.label("qid"), func.min(A.id).label("id"))
+             .where(A.action == "submit").group_by(A.user_id, A.qid).subquery())
+    latest = (select(A.user_id.label("user_id"), A.qid.label("qid"), func.max(A.id).label("id"))
+              .where(A.action == "submit").group_by(A.user_id, A.qid).subquery())
+    counts = (select(A.user_id.label("uid"), func.count().label("submissions"),
+                     func.count(func.distinct(A.qid)).label("attempted"), func.max(A.created_at).label("last"))
+              .where(A.action == "submit").group_by(A.user_id).subquery())
+    first_stats = (select(A.user_id.label("uid"),
+                          func.sum(case((A.correct.is_(True), 1), else_=0)).label("first_correct"))
+                   .join(first, A.id == first.c.id).group_by(A.user_id).subquery())
+    final_stats = (select(A.user_id.label("uid"),
+                          func.sum(case((A.correct.is_(True), 1), else_=0)).label("final_correct"))
+                   .join(latest, A.id == latest.c.id).group_by(A.user_id).subquery())
+    independent = (select(A.user_id.label("uid"), func.count(func.distinct(A.qid)).label("independent_correct"))
+                   .where(A.action == "submit", A.independent.is_(True)).group_by(A.user_id).subquery())
+    hints = (select(A.user_id.label("uid"), func.count().label("hints"))
+             .where(A.action.in_(("hint1", "hint2", "hint3", "answer")))
+             .group_by(A.user_id).subquery())
+    due = (select(R.user_id.label("uid"), func.count().label("due"))
+           .where(R.state != "mastered", R.due_at <= datetime.now(timezone.utc))
+           .group_by(R.user_id).subquery())
+    statement = (select(U.username, U.display_name, counts.c.submissions, counts.c.attempted, counts.c.last,
+                        first_stats.c.first_correct, final_stats.c.final_correct,
+                        independent.c.independent_correct, hints.c.hints, due.c.due)
+                 .outerjoin(counts, counts.c.uid == U.id).outerjoin(first_stats, first_stats.c.uid == U.id)
+                 .outerjoin(final_stats, final_stats.c.uid == U.id).outerjoin(independent, independent.c.uid == U.id)
+                 .outerjoin(hints, hints.c.uid == U.id).outerjoin(due, due.c.uid == U.id)
+                 .where(U.active.is_(True), U.role == "student").order_by(U.username))
+    rows = [dict(r._mapping) for r in db.execute(statement)]
+    hard = db.execute(select(A.qid, models.Question.topic, func.count().label("count"))
+                      .join(models.Question, models.Question.qid == A.qid)
+                      .join(U, U.id == A.user_id)
+                      .where(A.action == "submit", A.correct.is_(False), U.active.is_(True), U.role == "student")
+                      .group_by(A.qid, models.Question.topic).order_by(func.count().desc(), A.qid).limit(10))
+    hard_rows = [dict(r._mapping) for r in hard]
+    total_q = db.scalar(select(func.count()).select_from(models.Question)) or 0
+    return render(request, "teacher_practice.html", user=user, rows=rows, hard=hard_rows, total_q=total_q)
 
 
 def _require_teacher(user):

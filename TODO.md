@@ -6,7 +6,7 @@
 - [x] Add Chinese `/user/` startup retry page for expected backend readiness 502/503/504.
 - [x] Add host memory/disk admission, ephemeral GPU telemetry probe, VRAM floor, CPU fallback reason and GPU reservation release on start success/failure.
 - [x] Teacher-only aggregate resource view and current snapshot storage.
-- [ ] **Admin action required:** root disk is around 96%; per user request critical threshold is now 98% and new starts work, but expand/relocate promptly. No prune/unknown data deletion.
+- [ ] Continue monitoring root disk. Current `df` is 38% used (earlier 96% was historical); user-set critical threshold remains 98% plus 5GiB minimum free. No prune/unknown data deletion.
 - [ ] After disk remediation: repeat 10 sequential start/stop, failed-start retry, Hub/Portal restart, reconnect, and a controlled concurrency suite. No load test during current capacity condition.
 - [ ] Add periodic host metrics sampler and spawn-state reconciliation (current snapshots update when spawn admission runs; no continuous scheduler).
 - [ ] Verify student-facing restart recovery across a real network disconnect/browser session.
@@ -69,3 +69,11 @@
 - [ ] 复测改为同知识点变式，教师调整间隔，记录版本/耗时及首次正确率；旧错题页与新复习队列统一。
 - [ ] 真正的User UUID迁移（含Hub身份、工作目录、旧答题记录、Token）及完整备份恢复演练。
 - [ ] 180分钟练习模拟考试（固定版本、计时、独立目录、保存快照、人工评分、导出）；网络隔离验证前不得称正式考试。
+
+## V0.4 本轮继续
+- [x] 原题重复不算掌握；复习队列使用同知识点不同题号变式，服务端检查到期和提示；无变式不自动通过。
+- [x] 题单按训练日/知识点/难度筛选与数据库分页；教师统计使用SQL聚合并包含未答题学生、首次/最近/独立答对与提示记录。
+- [x] 旧username-only练习记录保留但不向同名重建账号自动显示；同名新账号反馈隔离有HTTP测试。
+- [x] PostgreSQL备份实际恢复到网络隔离tmpfs数据库；课件卷实际备份/恢复并校验SHA256。
+- [ ] 仍需UUID身份迁移、原学生工作目录隔离、Token吊销；当前练习页隔离不等于Hub/Notebook身份隔离。
+- [ ] 考试、作业、教师可调复习间隔/变式策略、题目版本与Alembic、真实浏览器截图仍未完成。

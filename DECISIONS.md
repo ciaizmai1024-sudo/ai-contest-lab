@@ -53,3 +53,6 @@ Day10–19和sample-student-m2-v1是公开练习资源；合成数据、公开�
 
 ## D31 Portal专用课件卷与历史数据边界
 课件以随机ID和SHA256保存在Portal独占Docker named volume；教师专用文件的服务端读取必须检查角色，不能进入共享Notebook目录。新增练习行为表使用当前User整数ID，旧username历史不补造提示数据；这只是增量记录，不是完整UUID身份迁移。数据库新增表前创建pg_dump备份，未声称还原演练通过。
+
+## D32 新账号练习历史隔离与变式复测
+新练习视图只查询User ID绑定的`practice_actions_v04`/`review_states_v04`，不按可重用用户名展示旧反馈；原`practice_attempts`保留待安全归属迁移。到期复测只选择同topic不同qid，服务端重验到期和独立性；这不解决Hub用户名、Notebook目录或Token复用问题。

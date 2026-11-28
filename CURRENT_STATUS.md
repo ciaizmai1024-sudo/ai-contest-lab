@@ -1,6 +1,6 @@
 # Current Status — V0.3 work in progress
 
-Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20e5d1a359`. This document supersedes older contradictory status paragraphs; evidence is in `reports/v03/` and `TEST_REPORT.md`.
+Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20e5d1a359`. This document supersedes older contradictory status paragraphs; evidence is in `reports/v03/`, `reports/v04/` and `TEST_REPORT.md`.
 
 ## Platform
 
@@ -11,12 +11,12 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 | Public | `https://858144.xyz/healthz` returned 200 | Health endpoint only |
 | Existing Notebook | Active student server(s) left running | No current student containers were stopped by this work |
 | JupyterHub health | `/hub/health` Docker healthcheck enabled | Container healthy after latest rebuild |
-| New Notebook admission | 已恢复：临界值按用户要求调整为98% | 最近实测磁盘使用率95.64%（含保留块），仍高于90%预警水位 |
+| New Notebook admission | 正常：临界值98%，另有最低5GiB可用空间门槛 | 本轮根盘`df`显示38%；环境使用量会变化，需持续监控 |
 | Student session data | Existing student work dirs not migrated or deleted | No UUID/identity migration performed |
 
 ## Host resources (current snapshot)
 
-- Root volume: 457G，用户可用约20G；使用率约95.64%（含保留块），仍需扩容或迁移。不要构建大型镜像、prune或删除未知数据。
+- Root volume: 本轮`df -h /`显示457G总量、165G已用、270G可用（38%）。先前96%为历史快照；空间变化非本轮清理操作造成。仍不要prune或删除未知数据。
 - Memory: about 60GB MemAvailable; host memory threshold is not currently the bottleneck.
 - RTX 3080: current `nvidia-smi` snapshot ~11.9GiB free, 0% utilization. A disposable GPU telemetry probe has successfully returned model/VRAM/utilization/temperature.
 - Docker build cache ~13GB; not assumed safe to delete. Old images/other projects were not removed.
@@ -50,7 +50,13 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - Username-based historical identity remains; UUID migration not started.
 - Hub API token/active server revocation on account disable, strict container network partitioning, exams, NLTK, and spaced-repetition learning state are not complete.
 
-## V0.4 续做（当前）
+## V0.4 本次继续（当前）
+- 复习到期后实际使用同知识点的不同题目，原题重复答对不推进；当天/1/3/7天复测，提示后不算独立。无变式题时不标掌握。
+- 练习页数据库分页，教师统计包括未答题学生，并区分提交数、题目数、首次正确、最近正确、独立答对和提示数。旧用户名历史保留但不自动归属到同名新账号。
+- Portal PostgreSQL与课件专用卷已分别实际备份并在隔离环境恢复核对；两份备份不是跨介质原子快照。详见`reports/v04/review_progress_restore.md`。
+- 同名账号旧练习反馈隔离已测，但Notebook工作目录/Hub仍按用户名；UUID迁移、Token撤销、网络隔离与考试仍未完成。
+
+## V0.4 续做（上一阶段）
 - 已在新增表前备份Portal PostgreSQL并通过`pg_restore --list`检查（尚未做隔离恢复演练）。新增课件独立存储、教师任务安排、新提示事件和复习队列；旧历史仍保留。
 - 课件上传支持学生公开/教师专用PDF和PPTX；文件不进入Notebook容器或公开Git。教师可布置课程并在核验后标记完成，学生首页显示新系统安排与新提交数据。
 - 新练习提示/答案查看按User ID记录，复习按当天、1、3、7天计算；历史提示不可知不伪造。当前复习仍是原题，不支持变式/教师调整。

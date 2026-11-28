@@ -18,7 +18,7 @@
 <form method="post" action="/practice/{{ q.qid }}/answer"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">自学：查看参考答案</button></form>
 <p class="hint">独立练习提交错误后不会自动显示答案；提示和自学查看均记入学习记录。当前不是考试模式。</p>
 {% if history %}<h3>你的提交记录</h3><ul>
-  {% for h in history %}<li>{{ h.created_at.strftime('%m-%d %H:%M') }} · {{ '对' if h.correct else '错' }} · {{ h.given }}</li>{% endfor %}
+  {% for h in history %}<li>{{ h.created_at.strftime('%m-%d %H:%M') }} UTC · {{ '对' if h.correct else '错' }}{% if h.correct and h.independent %} · 独立完成{% endif %}</li>{% endfor %}
 </ul>{% endif %}
 <p><a href="/practice/">题单</a> · <a href="/practice/next">下一题</a> · <a href="/practice/mistakes">错题本</a></p>
 </section>

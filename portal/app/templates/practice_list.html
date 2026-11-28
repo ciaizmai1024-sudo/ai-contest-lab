@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}专项练习{% endblock %}{% block content %}
-<section class="card"><h2>模块一专项练习（{{ total }} 题）</h2>
+<section class="card"><h2>专项练习（{{ total }} 题）</h2>
 <p>已完成 <b>{{ done }}</b> 题，做对 <b>{{ correct }}</b> 题。
 <a href="/practice/next{% if day %}?day={{ day }}{% endif %}">继续下一道未做的题</a> ·
 <a href="/practice/mistakes">我的错题本</a> · <a href="/student/">返回工作台</a></p>
@@ -13,6 +13,7 @@
   <select name="topic"><option value="">全部</option>
     {% for t in topics %}<option value="{{ t }}" {% if t == topic %}selected{% endif %}>{{ t }}</option>{% endfor %}
   </select></label>
+  <label>难度<select name="level"><option value="">全部</option>{% for l in levels %}<option value="{{ l }}" {% if l == level %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
   <button class="btn">筛选</button>
 </form>
 
@@ -22,6 +23,9 @@
 <td>{{ r.level }}</td><td>{{ r.state }}</td>
 <td><a href="/practice/{{ r.qid }}">开始</a></td></tr>{% endfor %}
 </table>
-<p class="hint">题库内容已在教学镜像里逐题运行验证（tools/check_question_bank.py）。</p>
+<p>筛选结果 {{ filtered_total }} 题 · 第 {{ page }} / {{ pages }} 页
+{% if page > 1 %}<a href="?day={{ day }}&amp;topic={{ topic|urlencode }}&amp;level={{ level|urlencode }}&amp;page={{ page-1 }}">上一页</a>{% endif %}
+{% if page < pages %}<a href="?day={{ day }}&amp;topic={{ topic|urlencode }}&amp;level={{ level|urlencode }}&amp;page={{ page+1 }}">下一页</a>{% endif %}</p>
+<p class="hint">题库内容已在教学镜像里逐题运行验证（tools/check_question_bank.py）。历史答题记录不自动归属到新账号。</p>
 </section>
 {% endblock %}

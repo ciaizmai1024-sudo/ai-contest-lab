@@ -50,6 +50,34 @@ class Browser:
 
 
 class MaterialIntegration(unittest.TestCase):
+    def test_recreated_username_cannot_see_previous_practice_feedback(self):
+        name = 'itre' + secrets.token_hex(3)
+        try:
+            docker('exec', '-i', 'ai-contest-lab-portal-1', 'python', '-m', 'app.cli', 'add-user',
+                   '--username', name, '--role', 'student', '--password-file', '-', input_text=PASSWORD + '\n')
+            first = Browser(); first.login(name)
+            _, page = first.request('/practice/np-01')
+            csrf = re.search(rb'name="csrf" value="([^"]+)"', page).group(1).decode()
+            payload = urllib.parse.urlencode({'csrf': csrf, 'answer': 'wrong-old-answer'}).encode()
+            status, page = first.request('/practice/np-01', payload)
+            self.assertEqual(status, 200)
+            self.assertIn('不对'.encode(), page)
+            docker('exec', 'ai-contest-lab-portal-1', 'python', '-m', 'app.cli', 'delete-user', '--username', name)
+            docker('exec', '-i', 'ai-contest-lab-portal-1', 'python', '-m', 'app.cli', 'add-user',
+                   '--username', name, '--role', 'student', '--password-file', '-', input_text=PASSWORD + '\n')
+            second = Browser(); second.login(name)
+            status, page = second.request('/practice/np-01')
+            self.assertEqual(status, 200)
+            self.assertNotIn('不对'.encode(), page)
+            self.assertNotIn(b'wrong-old-answer', page)
+            _, page = second.request('/practice/mistakes')
+            self.assertNotIn(b'np-01', page)
+            _, page = second.request('/review/')
+            self.assertNotIn(b'np-01', page)
+        finally:
+            subprocess.run(['docker', 'exec', 'ai-contest-lab-portal-1', 'python', '-m', 'app.cli',
+                            'delete-user', '--username', name], capture_output=True, timeout=30)
+
     def test_private_and_student_attachments(self):
         suffix = secrets.token_hex(3)
         teacher, student = 'itmt' + suffix, 'itms' + suffix
@@ -60,6 +88,21 @@ class MaterialIntegration(unittest.TestCase):
                        '--username', name, '--role', role, '--password-file', '-', input_text=PASSWORD + '\n')
             t, s = Browser(), Browser()
             t.login(teacher); s.login(student)
+            status, overview = t.request('/teacher/practice')
+            self.assertEqual(status, 200)
+            self.assertIn(student.encode(), overview)
+            self.assertIn('尚未提交'.encode(), overview)
+            # Repeated submissions are two submissions but just one distinct practiced question.
+            _, question_page = s.request('/practice/np-01')
+            student_csrf = re.search(rb'name="csrf" value="([^"]+)"', question_page).group(1).decode()
+            for _ in range(2):
+                code, _ = s.request('/practice/np-01', urllib.parse.urlencode(
+                    {'csrf': student_csrf, 'answer': '[1, 2, 3]'}).encode())
+                self.assertEqual(code, 200)
+            status, overview = t.request('/teacher/practice')
+            row = re.search(rb'<tr><td>' + student.encode() + rb'</td><td>(\d+)</td><td>(\d+)</td>', overview)
+            self.assertIsNotNone(row)
+            self.assertEqual((row.group(1), row.group(2)), (b'2', b'1'))
             status, plans = t.request('/teacher/learning')
             self.assertEqual(status, 200)
             csrf_plan = re.search(rb'name="csrf" value="([^"]+)"', plans).group(1).decode()

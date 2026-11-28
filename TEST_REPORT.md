@@ -322,3 +322,10 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：`tests.unit.test_course_materials`及资源/GPU/下发测试合计26项：大小/类型与路径校验、两类课件权限列表、PPTX结构及哈希。
 - PASS：`tests.integration.test_course_materials tests.integration.test_practice`共12项：临时教师上传公开/私有PDF，学生读取私有404、公开200、学生上传403；教师任务布置与人工确认，学生无权限确认；提示和复习队列。
 - NOT RUN：课件PDF浏览器渲染、PPTX真实办公软件打开、数据库恢复演练、账号UUID迁移及180分钟考试。
+
+## V0.4 本次继续验收
+- PASS：`tests.integration.test_practice tests.integration.test_course_materials` 共13项；覆盖25题分页、同知识点变式复测、提前复测拒绝、原题不推进、教师去重统计、无答题学生、同名账号重建后新练习页面不泄露旧反馈，以及课件访问隔离。
+- PASS：`tests.unit.test_course_materials tests.unit.test_resource_monitor tests.unit.test_gpu_slots tests.unit.test_seeding_security` 共26项。
+- PASS：当前Portal数据库pg_dump自定义归档，独立`--network none`/tmpfs PostgreSQL内`pg_restore --exit-on-error`真实恢复；恢复点用户12、题目285、旧提交97、新行为63、复习26、任务6（仅备份时刻）。
+- PASS：Portal课件卷只读归档，恢复到隔离临时目录后逐文件SHA256及文件清单一致。归档与数据库快照非跨介质原子一致。
+- NOT RUN：跨1/3/7天实时时钟测试、教师调复习间隔、完整UUID/Hub/工作目录迁移、考试提交与严格考试隔离。详见`reports/v04/review_progress_restore.md`。

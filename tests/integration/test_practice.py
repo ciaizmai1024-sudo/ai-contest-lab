@@ -151,7 +151,13 @@ class Test02StudentPractice(unittest.TestCase):
     def test_02_list_and_question_pages(self):
         code, page = self.s.get("/practice/")
         self.assertEqual(code, 200)
-        self.assertEqual(page.count("<tr>") - 1, 285)
+        self.assertEqual(page.count("<tr>") - 1, 25)
+        self.assertIn('下一页', page)
+        code, second = self.s.get('/practice/?page=2')
+        self.assertEqual(code, 200)
+        self.assertEqual(second.count('<tr>') - 1, 25)
+        self.assertNotEqual(re.search(r'href="/practice/([a-z]+-\d+)"', page).group(1),
+                            re.search(r'href="/practice/([a-z]+-\d+)"', second).group(1))
         qid = re.search(r'href="/practice/([a-z]+-\d+)"', page).group(1)
         code, page = self.s.get(f"/practice/{qid}")
         self.assertEqual(code, 200)
@@ -201,12 +207,24 @@ class Test02StudentPractice(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn('np-02', page)
         self.assertIn('待复习', page)
-        # After an assisted success, two independent successes advance to the 1-day interval;
-        # a further correct submission before that interval must not advance it.
-        for _ in range(3):
-            _, page = self.s.get('/practice/np-02')
-            _, page = self.s.post('/practice/np-02', {'answer': 'arange', 'csrf': self.s.csrf(page)})
+        # Assisted correction needs same-topic independent variants, not repeated original answers.
+        bank = {q['id']: q for q in json.load(open(BANK, encoding='utf-8'))['questions']}
+        for _ in range(2):
+            _, review = self.s.get('/review/')
+            code, page = self.s.post('/review/np-02/start', {'csrf': self.s.csrf(review)})
+            self.assertEqual(code, 200)
+            variant = re.search(r'<h2>([a-z]+-\d+) ·', page).group(1)
+            self.assertNotEqual(variant, 'np-02')
+            self.assertEqual(bank[variant]['topic'], bank['np-02']['topic'])
+            _, page = self.s.post(f'/practice/{variant}', {'answer': bank[variant]['answer'],
+                                                            'csrf': self.s.csrf(page)})
             self.assertIn('正确', page)
+        _, review = self.s.get('/review/')
+        code, _ = self.s.post('/review/np-02/start', {'csrf': self.s.csrf(review)})
+        self.assertEqual(code, 409)  # 1-day interval has not elapsed
+        _, page = self.s.get('/practice/np-02')
+        _, page = self.s.post('/practice/np-02', {'answer': 'arange', 'csrf': self.s.csrf(page)})
+        self.assertIn('正确', page)
         check = sh("docker exec ai-contest-lab-portal-1 python -c "
                    "\"from app.db import SessionLocal; from app.models import User,ReviewState; "
                    "from sqlalchemy import select; d=SessionLocal(); u=d.scalar(select(User).where(User.username=='itest_pra')); "

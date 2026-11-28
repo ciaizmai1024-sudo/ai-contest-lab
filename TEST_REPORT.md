@@ -111,3 +111,13 @@
 | 工程规范版 B | NOT DONE | |
 | Level 0/1/2/4 版本 | NOT DONE | |
 | 数据为合成数据 (未使用官方 Telco 数据集) | 已声明 | 数据生成器 tools/build_telco_m1_data.py |
+
+## JupyterLab 中文界面 (默认 zh_CN)
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 语言包 jupyterlab-language-pack-zh-CN==4.5.post3 安装到学生镜像 | PASS | tests/integration/test_locale.py test_01 |
+| 默认语言为 zh_CN (overrides.json 修改插件 @jupyterlab/translation-extension:plugin 的 locale 默认值) | PASS | test_02 (有效值 = 用户设置, 否则 schema 默认值) |
+| 服务器列出 zh_CN 翻译, 且 zh_CN 翻译包含中文界面字符串 | PASS | test_03, test_05 |
+| 回归 37 项 (unit + phase1 + unified + releases + locale) | PASS | reports/sprint1/regression_with_locale.log |
+| 浏览器中实际截图核对界面文字 | NOT RUN | 无可用浏览器自动化环境, 仅验证服务端配置与翻译包 |
+| JupyterHub 登录页中文化 | NOT DONE | JupyterHub 6.2 镜像内无 zh_CN 翻译资源, 登录页仍为英文 (已在 KNOWN_ISSUES 记录) |

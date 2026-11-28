@@ -21,3 +21,4 @@
   - 空闲回收: jupyterhub-idle-culler 2.0.0, IDLE_TIMEOUT 默认3600秒。
   - auth_state 需要 JUPYTERHUB_CRYPT_KEY (已写入 .env, install.sh 生成)。
 - D17 基础镜像仍以 docker/notebook-gpu/Dockerfile 为可复现来源, 但不再作为独立学生镜像维护。
+- D18 JupyterLab 界面默认中文: 语言包 jupyterlab-language-pack-zh-CN==4.5.post3 (PyPI 最新 zh-CN 包, 与 JupyterLab 4.6.6 一起使用, 实测翻译正常加载)。默认值通过 /usr/local/share/jupyter/lab/settings/overrides.json 设置 (插件 @jupyterlab/translation-extension:plugin, locale=zh_CN)。学生仍可在设置中切换语言。

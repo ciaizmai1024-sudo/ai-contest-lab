@@ -1,0 +1,10 @@
+test_01_language_pack_installed_in_image (tests.integration.test_locale.Locale.test_01_language_pack_installed_in_image) ... ok
+test_02_default_locale_is_zh_cn (tests.integration.test_locale.Locale.test_02_default_locale_is_zh_cn) ... ok
+test_03_translation_bundle_zh_cn_available (tests.integration.test_locale.Locale.test_03_translation_bundle_zh_cn_available) ... ok
+test_04_jupyterhub_login_page_untranslated_note (tests.integration.test_locale.Locale.test_04_jupyterhub_login_page_untranslated_note) ... ok
+test_05_zh_cn_strings_served_to_front_end (tests.integration.test_locale.Locale.test_05_zh_cn_strings_served_to_front_end) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 13.120s
+
+OK

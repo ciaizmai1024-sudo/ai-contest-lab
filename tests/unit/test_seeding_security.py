@@ -149,6 +149,21 @@ class Seeding(unittest.TestCase):
         self.assertEqual(retry["releases"][0]["status"], "delivered", retry)
         os.chmod(os.path.join(users, "stu", "模块一"), 0o755)
 
+    def test_09b_no_descriptor_leak(self):
+        """每次下发都会开很多目录 fd; 必须全部关掉, 否则 Hub 会 EMFILE 崩掉 (今天真实发生过)。"""
+        tmp, users, _, seeder = make_env()
+        os.makedirs(os.path.join(users, "stu"))
+
+        def open_fds():
+            return len(os.listdir("/proc/self/fd"))
+
+        seeder.seed_user("stu")                 # warm the path
+        before = open_fds()
+        for _ in range(30):
+            seeder.seed_user("stu")
+        after = open_fds()
+        self.assertLessEqual(after - before, 5, f"descriptors leaked: {before} -> {after}")
+
     def test_10_no_lock_left_behind_after_delivery(self):
         tmp, users, _, seeder = make_env()
         os.makedirs(os.path.join(users, "stu"))

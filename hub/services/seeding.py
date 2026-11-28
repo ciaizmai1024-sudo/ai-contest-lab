@@ -184,9 +184,17 @@ class Seeder:
             out.update(status="skipped", reason="checksum mismatch (published files changed)")
             return out
         try:
-            dir_fd = ufd
-            for part in dest_rel.split("/"):
-                dir_fd, _ = _ensure_dir(dir_fd, part, self.uid, self.gid)
+            opened = []                      # every directory fd we open below (ufd belongs to the caller)
+
+            def descend(base_fd, parts):
+                fd = base_fd
+                for part in parts:
+                    fd, _ = _ensure_dir(fd, part, self.uid, self.gid)
+                    if fd != base_fd:
+                        opened.append(fd)
+                return fd
+
+            dir_fd = descend(ufd, dest_rel.split("/"))
             marker = f".seeded_{rid}"
             if reclaim and rid in reclaim:
                 try:
@@ -198,10 +206,7 @@ class Seeder:
             for dirpath, dirnames, filenames in os.walk(src_root_entry):
                 dirnames.sort()
                 rel = os.path.relpath(dirpath, src_root_entry)
-                target = dir_fd
-                if rel != ".":
-                    for part in rel.split(os.sep):
-                        target, _ = _ensure_dir(target, part, self.uid, self.gid)
+                target = descend(dir_fd, rel.split(os.sep)) if rel != "." else dir_fd
                 for name in sorted(filenames):
                     if name.startswith(".seeded_"):
                         continue
@@ -214,6 +219,11 @@ class Seeder:
             out.update(status="skipped", reason=str(exc))
         except OSError as exc:
             out.update(status="error", reason=f"{errno.errorcode.get(exc.errno, exc.errno)}: {exc}")
+        finally:
+            # never leak descriptors: the hub runs in a process that also holds the DB and sockets
+            for fd in reversed(opened):
+                with contextlib.suppress(OSError):
+                    os.close(fd)
         return out
 
     def reclaim(self, username, release_ids):

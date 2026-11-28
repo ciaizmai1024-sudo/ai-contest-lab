@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}专项练习{% endblock %}{% block content %}
+<section class="card"><h2>模块一专项练习（{{ total }} 题）</h2>
+<p>已完成 <b>{{ done }}</b> 题，做对 <b>{{ correct }}</b> 题。
+<a href="/practice/next{% if day %}?day={{ day }}{% endif %}">继续下一道未做的题</a> ·
+<a href="/practice/mistakes">我的错题本</a> · <a href="/student/">返回工作台</a></p>
+
+<form method="get" class="inline">
+  <label>按天筛选
+  <select name="day"><option value="0">全部</option>
+    {% for d in days %}<option value="{{ d }}" {% if d == day %}selected{% endif %}>Day{{ d }}</option>{% endfor %}
+  </select></label>
+  <label>按知识点筛选
+  <select name="topic"><option value="">全部</option>
+    {% for t in topics %}<option value="{{ t }}" {% if t == topic %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select></label>
+  <button class="btn">筛选</button>
+</form>
+
+<table><tr><th>题号</th><th>知识点</th><th>题型</th><th>难度</th><th>状态</th><th>做题</th></tr>
+{% for r in rows %}<tr><td>{{ r.qid }}</td><td>{{ r.topic }}</td>
+<td>{{ '看代码写输出' if r.kind == 'output' else '补全代码' }}</td>
+<td>{{ r.level }}</td><td>{{ r.state }}</td>
+<td><a href="/practice/{{ r.qid }}">开始</a></td></tr>{% endfor %}
+</table>
+<p class="hint">题库内容已在教学镜像里逐题运行验证（tools/check_question_bank.py）。</p>
+</section>
+{% endblock %}

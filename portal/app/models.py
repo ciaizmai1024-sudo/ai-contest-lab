@@ -36,3 +36,33 @@ class AuditLog(Base):
     target: Mapped[str] = mapped_column(String(64), default="")
     detail: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Question(Base):
+    """165 题在线专项练习的题目 (内容来自 curriculum/question_bank/bank.json)."""
+    __tablename__ = "questions"
+
+    qid: Mapped[str] = mapped_column(String(16), primary_key=True)
+    day: Mapped[int] = mapped_column(Integer, index=True)
+    topic: Mapped[str] = mapped_column(String(64), index=True)
+    kind: Mapped[str] = mapped_column(String(16))            # output / blank
+    level: Mapped[str] = mapped_column(String(16), default="基础")
+    code: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text)
+    expected: Mapped[str] = mapped_column(Text, default="")
+    accepted: Mapped[str] = mapped_column(Text, default="[]")  # JSON 列表
+    why: Mapped[str] = mapped_column(Text, default="")
+    bank_hash: Mapped[str] = mapped_column(String(64), default="")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class PracticeAttempt(Base):
+    """学生每次提交的判分记录; 错题本由此计算."""
+    __tablename__ = "practice_attempts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    username: Mapped[str] = mapped_column(String(32), index=True)
+    qid: Mapped[str] = mapped_column(String(16), index=True)
+    given: Mapped[str] = mapped_column(Text, default="")
+    correct: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

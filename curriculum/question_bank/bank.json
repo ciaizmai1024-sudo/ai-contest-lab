@@ -1,0 +1,2344 @@
+{
+ "version": 1,
+ "questions": [
+  {
+   "id": "np-01",
+   "day": 1,
+   "topic": "NumPy/创建数组",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([1, 2, 3])\nprint(a.tolist())",
+   "answer": "[1, 2, 3]",
+   "expected": null,
+   "accepted": [
+    "[1, 2, 3]"
+   ],
+   "why": "np.array 把 Python 列表变成数组"
+  },
+  {
+   "id": "np-02",
+   "day": 1,
+   "topic": "NumPy/创建数组",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.____(3, 6)          # 创建 [3,4,5] 这样的整数序列\nprint(a.tolist())",
+   "answer": "arange",
+   "expected": "[3, 4, 5]",
+   "accepted": [
+    "arange"
+   ],
+   "why": "arange(起点, 终点) 不含终点"
+  },
+  {
+   "id": "np-03",
+   "day": 1,
+   "topic": "NumPy/创建数组",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nprint(np.zeros(4).tolist())",
+   "answer": "[0.0, 0.0, 0.0, 0.0]",
+   "expected": null,
+   "accepted": [
+    "[0.0, 0.0, 0.0, 0.0]"
+   ],
+   "why": "zeros 默认是 float"
+  },
+  {
+   "id": "np-04",
+   "day": 1,
+   "topic": "NumPy/创建数组",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nprint(np.ones((2, 2)).sum())",
+   "answer": "4.0",
+   "expected": null,
+   "accepted": [
+    "4.0"
+   ],
+   "why": "2x2 全 1 矩阵的和"
+  },
+  {
+   "id": "np-05",
+   "day": 1,
+   "topic": "NumPy/创建数组",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.____(0, 1, 5)       # 5 个等间距的点, 含两端\nprint(a.tolist())",
+   "answer": "linspace",
+   "expected": "[0.0, 0.25, 0.5, 0.75, 1.0]",
+   "accepted": [
+    "linspace"
+   ],
+   "why": "linspace(起, 止, 个数) 含两端, 与 arange 不同"
+  },
+  {
+   "id": "np-06",
+   "day": 1,
+   "topic": "NumPy/形状",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.arange(6).reshape(2, 3)\nprint(list(a.shape))",
+   "answer": "[2, 3]",
+   "expected": null,
+   "accepted": [
+    "[2, 3]"
+   ],
+   "why": "shape 是 (行, 列)"
+  },
+  {
+   "id": "np-07",
+   "day": 1,
+   "topic": "NumPy/形状",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.arange(6).____(3, 2)\nprint(a.tolist())",
+   "answer": "reshape",
+   "expected": "[[0, 1], [2, 3], [4, 5]]",
+   "accepted": [
+    "reshape"
+   ],
+   "why": "reshape 按行优先重排"
+  },
+  {
+   "id": "np-08",
+   "day": 1,
+   "topic": "NumPy/形状",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.arange(12).reshape(3, 4)\nprint(a.ndim, a.size)",
+   "answer": "2 12",
+   "expected": null,
+   "accepted": [
+    "2 12"
+   ],
+   "why": "ndim 维数, size 元素总数"
+  },
+  {
+   "id": "np-09",
+   "day": 1,
+   "topic": "NumPy/索引切片",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.arange(10)\nprint(a[3:7].tolist())",
+   "answer": "[3, 4, 5, 6]",
+   "expected": null,
+   "accepted": [
+    "[3, 4, 5, 6]"
+   ],
+   "why": "切片不含右端点"
+  },
+  {
+   "id": "np-10",
+   "day": 1,
+   "topic": "NumPy/索引切片",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.arange(10)\nprint(int(a[-1]))",
+   "answer": "9",
+   "expected": null,
+   "accepted": [
+    "9"
+   ],
+   "why": "负下标从末尾数"
+  },
+  {
+   "id": "np-11",
+   "day": 1,
+   "topic": "NumPy/索引切片",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.arange(10)\nprint(a[::____].tolist())   # 取所有偶数下标的元素\n# 期望 [0, 2, 4, 6, 8]",
+   "answer": "2",
+   "expected": "[0, 2, 4, 6, 8]",
+   "accepted": [
+    "2"
+   ],
+   "why": "a[起点:终点:步长]"
+  },
+  {
+   "id": "np-12",
+   "day": 1,
+   "topic": "NumPy/二维索引",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nm = np.arange(6).reshape(2, 3)\nprint(int(m[1, 2]))",
+   "answer": "5",
+   "expected": null,
+   "accepted": [
+    "5"
+   ],
+   "why": "先rows后cols"
+  },
+  {
+   "id": "np-13",
+   "day": 1,
+   "topic": "NumPy/二维索引",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nm = np.arange(6).reshape(2, 3)\nprint(m[:, 1].tolist())",
+   "answer": "[1, 4]",
+   "expected": null,
+   "accepted": [
+    "[1, 4]"
+   ],
+   "why": ": 表示该维度全选"
+  },
+  {
+   "id": "np-14",
+   "day": 1,
+   "topic": "NumPy/二维索引",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nm = np.arange(6).reshape(2, 3)\nprint(m[____].tolist())     # 取第 0 行\n# 期望 [0, 1, 2]",
+   "answer": "0",
+   "expected": "[0, 1, 2]",
+   "accepted": [
+    "0",
+    "0, :"
+   ],
+   "why": "二维数组第一个下标是行"
+  },
+  {
+   "id": "np-15",
+   "day": 1,
+   "topic": "NumPy/布尔索引",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([12, 3, 25, 8])\nprint(a[a > 10].tolist())",
+   "answer": "[12, 25]",
+   "expected": null,
+   "accepted": [
+    "[12, 25]"
+   ],
+   "why": "布尔数组筛选, 等价于条件过滤"
+  },
+  {
+   "id": "np-16",
+   "day": 1,
+   "topic": "NumPy/布尔索引",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([12, 3, 25, 8])\nprint(int((a > 10).sum()))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "True 记 1, 求和即个数"
+  },
+  {
+   "id": "np-17",
+   "day": 1,
+   "topic": "NumPy/布尔索引",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([5, 20, 30])\na[a ____] = 0               # 只把大于 15 的元素改成 0\nprint(a.tolist())",
+   "answer": "> 15",
+   "expected": "[5, 0, 0]",
+   "accepted": [
+    "> 15",
+    ">= 16"
+   ],
+   "why": "布尔索引可以配合赋值"
+  },
+  {
+   "id": "np-18",
+   "day": 1,
+   "topic": "NumPy/统计",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([2, 4, 6, 8])\nprint(float(a.mean()))",
+   "answer": "5.0",
+   "expected": null,
+   "accepted": [
+    "5.0"
+   ],
+   "why": "算术平均"
+  },
+  {
+   "id": "np-19",
+   "day": 1,
+   "topic": "NumPy/统计",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([2, 8, 4])\nprint(int(a.max()), int(a.min()), float(a.std()))",
+   "answer": "8 2 2.494438257849294",
+   "expected": null,
+   "accepted": [
+    "8 2 2.494438257849294"
+   ],
+   "why": "标准差(总体)"
+  },
+  {
+   "id": "np-20",
+   "day": 1,
+   "topic": "NumPy/统计",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([10, 20, 30, 40])\nprint(float(np.____(a)))",
+   "answer": "mean",
+   "expected": "25.0",
+   "accepted": [
+    "mean",
+    "average"
+   ],
+   "why": "np.mean(a)"
+  },
+  {
+   "id": "np-21",
+   "day": 1,
+   "topic": "NumPy/轴方向",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nm = np.array([[1, 2], [3, 4]])\nprint(m.sum(axis=0).tolist())",
+   "answer": "[4, 6]",
+   "expected": null,
+   "accepted": [
+    "[4, 6]"
+   ],
+   "why": "axis=0 沿行方向(每列求和)"
+  },
+  {
+   "id": "np-22",
+   "day": 1,
+   "topic": "NumPy/轴方向",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nm = np.array([[1, 2], [3, 4]])\nprint(m.sum(axis=1).tolist())",
+   "answer": "[3, 7]",
+   "expected": null,
+   "accepted": [
+    "[3, 7]"
+   ],
+   "why": "axis=1 沿列方向(每行求和)"
+  },
+  {
+   "id": "np-23",
+   "day": 1,
+   "topic": "NumPy/排序与聚合",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([30, 10, 20])\nprint(np.sort(a).tolist())",
+   "answer": "[10, 20, 30]",
+   "expected": null,
+   "accepted": [
+    "[10, 20, 30]"
+   ],
+   "why": "sort 返回排好序的新数组"
+  },
+  {
+   "id": "np-24",
+   "day": 1,
+   "topic": "NumPy/排序与聚合",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\na = np.array([30, 10, 20])\nidx = np.argsort(____)      # 从大到小排序时用到的下标(默认从小到大)\nprint(idx.tolist())",
+   "answer": "a",
+   "expected": "[1, 2, 0]",
+   "accepted": [
+    "a"
+   ],
+   "why": "argsort 返回下标, 不是排好序的值"
+  },
+  {
+   "id": "np-25",
+   "day": 1,
+   "topic": "NumPy/综合",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport numpy as np\nscore = np.array([55, 78, 43, 90, 61])\npass_cnt = int((score ____).sum())\nassert pass_cnt == 3\nprint('及格人数:', pass_cnt)",
+   "answer": ">= 60",
+   "expected": "及格人数: 3",
+   "accepted": [
+    ">= 60",
+    "> 59",
+    ">=60"
+   ],
+   "why": "布尔索引 + sum 统计个数, 是竞赛里最常见的写法"
+  },
+  {
+   "id": "pd-01",
+   "day": 2,
+   "topic": "Pandas/读取",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nfrom io import StringIO\ndf = pd.____(StringIO('name,score\\n张三,80'))     # 读 CSV (竞赛里读文件路径)\nprint(type(df).__name__, df.shape)",
+   "answer": "read_csv",
+   "expected": "DataFrame (1, 2)",
+   "accepted": [
+    "read_csv"
+   ],
+   "why": "竞赛第一步几乎都是 read_csv"
+  },
+  {
+   "id": "pd-02",
+   "day": 2,
+   "topic": "Pandas/概览",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.shape)",
+   "answer": "(4, 4)",
+   "expected": null,
+   "accepted": [
+    "(4, 4)"
+   ],
+   "why": "shape = (行数, 列数)"
+  },
+  {
+   "id": "pd-03",
+   "day": 2,
+   "topic": "Pandas/概览",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.____(3).to_dict('records')[0]['name'])   # 看前 3 行",
+   "answer": "head",
+   "expected": "张三",
+   "accepted": [
+    "head"
+   ],
+   "why": "head(n) 取前 n 行"
+  },
+  {
+   "id": "pd-04",
+   "day": 2,
+   "topic": "Pandas/概览",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(sorted(df.columns.tolist()))",
+   "answer": "['cls', 'english', 'math', 'name']",
+   "expected": null,
+   "accepted": [
+    "['cls', 'english', 'math', 'name']"
+   ],
+   "why": "columns 是列名"
+  },
+  {
+   "id": "pd-05",
+   "day": 2,
+   "topic": "Pandas/概览",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(int(len(df)))",
+   "answer": "4",
+   "expected": null,
+   "accepted": [
+    "4"
+   ],
+   "why": "len(df) 是行数"
+  },
+  {
+   "id": "pd-06",
+   "day": 2,
+   "topic": "Pandas/列取值",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df['math'].tolist())",
+   "answer": "[88, 55, 72, 91]",
+   "expected": null,
+   "accepted": [
+    "[88, 55, 72, 91]"
+   ],
+   "why": "df['列名'] 取一列"
+  },
+  {
+   "id": "pd-07",
+   "day": 2,
+   "topic": "Pandas/列取值",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.math.____().round(2))     # 求 math 列平均值",
+   "answer": "mean",
+   "expected": "76.5",
+   "accepted": [
+    "mean"
+   ],
+   "why": "Series.mean()"
+  },
+  {
+   "id": "pd-08",
+   "day": 2,
+   "topic": "Pandas/列取值",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df[['name', 'math']].values.tolist()[0])",
+   "answer": "['张三', 88]",
+   "expected": null,
+   "accepted": [
+    "['张三', 88]"
+   ],
+   "why": "两个方括号取多列"
+  },
+  {
+   "id": "pd-09",
+   "day": 2,
+   "topic": "Pandas/行选取",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.loc[0, 'math'])",
+   "answer": "88",
+   "expected": null,
+   "accepted": [
+    "88"
+   ],
+   "why": "loc 按标签取标量"
+  },
+  {
+   "id": "pd-10",
+   "day": 2,
+   "topic": "Pandas/行选取",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.iloc[1]['name'])",
+   "answer": "李四",
+   "expected": null,
+   "accepted": [
+    "李四"
+   ],
+   "why": "iloc 按位置取行"
+  },
+  {
+   "id": "pd-11",
+   "day": 4,
+   "topic": "Pandas/筛选",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df[df['math'] >= 60]['name'].tolist())",
+   "answer": "['张三', '王五', '赵六']",
+   "expected": null,
+   "accepted": [
+    "['张三', '王五', '赵六']"
+   ],
+   "why": "布尔索引筛选行"
+  },
+  {
+   "id": "pd-12",
+   "day": 4,
+   "topic": "Pandas/筛选",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df[df['math'] ____].shape[0])   # 只保留不及格(小于60)的行\n# 期望 1",
+   "answer": "< 60",
+   "expected": "1",
+   "accepted": [
+    "< 60",
+    "<60",
+    "<= 59"
+   ],
+   "why": "条件写在方括号里"
+  },
+  {
+   "id": "pd-13",
+   "day": 4,
+   "topic": "Pandas/筛选",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df[(df['math'] >= 60) & (df['english'] >= 60)]['name'].tolist())",
+   "answer": "['张三', '王五']",
+   "expected": null,
+   "accepted": [
+    "['张三', '王五']"
+   ],
+   "why": "两个条件要用 & 且各自加括号"
+  },
+  {
+   "id": "pd-14",
+   "day": 4,
+   "topic": "Pandas/筛选",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(df[df['city'] == '南京']['amount'].sum())",
+   "answer": "320",
+   "expected": null,
+   "accepted": [
+    "320"
+   ],
+   "why": "先筛选再聚合"
+  },
+  {
+   "id": "pd-15",
+   "day": 4,
+   "topic": "Pandas/筛选",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(df[df['city'].____(['南京', '苏州'])]['amount'].sum())   # 城市在这两个里\n# 期望 490",
+   "answer": "isin",
+   "expected": "490",
+   "accepted": [
+    "isin"
+   ],
+   "why": "isin 判断是否在集合里"
+  },
+  {
+   "id": "pd-16",
+   "day": 4,
+   "topic": "Pandas/筛选",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.query('math < 60')['name'].tolist())",
+   "answer": "['李四']",
+   "expected": null,
+   "accepted": [
+    "['李四']"
+   ],
+   "why": "query 写法也可得分"
+  },
+  {
+   "id": "pd-17",
+   "day": 4,
+   "topic": "Pandas/布尔统计",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(int((df['math'] > 80).sum()))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "True 计数"
+  },
+  {
+   "id": "pd-18",
+   "day": 4,
+   "topic": "Pandas/布尔赋值",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\ndf.loc[df['math'] < 60, 'flag'] = '补考'\nprint(int(df['flag'].____().sum()))   # 统计被标记的人数",
+   "answer": "notna",
+   "expected": "1",
+   "accepted": [
+    "notna",
+    "count"
+   ],
+   "why": "按条件打标签是清洗常用手法"
+  },
+  {
+   "id": "pd-19",
+   "day": 3,
+   "topic": "Pandas/缺失值",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [1, None, 3], 'b': [None, 2, None]})\nprint(df.isnull().sum().tolist())",
+   "answer": "[1, 2]",
+   "expected": null,
+   "accepted": [
+    "[1, 2]"
+   ],
+   "why": "每列缺失数"
+  },
+  {
+   "id": "pd-20",
+   "day": 3,
+   "topic": "Pandas/缺失值",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [1, None, 3]})\nprint(df.____().sum().sum())      # 只统计缺失值",
+   "answer": "isnull",
+   "expected": "1",
+   "accepted": [
+    "isnull",
+    "isna"
+   ],
+   "why": "isnull/isna 作用相同"
+  },
+  {
+   "id": "pd-21",
+   "day": 3,
+   "topic": "Pandas/缺失值",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [1, None, 3]})\nprint(df.dropna().values.tolist())",
+   "answer": "[[1.0], [3.0]]",
+   "expected": null,
+   "accepted": [
+    "[[1.0], [3.0]]"
+   ],
+   "why": "dropna 删掉含缺失的行"
+  },
+  {
+   "id": "pd-22",
+   "day": 3,
+   "topic": "Pandas/缺失值",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [1, None, 3]})\nprint(df['a'].____(0).tolist())    # 缺失值填 0",
+   "answer": "fillna",
+   "expected": "[1.0, 0.0, 3.0]",
+   "accepted": [
+    "fillna"
+   ],
+   "why": "fillna 补值, 比赛里常考"
+  },
+  {
+   "id": "pd-23",
+   "day": 3,
+   "topic": "Pandas/缺失值",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': ['x', None, 'x']})\nprint(int(df['a'].notna().sum()))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "notna 取反"
+  },
+  {
+   "id": "pd-24",
+   "day": 3,
+   "topic": "Pandas/文本缺失",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'分数': ['85', '缺考', '90']})\ndf['分数'] = df['分数'].____('缺考', np.nan)\nprint(df['分数'].isnull().sum())",
+   "answer": "replace",
+   "expected": "1",
+   "accepted": [
+    "replace"
+   ],
+   "why": "文本缺失要先换成 NaN 才能转数值"
+  },
+  {
+   "id": "pd-25",
+   "day": 3,
+   "topic": "Pandas/文本缺失",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'分数': ['85', 'N/A', '90']})\ns = pd.to_numeric(df['分数'], errors=____)\nprint(s.isnull().tolist())",
+   "answer": "'coerce'",
+   "expected": "[False, True, False]",
+   "accepted": [
+    "'coerce'",
+    "\"coerce\""
+   ],
+   "why": "errors='coerce' 把转不了的值变成 NaN"
+  },
+  {
+   "id": "pd-26",
+   "day": 3,
+   "topic": "Pandas/类型转换",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'分': ['85分', '90分']})\ns = pd.to_numeric(df['分'].str.replace('分', '', regex=False))\nprint(int(s.sum()))",
+   "answer": "175",
+   "expected": null,
+   "accepted": [
+    "175"
+   ],
+   "why": "先用 .str 去掉单位, 再 to_numeric"
+  },
+  {
+   "id": "pd-27",
+   "day": 3,
+   "topic": "Pandas/类型转换",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': ['1', '2']})\nprint(pd.to_numeric(df['a']).sum())",
+   "answer": "3",
+   "expected": null,
+   "accepted": [
+    "3"
+   ],
+   "why": "字符串列不会自动相加为数字"
+  },
+  {
+   "id": "pd-28",
+   "day": 3,
+   "topic": "Pandas/删除列",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [1], 'b': [2]})\ndf = df.drop('a', axis=____)\nprint(df.columns.tolist())",
+   "answer": "1",
+   "expected": "['b']",
+   "accepted": [
+    "1"
+   ],
+   "why": "删列 axis=1, 删行 axis=0"
+  },
+  {
+   "id": "pd-29",
+   "day": 2,
+   "topic": "Pandas/排序",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.sort_values('math')['name'].tolist())",
+   "answer": "['李四', '王五', '张三', '赵六']",
+   "expected": null,
+   "accepted": [
+    "['李四', '王五', '张三', '赵六']"
+   ],
+   "why": "默认升序"
+  },
+  {
+   "id": "pd-30",
+   "day": 2,
+   "topic": "Pandas/排序",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.sort_values('math', ascending=____)['name'].tolist()[0])  # 从大到小",
+   "answer": "False",
+   "expected": "赵六",
+   "accepted": [
+    "False"
+   ],
+   "why": "ascending=False 降序"
+  },
+  {
+   "id": "pd-31",
+   "day": 2,
+   "topic": "Pandas/排序",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(df.sort_values(['city', 'amount'])['amount'].tolist())",
+   "answer": "[120, 200, 60, 80, 90]",
+   "expected": null,
+   "accepted": [
+    "[120, 200, 60, 80, 90]"
+   ],
+   "why": "多列排序先按第一列"
+  },
+  {
+   "id": "pd-32",
+   "day": 2,
+   "topic": "Pandas/极值",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.nlargest(2, 'math')['name'].tolist())",
+   "answer": "['赵六', '张三']",
+   "expected": null,
+   "accepted": [
+    "['赵六', '张三']"
+   ],
+   "why": "nlargest 取前 N 名"
+  },
+  {
+   "id": "pd-33",
+   "day": 2,
+   "topic": "Pandas/极值",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df['math'].____())            # 最高分\n# 期望 91",
+   "answer": "max",
+   "expected": "91",
+   "accepted": [
+    "max"
+   ],
+   "why": "Series.max()"
+  },
+  {
+   "id": "pd-34",
+   "day": 2,
+   "topic": "Pandas/分组",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.groupby('cls')['math'].mean().round(1).tolist())",
+   "answer": "[71.5, 81.5]",
+   "expected": null,
+   "accepted": [
+    "[71.5, 81.5]"
+   ],
+   "why": "按班分组求平均"
+  },
+  {
+   "id": "pd-35",
+   "day": 2,
+   "topic": "Pandas/分组",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df.groupby('cls')['math'].____().tolist())   # 每班人数",
+   "answer": "count",
+   "expected": "[2, 2]",
+   "accepted": [
+    "count",
+    "size"
+   ],
+   "why": "count 统计非空个数"
+  },
+  {
+   "id": "pd-36",
+   "day": 2,
+   "topic": "Pandas/分组",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(df.groupby('city')['amount'].sum().to_dict())",
+   "answer": "{'南京': 320, '无锡': 60, '苏州': 170}",
+   "expected": null,
+   "accepted": [
+    "{'南京': 320, '无锡': 60, '苏州': 170}"
+   ],
+   "why": "分组求和"
+  },
+  {
+   "id": "pd-37",
+   "day": 2,
+   "topic": "Pandas/分组",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(df.groupby('month')['amount'].sum().tolist())",
+   "answer": "[200, 260, 90]",
+   "expected": null,
+   "accepted": [
+    "[200, 260, 90]"
+   ],
+   "why": "按月汇总"
+  },
+  {
+   "id": "pd-38",
+   "day": 4,
+   "topic": "Pandas/分组",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nprint(df.groupby('Contract')['tenure'].mean().round(1).to_dict())",
+   "answer": "{'两年': 40.0, '年付': 19.5, '月付': 23.7}",
+   "expected": null,
+   "accepted": [
+    "{'两年': 40.0, '年付': 19.5, '月付': 23.7}"
+   ],
+   "why": "分组均值, 用于业务对比"
+  },
+  {
+   "id": "pd-39",
+   "day": 2,
+   "topic": "Pandas/聚合",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df[['math', 'english']].____().round(1).tolist())  # 两列的总和",
+   "answer": "sum",
+   "expected": "[306, 276]",
+   "accepted": [
+    "sum"
+   ],
+   "why": "对数值列整体聚合"
+  },
+  {
+   "id": "pd-40",
+   "day": 2,
+   "topic": "Pandas/聚合",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(df[['math']].agg(['mean', 'max']).round(1).values.tolist())",
+   "answer": "[[76.5], [91.0]]",
+   "expected": null,
+   "accepted": [
+    "[[76.5], [91.0]]"
+   ],
+   "why": "agg 一次算多个统计量"
+  },
+  {
+   "id": "pd-41",
+   "day": 2,
+   "topic": "Pandas/描述统计",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(round(float(df['math'].std()), 2))",
+   "answer": "16.58",
+   "expected": null,
+   "accepted": [
+    "16.58"
+   ],
+   "why": "样本标准差 ddof=1"
+  },
+  {
+   "id": "pd-42",
+   "day": 2,
+   "topic": "Pandas/描述统计",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\nprint(float(df['math'].median()))",
+   "answer": "80.0",
+   "expected": null,
+   "accepted": [
+    "80.0"
+   ],
+   "why": "中位数"
+  },
+  {
+   "id": "pd-43",
+   "day": 4,
+   "topic": "Pandas/分位数",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ns = pd.Series([10, 20, 30, 40, 50, 60])\nprint(float(s.quantile(0.25)))",
+   "answer": "22.5",
+   "expected": null,
+   "accepted": [
+    "22.5"
+   ],
+   "why": "quantile 是 IQR 的基础"
+  },
+  {
+   "id": "pd-44",
+   "day": 4,
+   "topic": "Pandas/IQR",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ns = pd.Series([10, 20, 30, 40, 50, 200])\nq1, q3 = s.quantile(0.25), s.quantile(0.75)\niqr = q3 - q1\nkeep = s[(s >= q1 - 1.5 * iqr) & (s ____ q3 + 1.5 * iqr)]\nprint(keep.tolist())",
+   "answer": "<=",
+   "expected": "[10, 20, 30, 40, 50]",
+   "accepted": [
+    "<=",
+    "<"
+   ],
+   "why": "IQR 上界过滤异常值"
+  },
+  {
+   "id": "pd-45",
+   "day": 4,
+   "topic": "Pandas/IQR",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ns = pd.Series([1, 2, 3, 4, 100])\nq1, q3 = s.quantile(0.25), s.quantile(0.75)\nprint(round(float(q3 - q1), 2))",
+   "answer": "2.0",
+   "expected": null,
+   "accepted": [
+    "2.0"
+   ],
+   "why": "IQR = Q3 - Q1"
+  },
+  {
+   "id": "pd-46",
+   "day": 7,
+   "topic": "Pandas/交叉表",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nprint(pd.crosstab(df['Contract'], df['Churn']).to_dict())",
+   "answer": "{'否': {'两年': 1, '年付': 2, '月付': 0}, '是': {'两年': 0, '年付': 0, '月付': 3}}",
+   "expected": null,
+   "accepted": [
+    "{'否': {'两年': 1, '年付': 2, '月付': 0}, '是': {'两年': 0, '年付': 0, '月付': 3}}"
+   ],
+   "why": "两个分类的组合计数"
+  },
+  {
+   "id": "pd-47",
+   "day": 7,
+   "topic": "Pandas/交叉表",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nt = pd.____(df['Contract'], df['Churn'])\nprint(t.sum().sum())",
+   "answer": "crosstab",
+   "expected": "6",
+   "accepted": [
+    "crosstab"
+   ],
+   "why": "交叉表函数名"
+  },
+  {
+   "id": "pd-48",
+   "day": 7,
+   "topic": "Pandas/交叉表",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nt = pd.crosstab(df['Contract'], df['Churn'], normalize='index')\nprint(t['是'].round(3).to_dict())",
+   "answer": "{'两年': 0.0, '年付': 0.0, '月付': 1.0}",
+   "expected": null,
+   "accepted": [
+    "{'两年': 0.0, '年付': 0.0, '月付': 1.0}"
+   ],
+   "why": "按行归一化=流失率"
+  },
+  {
+   "id": "pd-49",
+   "day": 7,
+   "topic": "Pandas/交叉表",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nt = pd.crosstab(df['Contract'], df['Churn'], normalize=____)\nprint(round(float(t.sum(axis=1).max()), 2))\n# 期望 1.0 (每行加起来等于 1)",
+   "answer": "'index'",
+   "expected": "1.0",
+   "accepted": [
+    "'index'",
+    "\"index\""
+   ],
+   "why": "normalize='index' 按行归一化"
+  },
+  {
+   "id": "pd-50",
+   "day": 7,
+   "topic": "Pandas/透视表",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(pd.pivot_table(df, index='city', columns='month', values='amount', aggfunc='sum').fillna(0).values.tolist())",
+   "answer": "[[120.0, 200.0, 0.0], [0.0, 60.0, 0.0], [80.0, 0.0, 90.0]]",
+   "expected": null,
+   "accepted": [
+    "[[120.0, 200.0, 0.0], [0.0, 60.0, 0.0], [80.0, 0.0, 90.0]]"
+   ],
+   "why": "透视表=分组交叉"
+  },
+  {
+   "id": "pd-51",
+   "day": 7,
+   "topic": "Pandas/透视表",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(pd.pivot_table(df, index='city', values='amount', aggfunc=____).to_dict()['amount'])\n# 期望 {'南京': 320, '无锡': 60, '苏州': 170}",
+   "answer": "'sum'",
+   "expected": "{'南京': 320, '无锡': 60, '苏州': 170}",
+   "accepted": [
+    "'sum'",
+    "\"sum\"",
+    "sum"
+   ],
+   "why": "aggfunc 决定聚合方式"
+  },
+  {
+   "id": "pd-52",
+   "day": 5,
+   "topic": "Pandas/新列",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\ndf['double'] = df['amount'] ____ 2\nprint(df['double'].tolist()[0])",
+   "answer": "*",
+   "expected": "240",
+   "accepted": [
+    "*"
+   ],
+   "why": "整列可以直接做算术"
+  },
+  {
+   "id": "pd-53",
+   "day": 5,
+   "topic": "Pandas/新列",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\ndf['rate'] = (df['amount'] / 100).round(2)\nprint(df['rate'].tolist()[:3])",
+   "answer": "[1.2, 0.8, 2.0]",
+   "expected": null,
+   "accepted": [
+    "[1.2, 0.8, 2.0]"
+   ],
+   "why": "新增列=新公式"
+  },
+  {
+   "id": "pd-54",
+   "day": 5,
+   "topic": "Pandas/apply",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\ndf['pass'] = df['math'].apply(lambda x: '及格' if ____ else '不及格')\nprint(df['pass'].tolist())\n# 期望 ['及格', '不及格', '及格', '及格']",
+   "answer": "x >= 60",
+   "expected": "['及格', '不及格', '及格', '及格']",
+   "accepted": [
+    "x >= 60",
+    "x>=60",
+    "x > 59"
+   ],
+   "why": "apply + lambda + 三元表达式"
+  },
+  {
+   "id": "pd-55",
+   "day": 5,
+   "topic": "Pandas/map",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\ndf['ChurnFlag'] = df['Churn'].____({'是': 1, '否': 0})\nprint(int(df['ChurnFlag'].sum()))",
+   "answer": "map",
+   "expected": "3",
+   "accepted": [
+    "map",
+    "replace"
+   ],
+   "why": "map 做分类到数字的编码, 是建模前必做"
+  },
+  {
+   "id": "pd-56",
+   "day": 5,
+   "topic": "Pandas/apply 行",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [1, 2], 'b': [3, 4]})\ndf['s'] = df[['a', 'b']].apply(lambda r: r['a'] + r['b'], axis=____)\nprint(df['s'].tolist())",
+   "answer": "1",
+   "expected": "[4, 6]",
+   "accepted": [
+    "1"
+   ],
+   "why": "按行 apply 要写 axis=1"
+  },
+  {
+   "id": "pd-57",
+   "day": 5,
+   "topic": "Pandas/字符串方法",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'电话': ['138-0000-0000', '139 1111 2222']})\nprint(df['电话'].str.replace('-', '').str.replace(' ', '').tolist()[0])",
+   "answer": "13800000000",
+   "expected": null,
+   "accepted": [
+    "13800000000"
+   ],
+   "why": "列的字符串方法用 .str"
+  },
+  {
+   "id": "pd-58",
+   "day": 3,
+   "topic": "Pandas/去重",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'id': [1, 1, 2]})\nprint(len(df.drop_duplicates()))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "drop_duplicates 按整行去重"
+  },
+  {
+   "id": "pd-59",
+   "day": 3,
+   "topic": "Pandas/去重",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'id': [1, 1, 2], 'v': [5, 5, 9]})\nprint(len(df.drop_duplicates(subset=['____'])))   # 按 id 去重\n# 期望 2",
+   "answer": "id",
+   "expected": "2",
+   "accepted": [
+    "id",
+    "id', 'v"
+   ],
+   "why": "subset 指定按哪些列判断重复"
+  },
+  {
+   "id": "pd-60",
+   "day": 3,
+   "topic": "Pandas/计数",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nprint(df['Contract'].value_counts().to_dict())",
+   "answer": "{'月付': 3, '年付': 2, '两年': 1}",
+   "expected": null,
+   "accepted": [
+    "{'月付': 3, '年付': 2, '两年': 1}"
+   ],
+   "why": "value_counts 统计类别"
+  },
+  {
+   "id": "pd-61",
+   "day": 3,
+   "topic": "Pandas/重置索引",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(df[df['amount'] > 100].reset_index(drop=True)['city'].tolist()[0])",
+   "answer": "南京",
+   "expected": null,
+   "accepted": [
+    "南京"
+   ],
+   "why": "筛选后索引不连续"
+  },
+  {
+   "id": "pd-62",
+   "day": 3,
+   "topic": "Pandas/列改名",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'总分': [100]})\ndf = df.rename(columns={'总分': '____'})\nprint(df.columns.tolist())",
+   "answer": "total",
+   "expected": "['total']",
+   "accepted": [
+    "total"
+   ],
+   "why": "rename 改列名, 中英文混排时要统一"
+  },
+  {
+   "id": "pd-63",
+   "day": 3,
+   "topic": "Pandas/读取容错",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nfrom io import StringIO\ntxt = 'a,b\\n1,2\\n3,4'\ndf = pd.read_csv(StringIO(txt))\nprint(list(df.columns))",
+   "answer": "['a', 'b']",
+   "expected": null,
+   "accepted": [
+    "['a', 'b']"
+   ],
+   "why": "read_csv 自动把首行当表头"
+  },
+  {
+   "id": "pd-64",
+   "day": 3,
+   "topic": "Pandas/读取容错",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nfrom io import StringIO\ndf = pd.read_csv(StringIO('a,b\\n1,x'), dtype=____)\nprint(df['b'].dtype, df['a'].dtype)",
+   "answer": "str",
+   "expected": "str str",
+   "accepted": [
+    "str",
+    "'str'"
+   ],
+   "why": "dtype=str 先全部按文本读, 再手工清洗"
+  },
+  {
+   "id": "pd-65",
+   "day": 3,
+   "topic": "Pandas/读取列选取",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nfrom io import StringIO\ndf = pd.read_csv(StringIO('a,b,c\\n1,2,3'), usecols=____)\nprint(df.columns.tolist())",
+   "answer": "['a', 'c']",
+   "expected": "['a', 'c']",
+   "accepted": [
+    "['a', 'c']",
+    "[\"a\", \"c\"]"
+   ],
+   "why": "usecols 只读需要的列"
+  },
+  {
+   "id": "pd-66",
+   "day": 3,
+   "topic": "Pandas/缺失读取",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nfrom io import StringIO\ndf = pd.read_csv(StringIO('a\\n1\\nN/A\\n3'))\nprint(int(df['a'].isnull().sum()))",
+   "answer": "1",
+   "expected": null,
+   "accepted": [
+    "1"
+   ],
+   "why": "'N/A' 默认被当缺失"
+  },
+  {
+   "id": "pd-67",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nprint(round(float(df[df['Churn'] == '是']['tenure'].mean()), 1))",
+   "answer": "23.7",
+   "expected": null,
+   "accepted": [
+    "23.7"
+   ],
+   "why": "流失客户平均在网时长"
+  },
+  {
+   "id": "pd-68",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\nrate = (df['Churn'] == '是').____()\nprint(round(float(rate), 2))",
+   "answer": "mean",
+   "expected": "0.5",
+   "accepted": [
+    "mean"
+   ],
+   "why": "比率 = 平均布尔值"
+  },
+  {
+   "id": "pd-69",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Contract': ['月付', '年付', '月付', '两年', '年付', '月付'],\n                   'tenure': [3, 24, 8, 40, 15, 60],\n                   'Churn': ['是', '否', '是', '否', '否', '是']})\ndf['长期'] = (df['tenure'] > 12).astype(int)\nprint(df['长期'].tolist())",
+   "answer": "[0, 1, 0, 1, 1, 1]",
+   "expected": null,
+   "accepted": [
+    "[0, 1, 0, 1, 1, 1]"
+   ],
+   "why": "比较结果转 0/1"
+  },
+  {
+   "id": "pd-70",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\ntop = df.groupby('city')['amount'].sum().____(1)\nprint(top.index[0])",
+   "answer": "nlargest",
+   "expected": "南京",
+   "accepted": [
+    "nlargest"
+   ],
+   "why": "找贡献最大的类别"
+  },
+  {
+   "id": "pd-71",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '南京', '无锡', '苏州'],\n                   'amount': [120, 80, 200, 60, 90],\n                   'month': ['1月', '1月', '2月', '2月', '3月']})\nprint(int((df['amount'] > 100).sum()))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "条件计数"
+  },
+  {
+   "id": "pd-72",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\ndf['avg'] = (df['math'] + df['english']) / 2\nprint(df['avg'].round(1).tolist()[0])",
+   "answer": "79.0",
+   "expected": null,
+   "accepted": [
+    "79.0"
+   ],
+   "why": "两列运算"
+  },
+  {
+   "id": "pd-73",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'name': ['张三', '李四', '王五', '赵六'],\n                  'cls': ['一班', '一班', '二班', '二班'],\n                  'math': [88, 55, 72, 91],\n                  'english': [70, 66, 81, 59]})\ndf['等级'] = df['math'].apply(lambda x: '优' if x >= 85 else ('良' if x >= 70 else '差'))\nprint(df.sort_values('math')['等级'].tolist())",
+   "answer": "['差', '良', '优', '优']",
+   "expected": null,
+   "accepted": [
+    "['差', '良', '优', '优']"
+   ],
+   "why": "嵌套条件表达式是分层常用写法"
+  },
+  {
+   "id": "pd-74",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'月': [1, 1, 2], '额': [10, 20, 40]})\nprint(df.groupby('月')['额'].sum().pct_change().fillna(0).round(2).tolist())",
+   "answer": "[0.0, 0.33]",
+   "expected": null,
+   "accepted": [
+    "[0.0, 0.33]"
+   ],
+   "why": "增长率=pct_change"
+  },
+  {
+   "id": "pd-75",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [1, 2, 3, 4]})\nprint(round(float(df['a'].rolling(2).mean().dropna().iloc[0]), 2))",
+   "answer": "1.5",
+   "expected": null,
+   "accepted": [
+    "1.5"
+   ],
+   "why": "滚动均值, 趋势分析"
+  },
+  {
+   "id": "pd-76",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'城市': ['A', 'B'], '销售额': [10, 20]})\ndf['占比'] = df['销售额'] / df['销售额'].____()\nprint(df['占比'].tolist())",
+   "answer": "sum",
+   "expected": "[0.3333333333333333, 0.6666666666666666]",
+   "accepted": [
+    "sum"
+   ],
+   "why": "除以总计得到占比"
+  },
+  {
+   "id": "pd-77",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'x': [1, 2], 'y': [3, 4]})\nprint(df.T.values.tolist())",
+   "answer": "[[1, 2], [3, 4]]",
+   "expected": null,
+   "accepted": [
+    "[[1, 2], [3, 4]]"
+   ],
+   "why": "T 是转置"
+  },
+  {
+   "id": "pd-78",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "blank",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'x': [1, 2, 3]})\nprint(df['x'].____().tolist())      # 逐行累加\n# 期望 [1, 3, 6]",
+   "answer": "cumsum",
+   "expected": "[1, 3, 6]",
+   "accepted": [
+    "cumsum"
+   ],
+   "why": "cumsum 累计求和"
+  },
+  {
+   "id": "pd-79",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'a': [5, 15], 'b': [1, 2]})\nprint(df.clip(upper=10)['a'].tolist())",
+   "answer": "[5, 10]",
+   "expected": null,
+   "accepted": [
+    "[5, 10]"
+   ],
+   "why": "clip 把超上限的值压回上限"
+  },
+  {
+   "id": "pd-80",
+   "day": 9,
+   "topic": "Pandas/综合",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'开始': ['2026-01-01', '2026-01-03']})\ndf['开始'] = pd.to_datetime(df['开始'])\nprint(int(df['开始'].max().day))",
+   "answer": "3",
+   "expected": null,
+   "accepted": [
+    "3"
+   ],
+   "why": "时间列先 to_datetime 再比较"
+  },
+  {
+   "id": "mp-01",
+   "day": 6,
+   "topic": "Matplotlib/柱状图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.____(df['city'], df['amount'])\nassert len(plt.gca().patches) == 3\nprint('柱数:', len(plt.gca().patches))",
+   "answer": "bar",
+   "expected": "柱数: 3",
+   "accepted": [
+    "bar"
+   ],
+   "why": "柱状图函数是 plt.bar"
+  },
+  {
+   "id": "mp-02",
+   "day": 6,
+   "topic": "Matplotlib/柱状图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nprint(len(plt.gca().patches))",
+   "answer": "3",
+   "expected": null,
+   "accepted": [
+    "3"
+   ],
+   "why": "每个类别一个矩形"
+  },
+  {
+   "id": "mp-03",
+   "day": 6,
+   "topic": "Matplotlib/柱状图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nplt.____('城市')\nassert plt.gca().get_xlabel() == '城市'\nprint('ok')",
+   "answer": "xlabel",
+   "expected": "ok",
+   "accepted": [
+    "xlabel"
+   ],
+   "why": "x 轴标签"
+  },
+  {
+   "id": "mp-04",
+   "day": 6,
+   "topic": "Matplotlib/柱状图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nplt.ylabel(____)\nassert plt.gca().get_ylabel() == '金额'\nprint('ok')",
+   "answer": "'金额'",
+   "expected": "ok",
+   "accepted": [
+    "'金额'",
+    "\"金额\""
+   ],
+   "why": "y 轴标签"
+  },
+  {
+   "id": "mp-05",
+   "day": 6,
+   "topic": "Matplotlib/标题",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nplt.____('各城市金额')\nassert '各城市金额' in plt.gca().get_title()\nprint('ok')",
+   "answer": "title",
+   "expected": "ok",
+   "accepted": [
+    "title"
+   ],
+   "why": "标题"
+  },
+  {
+   "id": "mp-06",
+   "day": 6,
+   "topic": "Matplotlib/横向柱",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.____(df['city'], df['amount'])   # 横向柱状图, 特征重要性就用它\nassert len(plt.gca().patches) == 3\nprint('ok')",
+   "answer": "barh",
+   "expected": "ok",
+   "accepted": [
+    "barh"
+   ],
+   "why": "barh 横向柱状图"
+  },
+  {
+   "id": "mp-07",
+   "day": 6,
+   "topic": "Matplotlib/折线图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.____(df['month'], df['sales'])   # 看趋势用这个\nassert len(plt.gca().lines) == 1\nprint('线数:', len(plt.gca().lines))",
+   "answer": "plot",
+   "expected": "线数: 1",
+   "accepted": [
+    "plot"
+   ],
+   "why": "折线图"
+  },
+  {
+   "id": "mp-08",
+   "day": 6,
+   "topic": "Matplotlib/折线图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.plot(df['month'], df['sales'], marker='o')\nprint(len(plt.gca().lines[0].get_xydata()))",
+   "answer": "3",
+   "expected": null,
+   "accepted": [
+    "3"
+   ],
+   "why": "3 个点"
+  },
+  {
+   "id": "mp-09",
+   "day": 6,
+   "topic": "Matplotlib/散点图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.____(df['amount'], df['sales'])  # 看两个数值的关系\nassert len(plt.gca().collections) >= 1 or len(plt.gca().get_children()) > 2\nprint('ok')",
+   "answer": "scatter",
+   "expected": "ok",
+   "accepted": [
+    "scatter"
+   ],
+   "why": "散点图"
+  },
+  {
+   "id": "mp-10",
+   "day": 6,
+   "topic": "Matplotlib/直方图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndata = [1, 1, 2, 3, 5, 8, 8, 8, 13]\nplt.figure(figsize=(4, 2))\nplt.____(data, bins=3)\nassert len(plt.gca().patches) == 3\nprint('柱子数:', len(plt.gca().patches))",
+   "answer": "hist",
+   "expected": "柱子数: 3",
+   "accepted": [
+    "hist"
+   ],
+   "why": "直方图看分布"
+  },
+  {
+   "id": "mp-11",
+   "day": 6,
+   "topic": "Matplotlib/直方图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndata = list(range(20))\nplt.figure(figsize=(4, 2))\nplt.hist(data, bins=____)\nassert len(plt.gca().patches) == 4\nprint('ok')",
+   "answer": "4",
+   "expected": "ok",
+   "accepted": [
+    "4"
+   ],
+   "why": "bins 决定组数"
+  },
+  {
+   "id": "mp-12",
+   "day": 6,
+   "topic": "Matplotlib/画布",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nfig, ax = plt.subplots(figsize=(4, 2))\nax.bar(df['city'], df['amount'])\nprint(len(fig.axes))",
+   "answer": "1",
+   "expected": null,
+   "accepted": [
+    "1"
+   ],
+   "why": "subplots 返回一个画布和一个子图"
+  },
+  {
+   "id": "mp-13",
+   "day": 6,
+   "topic": "Matplotlib/子图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nfig, axes = plt.subplots(1, 2, figsize=(6, 2))\naxes[0].bar(df['city'], df['amount'])\naxes[1].plot(df['month'], df['sales'])\nprint(len(fig.axes))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "一行两列共两个子图"
+  },
+  {
+   "id": "mp-14",
+   "day": 6,
+   "topic": "Matplotlib/子图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nfig, axes = plt.subplots(1, 2, figsize=(6, 2))\naxes[____].bar(df['city'], df['amount'])   # 左边第一个子图\naxes[1].plot(df['month'], df['sales'])\nprint(type(fig.axes[0].containers[0]).__name__)",
+   "answer": "0",
+   "expected": "BarContainer",
+   "accepted": [
+    "0"
+   ],
+   "why": "axes 是列表, 从 0 开始"
+  },
+  {
+   "id": "mp-15",
+   "day": 6,
+   "topic": "Matplotlib/保存图片",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nplt.____('out_bar.png')     # 把图保存成文件\nimport os\nassert os.path.exists('out_bar.png')\nprint('saved')",
+   "answer": "savefig",
+   "expected": "saved",
+   "accepted": [
+    "savefig"
+   ],
+   "why": "savefig 保存当前图"
+  },
+  {
+   "id": "mp-16",
+   "day": 6,
+   "topic": "Matplotlib/刻度",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nplt.xticks(rotation=____)   # 刻度文字容易重叠, 旋转一下\nassert abs(plt.gca().get_xticklabels()[0].get_rotation()) == 45\nprint('ok')",
+   "answer": "45",
+   "expected": "ok",
+   "accepted": [
+    "45",
+    "45, ha='right'"
+   ],
+   "why": "rotation 旋转刻度文字"
+  },
+  {
+   "id": "mp-17",
+   "day": 6,
+   "topic": "Matplotlib/网格",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.plot(df['month'], df['sales'])\nplt.grid(____)                      # 打开网格线\nassert all(l.get_visible() for l in plt.gca().xaxis.get_gridlines())\nprint('ok')",
+   "answer": "True",
+   "expected": "ok",
+   "accepted": [
+    "True"
+   ],
+   "why": "plt.grid(True) 打开网格"
+  },
+  {
+   "id": "mp-18",
+   "day": 6,
+   "topic": "Matplotlib/图例",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.plot(df['month'], df['sales'], label='销量')\nplt.____()\nassert plt.gca().get_legend() is not None\nprint('ok')",
+   "answer": "legend",
+   "expected": "ok",
+   "accepted": [
+    "legend"
+   ],
+   "why": "有 label 才能显示图例"
+  },
+  {
+   "id": "mp-19",
+   "day": 6,
+   "topic": "Matplotlib/DataFrame 绘图",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\ndf.plot(kind='bar', x='city', y='amount', figsize=(4, 2))\nprint(len(plt.gca().containers[0].patches))",
+   "answer": "3",
+   "expected": null,
+   "accepted": [
+    "3"
+   ],
+   "why": "DataFrame.plot 也能画, kind 决定图型"
+  },
+  {
+   "id": "mp-20",
+   "day": 6,
+   "topic": "Matplotlib/综合",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nby = df.groupby('city')['amount'].sum()\nplt.figure(figsize=(4, 2))\nplt.bar(by.index.tolist(), by.values)\nplt.title('各城市合计金额')\nassert len(plt.gca().patches) == ____\nprint('ok')",
+   "answer": "3",
+   "expected": "ok",
+   "accepted": [
+    "3",
+    "len(by)"
+   ],
+   "why": "先把数据聚合再画图, 是竞赛标准做法"
+  },
+  {
+   "id": "se-01",
+   "day": 7,
+   "topic": "Seaborn/计数图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nax = sns.____(x='city', data=df)\nassert len(ax.patches) == 3\nprint('ok')",
+   "answer": "countplot",
+   "expected": "ok",
+   "accepted": [
+    "countplot"
+   ],
+   "why": "类别计数图"
+  },
+  {
+   "id": "se-02",
+   "day": 7,
+   "topic": "Seaborn/计数图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.countplot(x='Churn', data=df)\nprint(len(plt.gca().patches))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "两个类别两根柱"
+  },
+  {
+   "id": "se-03",
+   "day": 7,
+   "topic": "Seaborn/着色",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.countplot(x='city', ____='Churn', data=df)\nassert len(plt.gca().patches) == 6\nprint('柱数:', len(plt.gca().patches))",
+   "answer": "hue",
+   "expected": "柱数: 6",
+   "accepted": [
+    "hue"
+   ],
+   "why": "hue 按第二个分类着色, 每个类别一根柱"
+  },
+  {
+   "id": "se-04",
+   "day": 7,
+   "topic": "Seaborn/着色",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.countplot(x=____, data=df)\nassert len(plt.gca().patches) == 3\nprint('ok')",
+   "answer": "'city'",
+   "expected": "ok",
+   "accepted": [
+    "'city'",
+    "\"city\""
+   ],
+   "why": "按列名画图"
+  },
+  {
+   "id": "se-05",
+   "day": 7,
+   "topic": "Seaborn/箱线图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nax = sns.____(x='Churn', y='amount', data=df)\nassert len(ax.patches) == 2\nprint('箱体数:', len(ax.patches))",
+   "answer": "boxplot",
+   "expected": "箱体数: 2",
+   "accepted": [
+    "boxplot"
+   ],
+   "why": "箱线图看分布与异常值"
+  },
+  {
+   "id": "se-06",
+   "day": 7,
+   "topic": "Seaborn/箱线图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.boxplot(x='Churn', y='tenure', data=df)\nprint(len(plt.gca().patches))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "每个类别一个箱体"
+  },
+  {
+   "id": "se-07",
+   "day": 7,
+   "topic": "Seaborn/箱线图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.boxplot(x='Churn', y=____, data=df)     # 看金额分布\nassert len(plt.gca().patches) == 2\nprint('ok')",
+   "answer": "'amount'",
+   "expected": "ok",
+   "accepted": [
+    "'amount'",
+    "\"amount\""
+   ],
+   "why": "y 必须是数值列"
+  },
+  {
+   "id": "se-08",
+   "day": 7,
+   "topic": "Seaborn/直方图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nax = sns.____(df['tenure'], bins=4)\nassert len(ax.patches) == 4\nprint('ok')",
+   "answer": "histplot",
+   "expected": "ok",
+   "accepted": [
+    "histplot"
+   ],
+   "why": "直方图"
+  },
+  {
+   "id": "se-09",
+   "day": 7,
+   "topic": "Seaborn/直方图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.histplot(df['tenure'], bins=____, kde=True)\nassert len(plt.gca().patches) == 3\nprint('ok')",
+   "answer": "3",
+   "expected": "ok",
+   "accepted": [
+    "3"
+   ],
+   "why": "bins 组数, kde 密度曲线"
+  },
+  {
+   "id": "se-10",
+   "day": 7,
+   "topic": "Seaborn/密度图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nax = sns.____(x='tenure', data=df)   # 核密度曲线\nassert len(ax.lines) >= 1\nprint('ok')",
+   "answer": "kdeplot",
+   "expected": "ok",
+   "accepted": [
+    "kdeplot"
+   ],
+   "why": "密度曲线"
+  },
+  {
+   "id": "se-11",
+   "day": 7,
+   "topic": "Seaborn/密度图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.kdeplot(x='amount', hue='Churn', data=df)\nprint(len(plt.gca().lines))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "每个类别一条曲线"
+  },
+  {
+   "id": "se-12",
+   "day": 7,
+   "topic": "Seaborn/散点图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nax = sns.____(x='tenure', y='amount', hue='Churn', data=df)\nassert len(ax.collections) >= 1\nprint('ok')",
+   "answer": "scatterplot",
+   "expected": "ok",
+   "accepted": [
+    "scatterplot"
+   ],
+   "why": "分组散点图"
+  },
+  {
+   "id": "se-13",
+   "day": 7,
+   "topic": "Seaborn/柱状图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nax = sns.barplot(x='city', y='amount', data=df)     # 柱高默认是均值\nassert len(ax.patches) == ____\nprint('柱数:', len(plt.gca().patches))",
+   "answer": "3",
+   "expected": "柱数: 3",
+   "accepted": [
+    "3"
+   ],
+   "why": "barplot 会先按类别聚合(默认均值, 带误差线)"
+  },
+  {
+   "id": "se-14",
+   "day": 7,
+   "topic": "Seaborn/柱状图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.barplot(x='Churn', y='amount', data=df)\nprint(round(float(plt.gca().patches[0].get_height()), 2))",
+   "answer": "25.0",
+   "expected": null,
+   "accepted": [
+    "25.0"
+   ],
+   "why": "第一类(否)的平均金额"
+  },
+  {
+   "id": "se-15",
+   "day": 7,
+   "topic": "Seaborn/交叉表",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nt = pd.crosstab(df['city'], df['Churn'])\nprint(t.to_dict('index')['南京'])",
+   "answer": "{'否': 1, '是': 1}",
+   "expected": null,
+   "accepted": [
+    "{'否': 1, '是': 1}"
+   ],
+   "why": "交叉表计数"
+  },
+  {
+   "id": "se-16",
+   "day": 7,
+   "topic": "Seaborn/热力图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nt = pd.crosstab(df['city'], df['Churn'])\nax = sns.____(t, annot=True, fmt='d')\nassert len(ax.texts) == 6\nprint('格子数:', len(ax.texts))",
+   "answer": "heatmap",
+   "expected": "格子数: 6",
+   "accepted": [
+    "heatmap"
+   ],
+   "why": "热力图展示交叉表"
+  },
+  {
+   "id": "se-17",
+   "day": 7,
+   "topic": "Seaborn/热力图",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nt = pd.crosstab(df['city'], df['Churn'])\nsns.heatmap(t, annot=____, fmt='d')   # 格子里要显示数字\nassert any(a.get_text().isdigit() for a in plt.gca().texts)\nprint('ok')",
+   "answer": "True",
+   "expected": "ok",
+   "accepted": [
+    "True"
+   ],
+   "why": "annot=True 写数字"
+  },
+  {
+   "id": "se-18",
+   "day": 7,
+   "topic": "Seaborn/主题",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nsns.____()           # 统一整体风格\nax = sns.countplot(x='city', data=df)\nassert len(ax.patches) == 3\nprint('ok')",
+   "answer": "set_theme",
+   "expected": "ok",
+   "accepted": [
+    "set_theme",
+    "set"
+   ],
+   "why": "seaborn 主题设置"
+  },
+  {
+   "id": "se-19",
+   "day": 7,
+   "topic": "Seaborn/子图",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nfig, axes = plt.subplots(1, 2, figsize=(6, 2))\nsns.countplot(x='city', ax=axes[0], data=df)\nsns.boxplot(x='Churn', y='amount', ax=axes[1], data=df)\nprint(len(fig.axes))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "ax= 指定画在哪个子图"
+  },
+  {
+   "id": "se-20",
+   "day": 7,
+   "topic": "Seaborn/综合",
+   "kind": "blank",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡', '南京', '苏州'],\n                   'Churn': ['是', '否', '是', '否', '否'],\n                   'tenure': [3, 24, 8, 40, 15],\n                   'amount': [30, 80, 20, 90, 55]})\nfig, axes = plt.subplots(1, 2, figsize=(7, 2))\nsns.countplot(x='Churn', ax=axes[0], data=df)\nsns.____(x='Churn', y='tenure', ax=axes[1], data=df)\nassert len(axes[1].patches) == 2\nprint('ok')",
+   "answer": "boxplot",
+   "expected": "ok",
+   "accepted": [
+    "boxplot"
+   ],
+   "why": "一张图看类别数量, 一张图看数值分布"
+  },
+  {
+   "id": "sk-01",
+   "day": 8,
+   "topic": "sklearn/特征与标签",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\ny = (df['Churn'] == '是').astype(____)\nprint(sorted(y.unique().tolist()))",
+   "answer": "int",
+   "expected": "[0, 1]",
+   "accepted": [
+    "int"
+   ],
+   "why": "转成 0/1 标签"
+  },
+  {
+   "id": "sk-02",
+   "day": 8,
+   "topic": "sklearn/特征与标签",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\nprint(X.shape, y.shape)",
+   "answer": "(20, 2) (20,)",
+   "expected": null,
+   "accepted": [
+    "(20, 2) (20,)"
+   ],
+   "why": "X 是二维, y 是一维"
+  },
+  {
+   "id": "sk-03",
+   "day": 8,
+   "topic": "sklearn/特征与标签",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\ny = (df['Churn'] == '是').astype(int)\nX = df.drop(____=['Churn'])\nprint(X.columns.tolist())",
+   "answer": "columns",
+   "expected": "['tenure', 'amount']",
+   "accepted": [
+    "columns"
+   ],
+   "why": "标签列不能留在特征里"
+  },
+  {
+   "id": "sk-04",
+   "day": 8,
+   "topic": "sklearn/One-Hot",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'c': ['大', '小', '大']})\nenc = pd.____(df, dtype=int)\nprint(enc.columns.tolist())",
+   "answer": "get_dummies",
+   "expected": "['c_大', 'c_小']",
+   "accepted": [
+    "get_dummies"
+   ],
+   "why": "One-Hot 编码"
+  },
+  {
+   "id": "sk-05",
+   "day": 8,
+   "topic": "sklearn/One-Hot",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'c': ['a', 'b']})\nprint(pd.get_dummies(df, dtype=int).values.tolist())",
+   "answer": "[[1, 0], [0, 1]]",
+   "expected": null,
+   "accepted": [
+    "[[1, 0], [0, 1]]"
+   ],
+   "why": "每个类别一列 0/1"
+  },
+  {
+   "id": "sk-06",
+   "day": 8,
+   "topic": "sklearn/One-Hot",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({'c': ['a', 'b']})\nenc = pd.get_dummies(df, prefix=____, dtype=int)\nprint(enc.columns.tolist())",
+   "answer": "'c'",
+   "expected": "['c_a', 'c_b']",
+   "accepted": [
+    "'c'",
+    "\"c\""
+   ],
+   "why": "prefix 给编码列加前缀"
+  },
+  {
+   "id": "sk-07",
+   "day": 8,
+   "topic": "sklearn/划分",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\nXtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)\nprint(len(Xtr), len(Xte))",
+   "answer": "15 5",
+   "expected": null,
+   "accepted": [
+    "15 5"
+   ],
+   "why": "25% 做测试集"
+  },
+  {
+   "id": "sk-08",
+   "day": 8,
+   "topic": "sklearn/划分",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\nXtr, Xte, ytr, yte = train_test_split(X, y, test_size=____, random_state=1)\nassert len(Xte) == 4\nprint('ok')",
+   "answer": "0.2",
+   "expected": "ok",
+   "accepted": [
+    "0.2",
+    "4"
+   ],
+   "why": "test_size 控制测试集比例"
+  },
+  {
+   "id": "sk-09",
+   "day": 8,
+   "topic": "sklearn/划分",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\na = train_test_split(X, y, test_size=0.3, random_state=____)[1].shape[0]\nb = train_test_split(X, y, test_size=0.3, random_state=7)[1].shape[0]\nassert a == b\nprint('ok')",
+   "answer": "7",
+   "expected": "ok",
+   "accepted": [
+    "7"
+   ],
+   "why": "同样的 random_state 结果可重复"
+  },
+  {
+   "id": "sk-10",
+   "day": 8,
+   "topic": "sklearn/划分",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\nXtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=3, stratify=____)\nassert int(ytr.mean()) in (0, 1) and abs((yte.mean() - y.mean())) < 0.15\nprint('ok')",
+   "answer": "y",
+   "expected": "ok",
+   "accepted": [
+    "y"
+   ],
+   "why": "分层抽样保持类别比例"
+  },
+  {
+   "id": "sk-11",
+   "day": 8,
+   "topic": "sklearn/标准化",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nX = [[10.0], [20.0], [30.0]]\nXs = StandardScaler().fit_transform(X)\nprint(round(float(Xs.mean()), 6))",
+   "answer": "0.0",
+   "expected": null,
+   "accepted": [
+    "0.0"
+   ],
+   "why": "标准化后均值为 0"
+  },
+  {
+   "id": "sk-12",
+   "day": 8,
+   "topic": "sklearn/标准化",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nX = [[10.0], [20.0], [30.0]]\nXs = StandardScaler().fit_transform(X)\nprint(round(float(Xs.std()), 4))",
+   "answer": "1.0",
+   "expected": null,
+   "accepted": [
+    "1.0"
+   ],
+   "why": "标准化后 std=1（pandas 的 std 是样本标准差，不同）"
+  },
+  {
+   "id": "sk-13",
+   "day": 8,
+   "topic": "sklearn/标准化",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']].astype(float)\nscaler = StandardScaler()\nXtr_s = scaler.____(X)\nassert round(float(Xtr_s.mean()), 6) == 0.0\nprint('ok')",
+   "answer": "fit_transform",
+   "expected": "ok",
+   "accepted": [
+    "fit_transform"
+   ],
+   "why": "fit_transform 拟合并转换"
+  },
+  {
+   "id": "sk-14",
+   "day": 8,
+   "topic": "sklearn/标准化",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']].astype(float)\nscaler = StandardScaler()\nscaler.fit(X.iloc[:15])\nXte_s = scaler.____(X.iloc[15:])     # 测试集只能 transform\nassert len(Xte_s) == 5\nprint('ok')",
+   "answer": "transform",
+   "expected": "ok",
+   "accepted": [
+    "transform"
+   ],
+   "why": "测试集不能重新 fit"
+  },
+  {
+   "id": "sk-15",
+   "day": 8,
+   "topic": "sklearn/泄漏",
+   "kind": "output",
+   "level": "进阶",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']].astype(float)\nfull = StandardScaler().fit_transform(X)\nprint(round(abs(float(full.mean())), 6), round(float(StandardScaler().fit(X.iloc[:15]).transform(X.iloc[15:]).mean()), 3))",
+   "answer": "0.0 -0.389",
+   "expected": null,
+   "accepted": [
+    "0.0 -0.389"
+   ],
+   "why": "在全量上 fit 会把测试集信息混进训练(数据泄漏)"
+  },
+  {
+   "id": "sk-16",
+   "day": 8,
+   "topic": "sklearn/建模",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\nmodel = RandomForestClassifier(n_estimators=____, random_state=42)\nmodel.fit(X, y)\nassert len(model.estimators_) == 10\nprint('树的数量:', len(model.estimators_))",
+   "answer": "10",
+   "expected": "树的数量: 10",
+   "accepted": [
+    "10"
+   ],
+   "why": "n_estimators 是树的数量"
+  },
+  {
+   "id": "sk-17",
+   "day": 8,
+   "topic": "sklearn/建模",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\nmodel = RandomForestClassifier(n_estimators=20, random_state=42)\nmodel.____(X, y)\nprint(round(float(model.score(X, y)), 3))",
+   "answer": "fit",
+   "expected": "1.0",
+   "accepted": [
+    "fit"
+   ],
+   "why": "先 fit 才能预测"
+  },
+  {
+   "id": "sk-18",
+   "day": 8,
+   "topic": "sklearn/评估",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\ny_true = [1, 0, 1, 1, 0]\ny_pred = [1, 0, 0, 1, 0]\nprint(accuracy_score(y_true, y_pred))",
+   "answer": "0.8",
+   "expected": null,
+   "accepted": [
+    "0.8"
+   ],
+   "why": "准确率 = 对的比例"
+  },
+  {
+   "id": "sk-19",
+   "day": 8,
+   "topic": "sklearn/评估",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\ny_true = [1, 0, 1, 1]\ny_pred = [1, 0, 0, 1]\nacc = accuracy____(y_true, y_pred)\nassert acc == 0.75\nprint('准确率:', acc)",
+   "answer": "_score",
+   "expected": "准确率: 0.75",
+   "accepted": [
+    "_score"
+   ],
+   "why": "accuracy_score 来自 sklearn.metrics"
+  },
+  {
+   "id": "sk-20",
+   "day": 8,
+   "topic": "sklearn/特征重要性",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\ndf = pd.DataFrame({'tenure': [3, 24, 8, 40, 15, 60, 5, 30, 12, 20,\n                            2, 45, 9, 18, 50, 7, 33, 11, 27, 6],\n                   'amount': [30, 80, 20, 90, 55, 95, 25, 70, 40, 60,\n                             28, 88, 35, 58, 92, 26, 75, 42, 66, 22],\n                   'Churn': ['是', '否', '是', '否', '否', '否', '是', '否', '是', '否',\n                            '是', '否', '是', '否', '否', '是', '否', '是', '否', '是']})\nX = df[['tenure', 'amount']]\ny = (df['Churn'] == '是').astype(int)\nmodel = RandomForestClassifier(n_estimators=30, random_state=42).fit(X, y)\nimp = model.____\nassert abs(sum(imp) - 1.0) < 1e-9\nprint('两项重要性之和:', round(sum(imp), 3))",
+   "answer": "feature_importances_",
+   "expected": "两项重要性之和: 1.0",
+   "accepted": [
+    "feature_importances_"
+   ],
+   "why": "特征重要性加起来等于 1(没有括号)"
+  }
+ ]
+}

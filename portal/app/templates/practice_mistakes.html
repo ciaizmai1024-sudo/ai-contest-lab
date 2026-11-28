@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}错题本{% endblock %}{% block content %}
+<section class="card"><h2>我的错题本（{{ rows|length }} 题）</h2>
+<p class="hint">错题本收录"做错并且之后还没做对"的题；做对一次后会自动移出。</p>
+{% if rows %}<table><tr><th>题号</th><th>知识点</th><th>你上次的答案</th><th>参考答案</th><th>重做</th></tr>
+{% for r in rows %}<tr><td>{{ r.qid }}</td><td>{{ r.topic }}</td>
+<td>{% for g in r.tries %}<code>{{ g }}</code> {% endfor %}</td>
+<td><code>{{ r.answer }}</code></td><td><a href="/practice/{{ r.qid }}">重做</a></td></tr>{% endfor %}</table>
+{% else %}<p>目前没有未订正的错题。</p>{% endif %}
+<p><a href="/practice/">返回题单</a></p></section>
+{% endblock %}

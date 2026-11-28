@@ -8,6 +8,8 @@
 | P0 安全: 下发符号链接防护、会话失效、nginx 角色头、强制改密覆盖 Hub、公网 Secure Cookie | 已完成 (单元 15 + 集成 31 测试 PASS) |
 | 课程发布系统 (curriculum/manifest.json + publish_course.py + 只读挂载, 不重建镜像) | 已完成 |
 | Day01–Day09 全部发布, 每天 9 项质量门 PASS | 已完成 |
+| 在线题库 165 题 (NumPy25/Pandas80/Matplotlib20/Seaborn20/sklearn20), 镜像实跑全过 | 已完成 |
+| 学生在线练习、错题本、教师答题统计 | 已完成 (practice 集成 9 项 PASS) |
 | 学生首页按 manifest 显示 Day01–Day09 已发布 | 已完成 |
 | 仓库仍为公开, teacher_resources/ 历史残留 | 待管理员处理 (docs/SECURITY.md) |
 | 磁盘 | 24G 可用 / 95% 已用, 未变 |

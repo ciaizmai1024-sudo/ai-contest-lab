@@ -51,3 +51,11 @@
   作为普通代码出现的整行, 视为已公开的教学材料, 不算泄露; 之前编号更早的笔记本里的普通行同样豁免
   （教学顺序在前）。PASS 行会打印豁免数量。
 - 真正的"只有答案才有"的整行仍然会被抓 (Day06/Day07/Day08/Day09 都是靠它发现重复答案行的)。
+
+## 39. Hub Seeder 目录描述符泄漏导致 EMFILE (已修复)
+现象: 反复登录/下发课程后, Hub 达到 `Too many open files`, SQLite `unable to open database file`, 学生启动 503。
+根因: `_seed_one()` 对发布目标目录和子目录逐级 `openat` 后, 未关闭所有目录 fd; 同一个长期运行 Hub 进程最终耗尽 fd。
+处理: 显式跟踪每次打开的目录描述符, finally 逆序关闭; `tests/unit/test_seeding_security.py::test_09b_no_descriptor_leak`
+重复下发 30 次, fd 增量 <=5 (PASS)。已重建并重启 Hub 镜像。
+回归: test_practice 9/9 + 一轮综合回归曾 40/40 PASS。后续另一次综合回归发生 notebook 503 (容器启动期 ECONNREFUSED),
+完整回归不稳定; test_unified_env 的 GPU mode-switch 有一项因 GPU slot 已被占用显示 cpu-fallback, 不代表 GPU 不可用。

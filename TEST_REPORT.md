@@ -214,3 +214,18 @@ tests.integration.test_gateway_security tests.integration.test_session_security 
 | 课程发布不需要重建镜像 (只读挂载 curriculum) | PASS |
 | GPU 训练/推理相关测试 | BLOCKED (宿主机 GPU 被本机 AI 项目占用, 未重复运行) |
 | 门户学生首页显示 Day01–Day09 已发布 (按 manifest) | PASS (代码按 manifest 渲染; 人工浏览确认 Day03–Day09 已发布) |
+
+
+## 165 题在线题库 / 门户集成
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| NumPy25/Pandas80/Matplotlib20/Seaborn20/sklearn20 配额、唯一题号 | PASS | tests/integration/test_practice.py::test_01_counts_and_shape |
+| 165 题在学生镜像内实际执行，输出/补全答案校验 | PASS | tools/check_question_bank.py: `165 题; 失败 0; 未运行 0` |
+| 错误答案反向测试 (故意改错 pd-34) 必须触发失败 | PASS | test_practice.py::test_03_validator_actually_catches_a_wrong_answer |
+| 学生登录、题单 165 行、题页可打开 | PASS | test_practice.py |
+| 提交错答案→错题本出现→提交参考答案→错题移除 | PASS | test_practice.py::test_03_wrong_then_right_and_mistake_book |
+| output 题代码显示、blank 题提交前不暴露答案 | PASS | test_practice.py::test_05_answer_is_not_in_code_before_submit |
+| 教师练习统计页面 | PASS | test_practice.py::test_01_teacher_sees_stats_and_student_cannot |
+| 在线练习集成组 | PASS | `Ran 9 tests ... OK` |
+| 混合课程/会话/门户综合回归 (最后尝试) | NOT PASS | 35 tests; 3 errors/failures: 两次 notebook 503 ECONNREFUSED (启动期), 详见 KNOWN_ISSUES #39; 之前一轮 40 tests OK |
+| GPU mode-switch test | BLOCKED | GPU slot 正被活跃 Notebook 占用, 收到 cpu-fallback; GPU 单测不可作为本轮验收 |

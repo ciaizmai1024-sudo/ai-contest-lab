@@ -40,6 +40,7 @@ services:
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set in .env}
       COOKIE_SECURE: ${COOKIE_SECURE:-0}
       CURRICULUM_MANIFEST: /srv/curriculum/manifest.json
+      QUESTION_BANK_FILE: /srv/curriculum/question_bank/bank.json
       PUBLIC_HTTPS_HOSTS: ${PUBLIC_HTTPS_HOSTS:-858144.xyz}
     volumes:
       - ./curriculum:/srv/curriculum:ro

@@ -1,9 +1,10 @@
+import json
 import os
 import secrets
 import sys
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Form, Request
+from fastapi import Depends, FastAPI, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
@@ -298,11 +299,219 @@ def student_home(request: Request, user=Depends(current_user)):
                 "minutes": c.get("estimated_minutes", 0), "difficulty": c.get("difficulty", ""),
                 "kp": ", ".join(c.get("knowledge_points", [])[:6]),
                 "link": _lab_link(user, c)} for c in courses if not c.get("day")]
-    return render(request, "student_home.html", user=user, schedule=course_schedule(user),
+    bank = import_question_bank()
+    return render(request, "student_home.html", user=user, schedule=course_schedule(user), bank=bank,
                   sample_courses=samples, lab_root=f"/hub/user/{user.username}/lab/tree/")
 
 
 ROLE_LABEL = {"student": "学生", "teacher": "教师", "admin": "管理员"}
+
+
+QUESTION_BANK_FILE = os.environ.get("QUESTION_BANK_FILE", "")
+
+
+def import_question_bank() -> dict:
+    """Load curriculum/question_bank/bank.json into the database (idempotent).
+
+    The file is validated inside the notebook image by tools/check_question_bank.py before it is
+    shipped, so the portal only needs to store it; a missing/broken file never breaks the portal.
+    """
+    path = QUESTION_BANK_FILE
+    if not path or not os.path.exists(path):
+        return {"status": "missing", "path": path}
+    try:
+        raw = open(path, encoding="utf-8").read()
+        data = json.loads(raw)
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "broken", "error": str(exc)[:200]}
+    import hashlib
+    h = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    with SessionLocal() as db:
+        added = updated = 0
+        for item in data.get("questions", []):
+            row = db.get(models.Question, item["id"])
+            payload = dict(day=item["day"], topic=item["topic"], kind=item["kind"],
+                           level=item.get("level", "基础"), code=item["code"], answer=item["answer"],
+                           expected=item.get("expected") or "",
+                           accepted=json.dumps(item.get("accepted") or [item["answer"]], ensure_ascii=False),
+                           why=item.get("why", ""), bank_hash=h)
+            if row is None:
+                db.add(models.Question(qid=item["id"], **payload))
+                added += 1
+            elif row.bank_hash != h or row.code != payload["code"]:
+                for k, v in payload.items():
+                    setattr(row, k, v)
+                updated += 1
+        db.commit()
+    return {"status": "ok", "added": added, "updated": updated, "total": len(data.get("questions", []))}
+
+
+@app.on_event("startup")
+def _load_bank() -> None:
+    import_question_bank()
+
+
+def normalize_answer(text: str) -> str:
+    import re as _re
+    t = (text or "").replace("\u3000", " ").strip()
+    t = _re.sub(r"\s+", " ", t)
+    t = t.rstrip(";").strip()
+    return t
+
+
+def grade(q_row, given: str) -> bool:
+    try:
+        accepted = json.loads(q_row.accepted or "[]")
+    except Exception:  # noqa: BLE001
+        accepted = []
+    got = normalize_answer(given)
+    if not got:
+        return False
+    return got in {normalize_answer(a) for a in accepted + [q_row.answer]}
+
+
+def _question_ctx(q_row) -> dict:
+    return {"qid": q_row.qid, "day": q_row.day, "topic": q_row.topic, "kind": q_row.kind,
+            "level": q_row.level, "code": q_row.code,
+            "prompt": "这段代码会输出什么？把输出原样写进答案框。" if q_row.kind == "output"
+            else "把代码中的 ____ 补成完整、能运行的代码（只写空里缺的部分）。",
+            "blank_hint": "代码里有一个 ____。" if q_row.kind == "blank" else ""}
+
+
+@app.get("/practice/", response_class=HTMLResponse)
+def practice_list(request: Request, day: int = 0, topic: str = "", user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    with SessionLocal() as db:
+        stmt = select(models.Question).order_by(models.Question.qid)
+        if day:
+            stmt = stmt.where(models.Question.day == day)
+        if topic:
+            stmt = stmt.where(models.Question.topic == topic)
+        questions = list(db.scalars(stmt))
+        attempts = list(db.scalars(select(models.PracticeAttempt)
+                                   .where(models.PracticeAttempt.username == user.username)))
+        best = {}
+        for a in attempts:
+            best[a.qid] = True if (best.get(a.qid) or a.correct) else best.get(a.qid)
+        tried = {a.qid for a in attempts}
+        all_q = list(db.scalars(select(models.Question)))
+        days = sorted({q.day for q in all_q})
+        topics = sorted({q.topic for q in all_q})
+        rows = [{**_question_ctx(q), "state": "对" if best.get(q.qid) else ("错" if q.qid in tried else "未做")}
+                for q in questions]
+        return render(request, "practice_list.html", user=user,
+                      rows=rows, days=days, topics=topics, day=day, topic=topic,
+                      done=len(tried), total=len(all_q),
+                      correct=sum(1 for v in best.values() if v))
+
+
+@app.get("/practice/next", response_class=HTMLResponse)
+def practice_next(request: Request, day: int = 0, topic: str = "", user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    with SessionLocal() as db:
+        tried = set(db.scalars(select(models.PracticeAttempt.qid)
+                               .where(models.PracticeAttempt.username == user.username)))
+        stmt = select(models.Question).order_by(models.Question.qid)
+        if day:
+            stmt = stmt.where(models.Question.day == day)
+        if topic:
+            stmt = stmt.where(models.Question.topic == topic)
+        for q in db.scalars(stmt):
+            if q.qid not in tried:
+                return RedirectResponse(f"/practice/{q.qid}")
+    return RedirectResponse("/practice/")
+
+
+@app.get("/practice/mistakes", response_class=HTMLResponse)
+def practice_mistakes(request: Request, user=Depends(current_user)):
+    """错题本: 错过并且还没做对的题。"""
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    with SessionLocal() as db:
+        attempts = list(db.scalars(select(models.PracticeAttempt)
+                                   .where(models.PracticeAttempt.username == user.username)
+                                   .order_by(models.PracticeAttempt.created_at)))
+        wrong = {}
+        for a in attempts:
+            if a.correct:
+                wrong.pop(a.qid, None)
+            else:
+                wrong.setdefault(a.qid, []).append(a.given)
+        rows = []
+        for qid, givens in wrong.items():
+            q = db.get(models.Question, qid)
+            if q:
+                rows.append({**_question_ctx(q), "tries": givens[-3:], "answer": q.answer, "why": q.why})
+        rows.sort(key=lambda r: r["qid"])
+        return render(request, "practice_mistakes.html", user=user, rows=rows)
+
+
+@app.get("/practice/{qid}", response_class=HTMLResponse)
+def practice_question(request: Request, qid: str, feedback: str = "", correct: str = "",
+                      user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    with SessionLocal() as db:
+        q = db.get(models.Question, qid)
+        if q is None:
+            raise HTTPException(status_code=404)
+        history = list(db.scalars(select(models.PracticeAttempt)
+                                  .where(models.PracticeAttempt.username == user.username,
+                                         models.PracticeAttempt.qid == qid)
+                                  .order_by(models.PracticeAttempt.created_at.desc())))
+        # 答过一次之后就把参考答案与讲解给学生 (自学模式; 教师端仍能看到全部提交记录)
+        return render(request, "practice_question.html", user=user, q=_question_ctx(q),
+                      answer=q.answer if history else "",
+                      why=q.why if history else "",
+                      feedback=feedback, correct=correct, history=history[:5])
+
+
+@app.post("/practice/{qid}", response_class=HTMLResponse)
+def practice_submit(qid: str, request: Request, answer: str = Form(""), csrf: str = Form(""),
+                    user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    with SessionLocal() as db:
+        q = db.get(models.Question, qid)
+        if q is None:
+            raise HTTPException(status_code=404)
+        ok = grade(q, answer)
+        db.add(models.PracticeAttempt(username=user.username, qid=qid, given=answer[:500], correct=ok))
+        db.commit()
+    return RedirectResponse(f"/practice/{qid}?feedback={'正确' if ok else '不对, 再看一遍代码'}"
+                            f"&correct={'1' if ok else '0'}", status_code=303)
+
+
+@app.get("/teacher/practice", response_class=HTMLResponse)
+def teacher_practice(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
+    if not _require_teacher(user):
+        return RedirectResponse("/", status_code=303)
+    attempts = list(db.scalars(select(models.PracticeAttempt)))
+    stats: dict[str, dict] = {}
+    for a in attempts:
+        s = stats.setdefault(a.username, {"username": a.username, "total": 0, "correct": 0,
+                                          "mistakes": set(), "last": a.created_at})
+        s["total"] += 1
+        s["correct"] += 1 if a.correct else 0
+        (s["mistakes"].discard(a.qid) if a.correct else s["mistakes"].add(a.qid))
+        s["last"] = max(s["last"], a.created_at)
+    wrong_count: dict[str, int] = {}
+    for a in attempts:
+        if not a.correct:
+            wrong_count[a.qid] = wrong_count.get(a.qid, 0) + 1
+    hard = sorted(wrong_count.items(), key=lambda kv: -kv[1])[:10]
+    hard_rows = []
+    for qid, n in hard:
+        q = db.get(models.Question, qid)
+        if q:
+            hard_rows.append({"qid": qid, "topic": q.topic, "count": n, "answer": q.answer})
+    total_q = len(list(db.scalars(select(models.Question))))
+    return render(request, "teacher_practice.html", user=user, rows=sorted(stats.values(),
+                                                                           key=lambda s: s["username"]),
+                  hard=hard_rows, total_q=total_q)
 
 
 def _require_teacher(user):

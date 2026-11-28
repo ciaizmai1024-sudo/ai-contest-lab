@@ -38,3 +38,12 @@ sample-student-m3-v1: 8 空 / 无答案泄露 / 教师答案填空后可运行 /
 - 发布: tools/publish_course.py 写入 curriculum/manifest.json（含 sha256-tree 校验），Hub/门户按 manifest 下发, 不需要重建镜像。
 - 端到端: tests/integration/test_course_day.py（下发、不含教师材料、镜像干净、讲解可运行、泄露检查、仅登录即下发）+ test_releases / test_gateway_security / test_session_security / test_locale 共 31 项 PASS。
 - 已下发验证: 对现有账号执行 backfill 后 data/users/<账号>/模块一专项训练/ 下 Day01–Day09 齐全（ stu01/stu02/stu03 抽查）。
+
+## 在线专项练习题库 (2026-11-28)
+- curriculum/question_bank/bank.json: **165 题** (NumPy 25 / Pandas 80 / Matplotlib 20 / Seaborn 20 / sklearn 20)。
+- 题型: 看代码写输出 83 题、补全一个空 82 题; 每题含唯一/可接受答案、知识点、解释。无外部文件依赖。
+- 质量门: `sg docker -c "docker run --rm -v $PWD:/work -w /work -u 1000 -e HOME=/tmp ai-contest-notebook:stable python tools/check_question_bank.py"`
+  结果 **165 题 / 0 失败 / 0 未运行, PASS**。反向验证: 故意改错 pd-34 参考答案后，校验器返回 FAIL。
+- 学生端 `/practice/`: 按 Day/知识点筛选，输出题/代码填空、即时判分、错题订正与统计; 首次提交后展示答案/讲解。
+- `/practice/mistakes`: 个人未订正错题本。`/teacher/practice`: 学生答题次数/正确数/易错题统计。
+- 集成测试: `tests/integration/test_practice.py` 9 项 PASS (题库结构、逐题运行、错误答案反向测试、页面登录、错/对提交、错题进出、答案未提前暴露、教师统计)。

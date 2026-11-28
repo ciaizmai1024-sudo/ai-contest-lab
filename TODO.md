@@ -33,9 +33,10 @@
 - [x] curriculum/manifest.json 统一课程清单 (Hub 与门户共用, sha256-tree 校验)
 - [x] 课程只读挂载发布 (发新课程不需要重建 Hub/Notebook 镜像)
 - [x] 发布 / 撤回 / 版本 / 主动领取 / 重新领取 / 一键打开 Notebook (publish_course.py + seeding + 门户按钮)
-- [ ] 165 题在线专项练习 (NumPy 25 / Pandas 80 / Matplotlib 20 / Seaborn 20 / sklearn 20)
-      + tools/check_question_bank.py 校验器 (每题必须可在镜像内运行、答案唯一可判)
-- [ ] 受限评分容器 (未完成前用结构化填空校验 + 教师人工评分)
+- [x] 165 题在线专项练习 (NumPy 25 / Pandas 80 / Matplotlib 20 / Seaborn 20 / sklearn 20)
+      + tools/check_question_bank.py (165 题镜像实跑 0 失败; 反向错误答案测试 PASS)
+- [x] 学生在线答题、即时判分、错题本、教师进度统计 (portal /practice/, /practice/mistakes, /teacher/practice; 集成 9 项 PASS)
+- [ ] 受限评分容器 (当前 165 题仅做 exact-answer 字符串判分, 非任意 Python 代码沙箱)
 
 ## 第四优先: 教师进度与错题训练
 - [ ] 班级管理 / CSV 导入 / 布置练习 / 提交查看 / 人工评分 / Excel 导出 / 掌握度与错题本

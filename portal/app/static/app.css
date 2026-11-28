@@ -11,3 +11,7 @@ button.link{background:none;color:#2e75b6;padding:0 6px;text-decoration:underlin
 form.inline{display:inline}form.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 table{border-collapse:collapse;width:100%;margin-top:10px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}
 .err{color:#b00020}.ok{color:#17642f}.hint{color:#666;font-size:13px}
+pre.code{background:#f7f7f9;border:1px solid #e3e3e8;border-radius:4px;padding:10px;overflow:auto;
+font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:14px;white-space:pre-wrap}
+textarea{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:14px;padding:6px}
+code{background:#f2f2f5;padding:1px 4px;border-radius:3px;font-family:ui-monospace,Consolas,monospace}

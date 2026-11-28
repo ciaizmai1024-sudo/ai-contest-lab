@@ -27,3 +27,11 @@
 - 修复: 缺少 JUPYTERHUB_CRYPT_KEY 导致 Hub 崩溃循环 (已写入 .env 并由 install.sh 生成)。
 - 测试: test_phase1 14 项 + test_unified_env 7 项 + 单元测试 5 项 通过。
 - 未做: 样题/课程/题库/考试 (按指令优先级, 尚未开始); 并发压测; 显存监控页。
+
+## 账号重置 (操作记录)
+- 备份: data/backups/portal_before_purge_20261128_115051.sql (删除前完整数据库转储, 含全部账号)
+- 删除门户全部 23 个账号 (含 admin、教师账号、测试账号、stutest_a/stutest_b), 审计日志保留 (action=purge_all_users)。
+- 删除前已通过 Hub API 停止这些账号的运行中 Notebook (0 个剩余)。
+- 学生工作目录 data/users/* 未删除 (数据不属于账号记录)。
+- 新建: stu1、stu2 (学生, 默认密码 asdfzxcv, 未强制首次修改)。验证: 门户登录成功, 单点登录进入 Hub, 错误密码被拒绝。
+- **当前没有教师或管理员账号**。需要创建后才能在网页端管理学生。

@@ -34,3 +34,12 @@ No repo visibility change, Git-history rewrite or credential rotation was perfor
 - 完整性：每次提交随机快照ID目录+`manifest.json`（SHA256/大小/MIME/原名），目录`0550`、文件`0440`；后续提交只能新增版本，不能覆盖旧快照。`python -m app.cli verify-assignments`重算哈希并比对，异常返非0。
 - 访问控制：学生只读取自己的提交（HTTP测试确认第二个学生404）；教师只读取/导出自己布置的作业，管理员可全部；文件读取经服务端归属校验+文件名正则+路径校验，响应`nosniff`、`no-store`。CSV导出对`= + - @ Tab CR`开头单元格加`'`前缀防公式注入。
 - **考试安全边界**：180分钟`practice_exam`的deadline由Portal服务端保存与校验（重启不重置），但学生Notebook工作目录未做每场隔离、无考试专用网络/进程限制、idle-culler不豁免、且不自动抓取Jupyter最新保存文件；因此只能作为练习模拟，不能当作正式保密考试。评分必须结合快照SHA256、提交时间、截图与教师人工核验。
+
+## V0.4 外部 IDE 连接（JupyterHub 原生 Token）
+- 不新建第二套身份：Token 由 JupyterHub 自己在 `/hub/token` 签发与撤销，Portal 不加表、不加 Redis/JWT、不新增服务。Portal 用**客户端自己的 Token** 调 `GET /hub/api/user` 问 Hub「这是谁的」，不代持管理员 Token，也不保存 Token 明文（只把 `sha256(Token)` 作为 5 秒缓存键）。
+- 网关不再“Hub API 开放”：`/hub/api/` 与 `/user/` 都必须过 Portal 的 `/internal/notebook-auth`，因此账号被禁用/重置/未改密后，旧 Token 最迟 5 秒内不可用（缓存窗口已在文档中公开）。
+- 最小权限由 Hub + Portal 双层固定：Token 只能看自己的身份/服务器列表，可启停**自己**的容器，但不能铸新 Token（`tokens` 写拒绝）、不能访问别人路径（`CROSS_USER`/`SCOPE_DENIED`）、管理员 Token 全拒。Hub 自己的 scope 仍然在第二层生效；本部署 Hub 内无 `admin` 角色账号，`ADMIN_TOKEN` 属防御规则（端到端 NOT RUN）。
+- Token 不进入日志：带 `token=` 的查询串在 nginx `log_format gateway` 里被整体替为 `token=[hidden]`；集成测试对 nginx/Hub/Portal 三处日志断言无明文。URL 里的 Token 一律 `401 URL_TOKEN_DENIED`（JupyterHub 6 自己也拒绝），避免编辑器把凭据拼到地址上。
+- 失败不“降级为匿名”：Hub 不可达时返回 `503 HUB_UNAVAILABLE` 而不是放行；Token 未知返回 `401` JSON（IDE 不会把 HTML 登录页误认为连接成功）。
+- 可一键关闭：`IDE_ENABLED=0` 只断 Token 通道，浏览器会话不变（手工探针实测：Token 403 `IDE_DISABLED`，同一会话 `/user/…/lab`、`/student/` 均 200）。正式模拟考试期间需人工设置，尚无教师界面开关。
+- **未验证**：真实 VS Code / PyCharm 客户端未实测（宿主未安装，记 NOT RUN）。Token 泄露仍等同密码泄露：平台无法列出“哪个 Token 在用”，只能学生在 `/hub/token` 撤销 + 网关日志 `user=/deny=` 与 `ide_denied` 审计事后排查。

@@ -1,0 +1,68 @@
+{% extends "base.html" %}{% block title %}电脑连接实验环境{% endblock %}{% block content %}
+<section class="card"><h1>用 VS Code / PyCharm 连接实验环境</h1>
+<p>平台使用 JupyterHub 自带的 API Token 认证外部编辑器，不新建账号、不新建密码。Token只在生成的一瞬间显示，
+Portal不保存也不显示Token内容。</p>
+{% if not ide_enabled %}<p class="err">当前外部IDE连接已由教师关闭（正式模拟考试期间默认关闭）。浏览器实验环境不受影响。</p>{% endif %}
+<table><tr><th>项目</th><th>值</th></tr>
+<tr><td>实验环境容器</td>
+<td>{% if state == 'running' %}<span class="ok">正在运行</span>{% elif state == 'spawning' %}<span class="badge">正在启动</span>{% elif state == 'stopped' %}<span class="badge">未启动</span>{% else %}<span class="badge">未检测（请先用浏览器打开实验环境）</span>{% endif %}</td></tr>
+<tr><td>服务器地址 Server URL</td><td><code>{{ server_base }}</code></td></tr>
+<tr><td>本人用户名</td><td><code>{{ user.username }}</code></td></tr>
+<tr><td>最近活动</td><td>{{ last_activity or '暂无记录' }}</td></tr>
+</table>
+<p class="hint">IDE不能替你把容器开起来：请先点左侧「实验环境」进入 JupyterLab（容器启动后）再连接。</p>
+</section>
+
+<section class="card"><h2>三步连接</h2>
+<ol>
+<li>点左侧 <a href="{{ lab_link }}">实验环境</a> 进入 JupyterLab，等待容器启动完成。</li>
+<li>打开 <a href="{{ token_page }}">Token 管理页</a>：备注填 <code>pycharm</code> 或 <code>vscode</code>，
+有效期建议选 <code>1 Day</code>，权限（Permissions / scopes）只填下面这一行后点 Generate Token：
+<pre class="code">access:servers!user={{ user.username }}</pre>
+生成后 <strong>立刻复制</strong> Token，页面关闭后无法再查看，只能重新生成。</li>
+<li>在编辑器里填服务器地址和 Token（地址末尾的 <code>/</code> 要保留，不要填 <code>/hub/</code> 开头的地址）。</li>
+</ol>
+<table><tr><th>编辑器</th><th>在哪里填</th></tr>
+<tr><td>VS Code</td><td>先安装 Microsoft 的 Jupyter 扩展。命令面板 <code>F1</code> →
+<code>Jupyter: Specify Jupyter Server for Connections</code> → 选 <code>Existing</code> →
+粘贴 <code>{{ server_base }}</code>；提示输入 Token 时粘贴刚才复制的 Token（VS Code 会把 Token 放在请求头里，
+不会拼到URL上）。之后 <code>Jupyter: Select Kernel</code> → <code>Existing using URI</code>。</td></tr>
+<tr><td>PyCharm Professional</td><td><code>Settings / Preferences → Tools → Jupyter → Configure server
+→ Existing server</code>，Server URL 填 <code>{{ server_base }}</code>（末尾的 <code>/</code> 要保留），
+点 <code>Test</code> 后按提示粘贴本人 Token。<strong>不要</strong>使用形如 <code>...?token=xxx</code>
+的地址，本平台不接受地址里带 Token。</td></tr>
+<tr><td>REST / curl</td><td>请求头 <code>Authorization: token &lt;Token&gt;</code>，例如
+<code>curl -H "Authorization: token &lt;Token&gt;" {{ server_base }}api/contents</code>。</td></tr></table>
+</section>
+
+<section class="card"><h2>必须知道的规则</h2>
+<ul>
+<li>Token 等同密码：只显示一次，不要截图、不要写进作业笔记本、不要提交到 Git、不要发到聊天群。</li>
+<li>只能使用<strong>本人账号</strong>生成的 Token；管理员 Token 不允许连接外部 IDE。</li>
+<li>Token 只能作用于你自己的环境：可以启动/停止自己的容器（等同于 JupyterLab 里的
+“Stop My Server”），但<strong>不能用它生成新的 Token</strong>，也不能读别人的账号。</li>
+<li>权限要最小化。若编辑器还需要查看自己的服务器状态，只追加
+<code>read:servers!user={{ user.username }}</code>；不要申请 <code>admin</code> 或全局权限。</li>
+<li>随时可在 <a href="{{ token_page }}">Token 管理页</a> 撤销；撤销后新连接立即被拒绝。账号被禁用后，旧 Token 也不能再连。</li>
+<li>服务器地址只在校园网内使用 <code>http://</code>；从公网访问必须走 <code>https://</code>，不要把 Token 发到 http 地址上。</li>
+<li>正式模拟考试期间外部 IDE 会被关闭，考试作答与收卷只以 JupyterLab 中的笔记本为准。</li>
+<li>地址里的用户名必须是本人，写成 <code>/user/{{ user.username }}/</code>；用别人的用户名会被直接拒绝。</li>
+<li>Token 只能放在请求头里（<code>Authorization: token ...</code>）。地址后面拼 <code>?token=</code> 会被拒绝，
+因为 URL 会被各级访问日志记录。</li>
+</ul></section>
+
+<section class="card"><h2>连接失败怎么办</h2>
+<table><tr><th>提示</th><th>原因</th><th>处理</th></tr>
+<tr><td><code>401</code></td><td>Token无效、过期、已撤销</td><td>到 Token 管理页重新生成，并重新粘贴完整 Token</td></tr>
+<tr><td><code>403</code> <code>ACCOUNT_DISABLED</code></td><td>账号被教师禁用</td><td>联系教师开启账号</td></tr>
+<tr><td><code>403</code> <code>PASSWORD_GATE</code></td><td>还没修改初始密码</td><td>先在 Portal <a href="/password">修改密码</a></td></tr>
+<tr><td><code>403</code> <code>ADMIN_TOKEN</code></td><td>使用了管理员 Token</td><td>用本人账号重新生成</td></tr>
+<tr><td><code>403</code> <code>CROSS_USER</code></td><td>地址里的用户名不是本人</td><td>地址必须写成 <code>/user/{{ user.username }}/</code></td></tr>
+<tr><td><code>403</code> <code>IDE_DISABLED</code></td><td>教师关闭了外部IDE连接</td><td>改用浏览器实验环境，或等考试结束</td></tr>
+<tr><td><code>403</code> <code>SCOPE_DENIED</code> / <code>METHOD_DENIED</code></td><td>访问了别人的账号/地址，或试图用 Token 生成新 Token</td><td>确认地址里是自己的用户名；按上面的最小权限生成 Token（启动容器可以直接用编辑器，不必回浏览器）</td></tr>
+<tr><td><code>401</code> <code>URL_TOKEN_DENIED</code></td><td>把 Token 写在了地址里</td><td>只填服务器地址，Token 让编辑器放进请求头</td></tr>
+<tr><td><code>502/503</code></td><td>实验环境服务暂时不可用</td><td>稍后重试；持续出现请联系教师</td></tr>
+</table>
+<p class="hint">连接成功后可在自己的目录里编辑、运行笔记本；容器资源与浏览器实验环境完全相同，不存在第二套环境。</p>
+</section>
+{% endblock %}

@@ -95,3 +95,18 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 
 ## 49. 集成测试会在Portal数据库留下少量非活动测试账号
 `test_unified_env`/`test_phase1`/`test_practice`等套件执行后会残留`itest_*`、`stc*`等非活动账号（本轮实测12→16）。本轮新增的作业/考试测试只删除自己创建的账号、作业、评分与快照目录，未清理其他套件或历史遗留账号，避免误删真实数据。教师练习统计已按`active=true`过滤。
+
+## 50. 外部IDE连接：真实VS Code/PyCharm客户端未实测
+本轮自动化只覆盖REST/WebSocket（与VS Code Jupyter扩展请求方式一致）。宿主未安装VS Code/PyCharm，故“真实IDE可用”记NOT RUN，需持证PyCharm学生按`docs/IDE连接教程.md`实测后回报。已知VS Code会把Token放请求头（不受URL Token限制），PyCharm的“测试连接”也只接受请求头方式。
+
+## 51. Token撤销最迟5秒生效，且Portal无法回答“哪个Token还在用”
+`ide_auth`按`sha256(Token)`缓存身份5秒（上限512条），用于吸收一次Lab/IDE加载产生的十几次认证子请求；代价是撤销/禁用最迟5秒后才全面生效。Portal不保存Token明文，也没有Token清单看板，事后只能靠nginx访问日志（`user=`/`deny=`、查询串已遮蔽）与`ide_denied`审计排查。见`reports/v04/ide_token.md`。
+
+## 52. 本部署Hub内没有admin角色账号，`ADMIN_TOKEN`规则端到端NOT RUN
+用`jupyterhub token admin`为平台admin账号铸造的Token，Hub返回的用户模型是`admin=false, roles=['user']`、scope全部带`!user=admin`。因此`ADMIN_TOKEN`只有单元测试（mock身份admin=true）；无法用真实管理员Token做端到端验证。若将来给教师开通Hub admin角色，需要重测该规则并重新确认IDE只允许本人Token。
+
+## 53. JupyterHub 6.2在慢启动时打印spawn traceback日志噪声
+宿主内存紧张时，Hub日志出现`TimeoutError: ... not done after 10s`后跟`asyncio.exceptions.InvalidStateError: Exception is not set.`（JupyterHub内部`spawn_single_user`/`wait_for_shielded`），Notebook随后仍能正常起来并可用（网关用`@notebook_starting`中文重试页兜住502/503/504）。这属Hub自身日志噪声，不是本轮IDE改造引入；已确认与D42修复的资源快照`FileNotFoundError` traceback不同（后者已消失）。
+
+## 54. `IDE_ENABLED=0`目前只有手工验证
+关闭/恢复需要`IDE_ENABLED=0 docker compose up -d portal`（或改`.env`后重建），无教师界面开关，也没有把该开关纳入自动化套件。模拟考试前必须人工确认已关闭（Token请求应返403 `IDE_DISABLED`）。

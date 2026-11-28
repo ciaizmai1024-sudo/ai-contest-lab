@@ -5,6 +5,7 @@ import os
 import secrets
 import sys
 import time
+import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -25,7 +26,7 @@ from .security import (ROLES, generate_password, hash_password, valid_username,
 BASE = Path(__file__).parent
 CURRICULUM_MANIFEST = os.environ.get("CURRICULUM_MANIFEST", "")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
-from .services import timeutil  # noqa: E402  (the filter registration needs the templates object)
+from .services import timeutil, ide_auth  # noqa: E402  (the filter registration needs the templates object)
 
 # PostgreSQL/Hub timestamps are stored UTC; the class works in Beijing time, so the UI converts
 # explicitly rather than trusting whatever TZ the container happens to run with.
@@ -37,10 +38,28 @@ SECRET_KEY = os.environ["PORTAL_SECRET_KEY"]
 app = FastAPI(title="AI Contest Lab 门户", docs_url=None, redoc_url=None, openapi_url=None)
 
 
-PASSWORD_GATE_EXEMPT = ("/password", "/logout", "/static/", "/healthz", "/internal/", "/favicon.ico")
+# The portal login/password pages and the nginx auth subrequests are the only paths that may answer
+# without a live session. /internal/* must answer 401/403 rather than redirect: nginx auth_request
+# treats a redirect as an error and would return HTTP 500 to the student.
+PASSWORD_GATE_EXEMPT = ("/password", "/logout", "/healthz", "/favicon.ico")
+PASSWORD_GATE_PREFIXES = ("/static/", "/internal/")
+
+
+def gate_exempt(path: str) -> bool:
+    return path in PASSWORD_GATE_EXEMPT or path.startswith(PASSWORD_GATE_PREFIXES)
 
 
 PUBLIC_HTTPS_HOSTS = {h.strip() for h in os.environ.get("PUBLIC_HTTPS_HOSTS", "858144.xyz").split(",") if h.strip()}
+
+# External IDE clients (VS Code / PyCharm / REST) authenticate with a JupyterHub token from
+# /hub/token. Teachers set IDE_ENABLED=0 during a formal mock exam; the flag never changes the
+# browser experience. The hub address is the internal docker address, never a browser address.
+HUB_API_URL = os.environ.get("HUB_API_URL", "http://jupyterhub:8000/hub/api")
+IDE_ENABLED = os.environ.get("IDE_ENABLED", "1").strip().lower() not in ("0", "false", "off", "no")
+
+# token denials can arrive from a reconnecting IDE every few seconds; one audit row per reason
+# and account per minute is enough for the teacher to notice
+_audit_seen = {}
 
 
 def _public_https(request: Request) -> bool:
@@ -60,7 +79,7 @@ async def session_gate(request: Request, call_next):
     nonce = request.session.get("nonce")
     path = request.url.path
     rejected = None
-    if uid and path not in PASSWORD_GATE_EXEMPT and not path.startswith("/static/"):
+    if uid and not gate_exempt(path):
         db = SessionLocal()
         try:
             user = db.get(models.User, uid)
@@ -442,6 +461,30 @@ def student_home(request: Request, user=Depends(current_user)):
                   module2_courses=published_training(user, "module2"),
                   module3_courses=published_training(user, "module3"),
                   sample_courses=samples, lab_root=f"/hub/user/{user.username}/lab/tree/")
+
+
+@app.get("/student/connect", response_class=HTMLResponse)
+def student_connect(request: Request, user=Depends(current_user)):
+    """Remote IDE connection help: the student's own server address, whether it is running, and
+    where to create/revoke a JupyterHub token. The platform never shows or stores the token."""
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    scheme = "https" if _public_https(request) else "http"
+    host = request.headers.get("host") or os.environ.get("SERVER_HOST", "localhost")
+    hub_self = _hub_self(request.headers.get("cookie", ""))
+    state, running_url = "unknown", ""
+    if hub_self is not None and hub_self.get("name") == user.username:
+        if hub_self.get("server"):
+            state, running_url = "running", str(hub_self["server"])
+        elif hub_self.get("pending"):
+            state = "spawning"
+        else:
+            state = "stopped"
+    return render(request, "student_connect.html", user=user, ide_enabled=IDE_ENABLED,
+                  server_base=f"{scheme}://{host}/user/{user.username}/", running_url=running_url,
+                  state=state, lab_link=f"/hub/user/{user.username}/lab/tree/",
+                  token_page="/hub/token", last_activity=hub_self.get("last_activity", "")
+                  if hub_self else "")
 
 
 ROLE_LABEL = {"student": "学生", "teacher": "教师", "admin": "管理员"}
@@ -1396,8 +1439,10 @@ def internal_whoami(request: Request, db: Session = Depends(get_db)):
     if user is None or not user.active or user.session_nonce != request.session.get("nonce"):
         return Response(status_code=401)
     if user.must_change_password:
-        # a student who has not set their own password yet may not enter the lab environment
-        return Response(status_code=401, headers={"X-Portal-Reason": "password"})
+        # a student who has not set their own password yet may not enter the lab environment.
+        # X-Auth-Reason lets nginx send that student to /password instead of to the login page.
+        return Response(status_code=401, headers={"X-Portal-Reason": "password",
+                                                  "X-Auth-Reason": "PASSWORD_GATE"})
     return Response(status_code=204, headers={
         "X-Portal-User": user.username,
         "X-Portal-Role": user.role,
@@ -1405,11 +1450,98 @@ def internal_whoami(request: Request, db: Session = Depends(get_db)):
     })
 
 
+@app.get("/internal/notebook-auth")
+def internal_notebook_auth(request: Request, db: Session = Depends(get_db)):
+    """Authorise /user/ and /hub/api/ for browsers (portal session) and for external IDE clients
+    (a JupyterHub token created on /hub/token). The token is validated by the hub using that very
+    token, so the hub keeps deciding scopes and RBAC; this endpoint only refuses accounts the
+    portal knows are disabled or still password-gated, and requests aimed at another student's
+    server. No admin token substitution, and no anonymous fall-back when the hub is unreachable."""
+    path = request.headers.get("x-original-path", "") or request.headers.get("x-original-uri", "/")
+    path = path.split("?", 1)[0] or "/"
+    method = (request.headers.get("x-original-method") or "GET").upper()
+    source, token = ide_auth.client_token_source(request.headers)
+    if token and source == "query":
+        # JupyterHub 6 refuses URL tokens anyway, and a token in the URL is what proxy logs tend
+        # to remember: refuse it here with a clear reason instead of letting it travel.
+        return Response(status_code=401, headers={"X-Auth-Reason": "URL_TOKEN_DENIED"})
+    if token:
+        def lookup(name):
+            return db.scalar(select(models.User).where(models.User.username == name))
+        status, reason, name = decide_token(path, method, token, HUB_API_URL, lookup, IDE_ENABLED)
+        if status != 200:
+            who = (name or "token:invalid")[:32]
+            key = (who, reason)
+            now = time.monotonic()
+            if _audit_seen.get(key, 0) < now - 60:      # a reconnecting IDE must not flood audits
+                _audit_seen[key] = now
+                audit(db, who, "ide_denied", reason,
+                      f"{method} {request.headers.get('x-original-uri', path)[:180]}")
+                try:
+                    db.commit()
+                except Exception:  # noqa: BLE001: auditing must never decide the request
+                    db.rollback()
+            return Response(status_code=status, headers={"X-Auth-Reason": reason})
+        user = lookup(name)
+        return Response(status_code=204, headers={
+            "X-Portal-User": name,
+            "X-Portal-Role": user.role if user else "student",
+            "X-Portal-GPU": "1" if (user and user.gpu_allowed) else "0",
+        })
+
+    uid = request.session.get("uid")
+    user = db.get(models.User, uid) if uid else None
+    if user is None or not user.active or user.session_nonce != request.session.get("nonce"):
+        return Response(status_code=401, headers={"X-Auth-Reason": "SESSION"})
+    if user.must_change_password:
+        return Response(status_code=401, headers={"X-Auth-Reason": "PASSWORD_GATE"})
+    if not path.startswith("/hub/api"):        # a browser may use every hub API endpoint
+        match = USER_PATH.match(path)
+        if match is not None and match.group("user") != user.username:
+            # student A must not read student B's server; anything else the hub answers itself
+            audit(db, user.username, "notebook_denied", match.group("user"),
+                  f"{method} {request.headers.get('x-original-uri', path)[:180]}")
+            try:
+                db.commit()
+            except Exception:  # noqa: BLE001
+                db.rollback()
+            return Response(status_code=403, headers={"X-Auth-Reason": "CROSS_USER"})
+    return Response(status_code=204, headers={
+        "X-Portal-User": user.username,
+        "X-Portal-Role": user.role,
+        "X-Portal-GPU": "1" if user.gpu_allowed else "0",
+    })
+
+
+USER_PATH = ide_auth.USER_PATH
+TOKEN_RE = ide_auth.TOKEN_RE                        # printable, bounded, no spaces
+HubUnavailable = ide_auth.HubUnavailable
+
+
+def decide_token(path, method, token, hub_api, users, ide_enabled):
+    """users: callable username -> portal user row. Returns (status, reason, username)."""
+    return ide_auth.decide(path, method, token, hub_api, users, ide_enabled)
+
+
 def safe_next(value: str) -> str:
     """Only allow local paths (prevents open redirects)."""
     if not value or not value.startswith("/") or value.startswith("//") or "\\" in value:
         return "/"
     return value
+
+
+def _hub_self(cookie_header: str):
+    """Ask the hub, using the browser's own hub cookie, what its current login looks like. Only
+    used to show the run state on the connect page; a failure simply means 'not started yet'."""
+    if not cookie_header:
+        return None
+    try:
+        request = urllib.request.Request(HUB_API_URL + "/user", headers={"Cookie": cookie_header})
+        with urllib.request.urlopen(request, timeout=4) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except Exception:  # noqa: BLE001: a status probe must never break the page
+        return None
+    return data if isinstance(data, dict) and data.get("kind") == "user" else None
 
 
 @app.post("/internal/verify")

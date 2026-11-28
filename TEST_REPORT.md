@@ -340,3 +340,12 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - FAIL: `tests.integration.test_unified_env`的`test_04/05/06`（GPU学生拿到GPU、CUDA环境自检、CPU→GPU模式切换）。原因：宿主GPU被其他项目`/home/wubin/Strata/engine/strata`占用11794MiB，可用显存16MiB<2048MiB门槛，Hub日志记录`device=cpu-fallback`，属设计内降级；其余4项PASS。GPU空闲后需重跑。
 - NOT TESTED（代码已实现但无自动化覆盖）：课程release校验和变化后拒绝开始/提交；作业截止时间(`due_at`)过期拒绝；同一提交多次评分在CSV中的展开行为；Notebook单元格上限5000的实际大文件行为。
 - NOT RUN/NOT IMPLEMENTED: 正式保密考试所需隔离工作目录、自动抓取Jupyter最新保存Notebook、idle-culler考试豁免、考试审计；提交快照保留/配额回收策略；Playwright截图与两种分辨率。
+
+## V0.4 外部 IDE 连接（JupyterHub 原生 Token，本轮）
+- PASS：`python3 -m unittest discover -s tests/unit` 共54项，其中新增`tests/unit/test_ide_auth.py` 20项（Authorization/Bearer/Jupyter/legacy `Access-Token`解析、URL Token识别、Token形状拒绝且不问Hub、Hub不可达fail-closed返503、未知Token返401不匿名、禁用/未改密账号拒绝、管理员Token拒绝、本人/他人路径、可启停自己容器、不得铸Token、5秒缓存只查一次Hub）。
+- PASS：`tests/integration/test_ide_token.py` 3项，真实链路nginx→Portal→`/internal/notebook-auth`→Hub Token校验→学生Notebook容器：①本人Token读写Contents、启动kernel、WebSocket `channels`升级101、撤销后立即401、URL Token返401 `URL_TOKEN_DENIED`且nginx/Hub/Portal日志均无明文（查询串显示`token=[hidden]`）、他人Hub API 403 `SCOPE_DENIED`；②禁用与未改密账号的Token返`ACCOUNT_DISABLED`/`PASSWORD_GATE`；③客户端自带的`X-Remote-User`/`X-Portal-*`无法伪造身份。
+- PASS（手工探针，未写成自动化）：`IDE_ENABLED=0 docker compose up -d portal`后Token返403 `IDE_DISABLED`，同一浏览器`/user/<self>/lab`、`/user/<self>/api/contents`、`/student/`仍200，恢复默认后Token重新200；`/student/connect`页面200并显示本人服务器地址与VS Code/PyCharm步骤。
+- PASS（回归）：`test_phase1`14、`test_session_security`8、`test_gateway_security`6、`test_locale`5、`test_admin_accounts`14、`test_releases`6、`test_practice`11、`test_course_materials`4、`test_course_day`6，共74项，全部OK。`test_session_security`的强制改密用例已按新语义更新：被拦学生落到`/password`页（200且含“修改密码”、不含JupyterLab `data-main`），不再用“非200”当断言。
+- FAIL/BLOCKED：`test_unified_env`的`test_04/05/06`仍因宿主GPU被`/home/wubin/Strata/engine/strata`占用（16MiB可用<2048MiB门槛）降级CPU，其余4项PASS；未停止其他项目进程（KNOWN_ISSUES #45）。
+- PASS（顺带稳定性修复）：`hub/jupyterhub_config.py`资源快照发布改为锁+`tempfile.mkstemp`唯一临时文件+原子改名，`OSError`只告警不再中断spawn；修复前Hub日志可复现`FileNotFoundError: latest.json.1.tmp`导致该次spawn失败，修复后该traceback消失。
+- NOT RUN：真实VS Code（Jupyter扩展）与PyCharm Professional客户端连接；`ADMIN_TOKEN`端到端（本部署Hub无admin角色Token，见KNOWN_ISSUES #52）；`IDE_ENABLED=0`的自动化用例。详见`reports/v04/ide_token.md`。

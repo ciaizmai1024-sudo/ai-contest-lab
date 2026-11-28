@@ -90,3 +90,14 @@
 - [x] 教师可多选学生一次布置（≤60人），共享同一课程资源快照但生成独立任务；普通作业支持按北京时间输入、UTC存储的固定截止，过期后服务端拒绝提交。
 - [ ] 考试状态看板、超时自动标记（当前只在访问/提交时把`running`改判为`expired`）、超时自动收卷仍未实现。
 - [x] 练习历史、复习到期、教师练习统计、教师资源采样与作业/考试页面时间均已接入`local`过滤器（模板不再用`strftime`直显UTC）；新增显示时须继续使用该过滤器。
+
+## V0.4 外部 IDE 连接（本轮）
+- [x] 复用JupyterHub原生Token打通VS Code/PyCharm/REST：nginx `/_notebook_auth` + Portal `/internal/notebook-auth` + `ide_auth`规则（本人、账号启用、已改密、IDE开关），Hub仍负责scope/RBAC。
+- [x] 不新建账号/表/服务：Token由Hub签发与撤销，Portal不保存明文，只缓存`sha256(Token)`→身份5秒。
+- [x] `/hub/api/`纳入网关鉴权：禁用/重置/未改密账号的旧Token最迟5秒失效；Hub不可达fail-closed返503。
+- [x] URL Token拒绝（`URL_TOKEN_DENIED`）+ nginx访问日志遮蔽`token=[hidden]`；集成测试断言nginx/Hub/Portal日志无明文。
+- [x] Token权限最小化：可读自己、可启停自己容器，不得铸新Token，不得访问他人；管理员Token拒绝（端到端NOT RUN）。
+- [x] 学生教程页`/student/connect`与`docs/IDE连接教程.md`；`IDE_ENABLED=0`模拟考试开关（手工验证：Token 403、浏览器不变）。
+- [ ] 真实VS Code/PyCharm客户端实测（需装客户端或由学生按教程实测回报）。
+- [ ] 教师界面开关（按班级/考试时段开关IDE）与自动化用例；Token使用看板（哪些账号有Token、最近使用时间）。
+- [ ] 撤销即时生效（当前≤5秒缓存窗口）与“改密/禁用时同时撤销Hub Token”的联动（需调Hub API，属Token撤销专项）。

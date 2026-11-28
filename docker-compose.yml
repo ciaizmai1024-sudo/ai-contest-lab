@@ -50,6 +50,10 @@ services:
       RESOURCE_STATUS_FILE: /srv/portal/resource_status/latest.json
       COURSE_MATERIALS_DIR: /srv/portal/course_materials
       ASSIGNMENT_FILES_DIR: /srv/portal/assignment_files
+      # IDE token auth (see docs/IDE连接教程.md). HUB_API_URL is internal only; IDE_ENABLED=0 during
+      # a formal mock exam closes external editor access without touching the browser experience.
+      HUB_API_URL: http://jupyterhub:8000/hub/api
+      IDE_ENABLED: ${IDE_ENABLED:-1}
     volumes:
       - ./curriculum:/srv/curriculum:ro
       - ./shared:/srv/portal/shared:ro

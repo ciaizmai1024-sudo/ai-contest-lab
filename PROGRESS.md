@@ -133,3 +133,10 @@
 ## V0.4 时间显示统一（本轮）
 - 增加`local`/`local_from_epoch`两个Jinja过滤器，练习历史、复习到期、教师练习统计、教师资源采样时间与作业/考试页面及CSV全部改为北京时间显示；数据库与快照仍存UTC，判定逻辑不变。
 - `tests/unit/test_timeutil`扩到4项（含Unix秒转换）；集成43项（practice/course_materials/session_security/course_day/phase1）全部PASS，无模板断言回归。
+
+## V0.4 外部 IDE 连接（本轮）
+- 已实现：学生用JupyterHub在`/hub/token`自签的API Token从VS Code/PyCharm/REST连自己的Notebook；nginx把`/user/`与`/hub/api/`认证子请求交给Portal `/internal/notebook-auth`，Portal用客户端Token向Hub问身份，再叠加“账号启用、已改密、允许IDE、只限本人”规则；Hub不可达fail-closed。不加表、不加服务、不存Token明文。
+- 已实现：URL Token一律拒绝（`URL_TOKEN_DENIED`）且nginx日志把`token=`查询串遮蔽；`/hub/api/`从“有Cookie/Token就放行”改为必须过Portal，禁用/重置/未改密的账号旧Token立即失效（缓存≤5秒）。
+- 已实现：Token可启停自己的容器（等同Lab的Stop My Server），但不能铸新Token、不能碰别人；管理员Token拒绝（端到端NOT RUN，本部署Hub无admin角色）。
+- 已实现：学生教程页`/student/connect`（含本人服务器地址、VS Code/PyCharm/curl步骤、reason对照表）与`docs/IDE连接教程.md`；`IDE_ENABLED=0`可在模拟考试期间只断Token通道（手工验证）。
+- 未做：真实VS Code/PyCharm客户端实测（NOT RUN）；教师界面开关与`IDE_ENABLED`自动化用例；Token使用看板；把撤销做成即时（当前5秒缓存窗口）。

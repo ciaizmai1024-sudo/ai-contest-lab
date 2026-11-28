@@ -81,3 +81,9 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - CSV导出列：任务/类型/学生账号/截止/提交版本/提交时间/分数/评语（均北京时间显示，UTC存储）。
 - `local`/`local_from_epoch`过滤器已覆盖练习历史、复习到期、教师练习统计、教师资源采样时间与作业/考试页面；判定仍按服务端UTC，显示只是换算。
 - 测试：unit 34项PASS、集成43项PASS（含新增批量布置与截止计时用例）。详见`reports/v04/homework_exam.md`。
+
+## V0.4 外部 IDE 连接（本轮，已上线到本机部署）
+- Portal（新镜像）、nginx（新模板）、Hub（含资源快照线程安全修复）均已重建并`healthy`；`IDE_ENABLED`默认`1`。
+- 学生可用：`/student/connect`教程页 + JupyterHub `/hub/token`自助生成/撤销 + VS Code/PyCharm/curl地址说明；实测本人Token读写自己服务器、kernel WebSocket、启停自己的容器均通过。
+- 安全语义变化：`/hub/api/`不再“有Token/Cookie即可用”，必须经Portal规则（账号启用、已改密、允许IDE、本人）；URL Token拒绝且日志遮蔽`token=`；管理员Token拒绝；Hub不可达fail-closed。
+- 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。

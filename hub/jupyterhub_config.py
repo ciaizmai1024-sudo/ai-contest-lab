@@ -1,8 +1,11 @@
 """JupyterHub configuration (Phase 1). All paths/values come from environment variables."""
 import asyncio
 import json
+import logging
 import os
 import sys
+import tempfile
+import threading
 
 from dockerspawner import DockerSpawner
 
@@ -86,6 +89,9 @@ def _count_gpu_containers():
 
 GPU_SLOTS = GpuSlots(GPU_LIMIT, _count_gpu_containers)
 RESOURCE_STATUS_PATH = "/run/ai-contest-resource-status/latest.json"
+# several students spawn at the same time, each in its own thread, and all of them publish a
+# snapshot; one shared lock plus a unique temporary file keeps that publish race free
+_STATUS_LOCK = threading.Lock()
 RESOURCE_MONITOR = ResourceMonitor(
     data_dir=DATA_DIR, notebook_image=os.environ.get("NOTEBOOK_IMAGE", "ai-contest-notebook:stable"),
     min_memory_mb=int(os.environ.get("MIN_HOST_MEMORY_AVAILABLE_MB", "4096")),
@@ -103,16 +109,27 @@ SEEDER = seeder_for(USERS_DIR)
 
 
 def _persist_resource_snapshot(snapshot):
-    """Publish one aggregate, non-secret metrics snapshot for the teacher portal."""
+    """Publish one aggregate, non-secret metrics snapshot for the teacher portal. The write is
+    atomic (unique temp file + rename, serialised by a lock) and a failure to publish must never
+    refuse the spawn itself: the teacher then simply sees a slightly older dashboard."""
     if not snapshot:
         return
-    os.makedirs(os.path.dirname(RESOURCE_STATUS_PATH), mode=0o755, exist_ok=True)
-    tmp = RESOURCE_STATUS_PATH + f".{os.getpid()}.tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(snapshot, f, ensure_ascii=False)
-        f.write("\n")
-    os.chmod(tmp, 0o644)
-    os.replace(tmp, RESOURCE_STATUS_PATH)
+    directory = os.path.dirname(RESOURCE_STATUS_PATH)
+    try:
+        os.makedirs(directory, mode=0o755, exist_ok=True)
+        with _STATUS_LOCK:
+            handle, tmp = tempfile.mkstemp(dir=directory, prefix=".latest-", suffix=".tmp")
+            try:
+                with os.fdopen(handle, "w", encoding="utf-8") as f:
+                    json.dump(snapshot, f, ensure_ascii=False)
+                    f.write("\n")
+                os.chmod(tmp, 0o644)
+                os.replace(tmp, RESOURCE_STATUS_PATH)
+            finally:
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
+    except OSError as exc:
+        logging.getLogger("ai_contest.hub").warning("resource snapshot not published: %s", exc)
 
 
 def _prepare_user_dir(spawner):

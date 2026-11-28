@@ -106,12 +106,14 @@ class Accounts(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("/password", url, "login must land on the password page")
         for path in ("/student/", "/hub/", "/hub/tree", "/teacher/"):
-            st, _, _, _ = c.req(path) if path != "/hub/" else c.req("/hub/login")
-            # portal pages redirect to /password; hub pages are refused too (whoami 401 -> login)
-            if path.startswith("/hub"):
-                self.assertNotEqual(st, 200, f"{path} must not be reachable before the password change")
-            else:
-                self.assertEqual(st, 200, path)
+            target = "/hub/login" if path == "/hub/" else path
+            st, url, body, _ = c.req(target)
+            # a session that still has to change its password is sent to /password by both the
+            # portal middleware and the gateway; the lab environment itself is never served
+            self.assertEqual(st, 200, f"{target} -> {url}")
+            self.assertIn("/password", url, f"{path} must land on the password page")
+            self.assertIn("修改密码", body, path)
+            self.assertNotIn("data-main", body.lower(), f"{path} must not reach the lab environment")
         # the password page itself stays reachable
         st, _, body, _ = c.req("/password")
         self.assertEqual(st, 200)

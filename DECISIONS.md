@@ -65,3 +65,24 @@ Day10–19和sample-student-m2-v1是公开练习资源；合成数据、公开�
 
 ## D35 时间统一存UTC，界面按教学时区显示
 数据库、快照清单与Hub时间戳一律存UTC；Portal在渲染时用`TEACHING_TIMEZONE`（默认`Asia/Shanghai`）显式转换，并让教师输入按该时区解析后再转UTC。不依赖容器`TZ`环境变量，也不把本地时间写入数据库，避免Portal/Postgres/Hub时区不一致造成计时错误。180分钟模拟只允许“开始后180分钟”，禁止同时设置固定截止时间，防止两套计时语义混用。
+
+## D36 外部IDE连接复用JupyterHub原生Token
+学生从自己电脑的VS Code/PyCharm/REST连自己的Notebook时，使用JupyterHub在`/hub/token`自行签发与撤销的API Token。不新建账号体系、不加JWT/Redis/数据表、不新增服务；Portal只增加一个`/internal/notebook-auth`认证端点与规则模块，nginx把`/user/`和`/hub/api/`的认证子请求指向它。理由：Hub已具备Token签发、scope/RBAC、过期与撤销能力，再造一套认证会带来第二套口令与同步问题。
+
+## D37 Hub用客户端自己的Token自证身份，Portal只叠加平台规则且fail-closed
+Portal不代持管理员Token去“查别人”，而是用客户端出示的Token调用`GET {HUB_API_URL}/user`，Hub因此只能看见调用者自己的身份；随后Portal只补Hub不可能知道的规则：账号存在且启用、已改初始密码、允许外部IDE、只能访问本人服务器。Hub不可达返回`503 HUB_UNAVAILABLE`，未知Token返回`401`，绝不降级为匿名放行。`HUB_API_URL`是docker内网地址，学生容器不可达。
+
+## D38 一律拒绝URL中的Token并在各级日志遮蔽
+JupyterHub 6本身拒绝`?token=`访问`/hub/api/`，而URL会写进nginx、Hub、Portal每一层访问日志。平台因此把URL Token判为`401 URL_TOKEN_DENIED`，只接受`Authorization: token|Bearer|jupyter`（及legacy `Access-Token`）；`log_format gateway`将含`token=`的查询串替换为ASCII标记`token=[hidden]`（nginx会把非ASCII转义，故标记必须ASCII），集成测试断言三处日志均无Token明文。
+
+## D39 auth_request只能返回2xx/401/403/503；`/internal/*`豁免改密重定向
+nginx的`auth_request`把子请求的3xx当作错误（日志`auth request unexpected status: 303`→学生看到HTTP 500）。因此Portal的改密/失效重定向中间件对`/internal/`前缀豁免（`PASSWORD_GATE_PREFIXES`），由`/internal/notebook-auth`自己给出401/403/503与`X-Auth-Reason`，nginx再用`@auth_unauthenticated`/`@auth_forbidden`/`@portal_login`把浏览器重定向到登录页或`/password`（`PASSWORD_GATE`时）。学生浏览器由此仍能正确落到改密页，而IDE客户端拿到的是JSON错误而不是HTML登录页。
+
+## D40 IDE Token边界：本人、可读自己、可启停自己容器、不得铸Token
+Token可读取自己的身份/服务器列表，可`POST/DELETE /hub/api/users/<本人>/server`（等同JupyterLab的Stop My Server，也是VS Code/PyCharm所需），但不能`POST /tokens`（防止被窃Token自我扩权或续期），不能读写他人路径（`CROSS_USER`/`SCOPE_DENIED`），管理员Token全拒（`ADMIN_TOKEN`；本部署Hub无admin角色账号，端到端NOT RUN）。身份查询按`sha256(Token)`缓存5秒、上限512条，用于吸收一次页面加载的十几次子请求，同时把撤销窗口压到≤5秒。
+
+## D41 IDE_ENABLED是考试开关，只断Token通道
+`IDE_ENABLED=0`（docker compose环境变量，默认1）让所有Token请求返`403 IDE_DISABLED`，浏览器会话路径完全不变（手工探针：Token 403而`/user/…/lab`与`/student/`仍200）。正式模拟考试期间由教师关闭；尚无教师界面开关与自动化测试。收卷语义不变，仍以JupyterLab内保存的笔记本为准（见D34）。
+
+## D42 资源快照发布必须线程安全且不阻断spawn
+`_persist_resource_snapshot`原用`latest.json.<pid>.tmp`，但`_pre_spawn`在多个spawn线程内并发调用（同PID），两线程争用同一临时文件导致`os.replace`抛`FileNotFoundError`并使该次spawn失败。改为`threading.Lock`+`tempfile.mkstemp`唯一临时文件+原子改名，且`OSError`仅告警：教师看板可以陈旧，但不能因为写指标失败而拒绝学生启动。

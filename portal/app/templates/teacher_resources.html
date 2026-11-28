@@ -1,22 +1,24 @@
 {% extends "base.html" %}{% block title %}宿主机资源状态{% endblock %}{% block content %}
 <section class="card"><h2>宿主机与Notebook资源状态</h2>
-<p><a href="/teacher/">返回教师后台</a></p>
+<p><a class="btn btn-ghost btn-sm" href="/teacher/">返回教师后台</a></p>
 {% if error %}<p class="err">{{ error }}</p>{% endif %}
 {% if data %}
-<p><b>采样时间:</b> {{ data.observed_at|int }} Unix秒（北京时间 {{ data.observed_at|local_from_epoch }}）；此快照仅供准入参考，不是资源硬隔离承诺。</p>
-<table><tr><th>指标</th><th>值</th></tr>
+<p class="hint"><b>采样时间：</b>{{ data.observed_at|local_from_epoch }}（北京时间，Unix秒 {{ data.observed_at|int }}）；
+此快照仅供准入参考，不是资源硬隔离承诺。</p>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>值</th></tr></thead><tbody>
 <tr><td>CPU利用率（短采样）</td><td>{{ data.cpu_utilization_percent }}%</td></tr>
 <tr><td>CPU逻辑核数 / Load average</td><td>{{ data.cpu_count }} / {{ data.load_average }}</td></tr>
-<tr><td>MemAvailable</td><td>{{ data.memory_available_mb }} MB {% if data.memory_warning %}<span class="err">资源预警</span>{% endif %}</td></tr>
+<tr><td>MemAvailable</td><td>{{ data.memory_available_mb }} MB
+  {% if data.memory_warning %}<span class="pill bad">资源预警</span>{% endif %}</td></tr>
 <tr><td>数据目录磁盘使用率（含保留块）</td><td>{{ data.disk.used_percent_including_reserved }}% / 可用 {{ (data.disk.available_bytes / 1073741824)|round(1) }} GiB
-{% if data.disk_warning %}<span class="err">磁盘预警</span>{% endif %}</td></tr>
-<tr><td>运行Notebook / GPU Notebook</td><td>{{ data.docker.notebook_count }} / {{ data.docker.gpu_notebook_count }}</td></tr>
-<tr><td>Notebook内存使用合计</td><td>{{ (data.docker.notebook_memory_usage_bytes / 1048576)|round(0) }} MiB
-{% if not data.docker.memory_stats_complete %}<span class="err">部分容器内存采样失败({{ data.docker.memory_stats_errors }})</span>{% endif %}</td></tr>
-{% if data.gpu %}<tr><td>GPU / 显存总量、已用、可用</td><td>{{ data.gpu.name }} / {{ data.gpu.memory_total_mb }} MB, {{ data.gpu.memory_used_mb }} MB, {{ data.gpu.memory_free_mb }} MB</td></tr>
-<tr><td>GPU利用率 / 温度</td><td>{{ data.gpu.utilization_percent }}% / {{ data.gpu.temperature_c }}°C</td></tr>{% else %}<tr><td>GPU遥测</td><td>尚未采样 (GPU查询失败时新GPU启动会回退CPU)</td></tr>{% endif %}
-</table>
+  {% if data.disk_warning %}<span class="pill bad">磁盘预警</span>{% endif %}</td></tr>
+<tr><td>运行 Notebook / GPU Notebook</td><td>{{ data.docker.notebook_count }} / {{ data.docker.gpu_notebook_count }}</td></tr>
+<tr><td>Notebook 内存使用合计</td><td>{{ (data.docker.notebook_memory_usage_bytes / 1048576)|round(0) }} MiB
+  {% if not data.docker.memory_stats_complete %}<span class="pill bad">部分容器内存采样失败({{ data.docker.memory_stats_errors }})</span>{% endif %}</td></tr>
+{% if data.gpu %}<tr><td>GPU / 显存总量、已用、可用</td><td>{{ data.gpu.name }} · 总 {{ data.gpu.memory_total_mb }} MB / 已用 {{ data.gpu.memory_used_mb }} MB / 可用 {{ data.gpu.memory_free_mb }} MB</td></tr>
+<tr><td>GPU利用率 / 温度</td><td>{{ data.gpu.utilization_percent }}% / {{ data.gpu.temperature_c }}°C</td></tr>
+{% else %}<tr><td>GPU遥测</td><td><span class="pill mute">尚未采样</span>（GPU查询失败时新GPU启动会回退CPU）</td></tr>{% endif %}
+</tbody></table></div>
 <p class="hint">GPU显存不是MIG硬分区；宿主机其它进程仍可并发占用显存。此页是Hub最近一次启动准入采样，可能不是实时数据。</p>
 {% endif %}
-</section>
-{% endblock %}
+</section>{% endblock %}

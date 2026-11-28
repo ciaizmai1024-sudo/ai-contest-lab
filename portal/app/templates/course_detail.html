@@ -1,15 +1,39 @@
 {% extends "base.html" %}{% block title %}{{ course.title }}{% endblock %}{% block content %}
-<section class="card"><a href="/courses/">← 返回课程列表</a><h1>{{ course.title }}</h1>
-<p><span class="badge">{% if course.day %}Day {{ '%02d'|format(course.day) }}{% else %}样题训练{% endif %}</span> {{ course.difficulty }} · 约 {{ course.estimated_minutes }} 分钟</p>
-<h2>学习目标与知识点</h2><p>{{ course.description or '按讲解、填空、错误修复、独立实训和限时测试的顺序练习；具体目标与说明请查看知识点讲解 Notebook。' }}</p>
+<section class="card">
+<p class="crumb"><a href="/courses/">← 返回课程列表</a></p>
+<h1>{{ course.title }}</h1>
+<p><span class="badge">{% if course.day %}Day {{ '%02d'|format(course.day) }}{% else %}样题训练{% endif %}</span>
+   <span class="pill mute">{{ course.difficulty }}</span>
+   <span class="pill mute">约 {{ course.estimated_minutes }} 分钟</span></p>
+
+<h2>学习目标与知识点</h2>
+<p>{{ course.description or '按讲解、填空、错误修复、独立实训和限时测试的顺序练习；具体目标与说明请查看知识点讲解 Notebook。' }}</p>
 <p>{% for kp in course.knowledge_points %}<span class="tag">{{ kp }}</span>{% endfor %}</p>
-<h2>课程材料</h2><p class="hint">点击指定项目可进入实验环境。课程文件首次登录 Hub 时下发；若已在运行中，请重新登录后查看。</p>
-<ul class="materials">{% for n in notebooks %}<li><span>{{ n.name }}</span><a class="btn" href="{{ n.url }}">打开 Notebook</a></li>{% else %}<li>暂无已发布 Notebook。</li>{% endfor %}</ul>
-<p><a href="/practice/{% if course.day %}?day={{ course.day }}{% endif %}">练习本课程知识点 →</a></p>
-<h2>教师上传课件</h2>
-<p class="hint">PDF 可在浏览器内打开；PPTX 提供下载。仅限登录用户，教师私有课件不会显示给学生。打开课件不代表课程已完成。</p>
-<ul class="materials">{% for m in materials %}<li><span>{{ m.name }} · {{ m.type|upper }} · v{{ m.version }}{% if m.visibility == 'teacher' %} · 教师专用{% endif %}</span><a href="/courses/{{ course.release_id }}/materials/{{ m.id }}">{{ '查看 PDF' if m.type == 'pdf' else '下载 PPTX' }}</a></li>{% else %}<li>暂无课件。</li>{% endfor %}</ul>
-{% if user.role in ('teacher','admin') %}<form method="post" action="/courses/{{ course.release_id }}/materials" enctype="multipart/form-data">
-<input type="hidden" name="csrf" value="{{ csrf }}"><label>选择 PDF 或 PPTX（不超过 25 MiB）<input type="file" name="document" accept=".pdf,.pptx" required></label>
-<label>访问权限<select name="visibility"><option value="student">学生可见</option><option value="teacher">仅教师</option></select></label><button>上传课件</button></form>{% endif %}
-<p class="hint">作业提交尚未上线，不能将课程打开视为已完成。</p></section>{% endblock %}
+<p><a class="btn btn-ghost" href="/practice/{% if course.day %}?day={{ course.day }}{% endif %}">练习本课程知识点 →</a></p>
+
+<section><h2>课程材料（Notebook）</h2>
+<p class="hint">点击“打开 Notebook”会进入实验环境对应文件。课程文件首次登录 Hub 时下发；
+若容器已在运行，请重新登录后再看。</p>
+<ul class="materials">{% for n in notebooks %}<li><span>{{ n.name }}</span>
+  <a class="btn btn-sm" href="{{ n.url }}">打开 Notebook</a></li>
+{% else %}<li><span class="empty">暂无已发布 Notebook。</span></li>{% endfor %}</ul>
+<p class="hint">实验环境若尚未启动，会先显示中文启动提示页；不要在多个标签页重复点启动。</p></section>
+
+<section><h2>教师上传课件</h2>
+<p class="hint">PDF 可在浏览器内打开；PPTX 提供下载。仅限登录用户，教师私有课件不会显示给学生。
+打开课件不代表课程已完成。</p>
+<ul class="materials">{% for m in materials %}<li><span>{{ m.name }} <span class="pill mute">{{ m.type|upper }} · v{{ m.version }}</span>
+        {% if m.visibility == 'teacher' %}<span class="pill warn">教师专用</span>{% endif %}</span>
+  <a class="btn btn-sm btn-ghost" href="/courses/{{ course.release_id }}/materials/{{ m.id }}">
+    {{ '查看 PDF' if m.type == 'pdf' else '下载 PPTX' }}</a></li>
+{% else %}<li><span class="empty">暂无课件。</span></li>{% endfor %}</ul>
+{% if user.role in ('teacher','admin') %}
+<form method="post" action="/courses/{{ course.release_id }}/materials" enctype="multipart/form-data" class="filters">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>选择 PDF 或 PPTX（不超过 25 MiB）<input type="file" name="document" accept=".pdf,.pptx" required></label>
+<label>访问权限<select name="visibility"><option value="student">学生可见</option><option value="teacher">仅教师</option></select></label>
+<button>上传课件</button></form>
+{% endif %}
+<p class="hint">作业提交在“作业与模拟考试”页面进行；打开课件或 Notebook 不算完成作业。</p></section>
+</section>
+{% endblock %}

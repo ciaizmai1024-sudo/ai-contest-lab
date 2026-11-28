@@ -345,7 +345,9 @@ class MaterialIntegration(unittest.TestCase):
                     {'csrf': student_csrf, 'answer': '[1, 2, 3]'}).encode())
                 self.assertEqual(code, 200)
             status, overview = t.request('/teacher/practice')
-            row = re.search(rb'<tr><td>' + student.encode() + rb'</td><td>(\d+)</td><td>(\d+)</td>', overview)
+            # The row is located by column order, not by exact tag layout: the UI pass put the
+            # counts in class="num" cells across lines, and the point of the check is the numbers.
+            row = re.search(rb'<td>' + student.encode() + rb'</td>\s*<td[^>]*>(\d+)</td>\s*<td[^>]*>(\d+)</td>', overview)
             self.assertIsNotNone(row)
             self.assertEqual((row.group(1), row.group(2)), (b'2', b'1'))
             status, plans = t.request('/teacher/learning')

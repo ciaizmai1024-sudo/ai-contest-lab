@@ -86,3 +86,9 @@ Token可读取自己的身份/服务器列表，可`POST/DELETE /hub/api/users/<
 
 ## D42 资源快照发布必须线程安全且不阻断spawn
 `_persist_resource_snapshot`原用`latest.json.<pid>.tmp`，但`_pre_spawn`在多个spawn线程内并发调用（同PID），两线程争用同一临时文件导致`os.replace`抛`FileNotFoundError`并使该次spawn失败。改为`threading.Lock`+`tempfile.mkstemp`唯一临时文件+原子改名，且`OSError`仅告警：教师看板可以陈旧，但不能因为写指标失败而拒绝学生启动。
+
+## D43 UI 改版只做“标记+普通CSS”，样式必须由 Portal 自己挂载并带版本戳
+学生端一直“像纯文字页面”的真因是 `main.py` 没有 `app.mount("/static", StaticFiles(...))`，`/static/app.css` 长期 404。本轮补挂载并把 `app.css` 的 mtime 作为查询串版本（`?v=<mtime>`）注入模板全局，学生刷新即取新样式，不需要手工清缓存，也不引入 CDN。界面本身只用 Jinja 标记 + 一个 `app.css`（CSS 变量、flex/grid、pill、表格斑马纹、`.fields` 表单网格），不加 JS 框架、不加构建步骤、不引外部字体/图标；保留的两个脚本仍是原有的考试倒计时与删账号确认。
+
+## D44 界面测试断言“文案与列序”，不把标签排版当契约
+集成测试靠中文文案（如“待完成”“已交卷”“宿主机与Notebook资源状态”“在线专项练习（285 题）”）和列内数值判定页面正确，这轮改版因此能有效挡住错误（例如错题本模板写错上下文变量名）。但 `test_course_materials` 里一处按整行标签排版匹配的正则属于把排版当契约，改版必碎，已改为按列序匹配且数值断言不变；同时模板刻意保留 `<li><span>文件名`、`参考答案：</b><code>`、`<h2>题目号 ·` 这类被解析的紧邻写法。今后新增断言应匹配文案/数值/列序，避免匹配具体 class 与缩进。

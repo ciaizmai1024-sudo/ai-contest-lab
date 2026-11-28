@@ -43,3 +43,10 @@ No repo visibility change, Git-history rewrite or credential rotation was perfor
 - 失败不“降级为匿名”：Hub 不可达时返回 `503 HUB_UNAVAILABLE` 而不是放行；Token 未知返回 `401` JSON（IDE 不会把 HTML 登录页误认为连接成功）。
 - 可一键关闭：`IDE_ENABLED=0` 只断 Token 通道，浏览器会话不变（手工探针实测：Token 403 `IDE_DISABLED`，同一会话 `/user/…/lab`、`/student/` 均 200）。正式模拟考试期间需人工设置，尚无教师界面开关。
 - **未验证**：真实 VS Code / PyCharm 客户端未实测（宿主未安装，记 NOT RUN）。Token 泄露仍等同密码泄露：平台无法列出“哪个 Token 在用”，只能学生在 `/hub/token` 撤销 + 网关日志 `user=/deny=` 与 `ide_denied` 审计事后排查。
+
+## 浏览器静态资源（V0.4 界面改版）
+所有浏览器资源都由 Portal 自己的 `StaticFiles` 挂载提供（目前只有 `/static/app.css` 与模板里的内联
+data-URI SVG 图标），不使用 CDN、外链字体或第三方图标，学生浏览器不会把访问信息交给外部域。
+挂载点只暴露 `portal/app/static` 下的文件：`/static/` 无目录列表（404），`/static/../x` 规范化后 404，
+不存在穿越读取。样式表在网关的改密闸门里属豁免前缀 `/static/`（见 D39），未登录学生在登录页也需要它；
+该目录内只放可公开的样式与图标，不得放入课件、答案或任何私有材料。

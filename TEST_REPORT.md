@@ -349,3 +349,12 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - FAIL/BLOCKED：`test_unified_env`的`test_04/05/06`仍因宿主GPU被`/home/wubin/Strata/engine/strata`占用（16MiB可用<2048MiB门槛）降级CPU，其余4项PASS；未停止其他项目进程（KNOWN_ISSUES #45）。
 - PASS（顺带稳定性修复）：`hub/jupyterhub_config.py`资源快照发布改为锁+`tempfile.mkstemp`唯一临时文件+原子改名，`OSError`只告警不再中断spawn；修复前Hub日志可复现`FileNotFoundError: latest.json.1.tmp`导致该次spawn失败，修复后该traceback消失。
 - NOT RUN：真实VS Code（Jupyter扩展）与PyCharm Professional客户端连接；`ADMIN_TOKEN`端到端（本部署Hub无admin角色Token，见KNOWN_ISSUES #52）；`IDE_ENABLED=0`的自动化用例。详见`reports/v04/ide_token.md`。
+
+## V0.4 界面排版与静态资源修复（本轮）
+- 根因确认：门户从未挂载 `StaticFiles`，`/static/app.css` 一直返 FastAPI 的 `404 {"detail":"Not Found"}`（22字节JSON）。即样式文件在仓库里但浏览器从未加载，页面呈现为纯文字+链接属实际问题而非风格偏好。修复后 `curl` 返 `200`、9305字节，页面链接带 `?v=<mtime>` 版本号（无 CDN、无外链字体/图标）。
+- PASS：`python3 -m unittest discover -s tests/unit` 54项。
+- PASS：集成 77 项全 OK（仓库根目录、`sg docker -c` 运行）：`test_phase1` 14、`test_session_security` 8、`test_gateway_security` 6、`test_locale` 5、`test_admin_accounts` 14、`test_releases` 6、`test_practice` 11、`test_course_materials` 4、`test_course_day` 6、`test_ide_token` 3。
+- PASS：新增 `tools/ui_smoke.py` 登录冒烟：16 个页面 + `/static/app.css` 全部 200，无 Jinja 异常、无 5xx、无模板错误文案。
+- FAIL→已修（本轮内发现并修好，非测试误报）：`practice_mistakes.html` 误用上下文变量名 `mistakes`（实为 `rows`）且引用不存在的 `mastered` 字段，`test_practice.test_03` 当场 FAIL；已按 `main.py` 真实上下文改回。
+- 测试改动（仅此一处，语义未弱化）：`test_course_materials` 定位教师练习统计行的正则原把整行标签排版（`<tr><td>…</td><td>2</td><td>1</td>`）当契约，UI 加 `class="num"` 与换行后必碎；改为按列序匹配 `<td>学生</td>\s*<td[^>]*>(\d+)</td>\s*<td[^>]*>(\d+)</td>`，仍断言数值为 2 次提交 / 1 道不同题。另一处 `<li><span>文件名` 的排版断言未放宽，改回模板紧邻写法。
+- NOT RUN：浏览器实际观感/截图（宿主无 Playwright、Chromium），窄屏断点与 emoji 图标显示效果未做像素级核对（KNOWN_ISSUES #19 同一限制）；`test_unified_env` 本轮未重跑（GPU 仍被 `Strata` 占用，KNOWN_ISSUES #45）。详见 `reports/v04/ui_and_static_assets.md`。

@@ -1,9 +1,18 @@
 {% extends "base.html" %}{% block title %}作业与练习考试{% endblock %}{% block content %}
-<section class="card"><h1>我的作业与模拟考试</h1>
-<p>提交接受.ipynb及PNG/JPEG截图；文件保存在独立Portal卷，服务器不执行学生代码。快照版本不可覆盖。</p>
-{% if rows %}<table><tr><th>任务</th><th>模式</th><th>状态</th><th>截止（北京时间）</th><th>提交版本</th><th>进入</th></tr>
-{% for r in rows %}<tr><td>{{ r.assignment.title }}</td><td>{{ '180分钟练习模拟（非安全考试）' if r.assignment.mode == 'practice_exam' else '作业' }}</td>
-<td>{% if r.session and r.session.status == 'submitted' %}已交卷{% elif r.session and r.session.status == 'expired' %}已到时（未自动收集）{% elif r.session %}进行中{% else %}未开始{% endif %}</td>
+<section class="card"><h2>我的作业与模拟考试</h2>
+<p class="hint">提交接受 .ipynb 及 PNG/JPEG 截图；文件保存在独立 Portal 卷，服务器不执行学生代码，快照版本不可覆盖。</p>
+<p><a class="btn btn-ghost" href="/student/">返回工作台</a></p>
+{% if rows %}
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>模式</th><th>状态</th><th>截止（北京时间）</th><th>提交版本</th><th>进入</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.assignment.title }}</td>
+<td><span class="pill {{ 'warn' if r.assignment.mode == 'practice_exam' else 'mute' }}">
+  {{ '180分钟练习模拟（非安全考试）' if r.assignment.mode == 'practice_exam' else '作业' }}</span></td>
+<td>{% if r.session and r.session.status == 'submitted' %}<span class="pill ok">已交卷</span>
+    {% elif r.session and r.session.status == 'expired' %}<span class="pill bad">已到时（未自动收集）</span>
+    {% elif r.session %}<span class="pill warn">进行中</span>
+    {% else %}<span class="pill mute">未开始</span>{% endif %}</td>
 <td>{{ r.assignment.due_at|local if r.assignment.due_at else '开始+180分钟' if r.assignment.mode == 'practice_exam' else '未设截止' }}</td>
-<td>{{ r.submissions }}</td><td><a href="/assignments/{{ r.assignment.id }}">查看任务</a></td></tr>{% endfor %}</table>
-{% else %}<p>当前没有教师布置的任务。</p>{% endif %}</section>{% endblock %}
+<td class="num">{{ r.submissions }}</td>
+<td><a class="btn btn-sm btn-ghost" href="/assignments/{{ r.assignment.id }}">查看任务</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">当前没有教师布置的任务。</p>{% endif %}</section>{% endblock %}

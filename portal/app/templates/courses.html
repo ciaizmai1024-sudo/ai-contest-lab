@@ -1,6 +1,24 @@
 {% extends "base.html" %}{% block title %}训练课程{% endblock %}{% block content %}
-<section class="card"><h1>训练课程</h1><p class="hint">建议按模块一 → 模块三 → 模块二的顺序学习。进入课程可选择具体 Notebook。</p>
-<div class="course-grid">{% for c in courses %}
-<a class="course-card" href="/courses/{{ c.release_id|urlencode }}"><span class="badge">{% if c.day %}Day {{ '%02d'|format(c.day) }}{% else %}样题{% endif %}</span>
-<h3>{{ c.title }}</h3><p>{{ c.knowledge_points|join(' · ') }}</p><small>{{ c.estimated_minutes }} 分钟 · {{ c.difficulty }}</small></a>
-{% endfor %}</div></section>{% endblock %}
+<section class="card"><h1>训练课程</h1>
+<p class="hint">建议按模块一 → 模块三 → 模块二的顺序学习。点课程卡片进入后可以选择具体 Notebook；
+课程文件在首次登录实验环境时下发。</p>
+<p class="hint">全部为已发布课程：共 {{ courses|length }} 门。学习完成情况由教师核验，不按打开次数计算。</p>
+
+{% for label, key, tip in (('模块一 · 数据分析专项训练', 'module1', 'NumPy / Pandas / Matplotlib / Seaborn / sklearn，竞赛占比最高的基础模块'),
+                           ('模块三 OpenCV专项训练', 'module3', '二值化、形态学、轮廓与模板匹配'),
+                           ('模块二 PyTorch专项训练', 'module2', '张量、Dataset、CNN、训练与推理')) %}
+{% set group = courses|selectattr('module', 'equalto', key)|list %}
+{% if group %}
+<section><h2>{{ label }}<span class="pill mute" style="margin-left:10px">{{ group|length }} 门</span></h2>
+<p class="hint">{{ tip }}</p>
+<div class="course-grid">{% for c in group %}
+<a class="course-card" href="/courses/{{ c.release_id|urlencode }}">
+  <span class="badge">{% if c.day %}Day {{ '%02d'|format(c.day) }}{% else %}样题 / 综合实训{% endif %}</span>
+  <h3>{{ c.title }}</h3>
+  <p>{{ c.knowledge_points|join(' · ') }}</p>
+  <small>{{ c.estimated_minutes }} 分钟 · {{ c.difficulty }} · 已发布</small>
+</a>{% endfor %}</div></section>
+{% endif %}
+{% endfor %}
+</section>
+{% endblock %}

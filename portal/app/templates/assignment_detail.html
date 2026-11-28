@@ -1,26 +1,62 @@
 {% extends "base.html" %}{% block title %}{{ assignment.title }}{% endblock %}{% block content %}
-<section class="card"><a href="/assignments/">← 返回任务列表</a><h1>{{ assignment.title }}</h1>
-<p>{{ '180分钟练习模拟（不是正式安全考试）' if assignment.mode == 'practice_exam' else '课程作业' }} · 试卷版本 {{ assignment.version }}
-{% if assignment.due_at %} · 截止（北京时间）{{ assignment.due_at|local }}{% endif %}</p>
-{% if assignment.due_at %}<p class="hint">截止时间由服务器核对，过期后不能提交；请在截止前上传最终Notebook。</p>{% endif %}
-{% if assignment.mode == 'practice_exam' %}<p class="err"><b>练习模拟模式：</b>课程资源来自公开训练内容，Notebook工作目录未物理隔离，不含隐藏题/隐藏测试；不能作为正式比赛考试系统。</p>
-{% if session %}<p>开始时间（北京时间）：{{ session.started_at|local }} · 截止（北京时间）：{{ session.deadline_at|local }} · 状态：{{ {'running':'进行中','submitted':'已交卷','expired':'已到时（未自动收集）'}[session.status] }}</p>
-{% if session.status == 'running' %}<p>剩余时间：<strong id="timer">计算中</strong></p>{% endif %}
-{% else %}<form method="post" action="/assignments/{{ assignment.id }}/start"><input type="hidden" name="csrf" value="{{ csrf }}"><button>开始180分钟计时（服务器记录开始时间）</button></form>{% endif %}
+<section class="card">
+<p class="crumb"><a href="/assignments/">← 返回任务列表</a></p>
+<h1>{{ assignment.title }}</h1>
+<p><span class="pill {{ 'warn' if assignment.mode == 'practice_exam' else 'mute' }}">
+  {{ '180分钟练习模拟（不是正式安全考试）' if assignment.mode == 'practice_exam' else '课程作业' }}</span>
+   <span class="pill mute">试卷版本 {{ assignment.version }}</span>
+   {% if assignment.due_at %}<span class="pill mute">截止（北京时间）{{ assignment.due_at|local }}</span>{% endif %}</p>
+
+{% if assignment.due_at %}<p class="hint">截止时间由服务器核对，过期后不能提交；请在截止前上传最终 Notebook。</p>{% endif %}
+
+{% if assignment.mode == 'practice_exam' %}
+<p class="err"><b>练习模拟模式：</b>课程资源来自公开训练内容，Notebook 工作目录未物理隔离，
+不含隐藏题/隐藏测试；不能作为正式比赛考试系统。</p>
+{% if session %}
+<div class="stats">
+  <div class="stat"><b id="timer">计算中</b><span>剩余时间（时:分:秒）</span></div>
+  <div class="stat"><b>{{ {'running':'进行中','submitted':'已交卷','expired':'已到时（未自动收集）'}[session.status] }}</b>
+      <span>考试状态</span></div>
+  <div class="stat"><b>{{ session.started_at|local }}</b><span>开始时间（北京时间）</span></div>
+  <div class="stat"><b>{{ session.deadline_at|local }}</b><span>截止时间（北京时间）</span></div>
+</div>
+{% if session.status == 'running' %}<p class="hint">计时由浏览器显示，实际截止以服务器时间为准。</p>{% endif %}
+{% else %}
+<p><form method="post" action="/assignments/{{ assignment.id }}/start" class="inline">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<button>开始180分钟计时（服务器记录开始时间）</button></form></p>
+<p class="hint">点击开始后服务器记录开始时间，180 分钟后不能再提交。</p>{% endif %}
 {% endif %}
+
 {% if not resources_current %}<p class="err">任务引用的课程版本已变化，提交已暂停；请联系教师。</p>{% endif %}
-<h2>任务说明</h2><p style="white-space:pre-wrap">{{ assignment.description or '请完成以下课程Notebook并提交最终.ipynb文件，可附截图。' }}</p>
-<h2>固定课程资源版本</h2><ul>{% for r in resources %}<li>{{ r.title }} · v{{ r.version }} · checksum {{ r.checksum[:12] }} · <a href="/courses/{{ r.release_id }}">打开课程Notebook</a></li>{% endfor %}</ul>
-<p class="hint">考试模拟工作区：在Notebook work目录自行建立`练习模拟/{{ assignment.id }}`文件夹整理作品。此路径尚未由DockerSpawner强制隔离。</p>
-{% if session and session.status == 'submitted' %}<p class="ok"><b>已交卷</b>（交卷时间见上方）。练习模拟不会自动抓取Notebook里后续保存的修改；如需补交请联系教师。</p>
-{% elif overdue %}<p class="err"><b>已到截止时间</b>，不能再提交。练习模拟不会自动抓取Notebook里尚未上传的修改；如有特殊情况请联系教师。</p>{% endif %}
+
+<section><h2>任务说明</h2><p style="white-space:pre-wrap">{{ assignment.description or '请完成以下课程 Notebook 并提交最终 .ipynb 文件，可附截图。' }}</p></section>
+
+<section><h2>固定课程资源版本</h2>
+<ul class="tight">{% for r in resources %}<li>{{ r.title }} · <span class="pill mute">v{{ r.version }}</span>
+· checksum <code>{{ r.checksum[:12] }}</code> · <a href="/courses/{{ r.release_id }}">打开课程 Notebook</a></li>{% endfor %}</ul>
+<p class="hint">考试模拟工作区：在 Notebook work 目录自行建立 <code>练习模拟/{{ assignment.id }}</code> 文件夹整理作品。
+此路径尚未由 DockerSpawner 强制隔离。</p></section>
+
+{% if session and session.status == 'submitted' %}<p class="ok"><b>已交卷</b>（交卷时间见上方）。练习模拟不会自动抓取 Notebook 里后续保存的修改；如需补交请联系教师。</p>
+{% elif overdue %}<p class="err"><b>已到截止时间</b>，不能再提交。练习模拟不会自动抓取 Notebook 里尚未上传的修改；如有特殊情况请联系教师。</p>{% endif %}
+
 {% if resources_current and not overdue and (assignment.mode != 'practice_exam' or (session and session.status == 'running')) %}
-<h2>提交快照</h2><p>至少一个.ipynb；可附PNG/JPEG截图。每次提交生成不可覆盖的新版本（单文件≤25MiB、单次≤50MiB）。提交截止由服务器时间验证。</p>
-<form method="post" action="/assignments/{{ assignment.id }}/submit" enctype="multipart/form-data">
-<input type="hidden" name="csrf" value="{{ csrf }}"><label>Notebook与截图<input type="file" name="files" accept=".ipynb,.png,.jpg,.jpeg" multiple required></label><button>提交不可覆盖快照</button></form>{% endif %}
-{% if submissions %}<h2>我的提交版本</h2><ul>{% for item in submissions %}<li>v{{ item.row.version_no }} · 提交于（北京时间）{{ item.row.submitted_at|local }}
-<ul>{% for f in item.files %}<li><a href="/assignments/{{ assignment.id }}/files/{{ item.row.id }}/{{ f.stored_name }}">{{ f.name }}</a> ({{ f.size }} bytes; SHA256 {{ f.sha256[:12] }})</li>{% endfor %}</ul></li>{% endfor %}</ul>{% endif %}
-{% if latest_grade %}<h2>教师评分</h2><p>{{ latest_grade.score }}/100 · {{ latest_grade.comments }}</p>{% endif %}
+<section><h2>提交快照</h2>
+<p class="hint">至少一个 .ipynb；可附 PNG/JPEG 截图。每次提交生成不可覆盖的新版本（单文件 ≤25MiB、单次 ≤50MiB）。提交截止由服务器时间验证。</p>
+<form method="post" action="/assignments/{{ assignment.id }}/submit" enctype="multipart/form-data" class="filters">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Notebook 与截图<input type="file" name="files" accept=".ipynb,.png,.jpg,.jpeg" multiple required></label>
+<button>提交不可覆盖快照</button></form></section>
+{% endif %}
+
+{% if submissions %}<section><h2>我的提交版本</h2><ul class="tight">
+{% for item in submissions %}<li><span class="pill mute">v{{ item.row.version_no }}</span>
+提交于（北京时间）{{ item.row.submitted_at|local }}
+<ul>{% for f in item.files %}<li><a href="/assignments/{{ assignment.id }}/files/{{ item.row.id }}/{{ f.stored_name }}">{{ f.name }}</a>
+（{{ f.size }} bytes；SHA256 <code>{{ f.sha256[:12] }}</code>）</li>{% endfor %}</ul></li>{% endfor %}</ul></section>{% endif %}
+
+{% if latest_grade %}<section><h2>教师评分</h2><p><b>{{ latest_grade.score }} / 100</b> · {{ latest_grade.comments }}</p></section>{% endif %}
 </section>
 {% if session and session.status == 'running' %}<script>
 (()=>{const end={{ session.deadline_at.timestamp() * 1000 }};const el=document.getElementById('timer');function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));el.textContent=`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(s<=0)el.textContent='已到截止时间，请提交已保存文件';}tick();setInterval(tick,1000);})();

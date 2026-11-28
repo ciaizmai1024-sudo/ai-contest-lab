@@ -1,51 +1,64 @@
 {% extends "base.html" %}{% block content %}
 <section class="card"><h2>竞赛训练工作台</h2>
-<p>欢迎，{{ user.display_name or user.username }}。距离比赛还有不到一个月，请按课程顺序训练。</p>
+<p>欢迎，<b>{{ user.display_name or user.username }}</b>。距离比赛还有不到一个月，请按课程顺序训练。</p>
 {% if resource_alert %}<p class="err"><b>实验环境资源提示：</b>{{ resource_alert }}</p>{% endif %}
-<p>
-  <a class="btn" href="{{ lab_root }}">我的 Notebook 工作目录</a>
-  <a class="btn" href="/hub/">进入实验环境</a>
-  <a href="/student/connect">电脑连接IDE</a>
+
+<div class="actions">
+  <a class="btn" href="/hub/">进入实验环境（Notebook）</a>
+  <a class="btn btn-ghost" href="{{ lab_root }}">我的工作目录</a>
+  <a class="btn btn-ghost" href="/practice/">在线专项练习（{% if bank.total %}{{ bank.total }} 题{% else %}题库接入中{% endif %}）</a>
+  <a class="btn btn-ghost" href="/assignments/">作业/模拟考试{% if assignment_count %} · {{ assignment_count }} 项{% endif %}</a>
+  <a href="/student/connect">从自己电脑的 IDE 连接</a>
   <a href="/password">修改密码</a>
-</p>
-<p>
-  <a class="btn" href="/practice/">在线专项练习（{{ bank.total if bank.total else '题库未加载' }} 题）</a>
-  <a class="btn" href="/assignments/">作业/模拟考试（{{ assignment_count }}）</a>
-  <a href="/practice/mistakes">我的错题本</a>
-</p>
+</div>
 
-<h3>我的训练安排</h3>
-<p>已由教师确认完成 {{ stats.completed }} / {{ stats.assigned }} 项课程；新系统独立答对 {{ stats.independent }} / {{ stats.submitted }} 次提交；<a href="/review/">待复习 {{ stats.due }} 题</a>。</p>
-<p class="hint">旧答题记录未记录提示使用，不能计入独立正确率。课程完成需教师核验，不按打开次数计算。</p>
-{% if assigned %}<ul>{% for a in assigned %}<li><a href="/courses/{{ a.course.release_id }}">{{ a.course.title }}</a> — {{ '已由教师确认完成' if a.completed else '待完成' }}</li>{% endfor %}</ul>{% else %}<p>教师尚未布置课程，请按模块一 → 模块三 → 模块二顺序自主学习。</p>{% endif %}
-<h3>开始学习</h3>
-<p><a class="btn" href="/courses/">查看全部课程</a></p>
-
-<h3>模块一专项训练（9 天）</h3>
-<p class="hint">点击“打开”直接进入对应 Notebook，不需要自己找目录。未发布的课程会在下次发布后出现。</p>
-<table><tr><th>课程</th><th>内容</th><th>状态</th><th>打开</th></tr>
-{% for d, title, status, link in schedule %}<tr><td>{{ d }}</td><td>{{ title }}</td><td>{{ status }}</td>
-<td>{% if link %}<a href="{{ link }}">课程详情</a>{% else %}-{% endif %}</td></tr>{% endfor %}
-</table>
-
-<h3>模块二 PyTorch专项训练</h3>
-{% if module2_courses %}<table><tr><th>Day</th><th>课程</th><th>难度</th><th>建议时长</th><th>打开</th></tr>
-{% for d, title, minutes, difficulty, link in module2_courses %}<tr><td>{{ d }}</td><td>{{ title }}</td><td>{{ difficulty }}</td>
-<td>{{ minutes }} 分钟</td><td>{% if link %}<a href="{{ link }}">打开</a>{% else %}-{% endif %}</td></tr>{% endfor %}</table>
-{% else %}<p class="hint">课程尚未发布。</p>{% endif %}
-
-<h3>模块三 OpenCV专项训练</h3>
-{% if module3_courses %}<table><tr><th>Day</th><th>课程</th><th>难度</th><th>建议时长</th><th>打开</th></tr>
-{% for d, title, minutes, difficulty, link in module3_courses %}<tr><td>{{ d }}</td><td>{{ title }}</td><td>{{ difficulty }}</td>
-<td>{{ minutes }} 分钟</td><td>{% if link %}<a href="{{ link }}">打开</a>{% else %}-{% endif %}</td></tr>{% endfor %}</table>
-{% else %}<p class="hint">课程尚未发布。</p>{% endif %}
-
-<h3>学生组样题（校内功能复刻版）</h3>
-<table><tr><th>样题</th><th>知识点</th><th>难度</th><th>建议时长</th><th>打开</th></tr>
-{% for c in sample_courses %}<tr><td>{{ c.title }}</td><td>{{ c.kp }}</td><td>{{ c.difficulty }}</td>
-<td>{{ c.minutes }} 分钟</td><td>{% if c.link %}<a href="{{ c.link }}">打开</a>{% else %}-{% endif %}</td></tr>{% endfor %}
-</table>
-<p class="hint">样题与课程数据均为合成教学数据（官方样题没有公开资源包）。</p>
-<p class="hint">实验环境默认使用 CPU；工作目录独立保存，停止服务器后文件不会丢失。</p>
+<div class="stats">
+  <div class="stat"><b>{{ stats.completed }} / {{ stats.assigned }}</b><span>教师已确认完成的课程</span></div>
+  <div class="stat"><b>{{ stats.independent }} / {{ stats.submitted }}</b><span>新系统独立答对 / 提交次数</span></div>
+  <div class="stat"><b>{{ stats.due }}</b><span>今日待复习题目（<a href="/review/">复习队列</a>）</span></div>
+  <div class="stat"><b>{{ stats.tasks }}</b><span>作业与模拟考试任务（<a href="/assignments/">查看</a>）</span></div>
+</div>
+<p class="hint">旧答题记录未记录提示使用情况，不能计入独立正确率；课程完成需教师核验，不按打开次数计算。</p>
 </section>
+
+<section class="card"><h3>我的训练安排</h3>
+{% if assigned %}<div class="table-wrap"><table><thead><tr><th>教师布置的课程</th><th>状态</th><th>打开</th></tr></thead><tbody>
+  {% for a in assigned %}<tr><td><a href="/courses/{{ a.course.release_id }}">{{ a.course.title }}</a></td>
+  <td>{% if a.completed %}<span class="pill ok">已由教师确认完成</span>{% else %}<span class="pill warn">待完成</span>{% endif %}</td>
+  <td><a class="btn btn-sm btn-ghost" href="/courses/{{ a.course.release_id }}">进入课程</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">教师尚未布置课程。可按模块一 → 模块三 → 模块二的顺序自主学习，进度由教师核验。</p>{% endif %}
+<p><a class="btn" href="/courses/">查看全部课程</a></p>
+</section>
+
+<section class="card"><h3>模块一 · 数据分析专项训练（9 天）</h3>
+<p class="hint">点击“打开”直接进入对应 Notebook，不需要自己找目录；未发布的课程会在下次发布后出现。</p>
+<div class="table-wrap"><table><thead><tr><th>课程</th><th>内容</th><th>状态</th><th>打开</th></tr></thead><tbody>
+{% for d, title, status, link in schedule %}<tr><td>{{ d }}</td><td>{{ title }}</td>
+<td>{% if '已' in status or '完' in status %}<span class="pill ok">{{ status }}</span>{% elif status == '未发布' %}<span class="pill mute">{{ status }}</span>{% else %}<span class="pill warn">{{ status }}</span>{% endif %}</td>
+<td>{% if link %}<a class="btn btn-sm btn-ghost" href="{{ link }}">打开</a>{% else %}<span class="hint">—</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="card"><h3>模块二 PyTorch专项训练</h3>
+{% if module2_courses %}<div class="table-wrap"><table><thead><tr><th>Day</th><th>课程</th><th>难度</th><th>建议时长</th><th>打开</th></tr></thead><tbody>
+{% for d, title, minutes, difficulty, link in module2_courses %}<tr><td>{{ d }}</td><td>{{ title }}</td>
+<td><span class="pill mute">{{ difficulty }}</span></td><td class="num">{{ minutes }} 分钟</td>
+<td>{% if link %}<a class="btn btn-sm btn-ghost" href="{{ link }}">打开</a>{% else %}<span class="hint">—</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">课程尚未发布。</p>{% endif %}</section>
+
+<section class="card"><h3>模块三 OpenCV专项训练</h3>
+{% if module3_courses %}<div class="table-wrap"><table><thead><tr><th>Day</th><th>课程</th><th>难度</th><th>建议时长</th><th>打开</th></tr></thead><tbody>
+{% for d, title, minutes, difficulty, link in module3_courses %}<tr><td>{{ d }}</td><td>{{ title }}</td>
+<td><span class="pill mute">{{ difficulty }}</span></td><td class="num">{{ minutes }} 分钟</td>
+<td>{% if link %}<a class="btn btn-sm btn-ghost" href="{{ link }}">打开</a>{% else %}<span class="hint">—</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">课程尚未发布。</p>{% endif %}</section>
+
+<section class="card"><h3>学生组样题（校内功能复刻版）</h3>
+<div class="table-wrap"><table><thead><tr><th>样题</th><th>知识点</th><th>难度</th><th>建议时长</th><th>打开</th></tr></thead><tbody>
+{% for c in sample_courses %}<tr><td>{{ c.title }}</td><td>{{ c.kp }}</td>
+<td><span class="pill mute">{{ c.difficulty }}</span></td><td class="num">{{ c.minutes }} 分钟</td>
+<td>{% if c.link %}<a class="btn btn-sm btn-ghost" href="{{ c.link }}">打开</a>{% else %}<span class="hint">—</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="hint">样题与课程数据均为合成教学数据（官方样题没有公开资源包）。实验环境默认使用 CPU，
+工作目录独立保存，停止服务器后文件不会丢失。</p></section>
 {% endblock %}

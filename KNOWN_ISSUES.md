@@ -110,3 +110,9 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 
 ## 54. `IDE_ENABLED=0`目前只有手工验证
 关闭/恢复需要`IDE_ENABLED=0 docker compose up -d portal`（或改`.env`后重建），无教师界面开关，也没有把该开关纳入自动化套件。模拟考试前必须人工确认已关闭（Token请求应返403 `IDE_DISABLED`）。
+
+## 55. 界面观感仍未在真实浏览器里核对（且此前无任何视觉回归基线）
+本轮把样式真正送达浏览器并重排 19 个模板，但宿主没有 Playwright/Chromium，只能确认 DOM 结构、样式表 200 与逐页冒烟，不能证明“看起来正确”：窄屏/手机断点、emoji 图标在不同系统的显示、CJK 字体下的表格密度都未实测。与 #19 是同一限制，但本轮改动面更大，风险更高：一旦装好浏览器工具，应先给主要页面（学生首页、课程列表/详情、练习、作业、教师账号页）建立截图基线。
+
+## 56. 样式版本戳依赖进程重启
+`static_version` 在进程导入时取 `app.css` 的 mtime，改样式后必须重建 Portal 镜像并重启容器才会换版本号；只把 css 拷进运行中的容器不会让浏览器重新取用。样式改动目前也没有 minify/hash 处理（文件约 9.3KB，可接受）。

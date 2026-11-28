@@ -3,13 +3,13 @@
 <p>平台使用 JupyterHub 自带的 API Token 认证外部编辑器，不新建账号、不新建密码。Token只在生成的一瞬间显示，
 Portal不保存也不显示Token内容。</p>
 {% if not ide_enabled %}<p class="err">当前外部IDE连接已由教师关闭（正式模拟考试期间默认关闭）。浏览器实验环境不受影响。</p>{% endif %}
-<table><tr><th>项目</th><th>值</th></tr>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>值</th></tr></thead><tbody>
 <tr><td>实验环境容器</td>
 <td>{% if state == 'running' %}<span class="ok">正在运行</span>{% elif state == 'spawning' %}<span class="badge">正在启动</span>{% elif state == 'stopped' %}<span class="badge">未启动</span>{% else %}<span class="badge">未检测（请先用浏览器打开实验环境）</span>{% endif %}</td></tr>
 <tr><td>服务器地址 Server URL</td><td><code>{{ server_base }}</code></td></tr>
 <tr><td>本人用户名</td><td><code>{{ user.username }}</code></td></tr>
 <tr><td>最近活动</td><td>{{ last_activity or '暂无记录' }}</td></tr>
-</table>
+</tbody></table>
 <p class="hint">IDE不能替你把容器开起来：请先点左侧「实验环境」进入 JupyterLab（容器启动后）再连接。</p>
 </section>
 
@@ -22,7 +22,7 @@ Portal不保存也不显示Token内容。</p>
 生成后 <strong>立刻复制</strong> Token，页面关闭后无法再查看，只能重新生成。</li>
 <li>在编辑器里填服务器地址和 Token（地址末尾的 <code>/</code> 要保留，不要填 <code>/hub/</code> 开头的地址）。</li>
 </ol>
-<table><tr><th>编辑器</th><th>在哪里填</th></tr>
+<div class="table-wrap"><table><thead><tr><th>编辑器</th><th>在哪里填</th></tr></thead><tbody>
 <tr><td>VS Code</td><td>先安装 Microsoft 的 Jupyter 扩展。命令面板 <code>F1</code> →
 <code>Jupyter: Specify Jupyter Server for Connections</code> → 选 <code>Existing</code> →
 粘贴 <code>{{ server_base }}</code>；提示输入 Token 时粘贴刚才复制的 Token（VS Code 会把 Token 放在请求头里，
@@ -32,7 +32,7 @@ Portal不保存也不显示Token内容。</p>
 点 <code>Test</code> 后按提示粘贴本人 Token。<strong>不要</strong>使用形如 <code>...?token=xxx</code>
 的地址，本平台不接受地址里带 Token。</td></tr>
 <tr><td>REST / curl</td><td>请求头 <code>Authorization: token &lt;Token&gt;</code>，例如
-<code>curl -H "Authorization: token &lt;Token&gt;" {{ server_base }}api/contents</code>。</td></tr></table>
+<code>curl -H "Authorization: token &lt;Token&gt;" {{ server_base }}api/contents</code>。</td></tr></tbody></table>
 </section>
 
 <section class="card"><h2>必须知道的规则</h2>
@@ -52,7 +52,7 @@ Portal不保存也不显示Token内容。</p>
 </ul></section>
 
 <section class="card"><h2>连接失败怎么办</h2>
-<table><tr><th>提示</th><th>原因</th><th>处理</th></tr>
+<div class="table-wrap"><table><thead><tr><th>提示</th><th>原因</th><th>处理</th></tr></thead><tbody>
 <tr><td><code>401</code></td><td>Token无效、过期、已撤销</td><td>到 Token 管理页重新生成，并重新粘贴完整 Token</td></tr>
 <tr><td><code>403</code> <code>ACCOUNT_DISABLED</code></td><td>账号被教师禁用</td><td>联系教师开启账号</td></tr>
 <tr><td><code>403</code> <code>PASSWORD_GATE</code></td><td>还没修改初始密码</td><td>先在 Portal <a href="/password">修改密码</a></td></tr>
@@ -62,7 +62,7 @@ Portal不保存也不显示Token内容。</p>
 <tr><td><code>403</code> <code>SCOPE_DENIED</code> / <code>METHOD_DENIED</code></td><td>访问了别人的账号/地址，或试图用 Token 生成新 Token</td><td>确认地址里是自己的用户名；按上面的最小权限生成 Token（启动容器可以直接用编辑器，不必回浏览器）</td></tr>
 <tr><td><code>401</code> <code>URL_TOKEN_DENIED</code></td><td>把 Token 写在了地址里</td><td>只填服务器地址，Token 让编辑器放进请求头</td></tr>
 <tr><td><code>502/503</code></td><td>实验环境服务暂时不可用</td><td>稍后重试；持续出现请联系教师</td></tr>
-</table>
+</tbody></table>
 <p class="hint">连接成功后可在自己的目录里编辑、运行笔记本；容器资源与浏览器实验环境完全相同，不存在第二套环境。</p>
 </section>
 {% endblock %}

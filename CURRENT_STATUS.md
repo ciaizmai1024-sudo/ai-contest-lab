@@ -87,3 +87,8 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 学生可用：`/student/connect`教程页 + JupyterHub `/hub/token`自助生成/撤销 + VS Code/PyCharm/curl地址说明；实测本人Token读写自己服务器、kernel WebSocket、启停自己的容器均通过。
 - 安全语义变化：`/hub/api/`不再“有Token/Cookie即可用”，必须经Portal规则（账号启用、已改密、允许IDE、本人）；URL Token拒绝且日志遮蔽`token=`；管理员Token拒绝；Hub不可达fail-closed。
 - 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。
+
+## V0.4 界面排版与静态资源（本轮，已上线到本机部署）
+- 样式现在真的被送达浏览器：`/static/app.css` 由 Portal `StaticFiles` 挂载提供（200，9305 字节，链接带 `?v=<mtime>`）。此前该路径一直 404，等于所有页面都是无样式纯文字。
+- 学生端与教师端 19 个模板统一重排（侧栏导航分组 + 当前项高亮、表格有表头与状态 pill、按钮化的主操作、空状态、筛选条、统计块），业务文案与语义未改；Portal 仍不执行学生代码，无新增 JS 框架、无外部资源。
+- 验证：unit 54、集成 77 全 PASS；`tools/ui_smoke.py` 逐页 200。浏览器截图/窄屏 NOT RUN（KNOWN_ISSUES #55）；`test_unified_env` 未重跑（#45）。

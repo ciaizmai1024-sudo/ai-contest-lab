@@ -1,42 +1,52 @@
 {% extends "base.html" %}{% block content %}
 <section class="card">
-<p><a href="/teacher/learning">每日训练安排</a> · <a href="/teacher/practice">练习进度与错题统计</a> · <a href="/teacher/resources">宿主机资源状态</a></p><h2>账号与权限管理</h2>
+<div class="actions">
+  <a class="btn btn-ghost" href="/teacher/learning">每日训练安排</a>
+  <a class="btn btn-ghost" href="/teacher/practice">练习进度与错题统计</a>
+  <a class="btn btn-ghost" href="/teacher/assignments">作业批改/考试管理</a>
+  <a class="btn btn-ghost" href="/teacher/resources">宿主机资源状态</a>
+</div>
+<h2>账号与权限管理</h2>
 {% if error %}<p class="err">{{ error }}</p>{% endif %}
 {% if notice and not error %}<p class="ok">{{ notice }}</p>{% endif %}
 {% if new_account %}<p class="ok">账号 <b>{{ new_account[0] }}</b> 的随机初始密码为 <b>{{ new_account[1] }}</b>（只显示一次，请立即告知本人，首次登录需修改）。</p>{% endif %}
 
 <h3>新增账号</h3>
-<form method="post" action="/teacher/users" class="row">
+<form method="post" action="/teacher/users">
 <input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="fields">
 <label>账号<input name="username" required pattern="[a-z0-9_]{3,32}" placeholder="如 stu01"></label>
 <label>姓名<input name="display_name"></label>
 <label>初始密码<input name="password" type="text" minlength="8" placeholder="留空则随机生成"></label>
 <label>角色<select name="role">{% for r in roles %}{% if can_assign(user, r) %}<option value="{{ r }}" {{ 'selected' if r == 'student' }}>{{ role_label[r] }}</option>{% endif %}{% endfor %}</select></label>
 <label><input type="checkbox" name="gpu" value="1" style="width:auto"> 允许GPU</label>
 <label><input type="checkbox" name="force_change" value="1" checked style="width:auto"> 首次登录须改密码</label>
-<button>创建账号</button></form>
+</div>
+<p><button>创建账号</button></p>
+</form>
 <p class="hint">教师只能创建学生账号；管理员可以创建学生、教师和管理员账号。</p>
 
 <h3>账号列表（{{ users|length }}）</h3>
-<table><tr><th>账号</th><th>姓名</th><th>角色</th><th>GPU</th><th>状态</th><th>设置</th></tr>
+<div class="table-wrap"><table><thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>GPU</th><th>状态</th><th>设置</th></tr></thead><tbody>
 {% for u in users %}
-<tr><td>{{ u.username }}</td><td>{{ u.display_name }}</td><td>{{ role_label[u.role] }}</td>
-<td>{{ '允许' if u.gpu_allowed else '不允许' }}</td><td>{{ '启用' if u.active else '禁用' }}</td>
+<tr><td>{{ u.username }}</td><td>{{ u.display_name }}</td><td><span class="pill {{ 'warn' if u.role != 'student' else 'mute' }}">{{ role_label[u.role] }}</span></td>
+<td>{{ '允许' if u.gpu_allowed else '不允许' }}</td>
+<td>{% if u.active %}<span class="pill ok">启用</span>{% else %}<span class="pill bad">禁用</span>{% endif %}</td>
 <td>{% if can_manage(user, u.role) and u.id != user.id %}
-  <form method="post" action="/teacher/users/{{ u.username }}/permissions" class="row" style="margin:4px 0">
+  <form method="post" action="/teacher/users/{{ u.username }}/permissions" class="inline">
   <input type="hidden" name="csrf" value="{{ csrf }}">
   <select name="role">{% for r in roles %}{% if can_assign(user, r) %}<option value="{{ r }}" {{ 'selected' if r == u.role }}>{{ role_label[r] }}</option>{% endif %}{% endfor %}</select>
-  <label><input type="checkbox" name="gpu" value="1" {{ 'checked' if u.gpu_allowed }} style="width:auto"> GPU</label>
-  <label><input type="checkbox" name="active" value="1" {{ 'checked' if u.active }} style="width:auto"> 启用</label>
-  <button>保存权限</button></form>
-  <form method="post" action="/teacher/users/{{ u.username }}/reset" class="row" style="margin:4px 0">
+  <label class="inline" style="display:inline-block;margin:0"><input type="checkbox" name="gpu" value="1" {{ 'checked' if u.gpu_allowed }} style="width:auto"> GPU</label>
+  <label class="inline" style="display:inline-block;margin:0"><input type="checkbox" name="active" value="1" {{ 'checked' if u.active }} style="width:auto"> 启用</label>
+  <button class="btn btn-sm btn-ghost">保存权限</button></form>
+  <form method="post" action="/teacher/users/{{ u.username }}/reset" class="inline">
   <input type="hidden" name="csrf" value="{{ csrf }}">
   <input name="password" type="text" minlength="8" placeholder="新密码（留空则随机）" style="width:170px">
-  <button class="link">重置密码</button></form>
+  <button class="btn btn-sm btn-ghost">重置密码</button></form>
   <form method="post" action="/teacher/users/{{ u.username }}/delete" class="inline"
         onsubmit="return confirm('确定删除账号 {{ u.username }}？删除后不可恢复（工作目录保留）。');">
-  <input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" style="color:#b00020">删除账号</button></form>
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-sm btn-danger">删除账号</button></form>
 {% else %}<span class="hint">{{ '（当前登录账号）' if u.id == user.id else '（无权管理）' }}</span>{% endif %}
 </td></tr>
-{% endfor %}</table></section>
+{% endfor %}</tbody></table></div></section>
 {% endblock %}

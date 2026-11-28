@@ -12,6 +12,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
@@ -36,6 +37,13 @@ INTERNAL_TOKEN = os.environ.get("INTERNAL_TOKEN", "")
 SECRET_KEY = os.environ["PORTAL_SECRET_KEY"]
 
 app = FastAPI(title="AI Contest Lab 门户", docs_url=None, redoc_url=None, openapi_url=None)
+
+# The stylesheet and any other browser asset must be served by the portal itself: no CDN, no
+# network share. Registered before the routes so /static/* never falls into a route match, and the
+# link in base.html carries the file's mtime so an updated design is not stuck in a stale browser
+# cache (students reload the page, they do not clear it).
+app.mount("/static", StaticFiles(directory=str(BASE / "static")), name="static")
+templates.env.globals["static_version"] = int((BASE / "static" / "app.css").stat().st_mtime)
 
 
 # The portal login/password pages and the nginx auth subrequests are the only paths that may answer

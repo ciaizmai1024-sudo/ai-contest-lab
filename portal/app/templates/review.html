@@ -1,7 +1,19 @@
 {% extends "base.html" %}{% block title %}复习队列{% endblock %}{% block content %}
-<section class="card"><h1>复习队列</h1><p>本队列从新系统上线后的提交开始计算；旧记录的提示使用情况未知，不会被认定为独立掌握。</p>
-<p>连续独立订正按照当天、1天、3天、7天安排；到期后选择同知识点的另一题复测，原题重复答对不会推进。变式答错或查看提示后需重新独立复习；没有变式时请联系教师。</p>
-<table><tr><th>题号</th><th>知识点</th><th>状态</th><th>复习时间（UTC）</th><th>操作</th></tr>
-{% for item in items %}<tr><td>{{ item.qid }}</td><td>{{ item.topic }}</td><td>{{ '已掌握' if item.state == 'mastered' else ('待复习' if item.due else '已订正') }}</td>
-<td>{{ item.due_at|local }}（北京时间）</td><td>{% if item.due and item.state != 'mastered' %}<form method="post" action="/review/{{ item.qid }}/start"><input type="hidden" name="csrf" value="{{ csrf }}"><button>开始变式复测</button></form>{% else %}<a href="/practice/{{ item.qid }}">查看原题</a>{% endif %}</td></tr>{% else %}<tr><td colspan="5">暂无新系统复习记录。</td></tr>{% endfor %}</table>
+<section class="card"><h2>复习队列</h2>
+<p class="hint">本队列从新系统上线后的提交开始计算；旧记录的提示使用情况未知，不会被认定为独立掌握。</p>
+<p class="hint">连续独立订正按照当天、1天、3天、7天安排；到期后选择同知识点的另一题复测，
+原题重复答对不会推进。变式答错或查看提示后需重新独立复习；没有变式时请联系教师。</p>
+
+<div class="table-wrap"><table><thead><tr><th>题号</th><th>知识点</th><th>状态</th><th>复习时间（北京时间）</th><th>操作</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.qid }}</td><td>{{ item.topic }}</td>
+<td>{% if item.state == 'mastered' %}<span class="pill ok">已掌握</span>
+    {% elif item.due %}<span class="pill warn">待复习</span>
+    {% else %}<span class="pill mute">已订正</span>{% endif %}</td>
+<td>{{ item.due_at|local }}</td>
+<td>{% if item.due and item.state != 'mastered' %}
+  <form method="post" action="/review/{{ item.qid }}/start"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <button class="btn btn-sm">开始变式复测</button></form>
+  {% else %}<a class="btn btn-sm btn-ghost" href="/practice/{{ item.qid }}">查看原题</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty" style="background:none;border:0">暂无新系统复习记录。</td></tr>{% endfor %}
+</tbody></table></div>
 </section>{% endblock %}

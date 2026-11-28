@@ -140,3 +140,10 @@
 - 已实现：Token可启停自己的容器（等同Lab的Stop My Server），但不能铸新Token、不能碰别人；管理员Token拒绝（端到端NOT RUN，本部署Hub无admin角色）。
 - 已实现：学生教程页`/student/connect`（含本人服务器地址、VS Code/PyCharm/curl步骤、reason对照表）与`docs/IDE连接教程.md`；`IDE_ENABLED=0`可在模拟考试期间只断Token通道（手工验证）。
 - 未做：真实VS Code/PyCharm客户端实测（NOT RUN）；教师界面开关与`IDE_ENABLED`自动化用例；Token使用看板；把撤销做成即时（当前5秒缓存窗口）。
+
+## V0.4 界面排版与静态资源（本轮）
+- 已修根因：Portal 未挂载 `StaticFiles`，`/static/app.css` 长期 404，浏览器从未加载样式；现已挂载并用 `?v=<mtime>` 版本号防陈旧缓存（无 CDN）。
+- 已做：重写 `app.css`（变量配色、侧栏分组+当前项高亮、卡片、表头/斑马纹/数字列、状态 pill、三档按钮、表单网格、统计块、空状态、分页、窄屏）；19 个模板改为 `<thead>/<tbody>` + pill + 按钮化主操作；学生首页加快捷入口与统计块；课程页按模块一/三/二分节；模拟考试页把计时/状态改为统计块（倒计时脚本不变）；`base.html` 加导航分组、角色标签、页脚声明与内联 SVG favicon。
+- 已做：新增 `tools/ui_smoke.py`（登录后逐页 200 冒烟，含样式表送达检查）。
+- 测试：unit 54 PASS；集成 77 PASS（phase1/session_security/gateway_security/locale/admin_accounts/releases/practice/course_materials/course_day/ide_token）；`test_unified_env` 本轮未重跑（GPU 占用）。详见 `reports/v04/ui_and_static_assets.md`。
+- 未做：浏览器截图与窄屏实测（无 Playwright/Chromium，KNOWN_ISSUES #55）；成绩页仍是“待上线”占位；JupyterLab 本体样式不在范围内。

@@ -2,18 +2,50 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}AI Contest Lab{% endblock %} - 人工智能职业技能竞赛实训平台</title>
-<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css?v={{ static_version }}">
 </head><body>
-<header class="top"><span class="brand">人工智能职业技能竞赛实训平台</span>
-{% if user %}<span class="who">{{ user.display_name or user.username }}（{{ {'student':'学生','teacher':'教师','admin':'管理员'}[user.role] }}）</span>
-<a href="/password" style="color:#fff;margin-left:12px">修改密码</a>
+{% set path = request.path %}
+{% set active = 'home' %}
+{% if path.startswith('/courses') %}{% set active = 'courses' %}
+{% elif path.startswith('/assignments') %}{% set active = 'assignments' %}
+{% elif path.startswith('/practice/mistakes') %}{% set active = 'mistakes' %}
+{% elif path.startswith('/practice') %}{% set active = 'practice' %}
+{% elif path.startswith('/review') %}{% set active = 'review' %}
+{% elif path.startswith('/student/connect') %}{% set active = 'connect' %}
+{% elif path.startswith('/hub') %}{% set active = 'hub' %}
+{% elif path.startswith('/teacher') %}{% set active = 'teacher' %}{% endif %}
+<header class="top"><span class="brand">人工智能职业技能竞赛实训平台
+<small>AI Contest Lab · 2026 江苏省AI技能竞赛备赛</small></span>
+{% if user %}<span class="who">{{ user.display_name or user.username }}
+<span class="role-tag">{{ {'student':'学生','teacher':'教师','admin':'管理员'}[user.role] }}</span></span>
+<a href="/password">修改密码</a>
 <form method="post" action="/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">退出</button></form>{% endif %}
 </header>
 <div class="layout{% if not user %} layout-anon{% endif %}">
-{% if user %}<nav class="sidebar" aria-label="主要导航"><strong>学习导航</strong>
-<a href="/student/">学习首页</a><a href="/courses/">训练课程</a><a href="/practice/">专项练习</a>
-<a href="/hub/">实验环境</a><a href="/student/connect">电脑连接（IDE）</a><a href="/practice/mistakes">我的错题</a><a href="/review/">复习队列</a><a href="/courses/">样题训练</a><a href="/assignments/">作业与模拟考试</a>
-<span class="nav-disabled" title="尚未上线">我的成绩 · 待上线</span>
-{% if user.role in ('teacher', 'admin') %}<a href="/teacher/">教师工作台</a><a href="/teacher/assignments">作业批改/考试管理</a>{% endif %}</nav>{% endif %}
+{% if user %}<nav class="sidebar" aria-label="主要导航">
+  <span class="nav-title">学习与作业</span>
+  <a href="/student/" class="{{ 'active' if active == 'home' }}"><span class="ico">🏠</span>学习首页</a>
+  <a href="/courses/" class="{{ 'active' if active == 'courses' }}"><span class="ico">📗</span>训练课程</a>
+  <a href="/assignments/" class="{{ 'active' if active == 'assignments' }}"><span class="ico">📋</span>作业与模拟考试</a>
+
+  <span class="nav-title">练习与复习</span>
+  <a href="/practice/" class="{{ 'active' if active == 'practice' }}"><span class="ico">✏️</span>专项练习</a>
+  <a href="/practice/mistakes" class="{{ 'active' if active == 'mistakes' }}"><span class="ico">📕</span>我的错题</a>
+  <a href="/review/" class="{{ 'active' if active == 'review' }}"><span class="ico">🔁</span>复习队列</a>
+  <span class="nav-disabled" title="尚未上线"><span class="ico">📊</span>我的成绩 · 待上线</span>
+
+  <span class="nav-title">实验环境</span>
+  <a href="/hub/" class="{{ 'active' if active == 'hub' }}"><span class="ico">🧪</span>进入 Notebook</a>
+  <a href="/student/connect" class="{{ 'active' if active == 'connect' }}"><span class="ico">💻</span>电脑连接（IDE）</a>
+
+  {% if user.role in ('teacher', 'admin') %}
+  <span class="nav-title">教学管理</span>
+  <a href="/teacher/" class="{{ 'active' if active == 'teacher' }}"><span class="ico">🧭</span>教师工作台</a>
+  <a href="/teacher/assignments"><span class="ico">🗂️</span>作业批改/考试管理</a>
+  {% endif %}
+</nav>{% endif %}
 <main>{% block content %}{% endblock %}</main></div>
+<footer class="foot">页面时间均为北京时间（UTC+8）；Notebook 默认 CPU 启动，工作目录独立保存，停止服务器后文件不删除。
+课程与题库为合成教学数据，不代表官方竞赛数据集。</footer>
 </body></html>

@@ -25,6 +25,11 @@ from .security import (ROLES, generate_password, hash_password, valid_username,
 BASE = Path(__file__).parent
 CURRICULUM_MANIFEST = os.environ.get("CURRICULUM_MANIFEST", "")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
+from .services import timeutil  # noqa: E402  (the filter registration needs the templates object)
+
+# PostgreSQL/Hub timestamps are stored UTC; the class works in Beijing time, so the UI converts
+# explicitly rather than trusting whatever TZ the container happens to run with.
+templates.env.filters["local"] = timeutil.to_local
 INTERNAL_TOKEN = os.environ.get("INTERNAL_TOKEN", "")
 SECRET_KEY = os.environ["PORTAL_SECRET_KEY"]
 
@@ -911,9 +916,12 @@ def student_assignment_detail(assignment_id: str, request: Request, user=Depends
                 .order_by(models.AssignmentGrade.graded_at.desc()).limit(1))
     resources = json.loads(assignment.resource_snapshot or "[]")
     current = _assignment_resources_current(assignment)
+    now = datetime.now(timezone.utc)
+    overdue = bool(assignment.due_at and assignment.due_at <= now) or bool(
+        session and session.status in ("expired", "submitted"))
     return render(request, "assignment_detail.html", user=user, assignment=assignment,
                   session=session, submissions=submission_rows, latest_grade=latest_grade,
-                  resources=resources, resources_current=current)
+                  resources=resources, resources_current=current, overdue=overdue)
 
 
 @app.post("/assignments/{assignment_id}/submit")
@@ -998,30 +1006,61 @@ def teacher_assignments(request: Request, user=Depends(current_user), db: Sessio
         count=db.scalar(select(func.count()).select_from(models.AssignmentSubmission).where(models.AssignmentSubmission.assignment_id==a.id)) or 0
         rows.append({"assignment":a,"student":student.display_name or student.username if student else "(deleted)","submissions":count})
     courses=[c for c in load_courses() if c.get("day")]
-    return render(request,"teacher_assignments.html",user=user,students=students,assignments=rows,courses=courses)
+    flash = f"已布置 {request.query_params['created']} 个任务" if request.query_params.get("created","").isdigit() else ""
+    return render(request,"teacher_assignments.html",user=user,students=students,assignments=rows,
+                  courses=courses,flash=flash)
 
 
 @app.post("/teacher/assignments")
-def create_assignment(request: Request, student_id: int = Form(...), title: str = Form(""),
+def create_assignment(request: Request, student_ids: str = Form(""), title: str = Form(""),
                       description: str = Form(""), release_ids: str = Form(""), mode: str = Form("homework"),
-                      csrf: str = Form(""), user=Depends(current_user), db: Session=Depends(get_db)):
+                      due_local: str = Form(""), csrf: str = Form(""), user=Depends(current_user),
+                      db: Session=Depends(get_db)):
     if not _require_teacher(user): raise HTTPException(status_code=403)
     check_csrf(request,csrf)
-    student=db.get(models.User,student_id)
-    if not student or not student.active or student.role!="student": raise HTTPException(status_code=404)
+    ids=[]
+    for raw in student_ids.replace(";", ",").split(","):
+        raw=raw.strip()
+        if raw.isdigit(): ids.append(int(raw))
+    ids=list(dict.fromkeys(ids))
+    if not ids: raise HTTPException(status_code=400,detail="请至少选择一名学生")
+    if len(ids)>60: raise HTTPException(status_code=400,detail="一次最多布置60名学生")
+    students=[]
+    for sid in ids:
+        student=db.get(models.User,sid)
+        if not student or not student.active or student.role!="student":
+            raise HTTPException(status_code=404,detail=f"学生账号无效：{sid}")
+        students.append(student)
     if mode not in ("homework","practice_exam"): raise HTTPException(status_code=400)
     rids=list(dict.fromkeys(x.strip() for x in release_ids.split(",") if x.strip()))
     if not rids: raise HTTPException(status_code=400,detail="至少选择一个已发布课程")
     snapshot=_assignment_snapshot(rids)
     if mode=="practice_exam" and len(rids)<3:
         raise HTTPException(status_code=400,detail="练习模拟考试需包含模块一、模块二、模块三至少三个模块的课程")
-    assignment=models.HomeworkAssignment(id=uuid.uuid4().hex,student_id=student.id,created_by=user.id,
-        title=title.strip()[:160] or ("180分钟练习模拟考试" if mode=="practice_exam" else "课程作业"),
-        description=description[:5000],release_ids=json.dumps(rids),resource_snapshot=json.dumps(snapshot,ensure_ascii=False),
-        mode=mode,version="v1",duration_minutes=180 if mode=="practice_exam" else 0)
-    db.add(assignment);audit(db,user.username,"assignment_create",student.username,f"{assignment.id};{mode};{','.join(rids)}")
+    due_at=None
+    if mode=="practice_exam" and due_local.strip():
+        # the 180-minute simulation is timed from the moment the student presses start
+        raise HTTPException(status_code=400,detail="练习模拟考试不需要固定截止时间，使用开始后的180分钟")
+    if due_local.strip():
+        try:
+            due_at=timeutil.from_local(due_local)
+        except ValueError as exc:
+            raise HTTPException(status_code=400,detail=str(exc)) from exc
+        if due_at<=datetime.now(timezone.utc):
+            raise HTTPException(status_code=400,detail="截止时间已过，请选择以后的时间")
+    now=datetime.now(timezone.utc)
+    created=0
+    for student in students:
+        assignment=models.HomeworkAssignment(id=uuid.uuid4().hex,student_id=student.id,created_by=user.id,
+            title=title.strip()[:160] or ("180分钟练习模拟考试" if mode=="practice_exam" else "课程作业"),
+            description=description[:5000],release_ids=json.dumps(rids),
+            resource_snapshot=json.dumps(snapshot,ensure_ascii=False),
+            mode=mode,version="v1",duration_minutes=180 if mode=="practice_exam" else 0,due_at=due_at)
+        db.add(assignment);created+=1
+        audit(db,user.username,"assignment_create",student.username,
+              f"{assignment.id};{mode};{','.join(rids)};due={due_at.isoformat() if due_at else '-'}")
     db.commit()
-    return RedirectResponse("/teacher/assignments",status_code=303)
+    return RedirectResponse(f"/teacher/assignments?created={created}",status_code=303)
 
 
 @app.get("/teacher/assignments/{assignment_id}", response_class=HTMLResponse)
@@ -1070,14 +1109,16 @@ def grade_submission(assignment_id: str, request: Request, submission_id: str = 
 def export_assignment_grades(request: Request, user=Depends(current_user), db: Session=Depends(get_db)):
     if not _require_teacher(user): raise HTTPException(status_code=403)
     writer_io=io.StringIO();writer=csv.writer(writer_io)
-    writer.writerow(["课程/考试","学生","提交版本","提交时间UTC","分数","评语"])
+    writer.writerow(["任务","类型","学生账号","截止（北京时间）","提交版本","提交时间（北京时间）","分数","评语"])
     statement=select(models.HomeworkAssignment,models.AssignmentSubmission,models.User,models.AssignmentGrade).join(
         models.AssignmentSubmission,models.AssignmentSubmission.assignment_id==models.HomeworkAssignment.id).join(
         models.User,models.User.id==models.AssignmentSubmission.student_id).outerjoin(
         models.AssignmentGrade,models.AssignmentGrade.submission_id==models.AssignmentSubmission.id)
     if user.role=="teacher": statement=statement.where(models.HomeworkAssignment.created_by==user.id)
     for a,s,student,grade in db.execute(statement.order_by(models.AssignmentSubmission.submitted_at)):
-        vals=[a.title,student.username,s.version_no,s.submitted_at.isoformat(),grade.score if grade else "",grade.comments if grade else ""]
+        vals=[a.title,"180分钟练习模拟" if a.mode=="practice_exam" else "作业",student.username,
+              timeutil.to_local(a.due_at) if a.due_at else ("开始后180分钟" if a.mode=="practice_exam" else ""),
+              s.version_no,timeutil.to_local(s.submitted_at),grade.score if grade else "",grade.comments if grade else ""]
         writer.writerow([_clean_csv(x) for x in vals])
     return Response("\\ufeff"+writer_io.getvalue(),media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition":"attachment; filename=assignment-grades.csv","Cache-Control":"private, no-store"})

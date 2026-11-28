@@ -1,8 +1,9 @@
 {% extends "base.html" %}{% block title %}作业批改{% endblock %}{% block content %}
 <section class="card"><a href="/teacher/assignments">← 返回</a><h1>{{ assignment.title }}</h1><p>{{ assignment.description }}</p>
-<p>类型：{{ '180分钟练习模拟（非正式安全考试）' if assignment.mode == 'practice_exam' else '作业' }}；固定资源版本 {{ assignment.version }}</p>
+<p>类型：{{ '180分钟练习模拟（非正式安全考试）' if assignment.mode == 'practice_exam' else '作业' }}；固定资源版本 {{ assignment.version }}
+{% if assignment.due_at %}；截止（北京时间）{{ assignment.due_at|local }}{% endif %} · 布置给学生ID {{ assignment.student_id }}</p>
 <h2>学生提交快照</h2>{% for item in items %}<article class="card">
-<h3>提交 v{{ item.submission.version_no }} · {{ item.submission.submitted_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC · student_id {{ item.submission.student_id }}</h3>
+<h3>提交 v{{ item.submission.version_no }} · 提交于（北京时间）{{ item.submission.submitted_at|local }} · student_id {{ item.submission.student_id }}</h3>
 <ul>{% for f in item.files %}<li><a href="/teacher/assignments/{{ assignment.id }}/files/{{ item.submission.id }}/{{ f.stored_name }}">{{ f.name }}</a> — {{ f.size }} bytes — SHA256 {{ f.sha256 }}</li>{% endfor %}</ul>
 {% if item.grade %}<p>最近评分：{{ item.grade.score }}/100 · {{ item.grade.comments }}</p>{% endif %}
 <form method="post" action="/teacher/assignments/{{ assignment.id }}/grade"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="submission_id" value="{{ item.submission.id }}">

@@ -19,9 +19,9 @@
 - 实践集成测试：`tests.integration.test_practice`含提示顺序、错答反馈、防URL伪造及复习队列；`test_course_materials`额外覆盖教师布置与人工确认、学生无权确认。
 
 ## 本轮最终测试
-- PASS：`python3 -m unittest discover -s tests/unit`，30项（新增`tests/unit/test_submissions` 4项）。
+- PASS：`python3 -m unittest discover -s tests/unit`，33项（新增`tests/unit/test_submissions` 4项、`tests/unit/test_timeutil` 3项）。
 - PASS：`tests.integration.test_course_materials tests.integration.test_practice`，14项（含新增作业/模拟考试集成测试）。
-- PASS：`tests.integration.test_phase1 tests.integration.test_session_security tests.integration.test_course_day tests.integration.test_practice tests.integration.test_course_materials`合计42项（在仓库根目录执行，`test_session_security`需要`PYTHONPATH=tests/integration`；见KNOWN_ISSUES #46）。
+- PASS：`tests.integration.test_phase1 tests.integration.test_session_security tests.integration.test_course_day tests.integration.test_practice tests.integration.test_course_materials`合计43项（在仓库根目录执行，`test_session_security`需要`PYTHONPATH=tests/integration`；见KNOWN_ISSUES #46）。
 - FAIL（环境原因，非代码回归）：`tests.integration.test_unified_env` 7项中`test_04/05/06`共3项失败——宿主RTX3080被其他项目占用11.8GiB、可用显存16MiB低于2048MiB门槛，Hub按设计将GPU学生降级为`cpu-fallback`并写入提示；其余4项PASS。需GPU空闲时重测GPU模式。
 - NOT RUN：实际浏览器PDF/PPTX渲染、Portal镜像重建后的全场景重启回归（仅重建了Portal）、并发写入压测。
 - BLOCKED/未实施：账号UUID及Hub路径迁移、Hub Token即时撤销、学生网络隔离、正式保密考试安全机制。现有系统不可宣称严格考试安全。

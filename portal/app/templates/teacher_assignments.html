@@ -1,13 +1,19 @@
 {% extends "base.html" %}{% block title %}作业与考试管理{% endblock %}{% block content %}
 <section class="card"><h1>作业与考试管理</h1><p>作业提交的Notebook仅作为文件快照保存，Portal绝不执行学生代码。</p>
+{% if flash %}<p class="ok">{{ flash }}</p>{% endif %}
 <form method="post" action="/teacher/assignments"><input type="hidden" name="csrf" value="{{ csrf }}">
-<label>学生<select name="student_id" required>{% for s in students %}<option value="{{ s.id }}">{{ s.display_name or s.username }}</option>{% endfor %}</select></label>
+<label>学生（可多选，按住 Ctrl/Cmd 选多人）<select name="student_ids" multiple size="8" required>
+{% for s in students %}<option value="{{ s.id }}">{{ s.display_name or s.username }}（{{ s.username }}）</option>{% endfor %}</select></label>
 <label>标题<input name="title" maxlength="160" required></label>
 <label>课程release_id（逗号分隔）<input name="release_ids" required placeholder="day09-module1-mock,sample-student-m2-v1,sample-student-m3-v1"></label>
 <label>任务说明<textarea name="description" rows="5" cols="70"></textarea></label>
+<label>作业截止时间（北京时间，可留空；练习模拟考试不用填）<input type="datetime-local" name="due_local"></label>
 <label>类型<select name="mode"><option value="homework">作业</option><option value="practice_exam">180分钟练习模拟</option></select></label>
 <button>布置任务</button></form>
 <p class="err"><b>考试安全声明：</b>此功能是练习模拟；学习资源公开，Notebook工作目录没有物理隔离，未启用隐藏测试、网络封锁或空闲回收豁免，不得作为正式保密考试。</p>
 <h2>任务及提交</h2><p><a href="/teacher/assignment-grades.csv">导出当前评分CSV</a></p>
-<table><tr><th>任务</th><th>学生</th><th>类型</th><th>提交数</th><th>查看/评分</th></tr>
-{% for r in assignments %}<tr><td>{{ r.assignment.title }}</td><td>{{ r.student }}</td><td>{{ r.assignment.mode }}</td><td>{{ r.submissions }}</td><td><a href="/teacher/assignments/{{ r.assignment.id }}">打开</a></td></tr>{% else %}<tr><td colspan="5">尚无布置任务</td></tr>{% endfor %}</table></section>{% endblock %}
+<table><tr><th>任务</th><th>学生</th><th>类型</th><th>截止（北京时间）</th><th>提交数</th><th>查看/评分</th></tr>
+{% for r in assignments %}<tr><td>{{ r.assignment.title }}</td><td>{{ r.student }}</td>
+<td>{{ '180分钟练习模拟' if r.assignment.mode == 'practice_exam' else '作业' }}</td>
+<td>{{ r.assignment.due_at|local if r.assignment.due_at else '开始+180分钟' if r.assignment.mode == 'practice_exam' else '未设截止' }}</td>
+<td>{{ r.submissions }}</td><td><a href="/teacher/assignments/{{ r.assignment.id }}">打开</a></td></tr>{% else %}<tr><td colspan="6">尚无布置任务</td></tr>{% endfor %}</table></section>{% endblock %}

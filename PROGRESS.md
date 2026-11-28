@@ -121,4 +121,11 @@
 - 教师可布置作业/练习模拟考试、下载快照、人工评分0–100（多次评分保留历史）并导出CSV（`= + - @ Tab CR`开头单元格加`'`前缀防公式注入）。学生只访问自己的提交，第二个学生访问他人作业/文件均404。
 - `practice_exam`固定180分钟、需三模块已发布课程；首次开始由服务端写`started_at/deadline_at`，Portal重启后deadline不变且会话仍有效（实测docker restart + 健康等待）；未开始/过期交卷返409。课程release校验和变化后开始与提交被拒绝（该分支未写自动化测试）。
 - 当前只称“练习模拟模式”：使用已发布公开训练材料、无每场隔离Notebook工作目录、无idle-culler豁免、不自动抓取Jupyter里最新保存文件，学生必须自行上传；正式保密考试仍未实现。
-- 测试：unit 30项PASS（新增`tests/unit/test_submissions` 4项）；集成`test_phase1/test_session_security/test_course_day/test_practice/test_course_materials`共42项PASS（仓库根目录运行，`test_session_security`需`PYTHONPATH=tests/integration`）；`test_unified_env` 7项中3项FAIL，原因是宿主GPU被其他项目（Strata，仅16MiB可用）占用，平台按设计降级CPU并给出提示，不是代码回归。
+- 测试：unit 33项PASS（新增`tests/unit/test_submissions` 4项、`test_timeutil` 3项）；集成`test_phase1/test_session_security/test_course_day/test_practice/test_course_materials`共43项PASS（仓库根目录运行，`test_session_security`需`PYTHONPATH=tests/integration`）；`test_unified_env` 7项中3项FAIL，原因是宿主GPU被其他项目（Strata，仅16MiB可用）占用，平台按设计降级CPU并给出提示，不是代码回归。
+
+## V0.4 作业批量布置、截止计时与本地时区显示
+- 教师布置表单改为可多选学生（一次≤60人），共享同一份课程资源快照但为每人生成独立任务；教师列表显示“已布置 N 个任务”。
+- 普通作业可选固定截止：教师按北京时间输入，服务端用`Asia/Shanghai`解析后存UTC；已过时间或格式错误在创建时返400。过期后学生页面显示“已到截止时间”、隐藏提交表单，服务端提交仍返409；另一学生的同批次任务不受影响。
+- `practice_exam`拒绝固定截止时间（400），只允许“开始后180分钟”，避免两种计时语义混用；交卷后显示已交卷说明，不自动抓取Notebook后续保存。
+- 新增`portal/app/services/timeutil.py`与Jinja `local`过滤器：时间戳继续全部存UTC，界面按`TEACHING_TIMEZONE`（默认Asia/Shanghai）显示；作业/考试页面与CSV导出改用北京时间，CSV增加“类型/截止”列。其余页面暂未接入，属已知遗留。
+- 测试：unit 33项PASS；集成43项PASS（新增批量布置/截止计时用例：两人各见自己任务、过去截止400、`due_at`改过去后该生409另一人200）。`test_unified_env`GPU三项仍受宿主GPU占用影响FAIL（环境原因）。

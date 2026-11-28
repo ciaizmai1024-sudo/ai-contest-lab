@@ -18,7 +18,8 @@ c.JupyterHub.authenticator_class = "portal_auth.PortalAuthenticator"
 c.Authenticator.allow_all = True
 c.JupyterHub.bind_url = "http://:8000"
 c.JupyterHub.hub_ip = "0.0.0.0"
-c.JupyterHub.hub_connect_ip = "jupyterhub"
+# Static address (see docker-compose.yml). Used in JUPYTERHUB_API_URL given to notebook servers.
+c.JupyterHub.hub_connect_ip = os.environ.get("HUB_IP", "172.28.10.10")
 c.JupyterHub.cookie_secret_file = os.path.join(HUB_STATE, "cookie_secret")
 c.JupyterHub.db_url = "sqlite:///" + os.path.join(HUB_STATE, "jupyterhub.sqlite")
 c.JupyterHub.allow_named_servers = False

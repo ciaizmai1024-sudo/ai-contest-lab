@@ -12,3 +12,5 @@
 - D11 构建时使用 network: host (宿主 DNS 对 bridge 容器不可达); 运行时保持内部 bridge 网络。
 - D12 限流: 账号 5 次/5 分钟; IP 50 次/5 分钟 (避免共用 NAT 误伤)。
 - D13 portal 使用 uvicorn --forwarded-allow-ips *, 依赖"端口不对外发布"这一前提。
+- D14 Hub 使用固定 IP 172.28.10.10 (compose ipam 子网 172.28.10.0/24, 环境变量 DOCKER_SUBNET/HUB_IP)。Notebook 缓存 Hub 地址, 重启 Hub 时地址必须不变。
+- D15 运维命令 `app.cli set-password` (审计记录); 测试账号每次运行时重置为已知密码。

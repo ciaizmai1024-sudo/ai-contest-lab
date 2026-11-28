@@ -4,6 +4,9 @@ name: ai-contest-lab
 networks:
   ai-contest-network:
     name: ${DOCKER_NETWORK:-ai-contest-network}
+    ipam:
+      config:
+        - subnet: ${DOCKER_SUBNET:-172.28.10.0/24}
 
 services:
   postgres:
@@ -55,19 +58,24 @@ services:
     environment:
       DATA_DIR: ${DATA_DIR}
       DOCKER_NETWORK: ${DOCKER_NETWORK:-ai-contest-network}
+      HUB_IP: ${HUB_IP:-172.28.10.10}
       NOTEBOOK_CPU_IMAGE: ai-contest-notebook-cpu:${IMAGE_TAG:-dev}
       PORTAL_INTERNAL_URL: http://portal:8000
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
       CONFIGPROXY_AUTH_TOKEN: ${PROXY_AUTH_TOKEN:?set in .env}
       NB_CPU_MEM_LIMIT: ${NB_CPU_MEM_LIMIT:-2G}
       NB_CPU_LIMIT: ${NB_CPU_LIMIT:-2}
+    # Fixed address: notebook servers keep the hub API address they were started with.
+    # A changing IP after a hub restart would strand running notebooks (HTTP 500 on OAuth).
+    networks:
+      ai-contest-network:
+        ipv4_address: ${HUB_IP:-172.28.10.10}
     volumes:
       # Hub-only control plane. DockerSpawner needs the Docker API to create student
       # containers. This grants root-equivalent power on the host to the hub process.
       - /var/run/docker.sock:/var/run/docker.sock
       # Mounted at the SAME absolute path as on the host so bind mounts resolve correctly.
       - ${DATA_DIR}:${DATA_DIR}
-    networks: [ai-contest-network]
 
   nginx:
     image: nginx:1.27.2-bookworm

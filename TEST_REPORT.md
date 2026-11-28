@@ -11,7 +11,7 @@
 
 ## Phase 1 / 基础平台 (reports/phase1/)
 命令: `sg docker -c "python3 -m unittest -v tests/integration/test_phase1.py"`
-结果 (最终一次): **13 项 OK**, 证据 `reports/phase1/integration_unittest_final.log`
+结果 (最终一次): **14 项 OK**, 证据 `reports/phase1/integration_unittest_final.log`
 
 | 验收项 | 状态 | 对应测试 |
 |---|---|---|
@@ -29,6 +29,7 @@
 | 教师创建学生, 初始密码首次登录强制改密 | PASS | TeacherPortal.test_01 |
 | 重置密码、禁用账号 | PASS | TeacherPortal.test_02 |
 | 教师后台 POST 缺少有效 CSRF 返回 403 | PASS | TeacherPortal.test_03 |
+| Hub 重启后, 已运行的 Notebook 仍可完成 OAuth 回调 (回归: 之前返回 500) | PASS | HubRestartResilience.test_01 |
 | 服务重启(portal/jupyterhub/nginx/postgres)后恢复 | PASS (手工验证) | 重启后首页与 Hub 登录均 200; a.txt 仍在 |
 | 两个独立学生账号同时在线 | PARTIAL | 两个账号均启动过容器(test_09), 未做并发压测 |
 | 统一认证 "学生只登录一次" (门户与 Hub 之间 SSO) | NOT DONE | 当前为两次登录(门户一次、Hub一次), 账号来源统一为门户数据库; OAuth SSO 列入后续 |
@@ -43,6 +44,8 @@
 4. 限流按 Nginx 内网 IP 计数, 全校共享一个桶 → 门户信任 X-Forwarded-For; IP 阈值 50/5min, 账号阈值 5/5min。
 5. 在 Hub 外部 `docker stop` 学生容器会导致 Hub 记录陈旧 (503) → 测试改为经 Hub API 停止; 列入已知问题。
 6. 测试用错 cgroup 字段 (NanoCpus) → 改为 CpuQuota/CpuPeriod (2 核 = 200000/100000)。
+
+7. **学生报告的 OAuth 500 (2026-11-28 02:41)**: 根因是 Hub 容器重启后 IP 变化 (172.18.0.4 → .5), 已运行的 Notebook 缓存了旧 Hub API 地址, 回调时连接失败 → 500。修复: 网络改为固定子网 172.28.10.0/24, Hub 固定 172.28.10.10, `hub_connect_ip` 使用该地址。回归测试 HubRestartResilience 通过。注意: 回归测试是在修复后运行的, 未在修复前复现验证。
 
 ## 未执行 / 阻塞
 - GPU 容器内 PyTorch CUDA 训练: NOT RUN (Phase 2)

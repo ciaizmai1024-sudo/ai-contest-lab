@@ -19,6 +19,9 @@ def main(argv=None) -> int:
     a.add_argument("--name", default="")
     a.add_argument("--role", default="student", choices=ROLES)
     a.add_argument("--password-file", default="-", help="'-' reads stdin")
+    b = sub.add_parser("set-password", help="operator reset (audited); password from stdin/file")
+    b.add_argument("--username", required=True)
+    b.add_argument("--password-file", default="-")
     args = p.parse_args(argv)
 
     Base.metadata.create_all(engine)
@@ -31,6 +34,18 @@ def main(argv=None) -> int:
     if err:
         print(err, file=sys.stderr)
         return 2
+    if args.cmd == "set-password":
+        with SessionLocal() as db:
+            user = db.scalar(select(models.User).where(models.User.username == uname))
+            if user is None:
+                print(f"账号 {uname} 不存在", file=sys.stderr)
+                return 1
+            user.password_hash = hash_password(pwd)
+            user.must_change_password = False
+            db.add(models.AuditLog(actor="cli", action="password_reset", target=uname, detail="operator"))
+            db.commit()
+        print(f"已重置 {uname} 的密码")
+        return 0
     with SessionLocal() as db:
         if db.scalar(select(models.User).where(models.User.username == uname)):
             print(f"账号 {uname} 已存在", file=sys.stderr)

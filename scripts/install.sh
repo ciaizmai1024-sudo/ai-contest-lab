@@ -12,6 +12,8 @@ DATA_DIR=${PROJECT_DIR}/data
 HTTP_PORT=${HTTP_PORT:-80}
 SERVER_HOST=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}' || echo 127.0.0.1)
 DOCKER_NETWORK=ai-contest-network
+DOCKER_SUBNET=172.28.10.0/24
+HUB_IP=172.28.10.10
 IMAGE_TAG=dev
 COOKIE_SECURE=0
 POSTGRES_PASSWORD=$(openssl rand -hex 24)

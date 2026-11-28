@@ -2,6 +2,7 @@
 
 1. **磁盘**: 根分区 457G 已用 95% (剩余约 24G)。GPU 镜像和数据集会挤占空间, 需要扩容或把 DATA_DIR 迁移到其他盘。
 2. **Hub 与 Notebook 容器状态不同步**: 若在 Hub 之外停止/删除学生容器, Hub 会在下一次轮询前保持"运行中"记录并返回 503。正常流程经 Hub API 停止则无问题。计划在 Phase 2 增加对账任务。
+2b. **已在线 Notebook 与 Hub 重启**: 已通过固定 IP 解决 (D14)。若将来更换网络子网, 需要先停止所有学生 Notebook 再重建网络。
 3. **Hub 持有 docker.sock**: DockerSpawner 必需, 等同于宿主 root 权限。Hub 只在内部网络可达, 仅做控制面; 学生代码运行在独立容器内。
 4. **门户与 Hub 两次登录**: 账号数据来源统一 (门户 DB), 但仍需两次输入密码。OAuth 单点登录未实现。
 5. **门户限流为单进程内存计数**: 重启后清零; 当前只跑一个 portal 副本, 可接受。
@@ -10,3 +11,4 @@
 8. **初始管理员密码**: 保存于 data/secrets/initial_admin.txt, 登录后须立即修改 (当前管理员账号 must_change_password 未强制, 需后续补充)。
 9. **测试账号**: stutest_a、stutest_b、stutest_teacher 及 stc* 账号保留在数据库中, 正式使用前需删除。
 10. **构建使用宿主机网络**: docker-compose.yml 的 build.network=host, 因为宿主 DNS (systemd-resolved) 对默认 bridge 容器不可达。
+11. **学生可自行修改密码**: 教师重置后学生可能改成教师不知道的密码, 这是预期行为; 教师只能再次重置。

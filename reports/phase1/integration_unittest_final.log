@@ -1,3 +1,4 @@
+test_01_notebook_reaches_hub_after_hub_restart (tests.integration.test_phase1.HubRestartResilience.test_01_notebook_reaches_hub_after_hub_restart) ... ok
 test_01_portal_and_internal_hidden (tests.integration.test_phase1.Phase1.test_01_portal_and_internal_hidden) ... ok
 test_02_portal_login_wrong_password_rejected (tests.integration.test_phase1.Phase1.test_02_portal_login_wrong_password_rejected) ... ok
 test_03_student_cannot_access_teacher_area (tests.integration.test_phase1.Phase1.test_03_student_cannot_access_teacher_area) ... ok
@@ -13,6 +14,6 @@ test_02_reset_and_disable (tests.integration.test_phase1.TeacherPortal.test_02_r
 test_03_csrf_required (tests.integration.test_phase1.TeacherPortal.test_03_csrf_required) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 18.236s
+Ran 14 tests in 37.867s
 
 OK

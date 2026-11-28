@@ -88,14 +88,23 @@ def form_post(opener, url, data, headers=None):
         return e.code, url, e.read().decode("utf-8", "replace")
 
 
+def prepare_students():
+    """Create/reset the test students to known credentials and stop leftover servers.
+    Called by every test class (unittest runs classes in alphabetical order)."""
+    for u in ("stutest_a", "stutest_b"):
+        sh(f"docker compose exec -T portal python -m app.cli add-user --username {u} "
+           f"--name 测试{u[-1]} --password-file -", check=False, input_text=PW + "\n")
+        # Reset to the known test password every run (students may change it in the UI).
+        sh(f"docker compose exec -T portal python -m app.cli set-password --username {u} "
+           f"--password-file -", input_text=PW + "\n")
+        if container_for(u):          # leftover from an earlier run: stop cleanly first
+            stop_via_hub(u)
+
+
 class Phase1(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        for u in ("stutest_a", "stutest_b"):
-            sh(f"docker compose exec -T portal python -m app.cli add-user --username {u} "
-               f"--name 测试{u[-1]} --password-file -", check=False, input_text=PW + "\n")
-            if container_for(u):          # leftover from an earlier run: stop cleanly first
-                stop_via_hub(u)
+        prepare_students()
 
     # ---- portal -------------------------------------------------------
     def test_01_portal_and_internal_hidden(self):
@@ -302,6 +311,48 @@ class TeacherPortal(unittest.TestCase):
         code, _, _ = form_post(op, BASE + "/teacher/users", {
             "username": "stutest_d", "role": "student", "csrf": "forged"})
         self.assertEqual(code, 403)
+
+
+class HubRestartResilience(unittest.TestCase):
+    """Regression: restarting the hub must not strand a running notebook (OAuth returned 500
+    because the notebook kept an old hub API IP)."""
+
+    @classmethod
+    def setUpClass(cls):
+        prepare_students()
+
+    def test_01_notebook_reaches_hub_after_hub_restart(self):
+        helper = Phase1()
+        op, _, code, _, body = helper.hub_login("stutest_a")
+        self.assertEqual(code, 200, body[:200])
+        op.open(BASE + "/hub/spawn/stutest_a", timeout=60).read()
+        for _ in range(100):
+            try:
+                with op.open(BASE + "/user/stutest_a/lab", timeout=60) as r:
+                    if r.status == 200 and "spawn-pending" not in r.geturl():
+                        break
+            except urllib.error.HTTPError:
+                pass
+            time.sleep(3)
+        cid = container_for("stutest_a")
+        self.assertIsNotNone(cid)
+        sh("docker compose restart jupyterhub")
+        for _ in range(60):
+            try:
+                urllib.request.urlopen(BASE + "/hub/login", timeout=10).read()
+                break
+            except Exception:
+                time.sleep(2)
+        time.sleep(5)
+        # fresh login + OAuth hand-off to the notebook that was started before the restart
+        op2, _, code, _, body = helper.hub_login("stutest_a")
+        self.assertEqual(code, 200, body[:200])
+        with op2.open(BASE + "/user/stutest_a/lab", timeout=60) as r:
+            self.assertEqual(r.status, 200)
+            self.assertNotIn("spawn-pending", r.geturl())
+        with op2.open(BASE + "/user/stutest_a/api/status", timeout=30) as r:
+            self.assertEqual(r.status, 200)
+        self.assertEqual(container_for("stutest_a"), cid, "notebook was restarted unexpectedly")
 
 
 if __name__ == "__main__":

@@ -316,3 +316,9 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS: 最后一次Hub重建后独立GPU模式切换单项。
 - BLOCKED: 未找到项目`.venv`、Playwright与浏览器；未安装宿主依赖，浏览器自动化和截图未运行。
 - NOT RUN: 大并发/异常退出/断网、教师上传、正式模拟考试、UUID迁移与网络隔离；不得据此声称V0.4完成。
+
+## V0.4 续做验收
+- PASS：Portal PostgreSQL备份`pg_dump -Fc`，归档非空且权限600；`pg_restore --list`可解析（仅目录核验，不是实际恢复测试）。
+- PASS：`tests.unit.test_course_materials`及资源/GPU/下发测试合计26项：大小/类型与路径校验、两类课件权限列表、PPTX结构及哈希。
+- PASS：`tests.integration.test_course_materials tests.integration.test_practice`共12项：临时教师上传公开/私有PDF，学生读取私有404、公开200、学生上传403；教师任务布置与人工确认，学生无权限确认；提示和复习队列。
+- NOT RUN：课件PDF浏览器渲染、PPTX真实办公软件打开、数据库恢复演练、账号UUID迁移及180分钟考试。

@@ -3,10 +3,11 @@ import os
 import secrets
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -325,7 +326,56 @@ def course_detail(release_id: str, request: Request, user=Depends(current_user))
             continue
         path = course["destination"] + "/" + name
         notebooks.append({"name": name, "url": f"/hub/user/{quote(user.username, safe='')}/lab/tree/{quote(path, safe='/')}"})
-    return render(request, "course_detail.html", user=user, course=course, notebooks=notebooks)
+    from .services import course_materials
+    root = os.environ.get("COURSE_MATERIALS_DIR", "")
+    materials = course_materials.list_for(root, release_id, user.role in ("teacher", "admin")) if root else []
+    return render(request, "course_detail.html", user=user, course=course, notebooks=notebooks, materials=materials)
+
+
+@app.post("/courses/{release_id}/materials")
+def upload_course_material(release_id: str, request: Request, document: UploadFile = File(...),
+                           visibility: str = Form("student"), csrf: str = Form(""),
+                           user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    if user.role not in ("teacher", "admin"):
+        raise HTTPException(status_code=403)
+    check_csrf(request, csrf)
+    if not any(c.get("release_id") == release_id for c in load_courses()):
+        raise HTTPException(status_code=404)
+    root = os.environ.get("COURSE_MATERIALS_DIR", "")
+    if not root:
+        raise HTTPException(status_code=503, detail="课件存储未配置")
+    from .services import course_materials
+    try:
+        course_materials.save(root, release_id, document.file, document.filename, visibility, user.username)
+    except course_materials.MaterialError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    finally:
+        document.file.close()
+    return RedirectResponse(f"/courses/{release_id}", status_code=303)
+
+
+@app.get("/courses/{release_id}/materials/{item_id}")
+def download_course_material(release_id: str, item_id: str, request: Request,
+                             user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    if not any(c.get("release_id") == release_id for c in load_courses()):
+        raise HTTPException(status_code=404)
+    from .services import course_materials
+    root = os.environ.get("COURSE_MATERIALS_DIR", "")
+    found = course_materials.get(root, release_id, item_id) if root else None
+    if not found:
+        raise HTTPException(status_code=404)
+    meta, path = found
+    if meta["visibility"] == "teacher" and user.role not in ("teacher", "admin"):
+        raise HTTPException(status_code=404)
+    media = "application/pdf" if meta["type"] == "pdf" else "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    disposition = "inline" if meta["type"] == "pdf" else "attachment"
+    return FileResponse(path, media_type=media, filename=meta["name"], content_disposition_type=disposition,
+                        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+                                 "Content-Security-Policy": "sandbox; default-src 'none'"})
 
 
 def _student_resource_alert():
@@ -359,8 +409,23 @@ def student_home(request: Request, user=Depends(current_user)):
     # A page view must never perform hundreds of upserts or change question versions.
     with SessionLocal() as db:
         bank = {"total": db.scalar(select(func.count()).select_from(models.Question)) or 0}
+        assignments = list(db.scalars(select(models.LearningAssignment).where(
+            models.LearningAssignment.user_id == user.id).order_by(
+            models.LearningAssignment.completed, models.LearningAssignment.assigned_at.desc())))
+        action_filter = (models.PracticeAction.user_id == user.id, models.PracticeAction.action == "submit")
+        submissions = db.scalar(select(func.count()).select_from(models.PracticeAction).where(*action_filter)) or 0
+        independent = db.scalar(select(func.count()).select_from(models.PracticeAction).where(
+            *action_filter, models.PracticeAction.independent.is_(True))) or 0
+        due = db.scalar(select(func.count()).select_from(models.ReviewState).where(
+            models.ReviewState.user_id == user.id, models.ReviewState.state != "mastered",
+            models.ReviewState.due_at <= datetime.now(timezone.utc))) or 0
+        course_by_id = {c.get("release_id"): c for c in courses}
+        assigned = [{"course": course_by_id[a.release_id], "completed": a.completed}
+                    for a in assignments if a.release_id in course_by_id]
+        stats = {"submitted": submissions, "independent": independent, "due": due,
+                 "assigned": len(assigned), "completed": sum(bool(a["completed"]) for a in assigned)}
     return render(request, "student_home.html", user=user, schedule=course_schedule(user), bank=bank,
-                  resource_alert=_student_resource_alert(),
+                  assigned=assigned, stats=stats, resource_alert=_student_resource_alert(),
                   module2_courses=published_training(user, "module2"),
                   module3_courses=published_training(user, "module3"),
                   sample_courses=samples, lab_root=f"/hub/user/{user.username}/lab/tree/")
@@ -533,11 +598,19 @@ def practice_question(request: Request, qid: str, user=Depends(current_user)):
         # in the signed session for this question only. Feedback comes from stored attempts,
         # not attacker-controlled query parameters.
         reveal = request.session.pop("practice_reveal", "") == qid
+        requested_hint = request.session.pop("practice_hint", {})
+        hint = ""
+        if requested_hint.get("qid") == qid:
+            hint = {
+                1: f"先复习知识点：{q.topic}。",
+                2: "检查题目中对象的类型、所需返回值，以及函数或参数在代码中的位置。",
+                3: "相似思路：先在 Notebook 中用一个最小示例验证输入、输出和边界条件，再填写本题。",
+            }.get(requested_hint.get("level"), "")
         latest = history[0] if history else None
         return render(request, "practice_question.html", user=user, q=_question_ctx(q),
                       answer=q.answer if reveal else "", why=q.why if reveal else "",
                       feedback=("正确" if latest.correct else "不对，请再试一次") if latest else "",
-                      correct="1" if latest and latest.correct else "0", history=history[:5])
+                      correct="1" if latest and latest.correct else "0", history=history[:5], hint=hint)
 
 
 @app.post("/practice/{qid}", response_class=HTMLResponse)
@@ -552,6 +625,35 @@ def practice_submit(qid: str, request: Request, answer: str = Form(""), csrf: st
             raise HTTPException(status_code=404)
         ok = grade(q, answer)
         db.add(models.PracticeAttempt(username=user.username, qid=qid, given=answer[:500], correct=ok))
+        # Legacy attempts have unknown hint status; never backfill them as independent. A new
+        # submission is assisted if a hint/reveal happened since the previous new submission.
+        last_submit = db.scalar(select(func.max(models.PracticeAction.id)).where(
+            models.PracticeAction.user_id == user.id, models.PracticeAction.qid == qid,
+            models.PracticeAction.action == "submit")) or 0
+        assisted = db.scalar(select(models.PracticeAction.id).where(
+            models.PracticeAction.user_id == user.id, models.PracticeAction.qid == qid,
+            models.PracticeAction.id > last_submit,
+            models.PracticeAction.action.in_(("hint1", "hint2", "hint3", "answer"))).limit(1)) is not None
+        db.add(models.PracticeAction(user_id=user.id, qid=qid, action="submit",
+                                     correct=ok, independent=bool(ok and not assisted)))
+        state = db.get(models.ReviewState, (user.id, qid))
+        now = datetime.now(timezone.utc)
+        if state is None:
+            state = models.ReviewState(user_id=user.id, qid=qid, state="new", streak=0, due_at=now)
+            db.add(state)
+        if not ok:
+            state.state, state.streak, state.due_at = "new", 0, now
+        elif assisted:
+            state.state, state.streak, state.due_at = "corrected", 0, now
+        elif (state.streak or 0) == 0 or state.due_at <= now:
+            state.streak = (state.streak or 0) + 1
+            if state.streak >= 5:
+                state.state, state.due_at = "mastered", now
+            else:
+                state.state = "corrected" if state.streak == 1 else "review_passed"
+                state.due_at = now + timedelta(days=(0, 1, 3, 7)[state.streak - 1])
+        # Correct answers before due time are recorded but do not advance the review schedule.
+        state.updated_at = now
         db.commit()
     return RedirectResponse(f"/practice/{qid}", status_code=303)
 
@@ -566,8 +668,102 @@ def practice_reveal_answer(qid: str, request: Request, csrf: str = Form(""),
     with SessionLocal() as db:
         if db.get(models.Question, qid) is None:
             raise HTTPException(status_code=404)
+        db.add(models.PracticeAction(user_id=user.id, qid=qid, action="answer"))
+        db.commit()
     request.session["practice_reveal"] = qid
     return RedirectResponse(f"/practice/{qid}", status_code=303)
+
+
+@app.post("/practice/{qid}/hint")
+def practice_hint(qid: str, request: Request, level: int = Form(...), csrf: str = Form(""),
+                  user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    if level not in (1, 2, 3):
+        raise HTTPException(status_code=400)
+    with SessionLocal() as db:
+        q = db.get(models.Question, qid)
+        if q is None:
+            raise HTTPException(status_code=404)
+        if level > 1 and db.scalar(select(models.PracticeAction.id).where(
+                models.PracticeAction.user_id == user.id, models.PracticeAction.qid == qid,
+                models.PracticeAction.action == f"hint{level - 1}").limit(1)) is None:
+            raise HTTPException(status_code=400, detail="请先查看上一级提示")
+        db.add(models.PracticeAction(user_id=user.id, qid=qid, action=f"hint{level}"))
+        db.commit()
+    request.session["practice_hint"] = {"qid": qid, "level": level}
+    return RedirectResponse(f"/practice/{qid}", status_code=303)
+
+
+@app.get("/review/", response_class=HTMLResponse)
+def review_queue(request: Request, user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    with SessionLocal() as db:
+        rows = list(db.execute(select(models.ReviewState, models.Question).join(
+            models.Question, models.Question.qid == models.ReviewState.qid).where(
+            models.ReviewState.user_id == user.id).order_by(models.ReviewState.due_at,
+                                                            models.ReviewState.qid)))
+        now = datetime.now(timezone.utc)
+        items = [{"qid": q.qid, "topic": q.topic, "state": state.state,
+                  "due_at": state.due_at, "due": state.due_at <= now, "streak": state.streak}
+                 for state, q in rows]
+    return render(request, "review.html", user=user, items=items)
+
+
+@app.get("/teacher/learning", response_class=HTMLResponse)
+def teacher_learning(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
+    if not _require_teacher(user):
+        return RedirectResponse("/", status_code=303)
+    students = list(db.scalars(select(models.User).where(models.User.role == "student", models.User.active.is_(True))
+                               .order_by(models.User.username)))
+    assignments = list(db.scalars(select(models.LearningAssignment).order_by(models.LearningAssignment.assigned_at.desc())))
+    courses = [c for c in load_courses() if c.get("day")]
+    titles = {c["release_id"]: c["title"] for c in courses}
+    names = {s.id: s.display_name or s.username for s in students}
+    rows = [{"user_id": a.user_id, "student": names[a.user_id], "release_id": a.release_id,
+             "title": titles.get(a.release_id, a.release_id), "completed": a.completed}
+            for a in assignments if a.user_id in names]
+    return render(request, "teacher_learning.html", user=user, students=students, courses=courses, rows=rows)
+
+
+@app.post("/teacher/learning")
+def teacher_learning_assign(request: Request, student_id: int = Form(...), release_id: str = Form(...),
+                            csrf: str = Form(""), user=Depends(current_user), db: Session = Depends(get_db)):
+    if not _require_teacher(user):
+        raise HTTPException(status_code=403)
+    check_csrf(request, csrf)
+    student = db.get(models.User, student_id)
+    if not student or not student.active or student.role != "student":
+        raise HTTPException(status_code=404)
+    if not any(c.get("release_id") == release_id and c.get("day") for c in load_courses()):
+        raise HTTPException(status_code=404)
+    assignment = db.get(models.LearningAssignment, (student_id, release_id))
+    if assignment is None:
+        assignment = models.LearningAssignment(user_id=student_id, release_id=release_id,
+                                               assigned_by=user.username, completed=False)
+        db.add(assignment)
+    audit(db, user.username, "course_assign", str(student_id), release_id)
+    db.commit()
+    return RedirectResponse("/teacher/learning", status_code=303)
+
+
+@app.post("/teacher/learning/verify")
+def teacher_learning_verify(request: Request, student_id: int = Form(...), release_id: str = Form(...),
+                            csrf: str = Form(""), user=Depends(current_user), db: Session = Depends(get_db)):
+    if not _require_teacher(user):
+        raise HTTPException(status_code=403)
+    check_csrf(request, csrf)
+    student = db.get(models.User, student_id)
+    assignment = db.get(models.LearningAssignment, (student_id, release_id))
+    if not student or student.role != "student" or not student.active or assignment is None:
+        raise HTTPException(status_code=404)
+    assignment.completed = True
+    assignment.verified_at = datetime.now(timezone.utc)
+    audit(db, user.username, "course_verify", str(student_id), release_id)
+    db.commit()
+    return RedirectResponse("/teacher/learning", status_code=303)
 
 
 @app.get("/teacher/resources", response_class=HTMLResponse)

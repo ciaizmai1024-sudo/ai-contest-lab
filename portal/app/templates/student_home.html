@@ -12,8 +12,11 @@
   <a href="/practice/mistakes">我的错题本</a>
 </p>
 
+<h3>我的训练安排</h3>
+<p>已由教师确认完成 {{ stats.completed }} / {{ stats.assigned }} 项课程；新系统独立答对 {{ stats.independent }} / {{ stats.submitted }} 次提交；<a href="/review/">待复习 {{ stats.due }} 题</a>。</p>
+<p class="hint">旧答题记录未记录提示使用，不能计入独立正确率。课程完成需教师核验，不按打开次数计算。</p>
+{% if assigned %}<ul>{% for a in assigned %}<li><a href="/courses/{{ a.course.release_id }}">{{ a.course.title }}</a> — {{ '已由教师确认完成' if a.completed else '待完成' }}</li>{% endfor %}</ul>{% else %}<p>教师尚未布置课程，请按模块一 → 模块三 → 模块二顺序自主学习。</p>{% endif %}
 <h3>开始学习</h3>
-<p class="hint">建议按照模块一 → 模块三 → 模块二的顺序学习。个人训练日与完成进度暂未记录，请按照教师安排选择课程。</p>
 <p><a class="btn" href="/courses/">查看全部课程</a></p>
 
 <h3>模块一专项训练（9 天）</h3>

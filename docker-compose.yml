@@ -3,6 +3,7 @@ name: ai-contest-lab
 
 volumes:
   resource_status: {}
+  course_materials: {}
 
 networks:
   ai-contest-network:
@@ -46,10 +47,12 @@ services:
       QUESTION_BANK_FILE: /srv/curriculum/question_bank/bank.json
       PUBLIC_HTTPS_HOSTS: ${PUBLIC_HTTPS_HOSTS:-858144.xyz}
       RESOURCE_STATUS_FILE: /srv/portal/resource_status/latest.json
+      COURSE_MATERIALS_DIR: /srv/portal/course_materials
     volumes:
       - ./curriculum:/srv/curriculum:ro
       - ./shared:/srv/portal/shared:ro
       - resource_status:/srv/portal/resource_status:ro
+      - course_materials:/srv/portal/course_materials:rw
     networks: [ai-contest-network]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]

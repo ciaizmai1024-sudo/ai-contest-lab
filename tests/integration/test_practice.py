@@ -185,6 +185,35 @@ class Test02StudentPractice(unittest.TestCase):
         code, page = anon.get("/practice/")     # 重定向到登录页 (urllib 会自动跟随)
         self.assertNotIn("模块一专项练习", page)
 
+    def test_07_hint_is_recorded_and_review_queue_is_separate(self):
+        code, page = self.s.get('/practice/np-02')
+        self.assertEqual(code, 200)
+        csrf = self.s.csrf(page)
+        code, _ = self.s.post('/practice/np-02/hint', {'level': '3', 'csrf': csrf})
+        self.assertEqual(code, 400)
+        code, page = self.s.post('/practice/np-02/hint', {'level': '1', 'csrf': csrf})
+        self.assertEqual(code, 200)
+        self.assertIn('先复习知识点', page)
+        code, page = self.s.post('/practice/np-02', {'answer': 'arange', 'csrf': self.s.csrf(page)})
+        self.assertEqual(code, 200)
+        self.assertIn('正确', page)
+        code, page = self.s.get('/review/')
+        self.assertEqual(code, 200)
+        self.assertIn('np-02', page)
+        self.assertIn('待复习', page)
+        # After an assisted success, two independent successes advance to the 1-day interval;
+        # a further correct submission before that interval must not advance it.
+        for _ in range(3):
+            _, page = self.s.get('/practice/np-02')
+            _, page = self.s.post('/practice/np-02', {'answer': 'arange', 'csrf': self.s.csrf(page)})
+            self.assertIn('正确', page)
+        check = sh("docker exec ai-contest-lab-portal-1 python -c "
+                   "\"from app.db import SessionLocal; from app.models import User,ReviewState; "
+                   "from sqlalchemy import select; d=SessionLocal(); u=d.scalar(select(User).where(User.username=='itest_pra')); "
+                   "r=d.get(ReviewState,(u.id,'np-02')); print(r.streak,r.state)\"")
+        self.assertEqual(check.returncode, 0, check.stderr)
+        self.assertEqual(check.stdout.strip(), '2 review_passed')
+
     def test_06_output_whitespace_is_not_collapsed(self):
         code, page = self.s.get("/practice/np-01")
         self.assertEqual(code, 200)

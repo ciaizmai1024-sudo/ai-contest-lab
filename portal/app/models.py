@@ -56,6 +56,43 @@ class Question(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class LearningAssignment(Base):
+    """Teacher-assigned course. Completion is explicitly verified, not inferred from clicks."""
+    __tablename__ = "learning_assignments_v04"
+    user_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    release_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    assigned_by: Mapped[str] = mapped_column(String(32), default="")
+    completed: Mapped[bool] = mapped_column(Boolean, default=False)
+    assigned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class PracticeAction(Base):
+    """New user-ID-bound hint, answer-reveal and graded submission events.
+
+    Legacy username-only attempts are not retroactively classified as independent.
+    """
+    __tablename__ = "practice_actions_v04"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    qid: Mapped[str] = mapped_column(String(16), index=True)
+    action: Mapped[str] = mapped_column(String(24))
+    correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    independent: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ReviewState(Base):
+    """New spaced-review schedule; old attempts remain historical, not assumed mastered."""
+    __tablename__ = "review_states_v04"
+    user_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    qid: Mapped[str] = mapped_column(String(16), primary_key=True)
+    state: Mapped[str] = mapped_column(String(24), default="new")
+    streak: Mapped[int] = mapped_column(Integer, default=0)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class PracticeAttempt(Base):
     """学生每次提交的判分记录; 错题本由此计算."""
     __tablename__ = "practice_attempts"

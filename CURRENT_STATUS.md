@@ -50,6 +50,12 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - Username-based historical identity remains; UUID migration not started.
 - Hub API token/active server revocation on account disable, strict container network partitioning, exams, NLTK, and spaced-repetition learning state are not complete.
 
+## V0.4 续做（当前）
+- 已在新增表前备份Portal PostgreSQL并通过`pg_restore --list`检查（尚未做隔离恢复演练）。新增课件独立存储、教师任务安排、新提示事件和复习队列；旧历史仍保留。
+- 课件上传支持学生公开/教师专用PDF和PPTX；文件不进入Notebook容器或公开Git。教师可布置课程并在核验后标记完成，学生首页显示新系统安排与新提交数据。
+- 新练习提示/答案查看按User ID记录，复习按当天、1、3、7天计算；历史提示不可知不伪造。当前复习仍是原题，不支持变式/教师调整。
+- 账号UUID/Notebook路径迁移、Hub令牌撤销、网络隔离、考试与作业尚未完成。详见`reports/v04/continuation.md`。
+
 ## V0.4 阶段性交付
 - 学生页使用本地浅色布局与导航；`/courses/`和`/courses/<release_id>`列出已发布课程和各Notebook。PPT/PDF上传、真实课程进度尚未实现。
 - 学生首页不再调用题库导入，仅读取数据库题目数量；错误提交后不再自动显示答案，自学按钮需明确POST。答题反馈来自数据库而非URL。提示行为及独立正确率尚未记录。

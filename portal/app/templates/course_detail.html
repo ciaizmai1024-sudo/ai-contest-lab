@@ -6,4 +6,10 @@
 <h2>课程材料</h2><p class="hint">点击指定项目可进入实验环境。课程文件首次登录 Hub 时下发；若已在运行中，请重新登录后查看。</p>
 <ul class="materials">{% for n in notebooks %}<li><span>{{ n.name }}</span><a class="btn" href="{{ n.url }}">打开 Notebook</a></li>{% else %}<li>暂无已发布 Notebook。</li>{% endfor %}</ul>
 <p><a href="/practice/{% if course.day %}?day={{ course.day }}{% endif %}">练习本课程知识点 →</a></p>
-<p class="hint">课件上传、PDF 预览及作业提交尚未上线，不能将课程打开视为已完成。</p></section>{% endblock %}
+<h2>教师上传课件</h2>
+<p class="hint">PDF 可在浏览器内打开；PPTX 提供下载。仅限登录用户，教师私有课件不会显示给学生。打开课件不代表课程已完成。</p>
+<ul class="materials">{% for m in materials %}<li><span>{{ m.name }} · {{ m.type|upper }} · v{{ m.version }}{% if m.visibility == 'teacher' %} · 教师专用{% endif %}</span><a href="/courses/{{ course.release_id }}/materials/{{ m.id }}">{{ '查看 PDF' if m.type == 'pdf' else '下载 PPTX' }}</a></li>{% else %}<li>暂无课件。</li>{% endfor %}</ul>
+{% if user.role in ('teacher','admin') %}<form method="post" action="/courses/{{ course.release_id }}/materials" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>选择 PDF 或 PPTX（不超过 25 MiB）<input type="file" name="document" accept=".pdf,.pptx" required></label>
+<label>访问权限<select name="visibility"><option value="student">学生可见</option><option value="teacher">仅教师</option></select></label><button>上传课件</button></form>{% endif %}
+<p class="hint">作业提交尚未上线，不能将课程打开视为已完成。</p></section>{% endblock %}

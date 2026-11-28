@@ -10,10 +10,13 @@
   <p class="hint">代码补全题只填写空里缺的那一小段；输出题把输出原样写出来（区分空格与引号）。</p>
   <button class="btn">提交</button>
 </form>
+<div class="hint"><strong>分级提示</strong>{% for level in (1,2,3) %}
+<form method="post" action="/practice/{{ q.qid }}/hint" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="level" value="{{ level }}"><button type="submit">提示 {{ level }}</button></form>{% endfor %}</div>
+{% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
 {% if answer %}<p><b>参考答案：</b><code>{{ answer }}</code></p>{% endif %}
 {% if why %}<p class="hint">讲解：{{ why }}</p>{% endif %}
 <form method="post" action="/practice/{{ q.qid }}/answer"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">自学：查看参考答案</button></form>
-<p class="hint">独立练习提交错误后不会自动显示答案。此按钮为自学查看，尚不记录提示使用，不能用于限时考试。</p>
+<p class="hint">独立练习提交错误后不会自动显示答案；提示和自学查看均记入学习记录。当前不是考试模式。</p>
 {% if history %}<h3>你的提交记录</h3><ul>
   {% for h in history %}<li>{{ h.created_at.strftime('%m-%d %H:%M') }} · {{ '对' if h.correct else '错' }} · {{ h.given }}</li>{% endfor %}
 </ul>{% endif %}

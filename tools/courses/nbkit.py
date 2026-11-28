@@ -1,6 +1,11 @@
 """Shared helpers for building course notebooks.
-Markup in code cells: text inside ⟦ ⟧ is ONE blank answer. Teacher version keeps the answer,
-student version shows ____. Keep at most one blank per line so both versions line up."""
+
+Markup inside code cells (teacher version keeps the answer, student version shows ____):
+  ⟦ ... ⟧   完整代码补全 (the whole expression is missing)
+  ⦇ ... ⦈   函数名填空  (only the function / attribute name is missing)
+  ⦃ ... ⦄   参数填空    (only the arguments are missing)
+Never hide a whole line's assignment target: each line may contain at most ONE blank, so the
+student and the teacher notebook line up cell by cell (the quality gate relies on that)."""
 import os
 import re
 import uuid
@@ -8,16 +13,24 @@ import uuid
 import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
-BLANK = re.compile(r"⟦(.*?)⟧")
+MARKUPS = (re.compile(r"⟦(.*?)⟧"), re.compile(r"⦇(.*?)⦈"), re.compile(r"⦃(.*?)⦄"))
+BLANK = MARKUP_ALL = re.compile(r"[⟦⦇⦃](.*?)[⟧⦈⦄]")
+LEFT = "⟦⦇⦃"
+RIGHT = "⟧⦈⦄"
 
 
 def render(src, teacher):
     if teacher:
-        return BLANK.sub(r"\1", src)
+        for rx in MARKUPS:
+            src = rx.sub(r"\1", src)
+        return src
     out = []
     for line in src.split("\n"):
-        assert len(BLANK.findall(line)) <= 1, f"more than one blank on a line: {line}"
-        out.append(BLANK.sub("____", line))
+        found = sum(len(rx.findall(line)) for rx in MARKUPS)
+        assert found <= 1, f"more than one blank on a line: {line}"
+        for rx in MARKUPS:
+            line = rx.sub("____", line)
+        out.append(line)
     return "\n".join(out)
 
 
@@ -25,7 +38,7 @@ def build(path, cells, meta):
     """cells: list of ("md", text) or ("code", text). Code markup is rendered per version."""
     nb_cells = []
     for kind, text in cells:
-        assert "⟦" not in text and "⟧" not in text, f"unrendered blank markup in {path}: {text[:80]}"
+        assert not any(ch in text for ch in LEFT + RIGHT), f"unrendered blank markup in {path}: {text[:80]}"
         if kind == "md":
             nb_cells.append(new_markdown_cell(text))
         else:
@@ -51,3 +64,9 @@ def teacher_cells(cells):
 
 def count_blanks(cells):
     return sum(len(BLANK.findall(t)) for k, t in cells if k == "code")
+
+
+def load_cells(path):
+    """Read a built notebook back into ("md"|"code", source) pairs."""
+    nb = nbformat.read(path, as_version=4)
+    return [("md" if c.cell_type == "markdown" else "code", c.source) for c in nb.cells]

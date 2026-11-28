@@ -1,0 +1,40 @@
+{
+  "release_id": "day09-module1-mock",
+  "pairs": [
+    {
+      "student": "03_函数名填空.ipynb",
+      "teacher": "03_函数名填空答案.ipynb",
+      "blanks": 9
+    },
+    {
+      "student": "04_参数填空.ipynb",
+      "teacher": "04_参数填空答案.ipynb",
+      "blanks": 10
+    },
+    {
+      "student": "05_完整代码补全.ipynb",
+      "teacher": "05_完整代码补全答案.ipynb",
+      "blanks": 9
+    },
+    {
+      "student": "07_独立实训.ipynb",
+      "teacher": "07_独立实训参考答案.ipynb",
+      "blanks": 14
+    },
+    {
+      "student": "08_限时测试.ipynb",
+      "teacher": "08_测试参考答案.ipynb",
+      "blanks": 17
+    }
+  ],
+  "bugfix": {
+    "student": "06_错误修复.ipynb",
+    "teacher": "06_错误修复答案.ipynb"
+  },
+  "runnable": [
+    "01_知识点讲解.ipynb"
+  ],
+  "teacher_runnable": [
+    "02_教师演示.ipynb"
+  ]
+}

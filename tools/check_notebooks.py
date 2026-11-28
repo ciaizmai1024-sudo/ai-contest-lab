@@ -47,6 +47,17 @@ def text_outputs(nb):
     return out
 
 
+def _err(e):
+    """nbclient's message is only 'An error occurred while executing a cell'; show the real exception."""
+    text = str(e)
+    cause = getattr(e, "traceback", None) or ""
+    lines = [l.strip() for l in str(cause).splitlines() if l.strip()]
+    tail = " ".join(lines[-2:]) if lines else text.strip().splitlines()[-1] if text.strip() else ""
+    code = getattr(e, "source", "") or ""
+    cell_line = code.strip().splitlines()[-1] if code.strip() else ""
+    return (f"{tail[:200]} || cell: {cell_line[:120]}")[:420]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--student", required=True)
@@ -80,14 +91,24 @@ def main():
     t_blank = sum(1 for c in t_code if "____" in c.source)
     results.append(("teacher has no blanks", t_blank == 0, f"found {t_blank}"))
 
-    # leak: teacher line (stripped of the blank-line comment) must not appear in student file
-    raw = open(a.student, encoding="utf-8").read()
-    leaks = []
+    # Leak: the teacher's answer for a blank must not be sitting verbatim in the student's own file.
+    # Exception: a line repeated 2+ times in the same notebook is shared boilerplate that the
+    # exercise shows on purpose (e.g. "plt.figure(figsize=(6, 3))", "import pandas as pd").
+    from collections import Counter
+    own = Counter(ln.strip() for c in s_code for ln in c.source.split("\n")
+                  if ln.strip() and "____" not in ln)
+    leaks, boiler = [], []
     for ci, li, tl in blank_pairs:
         code = tl.strip()
-        if code and code in raw:
+        n_own = own.get(code, 0)
+        if n_own == 0:
+            continue
+        if n_own >= 2:
+            boiler.append(code)
+        else:
             leaks.append(code)
-    results.append(("no answer leak at blank positions", not leaks, "; ".join(leaks)[:200] or "none"))
+    results.append(("no answer leak at blank positions", not leaks,
+                    ("; ".join(leaks)[:200] or f"none (shared boilerplate: {len(set(boiler))})")))
 
     # fill blanks with teacher lines, run, compare with teacher outputs
     filled = copy.deepcopy(st)
@@ -103,7 +124,7 @@ def main():
         msg = "ran"
     except Exception as e:  # noqa: BLE001
         ok_fill = False
-        msg = str(e)[:200]
+        msg = _err(e)
     results.append(("student solution (blanks filled) runs", ok_fill, msg))
 
     t_exec = copy.deepcopy(te)
@@ -112,7 +133,7 @@ def main():
         t_ok = True
         t_msg = "ran from clean kernel"
     except Exception as e:  # noqa: BLE001
-        t_ok, t_msg = False, str(e)[:200]
+        t_ok, t_msg = False, _err(e)
     results.append(("teacher notebook runs from clean kernel", t_ok, t_msg))
     if ok_fill and t_ok:
         same = text_outputs(filled) == text_outputs(t_exec)

@@ -1,6 +1,16 @@
 # 当前状态 (V0.2 复查, 2026-11-28)
 
-基线提交: 672a0a3。本文档是唯一的"当前状态"来源; 早期文档 (SPRINT_PLAN / 旧 CURRENT_STATUS 段落) 若与此冲突, 以本文档为准。
+基线提交: 672a0a3 → 本轮完成后新增提交。本文档是唯一的"当前状态"来源; 早期文档 (SPRINT_PLAN / 旧 CURRENT_STATUS 段落) 若与此冲突, 以本文档为准。
+
+## 本轮 (2026-11-28 冲刺) 新增
+| 项 | 状态 |
+|---|---|
+| P0 安全: 下发符号链接防护、会话失效、nginx 角色头、强制改密覆盖 Hub、公网 Secure Cookie | 已完成 (单元 15 + 集成 31 测试 PASS) |
+| 课程发布系统 (curriculum/manifest.json + publish_course.py + 只读挂载, 不重建镜像) | 已完成 |
+| Day01–Day09 全部发布, 每天 9 项质量门 PASS | 已完成 |
+| 学生首页按 manifest 显示 Day01–Day09 已发布 | 已完成 |
+| 仓库仍为公开, teacher_resources/ 历史残留 | 待管理员处理 (docs/SECURITY.md) |
+| 磁盘 | 24G 可用 / 95% 已用, 未变 |
 
 ## 运行中的平台
 | 组件 | 状态 | 说明 |

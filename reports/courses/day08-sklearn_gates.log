@@ -1,0 +1,59 @@
+release: day08-sklearn
+image: ai-contest-notebook:stable
+result: PASS
+
+### 03_函数名填空.ipynb (7 空)
+PASS blank count == 7 - found 7
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 04_参数填空.ipynb (7 空)
+PASS blank count == 7 - found 7
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 05_完整代码补全.ipynb (6 空)
+PASS blank count == 6 - found 6
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 07_独立实训.ipynb (8 空)
+PASS blank count == 8 - found 8
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 08_限时测试.ipynb (6 空)
+PASS blank count == 6 - found 6
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 错误修复
+PASS cell 0: buggy_fails=True fixed_passes=True ["sklearn.exceptions.NotFittedError: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."] 
+PASS cell 1: buggy_fails=True fixed_passes=True ["sklearn.utils._param_validation.InvalidParameterError: The 'test_size' parameter of train_test_split must be a float in the range (0.0, 1.0), an int in the range [1, inf) or None. Got 1.4 instead."] 
+PASS cell 2: buggy_fails=True fixed_passes=True ['AssertionError'] 
+PASS cell 3: buggy_fails=True fixed_passes=True ["sklearn.utils._param_validation.InvalidParameterError: The 'n_estimators' parameter of RandomForestClassifier must be an int in the range [1, inf). Got '50' instead."] 
+PASS cell 4: buggy_fails=True fixed_passes=True ['AssertionError'] 
+
+### 执行 01_知识点讲解.ipynb
+cells: 15 error outputs: 0
+
+### 执行 02_教师演示.ipynb
+cells: 17 error outputs: 0
+
+### 泄露检查
+PASS release leak check (exempt teaching lines: 111)

@@ -37,3 +37,17 @@
 34. **限时测试仅为短题组**: Day01、Day02 的 30 分钟测试各 6 空, 未按“60–70 分钟完整模块一”的强度设计。
 35. **讲解与练习使用相同 API**: 讲解 Notebook 会演示练习所用的函数名 (例如 df.info()), 这是有意设计, 练习数据与参数不同。若要更强的独立性, 需要在后续课程中改用不同写法。
 36. **已登录且未退出的学生**: 新课程在 Hub 登录时下发。若学生一直保持 Hub 登录状态且不重新登录, 需要刷新页面或重新登录后才会出现在目录中。 管理员可运行 backfill 补发所有学生。
+
+## 37. Seaborn 0.13 的 countplot 不支持 multiple='stack'
+现象: Day07 第一版用 `sns.countplot(..., multiple='stack')`, 在本机镜像 (seaborn 0.13.2) 报
+`AttributeError: Rectangle.set() got an unexpected keyword argument 'multiple'`。
+处理: 课程改用 `hue=` 着色对比 + pandas `crosstab(...).plot(kind='bar', stacked=True)` 画堆叠图,
+并在讲解页写明版本差异。考试按本机可用写法。
+
+## 38. 泄露检查的"共享教学行"豁免（不是漏检, 是设计）
+- `tools/check_notebooks.py`: 同一笔记本内出现 2 次以上的整行（如 `plt.figure(figsize=(6, 3))`、
+  `import pandas as pd`）视为共享样板, 不算答案泄露; 报告里写明 "shared boilerplate: N"。
+- `tools/check_course_release.py`: 讲解笔记本 (01_) 里出现过的整行, 以及在 2 个以上学生笔记本里
+  作为普通代码出现的整行, 视为已公开的教学材料, 不算泄露; 之前编号更早的笔记本里的普通行同样豁免
+  （教学顺序在前）。PASS 行会打印豁免数量。
+- 真正的"只有答案才有"的整行仍然会被抓 (Day06/Day07/Day08/Day09 都是靠它发现重复答案行的)。

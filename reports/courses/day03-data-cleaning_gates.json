@@ -1,0 +1,99 @@
+{
+  "release_id": "day03-data-cleaning",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 6 - found 6",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 6 - found 6",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 5 - found 5",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 6 - found 6",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 6 - found 6",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+      "result": "PASS",
+      "detail": [
+        "PASS cell 0: buggy_fails=True fixed_passes=True [\"ValueError: could not convert string to float: '缺考'\"] ",
+        "PASS cell 1: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+        "PASS cell 2: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+        "PASS cell 3: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+        "PASS cell 4: buggy_fails=True fixed_passes=True [\"pandas.errors.IntCastingNaNError: Cannot convert non-finite values (NA or inf) to integer. Replace or remove non-finite values or cast to an integer type that supports these values (e.g. 'Int64')\"] "
+      ]
+    },
+    {
+      "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+      "result": "PASS",
+      "detail": [
+        "cells: 14 error outputs: 0"
+      ]
+    },
+    {
+      "check": "教师演示可执行: 02_教师演示.ipynb",
+      "result": "PASS",
+      "detail": [
+        "cells: 16 error outputs: 0"
+      ]
+    },
+    {
+      "check": "跨文件答案泄露",
+      "result": "PASS",
+      "detail": [
+        "PASS release leak check (exempt teaching lines: 86)",
+        ""
+      ]
+    }
+  ]
+}

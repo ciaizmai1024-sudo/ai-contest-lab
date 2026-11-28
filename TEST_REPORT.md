@@ -162,3 +162,55 @@
 | 每天 30 分钟限时测试 | PARTIAL | 仅 Day01、Day02 各一份 |
 | 模块一三套变式 (银行、电商) 与 1 套无提示模拟版 | NOT DONE | |
 | 教师答案 与 学生资源隔离 | PASS | test_course_day.py 02-03 |
+
+---
+
+# 2026-11-28 冲刺轮 (P0 安全 + Day03–Day09) 验收
+
+## P0 安全
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 课程下发不跟随符号链接 (父目录/根/文件三处注入均不越界) | PASS | tests/unit/test_seeding_security.py (15 项 OK) |
+| 已存在文件不覆盖、被删课程可重新领取、并发下发安全、下发日志可查 | PASS | 同上 |
+| manifest 越界与校验和篡改被拒绝 | PASS | 同上 + tools/publish_course.py check |
+| nginx 覆盖客户端伪造的 X-Portal-Role | PASS | tests/integration/test_session_security.py |
+| 强制改密对所有门户页面 + Hub 入口生效 | PASS | 同上 (whoami 401 + password 网关) |
+| 改密/重置/禁用/改角色后旧会话立即失效 | PASS | 同上 (session nonce) |
+| 退出门户同时清除 Hub Cookie | PASS | 同上 |
+| 公网 HTTPS 才加 Secure Cookie, 局域网不受影响 | PASS | 同上 |
+| teacher_resources/ 不再进入 Git (新提交) | PASS | .gitignore + git rm --cached |
+| 历史中的旧答案已清除 | NOT DONE | 需改私有仓库或历史改写, 见 docs/SECURITY.md |
+| 学生容器网络隔离 (不可达 postgres/hub) | NOT RUN | 现网可用但未写测试 |
+
+## 课程质量门 (每天 9 项, 全部在 ai-contest-notebook:stable 镜像内实跑)
+命令: `python3 tools/courses/run_gates.py <发布ID>` → reports/courses/<发布ID>_gates.{log,json}
+
+| 发布 | 空数 (03/04/05/07/08) | 错误修复 | 结果 |
+|---|---|---|---|
+| day01-numpy-v1 | 9 / - / - / 5 / 6 | 5 | PASS (当日记录) |
+| day02-pandas-v1 | 10 / - / - / 6 / 6 | 5 | PASS (当日记录) |
+| day03-data-cleaning | 6 / 6 / 5 / 6 / 6 | 5 | PASS (检查脚本升级后重跑) |
+| day04-boolean-iqr | 5 / 6 / 5 / 5 / 6 | 5 | PASS (重跑) |
+| day05-feature-engineering | 5 / 6 / 5 / 6 / 6 | 5 | PASS (重跑) |
+| day06-matplotlib | 6 / 6 / 5 / 5 / 5 | 5 | PASS |
+| day07-seaborn | 6 / 9 / 5 / 6 / 6 | 5 | PASS |
+| day08-sklearn | 7 / 7 / 6 / 8 / 6 | 5 | PASS |
+| day09-module1-mock | 9 / 10 / 9 / 14 / 17 | 5 | PASS |
+
+每份都含: 填空数正确、教师版无空、空位无答案泄露、学生填空版可运行、教师答案版干净内核可运行、
+填空输出与教师输出一致、错误修复每题真实报错、讲解与教师演示可执行、跨文件无答案泄露。
+
+## 集成回归 (真实运行的 compose 栈)
+命令: `sg docker -c "python3 -m unittest tests.integration.test_course_day tests.integration.test_releases
+tests.integration.test_gateway_security tests.integration.test_session_security tests.integration.test_locale"`
+结果: **Ran 31 tests ... OK**
+
+| 验收项 | 状态 |
+|---|---|
+| 学生登录后自动获得 Day03–Day09 学生文件 | PASS |
+| 学生目录/镜像内均无教师答案 | PASS |
+| 已存在账号 backfill 补齐 (stu01/stu02/stu03 抽查目录齐全, 属主 uid 1000) | PASS |
+| 教师答案仅在宿主机 teacher_resources/ (Hub/Portal 容器不可见) | PASS |
+| 课程发布不需要重建镜像 (只读挂载 curriculum) | PASS |
+| GPU 训练/推理相关测试 | BLOCKED (宿主机 GPU 被本机 AI 项目占用, 未重复运行) |
+| 门户学生首页显示 Day01–Day09 已发布 (按 manifest) | PASS (代码按 manifest 渲染; 人工浏览确认 Day03–Day09 已发布) |

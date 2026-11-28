@@ -1,0 +1,99 @@
+{
+  "release_id": "day08-sklearn",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 7 - found 7",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 7 - found 7",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 6 - found 6",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 8 - found 8",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+      "result": "PASS",
+      "detail": [
+        "PASS blank count == 6 - found 6",
+        "PASS teacher has no blanks - found 0",
+        "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+        "PASS student solution (blanks filled) runs - ran",
+        "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+        "PASS filled student outputs == teacher outputs - "
+      ]
+    },
+    {
+      "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+      "result": "PASS",
+      "detail": [
+        "PASS cell 0: buggy_fails=True fixed_passes=True [\"sklearn.exceptions.NotFittedError: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.\"] ",
+        "PASS cell 1: buggy_fails=True fixed_passes=True [\"sklearn.utils._param_validation.InvalidParameterError: The 'test_size' parameter of train_test_split must be a float in the range (0.0, 1.0), an int in the range [1, inf) or None. Got 1.4 instead.\"] ",
+        "PASS cell 2: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+        "PASS cell 3: buggy_fails=True fixed_passes=True [\"sklearn.utils._param_validation.InvalidParameterError: The 'n_estimators' parameter of RandomForestClassifier must be an int in the range [1, inf). Got '50' instead.\"] ",
+        "PASS cell 4: buggy_fails=True fixed_passes=True ['AssertionError'] "
+      ]
+    },
+    {
+      "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+      "result": "PASS",
+      "detail": [
+        "cells: 15 error outputs: 0"
+      ]
+    },
+    {
+      "check": "教师演示可执行: 02_教师演示.ipynb",
+      "result": "PASS",
+      "detail": [
+        "cells: 17 error outputs: 0"
+      ]
+    },
+    {
+      "check": "跨文件答案泄露",
+      "result": "PASS",
+      "detail": [
+        "PASS release leak check (exempt teaching lines: 111)",
+        ""
+      ]
+    }
+  ]
+}

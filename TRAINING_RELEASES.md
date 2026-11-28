@@ -23,8 +23,18 @@ sample-student-m3-v1: 8 空 / 无答案泄露 / 教师答案填空后可运行 /
 |---|---|---|---|---|
 | day01-numpy-v1 | Day01 NumPy 基础 | 01 讲解, 03 填空(9), 05 错误修复(5), 06 独立实训(5 空), 07 限时测试(6 空), README, data/day01_scores.csv | 02 教师演示, 03/05/06/07 答案 | 已发布 |
 | day02-pandas-v1 | Day02 Pandas 基础 | 01 讲解, 03 填空(10), 05 错误修复(5), 06 独立实训(6 空), 07 限时测试(6 空), README, data/day02_students.csv | 02 教师演示, 03/05/06/07 答案 | 已发布 |
-| Day03–Day09 | 数据质量、IQR、特征工程、Matplotlib、Seaborn、Scikit-learn、模块一模拟 | - | - | 未开始 |
+| day03-data-cleaning | Day03 数据清洗（文本缺失、replace、to_numeric、dropna、drop） | 01 讲解, 03 函数名(6), 04 参数(6), 05 完整补全(5), 06 错误修复(5), 07 独立实训(6), 08 限时测试(6), README, data/day03_scores.csv, data/day03_telco.csv | 02 教师演示 + 03/04/05/07/08 答案 | 已发布 |
+| day04-boolean-iqr | Day04 布尔索引与 IQR 异常值 | 同上结构: 03(5) 04(6) 05(5) 06(5 个错误) 07(5) 08(6), data/day04_money.csv, data/day04_telco_subset.csv | 02 + 各答案 | 已发布 |
+| day05-feature-engineering | Day05 特征工程（apply / lambda / map / 派生列） | 03(5) 04(6) 05(5) 06(5) 07(6) 08(6), data/day05_orders.csv, data/day05_customers.csv | 02 + 各答案 | 已发布 |
+| day06-matplotlib | Day06 Matplotlib（bar / hist / plot / subplot / savefig） | 03(6) 04(6) 05(5) 06(5) 07(5) 08(5), data/day06_sales.csv | 02 + 各答案 | 已发布 |
+| day07-seaborn | Day07 Seaborn（countplot / hue / boxplot / histplot / crosstab / heatmap） | 03(6) 04(9) 05(5) 06(5) 07(6) 08(6), data/day07_telco.csv, data/day07_scores.csv | 02 + 各答案 | 已发布 |
+| day08-sklearn | Day08 Scikit-learn（get_dummies / train_test_split / StandardScaler / RandomForest / 特征重要性） | 03(7) 04(7) 05(6) 06(5) 07(8) 08(6), data/day08_customers.csv | 02 + 各答案 + 08_补充_网格搜索入门（教师选学） | 已发布 |
+| day09-module1-mock | Day09 模块一 13 步骤综合模拟（清洗→特征→可视化→建模） | 01 讲解(13 步骤全代码), 03(9) 04(10) 05(9) 06(5) 07(14) 08(17 无提示), data/day09_customers.csv(300 行) | 02 教师演示(含数据泄漏对比) + 各答案 | 已发布 |
 
-质量门 (全部在镜像内实跑):
-- Day01 / Day02: 三对填空/实训/测试 各 6/6 PASS (tools/check_notebooks.py); 错误修复 5/5 (tools/check_bugfix.py: 错误代码真实报错, 修正代码通过); 跨文件泄露检查 PASS (tools/check_course_release.py); 讲解与教师演示可从干净内核执行。
-- 端到端: 新学生登录后 work/模块一专项训练/ 下获得学生文件 (tests/integration/test_course_day.py 5/5 PASS)。
+质量门 (全部在镜像内实跑, 逐天报告见 reports/courses/<发布ID>_gates.log / .json):
+- 每天 9 项: 每对(03/04/05/07/08) 空数正确、教师版无空、空位无答案泄露、学生填空版可运行、教师答案版干净内核可运行、填空输出与教师输出一致；错误修复 5 个错误全部真实报错且修正后通过；01 讲解与 02 教师演示可从干净内核执行；跨文件答案泄露检查。
+- Day01–Day09: 全部 GATES PASS。Day01/Day02 用当时的检查脚本记录为 PASS（reports/courses/day01-*, day02-*），
+  Day03–Day05 在检查脚本升级后重跑仍全部 PASS。
+- 发布: tools/publish_course.py 写入 curriculum/manifest.json（含 sha256-tree 校验），Hub/门户按 manifest 下发, 不需要重建镜像。
+- 端到端: tests/integration/test_course_day.py（下发、不含教师材料、镜像干净、讲解可运行、泄露检查、仅登录即下发）+ test_releases / test_gateway_security / test_session_security / test_locale 共 31 项 PASS。
+- 已下发验证: 对现有账号执行 backfill 后 data/users/<账号>/模块一专项训练/ 下 Day01–Day09 齐全（ stu01/stu02/stu03 抽查）。

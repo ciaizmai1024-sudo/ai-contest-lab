@@ -19,6 +19,7 @@ import logging
 import os
 import re
 import stat
+import sys
 import time
 
 import course_manifest  # shared/course_manifest.py (on PYTHONPATH in the hub image and in tests)
@@ -258,12 +259,7 @@ if __name__ == "__main__":
     if len(args) < 2 or args[0] not in ("backfill", "user", "reclaim"):
         raise SystemExit(usage)
     users_root = args[1]
-    seeder = Seeder(src_root=os.environ.get("RELEASES_SRC_DIR", "/srv/curriculum/releases"),
-                    welcome_src=os.environ.get("WELCOME_SRC_DIR", "/srv/curriculum/welcome"),
-                    manifest=os.environ.get("CURRICULUM_MANIFEST", "/srv/curriculum/manifest.json"),
-                    uid=int(os.environ.get("NOTEBOOK_UID", "1000")),
-                    gid=int(os.environ.get("NOTEBOOK_GID", "1000")),
-                    users_root=users_root)
+    seeder = seeder_for(users_root)
     if args[0] == "user":
         print(json.dumps(seeder.seed_user(args[2]), ensure_ascii=False, indent=2))
     elif args[0] == "reclaim":

@@ -129,6 +129,317 @@
       "published": true
     },
     {
+      "release_id": "day03-data-cleaning",
+      "module": "module1",
+      "day": 3,
+      "title": "数据质量分析与数据清洗",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day03_数据清洗",
+      "knowledge_points": [
+        "缺失值",
+        "空字符串",
+        "to_numeric",
+        "dropna",
+        "fillna",
+        "drop_duplicates",
+        "astype"
+      ],
+      "prerequisites": [
+        "day02-pandas-v1"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day03_scores.csv",
+        "data/day03_telco.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "9ba50ff43ccc026107fab5892536ac24c27f83b970377f8bf9bf387f7c8aa135",
+        "files": 10
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门 9/9 PASS, 证据 reports/courses/day03-data-cleaning_gates.log"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "module": "module1",
+      "day": 4,
+      "title": "布尔索引、分位数与 IQR 异常值",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day04_布尔索引与异常值",
+      "knowledge_points": [
+        "布尔索引",
+        "quantile",
+        "IQR",
+        "异常值",
+        "sort_values"
+      ],
+      "prerequisites": [
+        "day03-data-cleaning"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day04_money.csv",
+        "data/day04_telco_subset.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "20dc1c5ecb23b5424cbeb9a7cb878a801cc322c484fdedb755128df98b141219",
+        "files": 10
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门 9/9 PASS, 证据 reports/courses/day04-boolean-iqr_gates.log"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "module": "module1",
+      "day": 5,
+      "title": "apply、lambda、map 与特征工程",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day05_特征工程",
+      "knowledge_points": [
+        "apply",
+        "lambda",
+        "map",
+        "str方法",
+        "特征工程"
+      ],
+      "prerequisites": [
+        "day04-boolean-iqr"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day05_customers.csv",
+        "data/day05_orders.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "a458b107db4d7959fe2b18dc69b0a622507a4b4695eead8ffde7d37c7cf2f781",
+        "files": 10
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门 9/9 PASS, 证据 reports/courses/day05-feature-engineering_gates.log"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "module": "module1",
+      "day": 6,
+      "title": "Matplotlib 条形图、直方图与折线图",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day06_Matplotlib",
+      "knowledge_points": [
+        "bar",
+        "hist",
+        "plot",
+        "subplots",
+        "savefig",
+        "图例"
+      ],
+      "prerequisites": [
+        "day05-feature-engineering"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day06_sales.csv",
+        "data/day06_scores.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "111f6928db59c3f3b6cdd05e20716f946c5a0dff37821204f17aabe6f9fbd480",
+        "files": 10
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门 9/9 PASS, 证据 reports/courses/day06-matplotlib_gates.log"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "module": "module1",
+      "day": 7,
+      "title": "Seaborn 计数图、箱线图、密度图与交叉表",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day07_Seaborn",
+      "knowledge_points": [
+        "countplot",
+        "hue",
+        "boxplot",
+        "histplot",
+        "crosstab",
+        "heatmap"
+      ],
+      "prerequisites": [
+        "day06-matplotlib"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day07_scores.csv",
+        "data/day07_telco.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "6cb442d448882379b00ded2158728991a27393b559e022c9f2f9ffc00617a46d",
+        "files": 10
+      },
+      "published": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "module": "module1",
+      "day": 8,
+      "title": "One-Hot 编码、标准化、数据划分与随机森林",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day08_Scikit-learn",
+      "knowledge_points": [
+        "get_dummies",
+        "train_test_split",
+        "StandardScaler",
+        "RandomForest",
+        "feature_importances_"
+      ],
+      "prerequisites": [
+        "day07-seaborn"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day08_customers.csv"
+      ],
+      "estimated_minutes": 260,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "1340f958ff4e3d4c956430c338f20dda691490b6fee614c2adcfe60f1cd74b5c",
+        "files": 9
+      },
+      "published": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "module": "module1",
+      "day": 9,
+      "title": "模块一综合模拟：13 个步骤完整流程（清洗→特征→可视化→建模）",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day09_模块一综合模拟",
+      "knowledge_points": [
+        "完整流程",
+        "IQR",
+        "apply",
+        "crosstab",
+        "RandomForest",
+        "feature_importances_"
+      ],
+      "prerequisites": [
+        "day08-sklearn"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day09_customers.csv"
+      ],
+      "estimated_minutes": 300,
+      "difficulty": "综合",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "acbbfaaa56781811034138851d8cf702229f06acc3bc481a311182e041e7851d",
+        "files": 9
+      },
+      "published": true
+    },
+    {
       "release_id": "sample-student-m3-v1",
       "module": "module3",
       "day": 0,

@@ -99,3 +99,15 @@
 | 回归 (unit 5 + phase1 14 + unified 7 + releases 4) | PASS 30/30 | reports/sprint1/regression_unittest.log |
 | 模块三 L0/L1/L2/L4 版本 | NOT DONE | |
 | 模块一 / 模块二 / 职工组 / Day01-26 / 300 题 / 模拟赛 | NOT DONE | |
+
+## 学生组模块一 (样题流程版 A)
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 53 处空位 (与 PDF 代码补全点一致) | PASS | reports/sprint1/m1_quality_gate.txt |
+| 学生版无答案泄露 (修复 1 处: 步骤4 Markdown 中的公式) | PASS | 同上 |
+| 填空后可运行, 输出与教师版一致 | PASS | 同上 |
+| 教师版干净内核执行 (41 单元格, 10 张图) | PASS | teacher_resources/.../教师答案.ipynb |
+| 下发到学生 work 目录 + 质量门纳入回归测试 | PASS | reports/sprint1/releases_integration.log (6 项) |
+| 工程规范版 B | NOT DONE | |
+| Level 0/1/2/4 版本 | NOT DONE | |
+| 数据为合成数据 (未使用官方 Telco 数据集) | 已声明 | 数据生成器 tools/build_telco_m1_data.py |

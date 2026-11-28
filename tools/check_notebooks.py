@@ -22,10 +22,12 @@ import nbformat
 
 def execute(nb, folder):
     work = tempfile.mkdtemp()
-    for name in os.listdir(folder):
+    for name in os.listdir(folder):  # copy the whole release folder: data files, sub-folders, notebooks
         p = os.path.join(folder, name)
         if os.path.isdir(p):
             shutil.copytree(p, os.path.join(work, name))
+        elif not name.endswith(".ipynb"):
+            shutil.copy2(p, os.path.join(work, name))
     client = nbclient.NotebookClient(nb, timeout=900, kernel_name="python3",
                                      resources={"metadata": {"path": work}})
     client.execute()

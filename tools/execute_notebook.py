@@ -17,6 +17,8 @@ for name in os.listdir(folder):
     p = os.path.join(folder, name)
     if os.path.isdir(p):
         shutil.copytree(p, os.path.join(work, name))
+    elif not name.endswith(".ipynb"):
+        shutil.copy2(p, os.path.join(work, name))
 client = nbclient.NotebookClient(nb, timeout=600, kernel_name="python3", resources={"metadata": {"path": work}})
 client.execute()
 errors = [c for c in nb.cells if c.cell_type == "code" for o in c.get("outputs", []) if o.get("output_type") == "error"]

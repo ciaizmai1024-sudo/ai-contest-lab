@@ -82,6 +82,7 @@ SEED_MARKER = ".ai_contest_seeded"
 RELEASES_SRC_DIR = os.environ.get("RELEASES_SRC_DIR", "/srv/hub/releases")
 RELEASES = [
     # (release id in curriculum/releases/, destination folder inside work/)
+    ("sample-student-m1-v1", "学生组样题/模块一_电信客户流失分析"),
     ("sample-student-m3-v1", "学生组样题/模块三_银行卡号识别"),
 ]
 

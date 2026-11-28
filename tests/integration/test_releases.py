@@ -53,6 +53,24 @@ class Releases(unittest.TestCase):
             if not os.path.exists(victim):
                 shutil.copy2(src, victim)  # restore for later tests
 
+    def test_05_module1_student_release_delivered(self):
+        m1 = os.path.join(t.DATA, "users", u.CPU_STU, "学生组样题", "模块一_电信客户流失分析")
+        self.assertTrue(os.path.isfile(os.path.join(m1, "模块一_电信客户流失分析_学生版.ipynb")))
+        self.assertTrue(os.path.isfile(os.path.join(m1, "WA_Fn-UseC_-Telco-Customer-Churn.csv")))
+        self.assertTrue(os.path.isfile(os.path.join(m1, "README.md")))
+
+    def test_06_module1_quality_gate_in_container(self):
+        rel = os.path.join(t.ROOT, "curriculum", "releases", "sample-student-m1-v1")
+        teach = os.path.join(t.ROOT, "teacher_resources", "sample-student-m1-v1")
+        cmd = ("docker run --rm -v {root}:/work -w /work -u 1000 ai-contest-notebook:stable "
+               "python tools/check_notebooks.py --student '{s}' --teacher '{tc}' --blanks 53").format(
+            root=t.ROOT,
+            s=os.path.relpath(os.path.join(rel, "模块一_电信客户流失分析_学生版.ipynb"), t.ROOT),
+            tc=os.path.relpath(os.path.join(teach, "模块一_电信客户流失分析_教师答案.ipynb"), t.ROOT))
+        r = t.sh(cmd, check=False)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count("PASS"), 6, r.stdout)
+
     def test_03_teacher_answers_not_in_hub_image_or_student_folder(self):
         out = t.sh("docker run --rm --entrypoint sh ai-contest-hub:dev -c "
                    "\"find /srv/hub -iname '*教师*' -o -iname '*answer*' -o -iname '*rubric*' | head -5\"").stdout

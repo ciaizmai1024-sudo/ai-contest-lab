@@ -1,0 +1,6 @@
+torch 2.14.1+cu130 cuda build 13.0 torchvision 0.29.1+cu130
+cuda available: True
+device: NVIDIA GeForce RTX 3080
+matmul ok, mem alloc MiB: 72
+cnn out shape (8, 24, 50, 50) (expect (8,24,50,50))
+backward ok

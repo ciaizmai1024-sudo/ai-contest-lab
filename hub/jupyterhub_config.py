@@ -53,6 +53,26 @@ c.DockerSpawner.extra_host_config = {
 }
 
 
+WELCOME_SRC_DIR = os.environ.get("WELCOME_SRC_DIR", "/srv/hub/welcome")
+SEED_MARKER = ".ai_contest_seeded"
+
+
+def _seed_welcome(path):
+    """Copy the orientation notebook once. The marker prevents re-copying if the student deletes it."""
+    import shutil
+    marker = os.path.join(path, SEED_MARKER)
+    if os.path.exists(marker) or not os.path.isdir(WELCOME_SRC_DIR):
+        return
+    for name in os.listdir(WELCOME_SRC_DIR):
+        dst = os.path.join(path, name)
+        if not os.path.exists(dst):
+            shutil.copy2(os.path.join(WELCOME_SRC_DIR, name), dst)
+            os.chown(dst, NB_UID, NB_GID)
+    with open(marker, "w") as f:
+        f.write("seeded\n")
+    os.chown(marker, NB_UID, NB_GID)
+
+
 def _prepare_user_dir(spawner):
     """Create the per-user persistent directory with the notebook uid/gid (never shared)."""
     import re
@@ -61,6 +81,7 @@ def _prepare_user_dir(spawner):
     path = os.path.join(USERS_DIR, spawner.user.name)
     os.makedirs(path, mode=0o750, exist_ok=True)
     os.chown(path, NB_UID, NB_GID)
+    _seed_welcome(path)
 
 
 c.Spawner.pre_spawn_hook = _prepare_user_dir

@@ -47,6 +47,23 @@
 
 7. **学生报告的 OAuth 500 (2026-11-28 02:41)**: 根因是 Hub 容器重启后 IP 变化 (172.18.0.4 → .5), 已运行的 Notebook 缓存了旧 Hub API 地址, 回调时连接失败 → 500。修复: 网络改为固定子网 172.28.10.0/24, Hub 固定 172.28.10.10, `hub_connect_ip` 使用该地址。回归测试 HubRestartResilience 通过。注意: 回归测试是在修复后运行的, 未在修复前复现验证。
 
+## Phase 1 补充 (入门说明 Notebook)
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 欢迎 Notebook 通过 nbformat 校验 | PASS | 容器内 nbformat.validate |
+| 欢迎 Notebook 全部单元格可执行 | PASS | nbclient 执行 9 个单元格 |
+| 学生首次启动自动放入 work 目录 (只放一次) | PASS | itest_a 目录含 00_欢迎使用.ipynb; 集成测试 test_08 |
+
+## Phase 2 (部分): GPU 镜像
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| notebook-gpu 镜像构建 (torch 2.14.1+cu130, torchvision 0.29.1+cu130, 版本锁定) | PASS | docker/notebook-gpu/Dockerfile |
+| 容器内 torch.cuda.is_available() 为 True, 识别 RTX 3080 | PASS | reports/phase2/gpu_torch_check.txt |
+| GPU 上矩阵乘、CNN 前向(输出 8x24x50x50)、反向传播 | PASS | 同上 |
+| Hub 按 GPU 准入/排队启动 GPU 环境 | NOT DONE | Phase 2 后续 |
+| GPU 显存/利用率监控页 | NOT DONE | |
+| GPU 并发压测 | NOT RUN | |
+
 ## 未执行 / 阻塞
 - GPU 容器内 PyTorch CUDA 训练: NOT RUN (Phase 2)
 - 样题 Notebook、题库、考试、评分沙箱、压力测试、备份恢复、离线部署: NOT RUN

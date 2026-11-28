@@ -1,6 +1,6 @@
 """Phase 1 integration tests. Run on the deployment host:
     sg docker -c "python3 -m unittest -v tests/integration/test_phase1.py"
-Uses only the standard library. Creates two test students (stutest_a, stutest_b) if missing.
+Uses only the standard library. Creates two test students (itest_a, itest_b) if missing.
 Note: the Docker socket must be accessible to the invoking user."""
 import http.cookiejar
 import json
@@ -91,7 +91,7 @@ def form_post(opener, url, data, headers=None):
 def prepare_students():
     """Create/reset the test students to known credentials and stop leftover servers.
     Called by every test class (unittest runs classes in alphabetical order)."""
-    for u in ("stutest_a", "stutest_b"):
+    for u in ("itest_a", "itest_b"):
         sh(f"docker compose exec -T portal python -m app.cli add-user --username {u} "
            f"--name 测试{u[-1]} --password-file -", check=False, input_text=PW + "\n")
         # Reset to the known test password every run (students may change it in the UI).
@@ -120,7 +120,7 @@ class Phase1(unittest.TestCase):
             html = r.read().decode()
         csrf = re.search(r'name="csrf" value="([^"]+)"', html).group(1)
         code, _, body = form_post(op, BASE + "/login",
-                                  {"username": "stutest_a", "password": "bad-pass", "csrf": csrf})
+                                  {"username": "itest_a", "password": "bad-pass", "csrf": csrf})
         self.assertEqual(code, 401)
         self.assertIn("账号或密码错误", body)
 
@@ -128,14 +128,14 @@ class Phase1(unittest.TestCase):
         op, _ = client()
         with op.open(BASE + "/", timeout=10) as r:
             csrf = re.search(r'name="csrf" value="([^"]+)"', r.read().decode()).group(1)
-        form_post(op, BASE + "/login", {"username": "stutest_a", "password": PW, "csrf": csrf})
+        form_post(op, BASE + "/login", {"username": "itest_a", "password": PW, "csrf": csrf})
         with op.open(BASE + "/teacher/", timeout=10) as r:
             self.assertNotIn("学生与账号管理", r.read().decode())
 
     def test_04_internal_verify_requires_token(self):
         out = sh("docker compose exec -T portal python -c \"import urllib.request,json;"
                  "r=urllib.request.Request('http://127.0.0.1:8000/internal/verify',"
-                 "data=b'{\\\"username\\\":\\\"stutest_a\\\",\\\"password\\\":\\\"x\\\"}',"
+                 "data=b'{\\\"username\\\":\\\"itest_a\\\",\\\"password\\\":\\\"x\\\"}',"
                  "headers={'Content-Type':'application/json'},method='POST');"
                  "import urllib.error\n"
                  "try:\n print(urllib.request.urlopen(r).status)\nexcept urllib.error.HTTPError as e: print(e.code)\"")
@@ -155,22 +155,22 @@ class Phase1(unittest.TestCase):
         return op, jar, code, url, body
 
     def test_05_hub_rejects_bad_password(self):
-        _, _, code, url, body = self.hub_login("stutest_a", "wrong-password")
-        self.assertNotIn("/user/stutest_a", url)
+        _, _, code, url, body = self.hub_login("itest_a", "wrong-password")
+        self.assertNotIn("/user/itest_a", url)
         self.assertIn("Invalid username or password", body)
 
     def test_06_hub_login_and_spawn_cpu_notebook(self):
-        op, _, code, url, body = self.hub_login("stutest_a")
+        op, _, code, url, body = self.hub_login("itest_a")
         self.assertEqual(code, 200, body[:300])
-        op.open(BASE + "/hub/spawn/stutest_a", timeout=60).read()
+        op.open(BASE + "/hub/spawn/itest_a", timeout=60).read()
         deadline = time.time() + 300
         ok = False
         while time.time() < deadline:
             # Following /user/ performs the OAuth hand-off and sets the user cookie once ready.
             try:
-                with op.open(BASE + "/user/stutest_a/lab", timeout=60) as r:
+                with op.open(BASE + "/user/itest_a/lab", timeout=60) as r:
                     if r.status == 200 and "spawn-pending" not in r.geturl():
-                        with op.open(BASE + "/user/stutest_a/api/status", timeout=20) as s2:
+                        with op.open(BASE + "/user/itest_a/api/status", timeout=20) as s2:
                             ok = s2.status == 200
                             break
             except urllib.error.HTTPError:
@@ -183,7 +183,7 @@ class Phase1(unittest.TestCase):
         op = self.__class__.op_a
         code = None
         try:
-            with op.open(BASE + "/user/stutest_b/api/status", timeout=20) as r:
+            with op.open(BASE + "/user/itest_b/api/status", timeout=20) as r:
                 code = r.status
         except urllib.error.HTTPError as e:
             code = e.code
@@ -191,7 +191,7 @@ class Phase1(unittest.TestCase):
         self.assertNotEqual(code, 200)
 
     def test_08_container_security_settings(self):
-        cid = container_for("stutest_a")
+        cid = container_for("itest_a")
         self.assertIsNotNone(cid, "student A notebook container not running")
         d = json.loads(sh(f"docker inspect {cid} --format '{{{{json .}}}}'").stdout)
         hc = d["HostConfig"]
@@ -205,19 +205,21 @@ class Phase1(unittest.TestCase):
         self.assertIn("no-new-privileges:true", hc["SecurityOpt"])
         sources = [m["Source"] for m in d["Mounts"]]
         self.assertFalse(any("docker.sock" in s for s in sources))
-        self.assertEqual(sources, [os.path.join(DATA, "users", "stutest_a")])
+        self.assertEqual(sources, [os.path.join(DATA, "users", "itest_a")])
+        self.assertTrue(os.path.exists(os.path.join(DATA, "users", "itest_a", "00_欢迎使用.ipynb")),
+                        "welcome notebook not seeded")
 
     def test_09_student_isolation_and_python_run(self):
-        ca, cb = container_for("stutest_a"), None
+        ca, cb = container_for("itest_a"), None
         sh(f"docker exec {ca} sh -c 'echo secret-a > /home/jovyan/work/a.txt'")
         r = sh(f"docker exec {ca} python -c \"print(sum(range(10)))\"")
         self.assertEqual(r.stdout.strip(), "45")
         # Start B as well so both containers are running.
-        op_b, _, code, _, _ = self.hub_login("stutest_b")
+        op_b, _, code, _, _ = self.hub_login("itest_b")
         self.assertEqual(code, 200)
-        op_b.open(BASE + "/hub/spawn/stutest_b", timeout=60).read()
+        op_b.open(BASE + "/hub/spawn/itest_b", timeout=60).read()
         for _ in range(100):
-            cb = container_for("stutest_b")
+            cb = container_for("itest_b")
             if cb:
                 break
             time.sleep(3)
@@ -230,18 +232,18 @@ class Phase1(unittest.TestCase):
         self.assertNotIn("secret-a", r.stdout)
 
     def test_10_notebook_data_persists_after_stop(self):
-        path = os.path.join(DATA, "users", "stutest_a", "a.txt")
+        path = os.path.join(DATA, "users", "itest_a", "a.txt")
         self.assertTrue(os.path.exists(path))
         with open(path) as f:
             self.assertEqual(f.read().strip(), "secret-a")
-        stop_via_hub("stutest_a")
+        stop_via_hub("itest_a")
         # container removed (remove=True) but volume data remains
         self.assertTrue(os.path.exists(path))
         # restart the server through the hub and check the file is still there
         op = self.__class__.op_a
-        op.open(BASE + "/hub/spawn/stutest_a", timeout=60).read()  # starts a new container
+        op.open(BASE + "/hub/spawn/itest_a", timeout=60).read()  # starts a new container
         for _ in range(100):
-            ca = container_for("stutest_a")
+            ca = container_for("itest_a")
             if ca:
                 break
             time.sleep(3)
@@ -251,7 +253,7 @@ class Phase1(unittest.TestCase):
 
 
 class TeacherPortal(unittest.TestCase):
-    TEACHER = "stutest_teacher"
+    TEACHER = "itest_teacher"
     STU = f"stc{int(time.time()) % 10**8}"   # unique per run (accounts are not deleted by tests)
 
     @classmethod
@@ -309,7 +311,7 @@ class TeacherPortal(unittest.TestCase):
     def test_03_csrf_required(self):
         op, _, _, _ = self._login(self.TEACHER, PW)
         code, _, _ = form_post(op, BASE + "/teacher/users", {
-            "username": "stutest_d", "role": "student", "csrf": "forged"})
+            "username": "itest_d", "role": "student", "csrf": "forged"})
         self.assertEqual(code, 403)
 
 
@@ -323,18 +325,18 @@ class HubRestartResilience(unittest.TestCase):
 
     def test_01_notebook_reaches_hub_after_hub_restart(self):
         helper = Phase1()
-        op, _, code, _, body = helper.hub_login("stutest_a")
+        op, _, code, _, body = helper.hub_login("itest_a")
         self.assertEqual(code, 200, body[:200])
-        op.open(BASE + "/hub/spawn/stutest_a", timeout=60).read()
+        op.open(BASE + "/hub/spawn/itest_a", timeout=60).read()
         for _ in range(100):
             try:
-                with op.open(BASE + "/user/stutest_a/lab", timeout=60) as r:
+                with op.open(BASE + "/user/itest_a/lab", timeout=60) as r:
                     if r.status == 200 and "spawn-pending" not in r.geturl():
                         break
             except urllib.error.HTTPError:
                 pass
             time.sleep(3)
-        cid = container_for("stutest_a")
+        cid = container_for("itest_a")
         self.assertIsNotNone(cid)
         sh("docker compose restart jupyterhub")
         for _ in range(60):
@@ -345,14 +347,14 @@ class HubRestartResilience(unittest.TestCase):
                 time.sleep(2)
         time.sleep(5)
         # fresh login + OAuth hand-off to the notebook that was started before the restart
-        op2, _, code, _, body = helper.hub_login("stutest_a")
+        op2, _, code, _, body = helper.hub_login("itest_a")
         self.assertEqual(code, 200, body[:200])
-        with op2.open(BASE + "/user/stutest_a/lab", timeout=60) as r:
+        with op2.open(BASE + "/user/itest_a/lab", timeout=60) as r:
             self.assertEqual(r.status, 200)
             self.assertNotIn("spawn-pending", r.geturl())
-        with op2.open(BASE + "/user/stutest_a/api/status", timeout=30) as r:
+        with op2.open(BASE + "/user/itest_a/api/status", timeout=30) as r:
             self.assertEqual(r.status, 200)
-        self.assertEqual(container_for("stutest_a"), cid, "notebook was restarted unexpectedly")
+        self.assertEqual(container_for("itest_a"), cid, "notebook was restarted unexpectedly")
 
 
 if __name__ == "__main__":

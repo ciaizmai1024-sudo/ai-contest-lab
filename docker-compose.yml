@@ -96,3 +96,14 @@ services:
     image: ai-contest-notebook-cpu:${IMAGE_TAG:-dev}
     profiles: ["build"]
     command: ["true"]
+
+  # Build-only service for the GPU notebook image (CUDA PyTorch). Started per student by the
+  # GPU spawner profile (Phase 2, not yet enabled).
+  notebook-gpu:
+    build:
+      context: .
+      dockerfile: docker/notebook-gpu/Dockerfile
+      network: host   # build-time only
+    image: ai-contest-notebook-gpu:${IMAGE_TAG:-dev}
+    profiles: ["build"]
+    command: ["true"]

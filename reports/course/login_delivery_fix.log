@@ -1,0 +1,19 @@
+test_01_day01_and_day02_delivered (tests.integration.test_course_day.CourseDelivery.test_01_day01_and_day02_delivered) ... ok
+test_02_no_teacher_material_in_student_workspace (tests.integration.test_course_day.CourseDelivery.test_02_no_teacher_material_in_student_workspace) ... ok
+test_03_hub_image_has_no_teacher_material (tests.integration.test_course_day.CourseDelivery.test_03_hub_image_has_no_teacher_material) ... ok
+test_04_student_lesson_runs_in_container (tests.integration.test_course_day.CourseDelivery.test_04_student_lesson_runs_in_container) ... ok
+test_05_release_leak_check (tests.integration.test_course_day.CourseDelivery.test_05_release_leak_check) ... ok
+test_01_login_alone_delivers_course (tests.integration.test_course_day.LoginDelivery.test_01_login_alone_delivers_course) ... FAIL
+
+======================================================================
+FAIL: test_01_login_alone_delivers_course (tests.integration.test_course_day.LoginDelivery.test_01_login_alone_delivers_course)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wubin/github/ai-contest-lab/tests/integration/test_course_day.py", line 100, in test_01_login_alone_delivers_course
+    self.assertIsNone(t.container_for(self.NAME), "login must not start a notebook server")
+AssertionError: '013fa68ebd28' is not None : login must not start a notebook server
+
+----------------------------------------------------------------------
+Ran 6 tests in 17.875s
+
+FAILED (failures=1)

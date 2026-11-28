@@ -55,3 +55,10 @@
 - 本地 nginx 模板新增 absolute_redirect off, 使跳转保持 https 公网地址与局域网 http 地址。
 - 验证: https://858144.xyz/healthz 200; http 301 到 https; 门户登录 (stu01) 后 /hub/ 自动进入 /user/stu01/lab (SSO 在公网 https 下通过)。
 - 注意: COOKIE_SECURE 仍为 0 (局域网 http 仍需可登录); 公网访问 cookie 未加 Secure 标记。
+
+## 课程下发修复 (学生看不到 Day01/Day02)
+- 原因: 资源下发只在 Notebook 启动 (pre_spawn) 时执行。Day01/Day02 发布前已启动的学生服务器不会再次执行, 学生目录里没有课程。
+- 修复: 下发逻辑移到 hub/services/seeding.py (只补缺失、不覆盖、按发布记录标记、父目录归学生所有)。
+  1) 对所有现有学生目录执行一次补发 (python -m services.seeding backfill), 正在运行的 Notebook 无需重启即可看到;
+  2) 学生登录 Hub 时也会补发 (gateway_auth), 以后发布新课程, 学生下次登录即可获得。
+- 验证: tests/integration/test_course_day.py (6 项, 含“只登录即下发”); test_releases 等回归通过。

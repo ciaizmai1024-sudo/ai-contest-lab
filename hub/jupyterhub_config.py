@@ -76,59 +76,10 @@ GPU_SLOTS = GpuSlots(GPU_LIMIT, _count_gpu_containers)
 
 
 WELCOME_SRC_DIR = os.environ.get("WELCOME_SRC_DIR", "/srv/hub/welcome")
-SEED_MARKER = ".ai_contest_seeded"
 # Student-visible training releases baked into the hub image (teacher answers are NOT here).
-# Each release is copied once into the student's work folder; files are only ADDED, never overwritten.
+# Delivery logic lives in services/seeding.py (shared with the login hook and the backfill command).
 RELEASES_SRC_DIR = os.environ.get("RELEASES_SRC_DIR", "/srv/hub/releases")
-RELEASES = [
-    # (release id in curriculum/releases/, destination folder inside work/)
-    ("day01-numpy-v1", "模块一专项训练/Day01_NumPy"),
-    ("day02-pandas-v1", "模块一专项训练/Day02_Pandas"),
-    ("sample-student-m1-v1", "学生组样题/模块一_电信客户流失分析"),
-    ("sample-student-m3-v1", "学生组样题/模块三_银行卡号识别"),
-]
-
-
-def _seed_release(path, release_id, dest_rel):
-    """Copy a release tree into work/<dest_rel>, adding only missing files. Marker per release."""
-    import shutil
-    src = os.path.join(RELEASES_SRC_DIR, release_id)
-    if not os.path.isdir(src):
-        return
-    dest = os.path.join(path, dest_rel)
-    marker = os.path.join(dest, f".seeded_{release_id}")
-    if os.path.exists(marker):
-        return
-    for root, dirs, files in os.walk(src):
-        rel = os.path.relpath(root, src)
-        target = os.path.join(dest, rel) if rel != "." else dest
-        os.makedirs(target, exist_ok=True)   # parent is always created before children (os.walk top-down)
-        os.chown(target, NB_UID, NB_GID)
-        for f in files:
-            dst = os.path.join(target, f)
-            if not os.path.exists(dst):
-                shutil.copy2(os.path.join(root, f), dst)
-                os.chown(dst, NB_UID, NB_GID)
-    os.makedirs(dest, exist_ok=True)
-    with open(marker, "w") as fh:
-        fh.write(release_id + "\n")
-    os.chown(marker, NB_UID, NB_GID)
-
-
-def _seed_welcome(path):
-    """Copy the orientation notebook once. The marker prevents re-copying if the student deletes it."""
-    import shutil
-    marker = os.path.join(path, SEED_MARKER)
-    if os.path.exists(marker) or not os.path.isdir(WELCOME_SRC_DIR):
-        return
-    for name in os.listdir(WELCOME_SRC_DIR):
-        dst = os.path.join(path, name)
-        if not os.path.exists(dst):
-            shutil.copy2(os.path.join(WELCOME_SRC_DIR, name), dst)
-            os.chown(dst, NB_UID, NB_GID)
-    with open(marker, "w") as f:
-        f.write("seeded\n")
-    os.chown(marker, NB_UID, NB_GID)
+from services.seeding import RELEASES, seed_user  # noqa: E402
 
 
 def _prepare_user_dir(spawner):
@@ -139,9 +90,7 @@ def _prepare_user_dir(spawner):
     path = os.path.join(USERS_DIR, spawner.user.name)
     os.makedirs(path, mode=0o750, exist_ok=True)
     os.chown(path, NB_UID, NB_GID)
-    _seed_welcome(path)
-    for release_id, dest_rel in RELEASES:
-        _seed_release(path, release_id, dest_rel)
+    seed_user(path, WELCOME_SRC_DIR, RELEASES, RELEASES_SRC_DIR, NB_UID, NB_GID)
 
 
 async def _choose_device(spawner):

@@ -38,8 +38,10 @@ def prepare():
 
 
 def spawn(user):
-    op, _, code, _, body = t.Phase1().hub_login(user)
-    if code != 200:
+    op, _, code, url, body = t.Phase1().hub_login(user)
+    # 503 while the server is still starting is normal right after login: keep waiting below.
+    starting = code == 503 and f"/user/{user}/" in url
+    if code != 200 and not starting:
         raise AssertionError(f"login {user} failed: {code}")
     op.open(t.BASE + f"/hub/spawn/{user}", timeout=60).read()
     for _ in range(100):

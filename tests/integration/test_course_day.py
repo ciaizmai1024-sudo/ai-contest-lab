@@ -73,5 +73,38 @@ class CourseDelivery(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
 
 
+class LoginDelivery(unittest.TestCase):
+    """A student who only logs in (no server start) must still receive the course folders."""
+    NAME = "itest_login"
+
+    @classmethod
+    def setUpClass(cls):
+        t.sh(f"docker compose exec -T portal python -m app.cli add-user --username {cls.NAME} --name 登录测试 "
+             "--password-file -", check=False, input_text=t.PW + "\n")
+        t.sh(f"docker compose exec -T portal python -m app.cli set-password --username {cls.NAME} "
+             "--password-file -", input_text=t.PW + "\n")
+        if t.container_for(cls.NAME):
+            t.stop_via_hub(cls.NAME)
+        t.sh(f"docker run --rm -v '{os.path.join(t.DATA, 'users')}':/x python:3.11-slim-bookworm "
+             f"rm -rf '/x/{cls.NAME}'", check=False)
+
+    @classmethod
+    def tearDownClass(cls):
+        if t.container_for(cls.NAME):
+            t.stop_via_hub(cls.NAME)
+        t.sh(f"docker compose exec -T portal python -m app.cli delete-user --username {cls.NAME}", check=False)
+
+    def test_01_login_delivers_course(self):
+        op, _, code, _, body = t.Phase1().hub_login(self.NAME)
+        self.assertEqual(code, 200, body[:200])
+        work = os.path.join(t.DATA, "users", self.NAME, "模块一专项训练", "Day01_NumPy")
+        self.assertTrue(os.path.isfile(os.path.join(work, "03_代码填空.ipynb")))
+        # the folder must be writable by the notebook user (ownership fixed)
+        owner = subprocess.run(["stat", "-c", "%u", os.path.join(t.DATA, "users", self.NAME,
+                                                                  "模块一专项训练")],
+                               capture_output=True, text=True).stdout.strip()
+        self.assertEqual(owner, "1000")
+
+
 if __name__ == "__main__":
     unittest.main()

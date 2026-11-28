@@ -1,0 +1,18 @@
+test_01_portal_and_internal_hidden (tests.integration.test_phase1.Phase1.test_01_portal_and_internal_hidden) ... ok
+test_02_portal_login_wrong_password_rejected (tests.integration.test_phase1.Phase1.test_02_portal_login_wrong_password_rejected) ... ok
+test_03_student_cannot_access_teacher_area (tests.integration.test_phase1.Phase1.test_03_student_cannot_access_teacher_area) ... ok
+test_04_internal_verify_requires_token (tests.integration.test_phase1.Phase1.test_04_internal_verify_requires_token) ... ok
+test_05_hub_rejects_bad_password (tests.integration.test_phase1.Phase1.test_05_hub_rejects_bad_password) ... ok
+test_06_hub_login_and_spawn_cpu_notebook (tests.integration.test_phase1.Phase1.test_06_hub_login_and_spawn_cpu_notebook) ... ok
+test_07_user_cannot_use_other_users_server (tests.integration.test_phase1.Phase1.test_07_user_cannot_use_other_users_server) ... ok
+test_08_container_security_settings (tests.integration.test_phase1.Phase1.test_08_container_security_settings) ... ok
+test_09_student_isolation_and_python_run (tests.integration.test_phase1.Phase1.test_09_student_isolation_and_python_run) ... ok
+test_10_notebook_data_persists_after_stop (tests.integration.test_phase1.Phase1.test_10_notebook_data_persists_after_stop) ... ok
+test_01_teacher_creates_student_and_initial_password_flow (tests.integration.test_phase1.TeacherPortal.test_01_teacher_creates_student_and_initial_password_flow) ... ok
+test_02_reset_and_disable (tests.integration.test_phase1.TeacherPortal.test_02_reset_and_disable) ... ok
+test_03_csrf_required (tests.integration.test_phase1.TeacherPortal.test_03_csrf_required) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 18.236s
+
+OK

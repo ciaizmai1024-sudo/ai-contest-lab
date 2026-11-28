@@ -1,8 +1,49 @@
 # 测试报告
+
+## Phase 0 / 环境
 | 验收项 | 状态 | 证据 |
 |---|---|---|
-| 主机环境探测 | PASS | scripts/check_host.sh, docs/host_report.md |
-| Docker Compose 配置检查 | BLOCKED | docker 未安装 |
-| 所有服务启动 / 登录 / SSO / 学生隔离 / CPU/GPU Notebook / 评分沙箱 | BLOCKED | 同上 |
-| 样题 Notebook 全部通过 | NOT RUN | |
-| 题库验证 / 考试 / 压测 / 备份恢复 / 离线 | NOT RUN | |
+| 主机环境探测 | PASS | docs/host_report.md, scripts/check_host.sh |
+| Docker Engine 29.10.1 + Compose v5.8.1 安装 | PASS | 管理员授权安装后 `docker version` |
+| NVIDIA Container Toolkit 安装并注册 nvidia 运行时 | PASS | `docker info` Runtimes 含 nvidia |
+| 容器内访问 RTX 3080 (`--gpus all`) | PASS | nvidia-smi 在容器内输出 "NVIDIA GeForce RTX 3080, 12288 MiB" |
+| 部署用户加入 docker 组 | PASS | `id wubin` 含 docker(988) |
+
+## Phase 1 / 基础平台 (reports/phase1/)
+命令: `sg docker -c "python3 -m unittest -v tests/integration/test_phase1.py"`
+结果 (最终一次): **13 项 OK**, 证据 `reports/phase1/integration_unittest_final.log`
+
+| 验收项 | 状态 | 对应测试 |
+|---|---|---|
+| Compose 核心服务启动并健康 (postgres/portal/jupyterhub/nginx) | PASS | scripts/install.sh, status.txt |
+| 内部接口 /internal/ 不对外暴露 | PASS | test_01 |
+| 门户密码错误被拒绝 | PASS | test_02 |
+| 学生不能进入教师后台 | PASS | test_03, TeacherPortal |
+| 内部校验接口需要共享令牌 | PASS | test_04 |
+| JupyterHub 登录错误密码被拒绝 | PASS | test_05 |
+| 学生登录 Hub 并启动独立 CPU Notebook | PASS | test_06 |
+| 学生不能访问他人 Notebook 服务器 | PASS | test_07 |
+| 容器安全参数: 非root(1000)、非特权、cap_drop ALL、no-new-privileges、2G内存、2核配额、pids 512、只挂载本人目录、不挂 docker.sock | PASS | test_08 |
+| 两个学生文件互相隔离; Python 可运行 | PASS | test_09 |
+| 停止服务器后文件保留, 重新启动可读回 | PASS | test_10 |
+| 教师创建学生, 初始密码首次登录强制改密 | PASS | TeacherPortal.test_01 |
+| 重置密码、禁用账号 | PASS | TeacherPortal.test_02 |
+| 教师后台 POST 缺少有效 CSRF 返回 403 | PASS | TeacherPortal.test_03 |
+| 服务重启(portal/jupyterhub/nginx/postgres)后恢复 | PASS (手工验证) | 重启后首页与 Hub 登录均 200; a.txt 仍在 |
+| 两个独立学生账号同时在线 | PARTIAL | 两个账号均启动过容器(test_09), 未做并发压测 |
+| 统一认证 "学生只登录一次" (门户与 Hub 之间 SSO) | NOT DONE | 当前为两次登录(门户一次、Hub一次), 账号来源统一为门户数据库; OAuth SSO 列入后续 |
+| 批量导入学生 (CSV/Excel) | NOT DONE | 仅 CLI 单个添加 |
+| Alembic 迁移 | NOT DONE | 当前 create_all |
+| 账号审计日志页面 | NOT DONE | 写入 audit_logs 表, 无界面 |
+
+## 已发现并修复的缺陷 (均由测试暴露)
+1. Hub 的 base_url 误设为 /hub/ 导致登录页 405 → 改为默认 `/`.
+2. Hub 无允许名单导致 "not allowed" → `allow_all=True` (授权在门户侧完成).
+3. 卷路径使用 DockerSpawner 转义名 `stutest-5fa`, 产生 root 所有的错误目录 → 改用 `{raw_username}`, 并在 pre_spawn 钩子校验用户名。
+4. 限流按 Nginx 内网 IP 计数, 全校共享一个桶 → 门户信任 X-Forwarded-For; IP 阈值 50/5min, 账号阈值 5/5min。
+5. 在 Hub 外部 `docker stop` 学生容器会导致 Hub 记录陈旧 (503) → 测试改为经 Hub API 停止; 列入已知问题。
+6. 测试用错 cgroup 字段 (NanoCpus) → 改为 CpuQuota/CpuPeriod (2 核 = 200000/100000)。
+
+## 未执行 / 阻塞
+- GPU 容器内 PyTorch CUDA 训练: NOT RUN (Phase 2)
+- 样题 Notebook、题库、考试、评分沙箱、压力测试、备份恢复、离线部署: NOT RUN

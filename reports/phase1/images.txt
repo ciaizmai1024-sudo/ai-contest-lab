@@ -1,0 +1,6 @@
+ai-contest-portal:dev 280MB 6ad41a0973d2
+ai-contest-hub:dev 583MB 2e5c88d0654c
+ai-contest-notebook-cpu:dev 1.33GB c08f04f45719
+python:3.11-slim-bookworm 198MB ef56ae98435c
+nginx:1.27.2-bookworm 282MB bc5eac5eafc5
+postgres:16.4-bookworm 617MB e62fbf9d3e2b

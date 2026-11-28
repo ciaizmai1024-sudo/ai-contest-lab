@@ -1,4 +1,12 @@
 # 已知问题
-1. Docker 未安装且无 sudo, 无法验证任何容器相关功能。
-2. 磁盘仅 ~24G 可用, GPU 镜像构建前需确认空间。
-3. 样题 PDF 无官方资源包, 全部为复刻; 见 docs/sample_analysis_*.md 的不确定事项。
+
+1. **磁盘**: 根分区 457G 已用 95% (剩余约 24G)。GPU 镜像和数据集会挤占空间, 需要扩容或把 DATA_DIR 迁移到其他盘。
+2. **Hub 与 Notebook 容器状态不同步**: 若在 Hub 之外停止/删除学生容器, Hub 会在下一次轮询前保持"运行中"记录并返回 503。正常流程经 Hub API 停止则无问题。计划在 Phase 2 增加对账任务。
+3. **Hub 持有 docker.sock**: DockerSpawner 必需, 等同于宿主 root 权限。Hub 只在内部网络可达, 仅做控制面; 学生代码运行在独立容器内。
+4. **门户与 Hub 两次登录**: 账号数据来源统一 (门户 DB), 但仍需两次输入密码。OAuth 单点登录未实现。
+5. **门户限流为单进程内存计数**: 重启后清零; 当前只跑一个 portal 副本, 可接受。
+6. **Hub 状态为 SQLite**: 位于 DATA_DIR/hub。业务数据在 PostgreSQL。
+7. **学生容器未限制外网**: 当前 Notebook 使用默认 bridge 网络, 可访问外部网络。离线/网络策略在后续阶段实现。
+8. **初始管理员密码**: 保存于 data/secrets/initial_admin.txt, 登录后须立即修改 (当前管理员账号 must_change_password 未强制, 需后续补充)。
+9. **测试账号**: stutest_a、stutest_b、stutest_teacher 及 stc* 账号保留在数据库中, 正式使用前需删除。
+10. **构建使用宿主机网络**: docker-compose.yml 的 build.network=host, 因为宿主 DNS (systemd-resolved) 对默认 bridge 容器不可达。

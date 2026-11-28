@@ -1,0 +1,10 @@
+NAME                          IMAGE                    COMMAND                  SERVICE      CREATED              STATUS                    PORTS
+ai-contest-lab-jupyterhub-1   ai-contest-hub:dev       "jupyterhub -f /srv/…"   jupyterhub   8 minutes ago        Up 41 seconds             8000/tcp
+ai-contest-lab-nginx-1        nginx:1.27.2-bookworm    "/docker-entrypoint.…"   nginx        16 minutes ago       Up 41 seconds             0.0.0.0:80->80/tcp, [::]:80->80/tcp
+ai-contest-lab-portal-1       ai-contest-portal:dev    "uvicorn app.main:ap…"   portal       About a minute ago   Up 41 seconds (healthy)   8000/tcp
+ai-contest-lab-postgres-1     postgres:16.4-bookworm   "docker-entrypoint.s…"   postgres     16 minutes ago       Up 41 seconds (healthy)   5432/tcp
+--- notebook containers:
+nb-stutest-5fa	Up 52 seconds
+nb-stutest-5fb	Up 55 seconds
+--- health:
+portal http 200

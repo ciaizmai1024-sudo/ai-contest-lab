@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="card"><h2>学习首页</h2>
+<p>欢迎，{{ user.display_name or user.username }}。</p>
+<p><a class="btn" href="/hub/">进入实验环境（Notebook）</a></p>
+<p class="hint">实验环境默认使用 CPU。你的工作目录独立保存，停止服务器后文件不会丢失。</p>
+<p><a href="/password">修改密码</a></p></section>
+{% endblock %}

@@ -1,0 +1,90 @@
+# AI Contest Lab - Phase 1 core stack. Versions pinned; see DECISIONS.md.
+name: ai-contest-lab
+
+networks:
+  ai-contest-network:
+    name: ${DOCKER_NETWORK:-ai-contest-network}
+
+services:
+  postgres:
+    image: postgres:16.4-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: portal
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - ${DATA_DIR}/postgres:/var/lib/postgresql/data
+    networks: [ai-contest-network]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal -d portal"]
+      interval: 5s
+      retries: 20
+
+  portal:
+    build:
+      context: .
+      dockerfile: docker/portal/Dockerfile
+      network: host   # build-time only: host DNS (systemd-resolved) is unreachable from default bridge
+    image: ai-contest-portal:${IMAGE_TAG:-dev}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://portal:${POSTGRES_PASSWORD}@postgres:5432/portal
+      PORTAL_SECRET_KEY: ${PORTAL_SECRET_KEY:?set in .env}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    networks: [ai-contest-network]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 10s
+      retries: 10
+
+  jupyterhub:
+    build:
+      context: .
+      dockerfile: docker/hub/Dockerfile
+      network: host   # build-time only: host DNS (systemd-resolved) is unreachable from default bridge
+    image: ai-contest-hub:${IMAGE_TAG:-dev}
+    restart: unless-stopped
+    depends_on:
+      portal:
+        condition: service_healthy
+    environment:
+      DATA_DIR: ${DATA_DIR}
+      DOCKER_NETWORK: ${DOCKER_NETWORK:-ai-contest-network}
+      NOTEBOOK_CPU_IMAGE: ai-contest-notebook-cpu:${IMAGE_TAG:-dev}
+      PORTAL_INTERNAL_URL: http://portal:8000
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      CONFIGPROXY_AUTH_TOKEN: ${PROXY_AUTH_TOKEN:?set in .env}
+      NB_CPU_MEM_LIMIT: ${NB_CPU_MEM_LIMIT:-2G}
+      NB_CPU_LIMIT: ${NB_CPU_LIMIT:-2}
+    volumes:
+      # Hub-only control plane. DockerSpawner needs the Docker API to create student
+      # containers. This grants root-equivalent power on the host to the hub process.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Mounted at the SAME absolute path as on the host so bind mounts resolve correctly.
+      - ${DATA_DIR}:${DATA_DIR}
+    networks: [ai-contest-network]
+
+  nginx:
+    image: nginx:1.27.2-bookworm
+    restart: unless-stopped
+    depends_on: [portal, jupyterhub]
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./config/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [ai-contest-network]
+
+  # Build-only service for the student notebook image (not started by default).
+  notebook-cpu:
+    build:
+      context: .
+      dockerfile: docker/notebook-cpu/Dockerfile
+      network: host   # build-time only: host DNS (systemd-resolved) is unreachable from default bridge
+    image: ai-contest-notebook-cpu:${IMAGE_TAG:-dev}
+    profiles: ["build"]
+    command: ["true"]

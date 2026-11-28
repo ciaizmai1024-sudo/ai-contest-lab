@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AI Contest Lab{% endblock %} - 人工智能职业技能竞赛实训平台</title>
+<link rel="stylesheet" href="/static/app.css">
+</head><body>
+<header class="top"><span class="brand">人工智能职业技能竞赛实训平台</span>
+{% if user %}<span class="who">{{ user.display_name or user.username }}（{{ {'student':'学生','teacher':'教师','admin':'管理员'}[user.role] }}）</span>
+<form method="post" action="/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">退出</button></form>{% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body></html>

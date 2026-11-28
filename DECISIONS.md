@@ -5,3 +5,10 @@
 - D4 task2 保存/加载文件名不一致: 保存 test_weather.pth 并同步复制 weather.pth。
 - D5 天气 CNN 采用 200×200 输入, padding=2, 以满足 24×50×50 (见 docs/sample_analysis_student.md)。
 - D6 职工组 NLP 向量化采用 TF-IDF (训练集 fit)。
+- D7 (会话2) Docker 安装: 官方 docker-ce apt 源 + nvidia container toolkit apt 源。daemon.json 仅新增 nvidia 运行时。
+- D8 账号: 门户 PostgreSQL 为唯一账号源。Hub 通过 PortalAuthenticator 调用门户内部接口校验 (共享令牌, nginx 屏蔽 /internal/)。Hub 设 allow_all, 授权由门户决定。
+- D9 Hub 配置: base_url 保持默认 "/" (Hub 位于 /hub/); 卷路径用 {raw_username}; 用户名限定 [a-z0-9_]{3,32}。
+- D10 安全参数: 每个 Notebook: user 1000:1000, cap_drop ALL, no-new-privileges, pids 512, mem 2G, cpu 2 核; 只挂载 DATA_DIR/users/<user>。
+- D11 构建时使用 network: host (宿主 DNS 对 bridge 容器不可达); 运行时保持内部 bridge 网络。
+- D12 限流: 账号 5 次/5 分钟; IP 50 次/5 分钟 (避免共用 NAT 误伤)。
+- D13 portal 使用 uvicorn --forwarded-allow-ips *, 依赖"端口不对外发布"这一前提。

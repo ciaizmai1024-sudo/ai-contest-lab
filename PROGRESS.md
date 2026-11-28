@@ -48,3 +48,10 @@
 - 结果: 443 与 30141 不再监听; pi-web.service 为 inactive (仍为 enabled, 重启后会自动启动); 3000、8787、8443、30140 正常; 11434 的 502 为原有状态 (frp 18003 后端未连接)。
 - 回滚: 将备份中的 nginx 目录与 pi-web.service 复制回原位, 执行 systemctl start pi-web.service 与 nginx -t && systemctl reload nginx。
 - 副作用: 80 端口的 301 跳转指向 https://858144.xyz, 但 443 已关闭, 访问 http 会失败, 需要按新的443服务重新配置。
+
+## 公网访问 https://858144.xyz (方式: frp tcp 隧道 + VPS nginx 443)
+- 本机 ~/frpc-llama.toml 新增代理 ai-contest-lab: 127.0.0.1:80 -> 858144.xyz:18006 (已 frpc reload, 其它隧道未受影响)。frpc 配置含令牌, 不在仓库内。
+- VPS: /etc/nginx/sites-available/858144.xyz 恢复 443 块, 反代 127.0.0.1:18006, X-Forwarded-Proto https。备份: /root/858144.xyz.before-platform.<时间戳>。
+- 本地 nginx 模板新增 absolute_redirect off, 使跳转保持 https 公网地址与局域网 http 地址。
+- 验证: https://858144.xyz/healthz 200; http 301 到 https; 门户登录 (stu01) 后 /hub/ 自动进入 /user/stu01/lab (SSO 在公网 https 下通过)。
+- 注意: COOKIE_SECURE 仍为 0 (局域网 http 仍需可登录); 公网访问 cookie 未加 Secure 标记。

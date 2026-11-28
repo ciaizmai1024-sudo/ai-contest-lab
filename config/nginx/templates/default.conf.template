@@ -8,6 +8,9 @@ server {
     server_name _;
     client_max_body_size 50m;
     server_tokens off;
+    # Relative redirects: the public entry is https://858144.xyz (via frp + VPS nginx), while this
+    # server only sees plain http, so absolute redirect URLs would downgrade to http.
+    absolute_redirect off;
 
     add_header X-Content-Type-Options nosniff always;
     add_header X-Frame-Options SAMEORIGIN always;

@@ -15,18 +15,18 @@ USER_RE = re.compile(r"^[a-z0-9_]{3,32}$")
 
 
 def _deliver_new_releases(username):
-    """Give the student any release published since their last visit. Never blocks login."""
+    """Give the student any course published since their last visit (idempotent, self-healing).
+    Runs at Hub login so a new course reaches students without restarting their notebooks."""
     try:
-        from services.seeding import RELEASES, seed_user
-        data_dir = os.environ.get("DATA_DIR", "")
-        if not data_dir:
+        from services.seeding import seeder_for
+        users_dir = os.environ.get("SEED_USERS_DIR") or os.path.join(os.environ.get("DATA_DIR", ""), "users")
+        if not users_dir or users_dir == "users":
             return
-        user_dir = os.path.join(data_dir, "users", username)
-        os.makedirs(user_dir, exist_ok=True)
-        uid = int(os.environ.get("NOTEBOOK_UID", "1000"))
-        gid = int(os.environ.get("NOTEBOOK_GID", "1000"))
-        seed_user(user_dir, os.environ.get("WELCOME_SRC_DIR", "/srv/hub/welcome"), RELEASES,
-                  os.environ.get("RELEASES_SRC_DIR", "/srv/hub/releases"), uid, gid)
+        os.makedirs(users_dir, exist_ok=True)
+        report = seeder_for(users_dir).seed_user(username)
+        if report.get("status") != "ok":
+            import logging
+            logging.getLogger("gateway_auth").warning("delivery %s: %s", username, report)
     except Exception:  # noqa: BLE001 - delivery problems must not stop the login; logged below
         import logging
         logging.getLogger("gateway_auth").exception("release delivery failed for %s", username)

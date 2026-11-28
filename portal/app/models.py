@@ -21,6 +21,9 @@ class User(Base):
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     gpu_allowed: Mapped[bool] = mapped_column(Boolean, default=False)
     must_change_password: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Rotated on password change/reset and on role or active-state changes: existing session
+    # cookies carry the old value and stop working immediately.
+    session_nonce: Mapped[str] = mapped_column(String(64), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 

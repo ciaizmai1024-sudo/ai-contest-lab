@@ -39,6 +39,11 @@ services:
       PORTAL_SECRET_KEY: ${PORTAL_SECRET_KEY:?set in .env}
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set in .env}
       COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      CURRICULUM_MANIFEST: /srv/curriculum/manifest.json
+      PUBLIC_HTTPS_HOSTS: ${PUBLIC_HTTPS_HOSTS:-858144.xyz}
+    volumes:
+      - ./curriculum:/srv/curriculum:ro
+      - ./shared:/srv/portal/shared:ro
     networks: [ai-contest-network]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
@@ -59,6 +64,10 @@ services:
       DATA_DIR: ${DATA_DIR}
       DOCKER_NETWORK: ${DOCKER_NETWORK:-ai-contest-network}
       HUB_IP: ${HUB_IP:-172.28.10.10}
+      SEED_USERS_DIR: ${DATA_DIR}/users
+      CURRICULUM_MANIFEST: /srv/curriculum/manifest.json
+      RELEASES_SRC_DIR: /srv/curriculum/releases
+      WELCOME_SRC_DIR: /srv/curriculum/welcome
       NOTEBOOK_IMAGE: ai-contest-notebook:stable   # single unified student image
       GPU_CONCURRENCY: ${GPU_CONCURRENCY:-4}
       IDLE_TIMEOUT: ${IDLE_TIMEOUT:-3600}
@@ -81,6 +90,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       # Mounted at the SAME absolute path as on the host so bind mounts resolve correctly.
       - ${DATA_DIR}:${DATA_DIR}
+      # Course content is served from here (read only): publishing a new course never requires
+      # rebuilding the hub or notebook image. Teacher answers live outside this tree.
+      - ./curriculum:/srv/curriculum:ro
 
   nginx:
     image: nginx:1.27.2-bookworm

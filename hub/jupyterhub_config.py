@@ -75,11 +75,10 @@ def _count_gpu_containers():
 GPU_SLOTS = GpuSlots(GPU_LIMIT, _count_gpu_containers)
 
 
-WELCOME_SRC_DIR = os.environ.get("WELCOME_SRC_DIR", "/srv/hub/welcome")
-# Student-visible training releases baked into the hub image (teacher answers are NOT here).
-# Delivery logic lives in services/seeding.py (shared with the login hook and the backfill command).
-RELEASES_SRC_DIR = os.environ.get("RELEASES_SRC_DIR", "/srv/hub/releases")
-from services.seeding import RELEASES, seed_user  # noqa: E402
+# Course delivery: curriculum/ is bind mounted read only and listed in curriculum/manifest.json.
+# Publishing a course never requires rebuilding this image. Teacher answers are not mounted here.
+from services.seeding import seeder_for  # noqa: E402
+SEEDER = seeder_for(USERS_DIR)
 
 
 def _prepare_user_dir(spawner):
@@ -90,7 +89,9 @@ def _prepare_user_dir(spawner):
     path = os.path.join(USERS_DIR, spawner.user.name)
     os.makedirs(path, mode=0o750, exist_ok=True)
     os.chown(path, NB_UID, NB_GID)
-    seed_user(path, WELCOME_SRC_DIR, RELEASES, RELEASES_SRC_DIR, NB_UID, NB_GID)
+    report = SEEDER.seed_user(spawner.user.name)
+    if report.get("status") != "ok":
+        spawner.log.warning("course delivery for %s: %s", spawner.user.name, report)
 
 
 async def _choose_device(spawner):

@@ -40,14 +40,26 @@ class Releases(unittest.TestCase):
         marker = os.path.join(M3_DIR, "my_note.txt")
         with open(marker, "w") as f:
             f.write("mine\n")
-        # Deleting a file and restarting must NOT re-copy it (the seed marker already exists).
+        # Self-heal: an EDITED file is never overwritten, but a DELETED course file is re-added at
+        # the next delivery (students can always get the course back; teacher answers stay outside).
         victim = os.path.join(M3_DIR, "data", "digits_template.png")
         src = os.path.join(t.ROOT, "curriculum", "releases", "sample-student-m3-v1", "data", "digits_template.png")
         try:
             os.remove(victim)
             u.spawn(u.CPU_STU)
-            self.assertTrue(os.path.exists(marker))
-            self.assertFalse(os.path.exists(victim), "seeding must not re-copy after the first delivery")
+            self.assertTrue(os.path.exists(marker), "student's own file must survive")
+            self.assertTrue(os.path.exists(victim), "a deleted course file is re-added (self-heal)")
+            import hashlib
+            self.assertEqual(hashlib.sha256(open(victim, 'rb').read()).hexdigest(),
+                             hashlib.sha256(open(src, 'rb').read()).hexdigest())
+            # an edited course file is NOT reverted
+            edited = os.path.join(M3_DIR, "README.md")
+            with open(edited, "a", encoding="utf-8") as f:
+                f.write("\nstudent note\n")
+            before = open(edited, encoding="utf-8").read()
+            u.spawn(u.CPU_STU)
+            self.assertEqual(open(edited, encoding="utf-8").read(), before,
+                             "student edits must never be reverted")
         finally:
             import shutil
             if not os.path.exists(victim):

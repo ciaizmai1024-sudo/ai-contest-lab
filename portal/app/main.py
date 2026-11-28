@@ -1,5 +1,6 @@
 import os
 import secrets
+import sys
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Form, Request
@@ -16,27 +17,85 @@ from .security import (ROLES, generate_password, hash_password, valid_username,
                        validate_new_password, verify_password)
 
 BASE = Path(__file__).parent
+CURRICULUM_MANIFEST = os.environ.get("CURRICULUM_MANIFEST", "")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 INTERNAL_TOKEN = os.environ.get("INTERNAL_TOKEN", "")
 SECRET_KEY = os.environ["PORTAL_SECRET_KEY"]
 
 app = FastAPI(title="AI Contest Lab 门户", docs_url=None, redoc_url=None, openapi_url=None)
+
+
+PASSWORD_GATE_EXEMPT = ("/password", "/logout", "/static/", "/healthz", "/internal/", "/favicon.ico")
+
+
+PUBLIC_HTTPS_HOSTS = {h.strip() for h in os.environ.get("PUBLIC_HTTPS_HOSTS", "858144.xyz").split(",") if h.strip()}
+
+
+def _public_https(request: Request) -> bool:
+    """True when the browser really used HTTPS: only the VPS (the single TLS terminator) adds
+    X-Public-Scheme, and we additionally require the Host to be a known public name so a LAN client
+    cannot simply send the header. LAN access stays plain http (Secure cookies would break it)."""
+    host = (request.headers.get("host") or "").split(":")[0].lower()
+    return host in PUBLIC_HTTPS_HOSTS and request.headers.get("x-public-scheme", "").lower() == "https"
+
+
+@app.middleware("http")
+async def session_gate(request: Request, call_next):
+    # NOTE: this middleware is registered BEFORE SessionMiddleware, so it runs inside it and can
+    # read request.session. Sessions must die when the password is changed/reset or the account is disabled: the session
+    # carries the account's nonce and is compared against the database on every request.
+    uid = request.session.get("uid")
+    nonce = request.session.get("nonce")
+    path = request.url.path
+    rejected = None
+    if uid and path not in PASSWORD_GATE_EXEMPT and not path.startswith("/static/"):
+        db = SessionLocal()
+        try:
+            user = db.get(models.User, uid)
+            if user is None or not user.active or (user.session_nonce and user.session_nonce != nonce):
+                rejected = "expired"
+            elif user.must_change_password:
+                rejected = "password"
+        finally:
+            db.close()
+    if rejected == "expired":
+        request.session.clear()
+        return RedirectResponse("/?next=" + safe_next(path), status_code=303)
+    if rejected == "password" and path != "/":
+        return RedirectResponse("/password", status_code=303)
+
+    return await call_next(request)
+
+
 app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax",
                    https_only=os.environ.get("COOKIE_SECURE", "0") == "1", max_age=8 * 3600)
 
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
+    """Outermost: adds security headers and can see the Set-Cookie written by SessionMiddleware."""
     resp = await call_next(request)
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["X-Frame-Options"] = "SAMEORIGIN"
     resp.headers["Referrer-Policy"] = "same-origin"
+    if _public_https(request):
+        # the browser reached us over HTTPS (only the VPS terminates TLS): make session cookies Secure
+        for cookie in list(resp.headers.getlist("set-cookie")):
+            if "secure" not in cookie.lower():
+                resp.headers["set-cookie"] = cookie + "; Secure"
     return resp
 
 
 @app.on_event("startup")
 def _init_db() -> None:
     Base.metadata.create_all(engine)
+    # Minimal in-place migration (Alembic is on the TODO list): add the session nonce column.
+    from sqlalchemy import text
+    with engine.begin() as conn:
+        conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS session_nonce "
+                          "VARCHAR(64) NOT NULL DEFAULT ''"))
+        conn.execute(text("UPDATE users SET session_nonce = md5(random()::text) "
+                          "WHERE session_nonce = ''"))
 
 
 def get_db():
@@ -51,12 +110,18 @@ def audit(db: Session, actor: str, action: str, target: str = "", detail: str = 
     db.add(models.AuditLog(actor=actor, action=action, target=target, detail=detail))
 
 
+def rotate_nonce(user) -> None:
+    """Invalidate every existing session of this account (Hub access included, because nginx asks
+    the portal for every /hub/ request)."""
+    user.session_nonce = secrets.token_urlsafe(16)
+
+
 def current_user(request: Request, db: Session = Depends(get_db)):
     uid = request.session.get("uid")
     if not uid:
         return None
     user = db.get(models.User, uid)
-    if user is None or not user.active:
+    if user is None or not user.active or user.session_nonce != request.session.get("nonce"):
         request.session.clear()
         return None
     return user
@@ -122,6 +187,10 @@ def login(request: Request, username: str = Form(""), password: str = Form(""),
     request.session.clear()
     request.session["uid"] = user.id
     request.session["csrf"] = secrets.token_urlsafe(24)
+    request.session["username"] = user.username
+    if not user.session_nonce:
+        user.session_nonce = secrets.token_urlsafe(16)
+    request.session["nonce"] = user.session_nonce
     audit(db, uname, "login_ok", detail=client)
     db.commit()
     if user.must_change_password:
@@ -135,8 +204,16 @@ def logout(request: Request, csrf: str = Form("")):
         check_csrf(request, csrf)
     except PermissionError:
         return RedirectResponse("/", status_code=303)
+    name = request.session.get("username", "")
     request.session.clear()
-    return RedirectResponse("/", status_code=303)
+    resp = RedirectResponse("/", status_code=303)
+    # Hub cookies are host-wide; without a live portal session nginx denies /hub/ and /user/, but
+    # clearing them removes the leftover JupyterHub session as well.
+    for cookie in ("jupyterhub-hub-login", "jupyterhub-session", "username--server-cookie",
+                   f"{name}--server-cookie" if name else "", "_xsrf"):
+        if cookie:
+            resp.delete_cookie(cookie, path="/")
+    return resp
 
 
 @app.get("/password", response_class=HTMLResponse)
@@ -159,29 +236,70 @@ def password_change(request: Request, old_password: str = Form(""), new_password
         return render(request, "password.html", user=user, error=err, ok=None, status=400)
     user.password_hash = hash_password(new_password)
     user.must_change_password = False
+    rotate_nonce(user)
+    request.session["nonce"] = user.session_nonce   # this session survives, all others die
+    request.session["username"] = user.username
     audit(db, user.username, "password_change", user.username)
     db.commit()
     return render(request, "password.html", user=user, error=None, ok="密码已修改")
 
 
-MODULE1_SCHEDULE = [
-    ("Day01", "NumPy 基础", "day01-numpy-v1", True),
-    ("Day02", "Pandas 基础", "day02-pandas-v1", True),
-    ("Day03", "数据质量分析与缺失值处理", None, False),
-    ("Day04", "布尔索引与 IQR 异常值", None, False),
-    ("Day05", "特征工程（apply / lambda / map）", None, False),
-    ("Day06", "Matplotlib 基础图表", None, False),
-    ("Day07", "Seaborn 统计图表", None, False),
-    ("Day08", "Scikit-learn：编码、标准化、随机森林", None, False),
-    ("Day09", "模块一完整限时模拟", None, False),
-]
+# Module 1 nine-day plan. Published days come from curriculum/manifest.json (the same file the hub
+# delivers from); unpublished days are listed as 待发布 so students can see the plan.
+MODULE1_PLAN = [("Day01", "NumPy 基础"), ("Day02", "Pandas 基础"),
+                ("Day03", "数据质量分析与清洗"), ("Day04", "布尔索引与 IQR 异常值"),
+                ("Day05", "特征工程 (apply / lambda / map)"), ("Day06", "Matplotlib 图表"),
+                ("Day07", "Seaborn 统计图表"), ("Day08", "编码、标准化、随机森林"),
+                ("Day09", "模块一完整限时模拟")]
+
+
+def load_courses(module: str = "") -> list:
+    """Read the shared course manifest. Returns [] when it is missing or broken."""
+    if not CURRICULUM_MANIFEST or not os.path.isfile(CURRICULUM_MANIFEST):
+        return []
+    try:
+        sys.path.insert(0, str(BASE.parent / "shared"))
+        import course_manifest
+        items = course_manifest.load(CURRICULUM_MANIFEST)
+    except Exception:  # noqa: BLE001: a broken manifest must not break the student page
+        return []
+    return [c for c in items if not module or c.get("module") == module]
+
+
+def _lab_link(user, course) -> str:
+    """One click into the first course notebook (the Hub starts the server if needed)."""
+    first = (course.get("notebooks") or [""])[0]
+    if not first:
+        return ""
+    return f"/hub/user/{user.username}/lab/tree/{course['destination']}/{first}"
+
+
+def course_schedule(user) -> list:
+    """(day label, title, status, notebook link) for the student home page."""
+    courses = load_courses("module1")
+    by_day = {c.get("day"): c for c in courses if c.get("day")}
+    rows = []
+    for label, title in MODULE1_PLAN:
+        day = int(label[4:])
+        course = by_day.get(day)
+        if course:
+            rows.append((label, course.get("title") or title, "已发布", _lab_link(user, course)))
+        else:
+            rows.append((label, title, "待发布", ""))
+    return rows
 
 
 @app.get("/student/", response_class=HTMLResponse)
 def student_home(request: Request, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
-    return render(request, "student_home.html", user=user, schedule=MODULE1_SCHEDULE)
+    courses = load_courses()
+    samples = [{"title": c.get("title", ""), "module": c.get("module", ""),
+                "minutes": c.get("estimated_minutes", 0), "difficulty": c.get("difficulty", ""),
+                "kp": ", ".join(c.get("knowledge_points", [])[:6]),
+                "link": _lab_link(user, c)} for c in courses if not c.get("day")]
+    return render(request, "student_home.html", user=user, schedule=course_schedule(user),
+                  sample_courses=samples, lab_root=f"/hub/user/{user.username}/lab/tree/")
 
 
 ROLE_LABEL = {"student": "学生", "teacher": "教师", "admin": "管理员"}
@@ -287,6 +405,7 @@ def teacher_reset_password(username: str, request: Request, password: str = Form
         return _page(request, user, db, error=str(e), status=400)
     target.password_hash = hash_password(pwd)
     target.must_change_password = True
+    rotate_nonce(target)          # any old session of this student stops working
     audit(db, user.username, "password_reset", username, f"generated={generated}")
     db.commit()
     return _page(request, user, db, notice=f"已重置 {username} 的密码",
@@ -324,6 +443,7 @@ def teacher_set_permissions(username: str, request: Request, role: str = Form(""
         changes.append(f"active->{new_active}")
         target.active = new_active
     if changes:
+        rotate_nonce(target)      # role/GPU/disable changes take effect for live sessions too
         audit(db, user.username, "permissions_set", username, "; ".join(changes))
         db.commit()
     return _page(request, user, db, notice=f"已保存 {username} 的权限")
@@ -360,6 +480,7 @@ def teacher_toggle_gpu(username: str, request: Request, csrf: str = Form(""),
     target = db.scalar(select(models.User).where(models.User.username == username))
     if target and target.role == "student" and can_manage(user, target.role):
         target.gpu_allowed = not target.gpu_allowed
+        rotate_nonce(target)      # GPU permission is re-checked at the next Hub request
         audit(db, user.username, "gpu_grant" if target.gpu_allowed else "gpu_revoke", username)
         db.commit()
     return RedirectResponse("/teacher/", status_code=303)
@@ -376,6 +497,7 @@ def teacher_toggle_user(username: str, request: Request, csrf: str = Form(""),
         if target.active and target.role == "admin" and _admin_count(db) <= 1:
             return RedirectResponse("/teacher/", status_code=303)
         target.active = not target.active
+        rotate_nonce(target)
         audit(db, user.username, "user_enable" if target.active else "user_disable", username)
         db.commit()
     return RedirectResponse("/teacher/", status_code=303)
@@ -387,8 +509,11 @@ def internal_whoami(request: Request, db: Session = Depends(get_db)):
     is checked. nginx hides /internal/ from clients, so only the gateway can reach this."""
     uid = request.session.get("uid")
     user = db.get(models.User, uid) if uid else None
-    if user is None or not user.active:
+    if user is None or not user.active or user.session_nonce != request.session.get("nonce"):
         return Response(status_code=401)
+    if user.must_change_password:
+        # a student who has not set their own password yet may not enter the lab environment
+        return Response(status_code=401, headers={"X-Portal-Reason": "password"})
     return Response(status_code=204, headers={
         "X-Portal-User": user.username,
         "X-Portal-Role": user.role,

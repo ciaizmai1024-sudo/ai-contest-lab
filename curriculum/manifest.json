@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "releases": [
+    {
+      "release_id": "sample-student-m1-v1",
+      "module": "module1",
+      "day": 0,
+      "title": "样题复刻: 电信客户流失分析 (流程版A)",
+      "description": "",
+      "version": "1",
+      "destination": "学生组样题/模块一_电信客户流失分析",
+      "knowledge_points": [
+        "缺失值",
+        "IQR",
+        "特征工程",
+        "随机森林"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "模块一_电信客户流失分析_学生版.ipynb"
+      ],
+      "datasets": [
+        "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "23866f6063bb5d5755c25acacbe0bb00c243237ac519ce4b1a3e4b2758b08569",
+        "files": 3
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门 6/6 已通过, 证据 reports/sprint1/m1_quality_gate.txt"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day01-numpy-v1",
+      "module": "module1",
+      "day": 1,
+      "title": "NumPy 基础",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day01_NumPy",
+      "knowledge_points": [
+        "numpy数组",
+        "索引切片",
+        "axis聚合",
+        "布尔筛选",
+        "np.nan",
+        "argsort"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_代码填空.ipynb",
+        "05_错误修复.ipynb",
+        "06_独立实训.ipynb",
+        "07_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day01_scores.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "868b4f17d8f17080e63341d1466cec7166448eab313e044f8902892b22150cb0",
+        "files": 7
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门已在本轮通过, 证据 reports/course/day_delivery_integration.log 与 regression.log"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day02-pandas-v1",
+      "module": "module1",
+      "day": 2,
+      "title": "Pandas 基础",
+      "description": "",
+      "version": "1",
+      "destination": "模块一专项训练/Day02_Pandas",
+      "knowledge_points": [
+        "Series",
+        "DataFrame",
+        "read_csv",
+        "shape",
+        "head",
+        "info",
+        "describe",
+        "取列取行"
+      ],
+      "prerequisites": [
+        "day01-numpy-v1"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_代码填空.ipynb",
+        "05_错误修复.ipynb",
+        "06_独立实训.ipynb",
+        "07_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day02_students.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "b4a5027c95f1bd8fadfd468fd7930546bbcabd3461dc9966e4a75a3a64fafdc7",
+        "files": 7
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门已在本轮通过, 证据 reports/course/*.log"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "sample-student-m3-v1",
+      "module": "module3",
+      "day": 0,
+      "title": "样题复刻: OpenCV 银行卡号识别",
+      "description": "",
+      "version": "1",
+      "destination": "学生组样题/模块三_银行卡号识别",
+      "knowledge_points": [
+        "OpenCV",
+        "阈值分割",
+        "轮廓",
+        "OCR模板匹配"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "模块三_银行卡号识别_学生版.ipynb"
+      ],
+      "datasets": [
+        "data/card_demo_01.png",
+        "data/digits_template.png"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "9a647faf67083fa85e5bd2599e5a21094fdb627e034cc569c618dd60312c19bb",
+        "files": 4
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "skipped",
+          "reason": "质量门 6/6 已通过, 证据 reports/sprint1/m3_quality_gate.txt"
+        }
+      ],
+      "published": true
+    }
+  ]
+}

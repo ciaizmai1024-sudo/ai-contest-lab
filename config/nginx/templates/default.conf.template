@@ -34,11 +34,15 @@ server {
     location /hub/ {
         auth_request /_portal_auth;
         auth_request_set $portal_user $upstream_http_x_portal_user;
+        auth_request_set $portal_role $upstream_http_x_portal_role;
         auth_request_set $portal_gpu $upstream_http_x_portal_gpu;
         error_page 401 = @portal_login;
 
         proxy_pass http://hub;
+        # Identity comes only from the portal session check; proxy_set_header also removes any
+        # X-Remote-User / X-Portal-* header the client tried to send.
         proxy_set_header X-Remote-User $portal_user;
+        proxy_set_header X-Portal-Role $portal_role;
         proxy_set_header X-Portal-GPU $portal_gpu;
         proxy_set_header X-Gateway-Token "${GATEWAY_TOKEN}";
         proxy_http_version 1.1;
@@ -56,6 +60,7 @@ server {
     location /hub/api/ {
         proxy_pass http://hub;
         proxy_set_header X-Remote-User "";
+        proxy_set_header X-Portal-Role "";
         proxy_set_header X-Portal-GPU "";
         proxy_set_header X-Gateway-Token "";
         proxy_http_version 1.1;
@@ -75,6 +80,7 @@ server {
         error_page 401 = @portal_login;
         proxy_pass http://hub;
         proxy_set_header X-Remote-User "";
+        proxy_set_header X-Portal-Role "";
         proxy_set_header X-Portal-GPU "";
         proxy_set_header X-Gateway-Token "";
         proxy_http_version 1.1;

@@ -1,110 +1,276 @@
-"""Deliver training releases into students' work folders.
+"""Deliver course releases into student work folders (hub side).
 
-Rules (same for the spawn hook, the login hook and the backfill command):
-- a release is copied from the image folder into work/<destination>;
-- only MISSING files are copied, existing student files are never overwritten;
-- a marker file per release prevents repeated delivery after the student deletes files;
-- every created path is owned by the notebook user (uid/gid 1000).
+Safety rules, deliberately strict because the target folders are writable by students:
+- every operation is relative to a directory descriptor we opened (openat/mkdirat/unlinkat), and
+  directories are opened with O_NOFOLLOW, so a symlink planted by a student is never followed;
+- files are created with O_EXCL | O_NOFOLLOW: existing files (including symlinks) are kept, never
+  overwritten, never written through;
+- nothing is deleted except our own lock file and (on explicit reclaim) one marker file;
+- ownership is fixed with fchown/fchmod on descriptors we opened, never on a path we resolved;
+- a per-user lock file outside the student folders makes concurrent delivery safe and retryable;
+- every run is appended to a JSONL delivery log that students cannot see.
+
+Course list comes from curriculum/manifest.json (same file the portal shows).
 """
+import contextlib
+import errno
+import json
+import logging
 import os
 import re
-import shutil
-import sys
+import stat
+import time
 
-SEED_MARKER = ".ai_contest_seeded"
+import course_manifest  # shared/course_manifest.py (on PYTHONPATH in the hub image and in tests)
+
+log = logging.getLogger("seeding")
+
 USERNAME_RE = re.compile(r"^[a-z0-9_]{3,32}$")
-RELEASES = [
-    # (release id in curriculum/releases/, destination folder inside work/)
-    ("day01-numpy-v1", "模块一专项训练/Day01_NumPy"),
-    ("day02-pandas-v1", "模块一专项训练/Day02_Pandas"),
-    ("sample-student-m1-v1", "学生组样题/模块一_电信客户流失分析"),
-    ("sample-student-m3-v1", "学生组样题/模块三_银行卡号识别"),
-]
+O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+LOCK_STALE_SECONDS = 300
 
 
-def _own(path, uid, gid):
-    os.chown(path, uid, gid)
+class SeedError(RuntimeError):
+    pass
 
 
-def seed_welcome(user_dir, welcome_src, uid, gid):
-    marker = os.path.join(user_dir, SEED_MARKER)
-    if os.path.exists(marker) or not os.path.isdir(welcome_src):
-        return
-    for name in os.listdir(welcome_src):
-        dst = os.path.join(user_dir, name)
-        if not os.path.exists(dst):
-            shutil.copy2(os.path.join(welcome_src, name), dst)
-            _own(dst, uid, gid)
-    with open(marker, "w") as f:
-        f.write("seeded\n")
-    _own(marker, uid, gid)
+@contextlib.contextmanager
+def _dir_ctx(path):
+    fd = _open_dir(path)
+    try:
+        yield fd
+    finally:
+        os.close(fd)
 
 
-def _own_parent_chain(path, stop, uid, gid):
-    """Make every directory from path up to (excluding) stop owned by the notebook user."""
-    cur = path
-    stop = os.path.abspath(stop)
-    while os.path.abspath(cur) != stop and os.path.abspath(cur).startswith(stop + os.sep):
-        if os.stat(cur).st_uid != uid:
-            _own(cur, uid, gid)
-        cur = os.path.dirname(cur)
+def _open_dir(path, *, nofollow=True):
+    """Open a directory without ever following a symlink in the last component."""
+    flags = os.O_RDONLY | os.O_DIRECTORY | (O_NOFOLLOW if nofollow else 0)
+    try:
+        return os.open(path, flags)
+    except OSError as exc:
+        raise SeedError(f"{path}: cannot open ({errno.errorcode.get(exc.errno, exc.errno)}; "
+                        f"symlinks are not followed)") from exc
 
 
-def seed_release(user_dir, release_id, dest_rel, src_root, uid, gid):
-    src = os.path.join(src_root, release_id)
-    if not os.path.isdir(src):
+def _ensure_dir(parent_fd, name, uid, gid):
+    """mkdirat + open (no follow). Returns (fd, created). Raises SeedError on a symlink."""
+    try:
+        os.mkdir(name, 0o755, dir_fd=parent_fd)
+        created = True
+    except FileExistsError:
+        created = False
+    try:
+        fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | O_NOFOLLOW, dir_fd=parent_fd)
+    except OSError as exc:
+        raise SeedError(f"{name}: not a real directory ({errno.errorcode.get(exc.errno, exc.errno)})") from exc
+    try:
+        st = os.fstat(fd)
+        if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+            raise SeedError(f"{name}: not a directory")
+        if st.st_uid != uid:
+            # a folder created earlier by root: hand it to the student and make it writable
+            os.fchown(fd, uid, gid)
+            os.fchmod(fd, 0o755)
+        # student-owned folders keep their own mode (never silently undo a student chmod)
+    except OSError:
+        os.close(fd)
+        raise
+    return fd, created
+
+
+def _write_new_file(dir_fd, name, data, uid, gid):
+    """Create a file only if it does not exist. Returns True when written."""
+    try:
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | O_NOFOLLOW, 0o600, dir_fd=dir_fd)
+    except FileExistsError:
         return False
-    dest = os.path.join(user_dir, dest_rel)
-    marker = os.path.join(dest, f".seeded_{release_id}")
-    if os.path.exists(marker):
-        return False
-    for root, dirs, files in os.walk(src):
-        rel = os.path.relpath(root, src)
-        target = os.path.join(dest, rel) if rel != "." else dest
-        os.makedirs(target, exist_ok=True)   # os.walk is top-down: parents exist before children
-        _own(target, uid, gid)
-        for f in files:
-            dst = os.path.join(target, f)
-            if not os.path.exists(dst):
-                shutil.copy2(os.path.join(root, f), dst)
-                _own(dst, uid, gid)
-    os.makedirs(dest, exist_ok=True)
-    _own_parent_chain(dest, user_dir, uid, gid)   # e.g. work/模块一专项训练 must be writable too
-    with open(marker, "w") as fh:
-        fh.write(release_id + "\n")
-    _own(marker, uid, gid)
+    try:
+        os.write(fd, data)
+        os.fchown(fd, uid, gid)
+        os.fchmod(fd, 0o644)
+    finally:
+        os.close(fd)
     return True
 
 
-def seed_user(user_dir, welcome_src, releases, src_root, uid, gid):
-    """Deliver everything that is missing for one student. Returns the list of newly delivered releases."""
-    seed_welcome(user_dir, welcome_src, uid, gid)
-    delivered = [rid for rid, dest in releases if seed_release(user_dir, rid, dest, src_root, uid, gid)]
-    # repair ownership of folders created by earlier deliveries (idempotent)
-    for _, dest in releases:
-        d = os.path.join(user_dir, dest)
-        if os.path.isdir(d):
-            _own_parent_chain(d, user_dir, uid, gid)
-    return delivered
+class Seeder:
+    def __init__(self, *, src_root, welcome_src, manifest, uid, gid, users_root, log_dir=None,
+                 lock_dir=None):
+        self.src_root, self.welcome_src, self.manifest = src_root, welcome_src, manifest
+        self.uid, self.gid, self.users_root = uid, gid, users_root
+        self.log_dir = log_dir or os.path.join(os.path.dirname(os.path.abspath(users_root)), ".seed_state")
+        self.lock_dir = lock_dir or self.log_dir
+
+    # ---------------- manifest ----------------
+    def releases(self, only_published=True):
+        entries = course_manifest.load(self.manifest) if only_published else course_manifest.load_all(self.manifest)
+        return entries
+
+    # ---------------- locking ----------------
+    def _lock(self, username):
+        os.makedirs(self.lock_dir, exist_ok=True)
+        path = os.path.join(self.lock_dir, f"{username}.seedlock")
+        for attempt in (0, 1):
+            try:
+                fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | O_NOFOLLOW, 0o600)
+                os.write(fd, f"{os.getpid()} {time.time()}\n".encode())
+                return fd, path
+            except FileExistsError:
+                try:
+                    if time.time() - os.stat(path).st_mtime > LOCK_STALE_SECONDS:
+                        os.unlink(path)          # ours only: lock dir is not student-visible
+                        continue
+                except OSError:
+                    pass
+                return None, path
+        return None, path
+
+    # ---------------- delivery ----------------
+    def seed_user(self, username, *, releases=None, reclaim=None):
+        """Deliver every missing file for one student. Returns a report dict."""
+        if not USERNAME_RE.match(username):
+            return {"username": username, "status": "rejected", "reason": "bad username"}
+        if not os.path.isdir(self.users_root):
+            return {"username": username, "status": "rejected", "reason": "no users root"}
+        user_dir = os.path.join(self.users_root, username)
+        os.makedirs(user_dir, exist_ok=True)
+        fd, lock_path = self._lock(username)
+        if fd is None:
+            return {"username": username, "status": "busy", "reason": "another delivery is running",
+                    "releases": []}
+        report = {"username": username, "at": int(time.time()), "releases": []}
+        try:
+            with _dir_ctx(user_dir) as ufd:      # O_NOFOLLOW: a symlinked home is refused
+                entries = releases if releases is not None else self.releases()
+                self._welcome(ufd)
+                for entry in entries:
+                    report["releases"].append(self._seed_one(ufd, entry, reclaim))
+        except SeedError as exc:
+            report["status"] = "error"
+            report["reason"] = str(exc)
+        finally:
+            os.close(fd)
+            try:
+                os.unlink(lock_path)
+            except OSError:
+                pass
+        report.setdefault("status", "ok")
+        self._log(report)
+        return report
+
+    def _welcome(self, ufd):
+        if not os.path.isdir(self.welcome_src):
+            return
+        for name in sorted(os.listdir(self.welcome_src)):
+            if not name.endswith(".ipynb"):
+                continue
+            src = os.path.join(self.welcome_src, name)
+            try:
+                with open(src, "rb") as fh:
+                    _write_new_file(ufd, name, fh.read(), self.uid, self.gid)
+            except OSError:
+                log.warning("welcome %s unreadable", name)
+
+    def _seed_one(self, ufd, entry, reclaim):
+        rid, dest_rel = entry["release_id"], entry["destination"]
+        out = {"release_id": rid, "status": "up-to-date", "files": 0}
+        src_root_entry = os.path.join(self.src_root, rid)
+        if not os.path.isdir(src_root_entry):
+            out.update(status="skipped", reason="release files missing")
+            return out
+        if not course_manifest.verify_checksum(entry, self.src_root):
+            out.update(status="skipped", reason="checksum mismatch (published files changed)")
+            return out
+        try:
+            dir_fd = ufd
+            for part in dest_rel.split("/"):
+                dir_fd, _ = _ensure_dir(dir_fd, part, self.uid, self.gid)
+            marker = f".seeded_{rid}"
+            if reclaim and rid in reclaim:
+                try:
+                    # only our own marker, never a student file; the link itself is removed, not its target
+                    os.unlink(marker, dir_fd=dir_fd)  # unlink removes the entry itself, never a symlink target
+                except OSError:
+                    pass
+            written = 0
+            for dirpath, dirnames, filenames in os.walk(src_root_entry):
+                dirnames.sort()
+                rel = os.path.relpath(dirpath, src_root_entry)
+                target = dir_fd
+                if rel != ".":
+                    for part in rel.split(os.sep):
+                        target, _ = _ensure_dir(target, part, self.uid, self.gid)
+                for name in sorted(filenames):
+                    if name.startswith(".seeded_"):
+                        continue
+                    with open(os.path.join(dirpath, name), "rb") as fh:
+                        if _write_new_file(target, name, fh.read(), self.uid, self.gid):
+                            written += 1
+            _write_new_file(dir_fd, marker, (rid + "\n").encode(), self.uid, self.gid)
+            out.update(status="delivered" if written else "up-to-date", files=written)
+        except SeedError as exc:
+            out.update(status="skipped", reason=str(exc))
+        except OSError as exc:
+            out.update(status="error", reason=f"{errno.errorcode.get(exc.errno, exc.errno)}: {exc}")
+        return out
+
+    def reclaim(self, username, release_ids):
+        by_id = {e["release_id"]: e for e in self.releases()}
+        chosen = [by_id[r] for r in release_ids if r in by_id]
+        missing = [r for r in release_ids if r not in by_id]
+        rep = self.seed_user(username, releases=chosen, reclaim=set(release_ids))
+        rep["unknown_releases"] = missing
+        return rep
+
+    # ---------------- logging ----------------
+    def _log(self, report):
+        try:
+            os.makedirs(self.log_dir, exist_ok=True)
+            path = os.path.join(self.log_dir, "deliveries.jsonl")
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(report, ensure_ascii=False) + "\n")
+        except OSError:
+            log.warning("cannot write delivery log")
 
 
-def backfill(users_root, welcome_src, src_root, uid, gid):
-    """Deliver current releases to every existing student folder (never overwrites)."""
-    report = {}
-    for name in sorted(os.listdir(users_root)):
-        path = os.path.join(users_root, name)
-        if not USERNAME_RE.match(name) or not os.path.isdir(path):
-            continue
-        report[name] = seed_user(path, welcome_src, RELEASES, src_root, uid, gid)
-    return report
+def seeder_for(users_root):
+    """Seeder for a given users root; source paths come from the hub environment."""
+    return Seeder(src_root=os.environ.get("RELEASES_SRC_DIR", "/srv/curriculum/releases"),
+                  welcome_src=os.environ.get("WELCOME_SRC_DIR", "/srv/curriculum/welcome"),
+                  manifest=os.environ.get("CURRICULUM_MANIFEST", "/srv/curriculum/manifest.json"),
+                  uid=int(os.environ.get("NOTEBOOK_UID", "1000")),
+                  gid=int(os.environ.get("NOTEBOOK_GID", "1000")),
+                  users_root=users_root)
+
+
+def default_seeder():
+    return seeder_for(os.environ["SEED_USERS_DIR"])
 
 
 if __name__ == "__main__":
-    # docker exec <hub> python -m services.seeding backfill <users_dir>
-    if len(sys.argv) != 3 or sys.argv[1] != "backfill":
-        raise SystemExit("usage: python -m services.seeding backfill <users_dir>")
-    result = backfill(sys.argv[2], os.environ.get("WELCOME_SRC_DIR", "/srv/hub/welcome"),
-                      os.environ.get("RELEASES_SRC_DIR", "/srv/hub/releases"),
-                      int(os.environ.get("NOTEBOOK_UID", "1000")), int(os.environ.get("NOTEBOOK_GID", "1000")))
-    for user, delivered in result.items():
-        print(f"{user}: {', '.join(delivered) if delivered else 'up to date'}")
+    logging.basicConfig(level=logging.INFO)
+    usage = ("usage: python -m services.seeding backfill <users_dir>\n"
+             "       python -m services.seeding user <users_dir> <username>\n"
+             "       python -m services.seeding reclaim <users_dir> <username> <release_id>...")
+    args = sys.argv[1:]
+    if len(args) < 2 or args[0] not in ("backfill", "user", "reclaim"):
+        raise SystemExit(usage)
+    users_root = args[1]
+    seeder = Seeder(src_root=os.environ.get("RELEASES_SRC_DIR", "/srv/curriculum/releases"),
+                    welcome_src=os.environ.get("WELCOME_SRC_DIR", "/srv/curriculum/welcome"),
+                    manifest=os.environ.get("CURRICULUM_MANIFEST", "/srv/curriculum/manifest.json"),
+                    uid=int(os.environ.get("NOTEBOOK_UID", "1000")),
+                    gid=int(os.environ.get("NOTEBOOK_GID", "1000")),
+                    users_root=users_root)
+    if args[0] == "user":
+        print(json.dumps(seeder.seed_user(args[2]), ensure_ascii=False, indent=2))
+    elif args[0] == "reclaim":
+        print(json.dumps(seeder.reclaim(args[2], args[3:]), ensure_ascii=False, indent=2))
+    else:
+        for name in sorted(os.listdir(users_root)):
+            if USERNAME_RE.match(name) and os.path.isdir(os.path.join(users_root, name)):
+                rep = seeder.seed_user(name)
+                done = [r["release_id"] for r in rep["releases"] if r["status"] == "delivered"]
+                print(f"{name}: {', '.join(done) if done else rep.get('status', 'ok')}")

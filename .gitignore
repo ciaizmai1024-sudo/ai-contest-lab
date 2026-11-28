@@ -1,5 +1,8 @@
 .venv/
 data/
+# Teacher answers: the public repository must not contain them (they live on the teacher machine,
+# and tools/teacher_backup.sh keeps a second copy). See docs/SECURITY.md.
+teacher_resources/
 .env
 __pycache__/
 *.pyc

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}{{ assignment.title }}{% endblock %}{% block content %}
+<section class="card"><a href="/assignments/">← 返回任务列表</a><h1>{{ assignment.title }}</h1>
+<p>{{ '180分钟练习模拟（不是正式安全考试）' if assignment.mode == 'practice_exam' else '课程作业' }} · 试卷版本 {{ assignment.version }}</p>
+{% if assignment.mode == 'practice_exam' %}<p class="err"><b>练习模拟模式：</b>课程资源来自公开训练内容，Notebook工作目录未物理隔离，不含隐藏题/隐藏测试；不能作为正式比赛考试系统。</p>
+{% if session %}<p>开始时间UTC：{{ session.started_at.strftime('%Y-%m-%d %H:%M:%S') }} · 截止时间UTC：{{ session.deadline_at.strftime('%Y-%m-%d %H:%M:%S') }} · 状态：{{ session.status }}</p>
+{% if session.status == 'running' %}<p>剩余时间：<strong id="timer">计算中</strong></p>{% endif %}
+{% else %}<form method="post" action="/assignments/{{ assignment.id }}/start"><input type="hidden" name="csrf" value="{{ csrf }}"><button>开始180分钟计时（服务器记录开始时间）</button></form>{% endif %}
+{% endif %}
+{% if not resources_current %}<p class="err">任务引用的课程版本已变化，提交已暂停；请联系教师。</p>{% endif %}
+<h2>任务说明</h2><p style="white-space:pre-wrap">{{ assignment.description or '请完成以下课程Notebook并提交最终.ipynb文件，可附截图。' }}</p>
+<h2>固定课程资源版本</h2><ul>{% for r in resources %}<li>{{ r.title }} · v{{ r.version }} · checksum {{ r.checksum[:12] }} · <a href="/courses/{{ r.release_id }}">打开课程Notebook</a></li>{% endfor %}</ul>
+<p class="hint">考试模拟工作区：在Notebook work目录自行建立`练习模拟/{{ assignment.id }}`文件夹整理作品。此路径尚未由DockerSpawner强制隔离。</p>
+{% if resources_current and (assignment.mode != 'practice_exam' or (session and session.status == 'running')) %}
+<h2>提交快照</h2><p>至少一个.ipynb；可附PNG/JPEG截图。每次提交生成不可覆盖的新版本（单文件≤25MiB、单次≤50MiB）。提交截止由服务器时间验证。</p>
+<form method="post" action="/assignments/{{ assignment.id }}/submit" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>Notebook与截图<input type="file" name="files" accept=".ipynb,.png,.jpg,.jpeg" multiple required></label><button>提交不可覆盖快照</button></form>{% endif %}
+{% if submissions %}<h2>我的提交版本</h2><ul>{% for item in submissions %}<li>v{{ item.row.version_no }} · {{ item.row.submitted_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC
+<ul>{% for f in item.files %}<li><a href="/assignments/{{ assignment.id }}/files/{{ item.row.id }}/{{ f.stored_name }}">{{ f.name }}</a> ({{ f.size }} bytes; SHA256 {{ f.sha256[:12] }})</li>{% endfor %}</ul></li>{% endfor %}</ul>{% endif %}
+{% if latest_grade %}<h2>教师评分</h2><p>{{ latest_grade.score }}/100 · {{ latest_grade.comments }}</p>{% endif %}
+</section>
+{% if session and session.status == 'running' %}<script>
+(()=>{const end={{ session.deadline_at.timestamp() * 1000 }};const el=document.getElementById('timer');function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));el.textContent=`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(s<=0)el.textContent='已到截止时间，请提交已保存文件';}tick();setInterval(tick,1000);})();
+</script>{% endif %}{% endblock %}

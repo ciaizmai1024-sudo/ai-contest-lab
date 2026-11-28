@@ -1,8 +1,10 @@
 """Portal material permissions end-to-end, using throwaway course attachments and test users."""
+import base64
 import http.cookiejar
 import re
 import secrets
 import subprocess
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -35,8 +37,18 @@ class Browser:
         code, body = self.request('/login', urllib.parse.urlencode({'username': name, 'password': PASSWORD,
                                                                     'csrf': token}).encode())
         if code != 200:
-            raise AssertionError(f'login failed: {code}')
+            raise AssertionError(f'login failed for {name}: {code} body={body[-500:]!r}')
         return token
+
+    def multipart(self, path, fields, files):
+        boundary = '----aclab' + secrets.token_hex(12)
+        chunks=[]
+        for key,value in fields.items():
+            chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode())
+        for field,filename,mimetype,payload in files:
+            chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="{filename}"\r\nContent-Type: {mimetype}\r\n\r\n'.encode()+payload+b'\r\n')
+        chunks.append(f'--{boundary}--\r\n'.encode())
+        return self.request(path,b''.join(chunks),{'Content-Type':f'multipart/form-data; boundary={boundary}'})
 
     def upload(self, csrf, visibility, filename, payload):
         boundary = '----aclab' + secrets.token_hex(12)
@@ -50,6 +62,144 @@ class Browser:
 
 
 class MaterialIntegration(unittest.TestCase):
+    def test_homework_snapshot_grade_csv_and_server_timed_practice_exam(self):
+        suffix=secrets.token_hex(3); teacher='itmt'+suffix; student='itms'+suffix
+        other='itmo'+suffix
+        assignment_ids=[]; student_id=None; other_created=False
+        notebook=b'{"cells":[],"metadata":{},"nbformat":4,"nbformat_minor":5}'
+        png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p7sAAAAASUVORK5CYII=')
+        try:
+            for name,role in ((teacher,'teacher'),(student,'student')):
+                docker('exec','-i','ai-contest-lab-portal-1','python','-m','app.cli','add-user',
+                       '--username',name,'--role',role,'--password-file','-',input_text=PASSWORD+'\n')
+                docker('exec','-i','ai-contest-lab-portal-1','python','-m','app.cli','set-password',
+                       '--username',name,'--password-file','-',input_text=PASSWORD+'\n')
+            t,s=Browser(),Browser();t.login(teacher);s.login(student)
+            def create(title, releases, mode):
+                _,page=t.request('/teacher/assignments')
+                token=re.search(rb'name="csrf" value="([^"]+)"',page).group(1).decode()
+                nonlocal student_id
+                if student_id is None:
+                    student_id=re.search(rb'<option value="([0-9]+)">' + student.encode() + rb'</option>',page).group(1).decode()
+                fields={'student_id':student_id,'title':title,'description':'课程Notebook文件提交。',
+                        'release_ids':','.join(releases),'mode':mode,'csrf':token}
+                code,listing=t.request('/teacher/assignments',urllib.parse.urlencode(fields).encode())
+                self.assertEqual(code,200)
+                match=re.search(rb'href="/teacher/assignments/([0-9a-f]{32})"',listing)
+                self.assertIsNotNone(match,listing[:500])
+                aid=match.group(1).decode();assignment_ids.append(aid);return aid
+
+            hw=create('V04 homework '+suffix,['day09-module1-mock'],'homework')
+            _,page=s.request('/assignments/'+hw)
+            self.assertIn(b'work/',page) if b'work/' in page else self.assertIn(b'.ipynb',page)
+            token=re.search(rb'name="csrf" value="([^"]+)"',page).group(1).decode()
+            code,page=s.multipart('/assignments/'+hw+'/submit',{'csrf':token},[
+                ('files','answer.ipynb','application/json',notebook),('files','screen.png','image/png',png)])
+            self.assertEqual(code,200,page[:300]);self.assertIn(b'v1',page)
+            link=re.search(rb'href="(/assignments/[^\"]+/files/[^\"]+)"',page)
+            self.assertIsNotNone(link,page[:800])
+            file_url=link.group(1).decode()
+            code,download=s.request(file_url)
+            self.assertEqual(code,200);self.assertIn(b'nbformat',download)
+            # A second submission creates v2 without overwriting the immutable v1 snapshot.
+            token=re.search(rb'name="csrf" value="([^"]+)"',page).group(1).decode()
+            newer=b'{"cells":[],"metadata":{"revision":2},"nbformat":4,"nbformat_minor":5}'
+            code,page=s.multipart('/assignments/'+hw+'/submit',{'csrf':token},[
+                ('files','answer.ipynb','application/json',newer)])
+            self.assertEqual(code,200);self.assertIn(b'v2',page)
+            old_code,old_download=s.request(file_url)
+            self.assertEqual(old_code,200);self.assertNotIn(b'revision',old_download)
+            # a second student must not see this assignment, its files, or appear in the owner's listing
+            docker('exec','-i','ai-contest-lab-portal-1','python','-m','app.cli','add-user',
+                   '--username',other,'--role','student','--password-file','-',input_text=PASSWORD+'\n')
+            docker('exec','-i','ai-contest-lab-portal-1','python','-m','app.cli','set-password',
+                   '--username',other,'--password-file','-',input_text=PASSWORD+'\n')
+            other_created=True; o=Browser(); o.login(other)
+            self.assertEqual(o.request('/assignments/'+hw)[0],404)
+            self.assertEqual(o.request(file_url)[0],404)
+            _,own_list=s.request('/assignments/')
+            self.assertIn(hw.encode(),own_list)
+            _,review=t.request('/teacher/assignments/'+hw)
+            subid=re.search(rb'grade.*?name="submission_id" value="([0-9a-f]{32})"',review,re.S).group(1).decode()
+            token=re.search(rb'name="csrf" value="([^"]+)"',review).group(1).decode()
+            code,_=t.request(f'/teacher/assignments/{hw}/grade',urllib.parse.urlencode({
+                'csrf':token,'submission_id':subid,'score':'87.5','comments':'teacher-reviewed'}).encode())
+            self.assertEqual(code,200)
+            code,csvdata=t.request('/teacher/assignment-grades.csv')
+            self.assertEqual(code,200);self.assertIn(b'87.5',csvdata)
+            # snapshot integrity CLI: clean store passes, a tampered byte is reported
+            verify=subprocess.run(['docker','exec','ai-contest-lab-portal-1','python','-m','app.cli','verify-assignments'],capture_output=True,text=True,timeout=60)
+            self.assertEqual(verify.returncode,0,verify.stdout+verify.stderr)
+            self.assertIn('PASS', verify.stdout)
+            tamper=("import json,os;from app.db import SessionLocal;from app.models import AssignmentSubmission as S;"
+                    "d=SessionLocal();r=d.query(S).order_by(S.submitted_at).first();"
+                    "p=os.path.join(os.environ['ASSIGNMENT_FILES_DIR'],r.snapshot_path);"
+                    "m=json.loads(r.metadata_json)[0];f=os.path.join(p,m['stored_name']);"
+                    "os.chmod(p,0o770);os.chmod(f,0o660);open(f,'ab').write(b' ');print(f)")
+            path=docker('exec','ai-contest-lab-portal-1','python','-c',tamper).stdout.strip()
+            self.assertTrue(path)
+            verify=subprocess.run(['docker','exec','ai-contest-lab-portal-1','python','-m','app.cli','verify-assignments'],capture_output=True,text=True,timeout=60)
+            self.assertEqual(verify.returncode,1,verify.stdout+verify.stderr)
+            self.assertIn('MISMATCH', verify.stdout)
+
+            exam=create('Practice EXAM-STUDENT-A-V1 '+suffix,
+                ['day09-module1-mock','sample-student-m2-v1','sample-student-m3-v1'],'practice_exam')
+            _,page=s.request('/assignments/'+exam)
+            self.assertIn('练习模拟模式'.encode(),page)
+            token=re.search(rb'name="csrf" value="([^"]+)"',page).group(1).decode()
+            code,page=s.request(f'/assignments/{exam}/start',urllib.parse.urlencode({'csrf':token}).encode())
+            self.assertEqual(code,200);self.assertIn(b'180',page)
+            q=("from app.db import SessionLocal; from app.models import ExamSession; from sqlalchemy import select; "
+               f"d=SessionLocal(); s=d.get(ExamSession,('{exam}',{student_id})); "
+               "print((s.deadline_at-s.started_at).total_seconds()); d.close()")
+            actual=docker('exec','ai-contest-lab-portal-1','python','-c',q).stdout.strip()
+            self.assertAlmostEqual(float(actual),10800,delta=2)
+            # The timer is server-side: a Portal restart must not reset or extend the deadline.
+            before=docker('exec','ai-contest-lab-portal-1','python','-c',
+                f"from app.db import SessionLocal;from app.models import ExamSession;d=SessionLocal();print(d.get(ExamSession,('{exam}',{student_id})).deadline_at);d.close()").stdout.strip()
+            subprocess.run(['docker','restart','ai-contest-lab-portal-1'],capture_output=True,timeout=90)
+            for _ in range(40):
+                health=subprocess.run(['docker','inspect','--format','{{.State.Health.Status}}','ai-contest-lab-portal-1'],capture_output=True,text=True,timeout=30).stdout.strip()
+                if health=='healthy': break
+                time.sleep(2)
+            else:
+                self.fail(f'portal did not become healthy after restart: {health}')
+            after=docker('exec','ai-contest-lab-portal-1','python','-c',
+                f"from app.db import SessionLocal;from app.models import ExamSession;d=SessionLocal();print(d.get(ExamSession,('{exam}',{student_id})).deadline_at);d.close()").stdout.strip()
+            self.assertEqual(before,after)
+            code,page=s.request('/assignments/'+exam)
+            self.assertEqual(code,200,'session must survive the portal restart')
+            # Simulate the server clock reaching deadline: a final upload must be rejected by backend.
+            expire=("from datetime import datetime,timedelta,timezone; from app.db import SessionLocal; "
+                    "from app.models import ExamSession; "
+                    f"d=SessionLocal(); s=d.get(ExamSession,('{exam}',{student_id})); "
+                    "s.deadline_at=datetime.now(timezone.utc)-timedelta(seconds=1); d.commit(); d.close()")
+            docker('exec','ai-contest-lab-portal-1','python','-c',expire)
+            _,page=s.request('/assignments/'+exam)
+            token=re.search(rb'name="csrf" value="([^"]+)"',page).group(1).decode()
+            code,_=s.multipart('/assignments/'+exam+'/submit',{'csrf':token},[
+                ('files','answer.ipynb','application/json',notebook)])
+            self.assertEqual(code,409)
+        finally:
+            if student_id:
+                cleanup=("from app.db import SessionLocal; from app.models import AssignmentGrade,AssignmentSubmission,ExamSession,HomeworkAssignment; "
+                         f"ids={assignment_ids!r}; d=SessionLocal(); "
+                         "subs=d.query(AssignmentSubmission).filter(AssignmentSubmission.assignment_id.in_(ids)).all(); "
+                         "subids=[x.id for x in subs]; d.query(AssignmentGrade).filter(AssignmentGrade.submission_id.in_(subids)).delete(synchronize_session=False); "
+                         "d.query(AssignmentSubmission).filter(AssignmentSubmission.assignment_id.in_(ids)).delete(synchronize_session=False); "
+                         "d.query(ExamSession).filter(ExamSession.assignment_id.in_(ids)).delete(synchronize_session=False); "
+                         "d.query(HomeworkAssignment).filter(HomeworkAssignment.id.in_(ids)).delete(synchronize_session=False); d.commit(); d.close()")
+                subprocess.run(['docker','exec','ai-contest-lab-portal-1','python','-c',cleanup],capture_output=True,timeout=30)
+                subprocess.run(['docker','exec','ai-contest-lab-portal-1','python','-c',
+                    f"import os,shutil;root='/srv/portal/assignment_files/{student_id}';"
+                    "[os.chmod(os.path.join(dp,d),0o700) for dp,dns,fn in os.walk(root) for d in dns];"
+                    "(os.chmod(root,0o700) if os.path.isdir(root) else None);"
+                    f"shutil.rmtree('/srv/portal/assignment_files/{student_id}',ignore_errors=True)"],capture_output=True,timeout=30)
+            for name in (teacher,student):
+                subprocess.run(['docker','exec','ai-contest-lab-portal-1','python','-m','app.cli','delete-user','--username',name],capture_output=True,timeout=30)
+            if other_created:
+                subprocess.run(['docker','exec','ai-contest-lab-portal-1','python','-m','app.cli','delete-user','--username',other],capture_output=True,timeout=30)
+
     def test_recreated_username_cannot_see_previous_practice_feedback(self):
         name = 'itre' + secrets.token_hex(3)
         try:

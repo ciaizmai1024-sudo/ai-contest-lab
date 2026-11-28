@@ -329,3 +329,13 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：当前Portal数据库pg_dump自定义归档，独立`--network none`/tmpfs PostgreSQL内`pg_restore --exit-on-error`真实恢复；恢复点用户12、题目285、旧提交97、新行为63、复习26、任务6（仅备份时刻）。
 - PASS：Portal课件卷只读归档，恢复到隔离临时目录后逐文件SHA256及文件清单一致。归档与数据库快照非跨介质原子一致。
 - NOT RUN：跨1/3/7天实时时钟测试、教师调复习间隔、完整UUID/Hub/工作目录迁移、考试提交与严格考试隔离。详见`reports/v04/review_progress_restore.md`。
+
+## V0.4 作业提交与180分钟练习模拟考试（本轮）
+- PASS: `python3 -m unittest discover -s tests/unit` 30项（新增`tests/unit/test_submissions` 4项：版本不可覆盖+只读权限、Notebook格式/唯一文件名校验、每用户配额、路径穿越拒绝、快照SHA256篡改/缺失检测）。
+- PASS: `tests.integration.test_phase1 test_session_security test_course_day test_practice test_course_materials` 共42项（须在仓库根目录运行；`test_session_security`需`PYTHONPATH=tests/integration`）。
+- PASS: 新增作业/考试HTTP集成用例：临时教师+学生布置作业→上传`.ipynb`+PNG→下载v1→再提交生成v2且v1旧快照内容不变→第二个学生访问该作业与快照文件均404→教师下载/人工评分87.5→`/teacher/assignment-grades.csv`含该分数；`python -m app.cli verify-assignments`先返`PASS`，向已存快照文件追加一字节后返`FAIL`并打印`MISMATCH`。
+- PASS: 180分钟练习模拟计时为服务端状态：`deadline_at-started_at`=10800秒（误差≤2秒）；`docker restart ai-contest-lab-portal-1`后deadline不变且学生会话仍可访问作业页；把会话deadline改到过去后再提交返409。
+- PASS: 新增表前`pg_dump -Fc`备份（权限600）并在`--network none`的tmpfs PostgreSQL中`pg_restore --exit-on-error`真实恢复，计数users=12/questions=285/含`%v04%`表7；另归档`assignment_files`与`course_materials`卷（`tar -tf`可读）。数据库与卷备份非跨介质原子一致。
+- FAIL: `tests.integration.test_unified_env`的`test_04/05/06`（GPU学生拿到GPU、CUDA环境自检、CPU→GPU模式切换）。原因：宿主GPU被其他项目`/home/wubin/Strata/engine/strata`占用11794MiB，可用显存16MiB<2048MiB门槛，Hub日志记录`device=cpu-fallback`，属设计内降级；其余4项PASS。GPU空闲后需重跑。
+- NOT TESTED（代码已实现但无自动化覆盖）：课程release校验和变化后拒绝开始/提交；作业截止时间(`due_at`)过期拒绝；同一提交多次评分在CSV中的展开行为；Notebook单元格上限5000的实际大文件行为。
+- NOT RUN/NOT IMPLEMENTED: 正式保密考试所需隔离工作目录、自动抓取Jupyter最新保存Notebook、idle-culler考试豁免、考试审计；提交快照保留/配额回收策略；Playwright截图与两种分辨率。

@@ -80,3 +80,18 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 
 ## 44. 磁盘阈值已按用户要求调整
 2026-11-28按用户要求将新Notebook磁盘准入临界值从95%调整为98%，保留90%预警。实测95.64%时新启动和模式切换PASS；此前#40所述95%拒绝属于历史记录。根盘仍接近满额，应及时扩容或迁移。
+
+## 45. `test_unified_env`GPU相关3项FAIL属宿主GPU被占用
+2026-11-29运行`tests.integration.test_unified_env`：`test_04/05/06`失败，`nvidia-smi`显示RTX3080被`/home/wubin/Strata/engine/strata`占用11.8GiB、可用显存16MiB（门槛2048MiB）。Hub日志为`device=cpu-fallback reason=GPU可用显存16MB...`，属设计内CPU降级而非调度故障；需在GPU空闲时重跑才能验证GPU模式。未停止其他项目进程。
+
+## 46. 集成测试运行目录与导入
+`tests/integration/test_session_security.py`以`import test_phase1`复用登录助手，需在仓库根目录并用`PYTHONPATH=tests/integration`运行；否则`ModuleNotFoundError`。`test_practice`的题库校验器需要仓库根目录（挂载`/work`），在`tests/integration`目录直接跑会因找不到`tools/check_question_bank.py`失败。
+
+## 47. `test_session_security`的首页断言已随V0.4首页更新
+原断言“打开 Notebook”是旧首页文案；V0.4首页改为课程表按钮`href="/courses/day01-numpy-v1"`。断言已改为该标记，避免把有意的UI改动误判为回归。
+
+## 48. 作业提交快照只读、无自动保留策略
+快照目录写后设为`0550`/文件`0440`，因此删除旧提交需先给目录加写权限；Portal不会自动清理或轮转。当前只有手工卷归档（`data/backups/assignment_files_*.tar`），尚未实现按学期/用户的保留与配额回收策略。`python -m app.cli verify-assignments`可重算SHA256做完整性抽查。
+
+## 49. 集成测试会在Portal数据库留下少量非活动测试账号
+`test_unified_env`/`test_phase1`/`test_practice`等套件执行后会残留`itest_*`、`stc*`等非活动账号（本轮实测12→16）。本轮新增的作业/考试测试只删除自己创建的账号、作业、评分与快照目录，未清理其他套件或历史遗留账号，避免误删真实数据。教师练习统计已按`active=true`过滤。

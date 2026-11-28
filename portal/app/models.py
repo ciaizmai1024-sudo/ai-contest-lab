@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -91,6 +91,55 @@ class ReviewState(Base):
     streak: Mapped[int] = mapped_column(Integer, default=0)
     due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class HomeworkAssignment(Base):
+    """Per-student homework or explicitly non-secure timed practice exam."""
+    __tablename__ = "homework_assignments_v04"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str] = mapped_column(Text, default="")
+    release_ids: Mapped[str] = mapped_column(Text, default="[]")
+    resource_snapshot: Mapped[str] = mapped_column(Text, default="[]")
+    mode: Mapped[str] = mapped_column(String(20), default="homework")  # homework / practice_exam
+    version: Mapped[str] = mapped_column(String(32), default="v1")
+    duration_minutes: Mapped[int] = mapped_column(Integer, default=0)
+    due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ExamSession(Base):
+    __tablename__ = "exam_sessions_v04"
+    assignment_id: Mapped[str] = mapped_column(ForeignKey("homework_assignments_v04.id"), primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    deadline_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    status: Mapped[str] = mapped_column(String(20), default="running")
+
+
+class AssignmentSubmission(Base):
+    __tablename__ = "assignment_submissions_v04"
+    __table_args__ = (UniqueConstraint("assignment_id", "student_id", "version_no", name="uq_submission_version"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    assignment_id: Mapped[str] = mapped_column(ForeignKey("homework_assignments_v04.id"), index=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    version_no: Mapped[int] = mapped_column(Integer)
+    snapshot_path: Mapped[str] = mapped_column(String(255))
+    metadata_json: Mapped[str] = mapped_column(Text, default="[]")
+    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AssignmentGrade(Base):
+    __tablename__ = "assignment_grades_v04"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    submission_id: Mapped[str] = mapped_column(ForeignKey("assignment_submissions_v04.id"), index=True)
+    graded_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    score: Mapped[float] = mapped_column(Float)
+    comments: Mapped[str] = mapped_column(Text, default="")
+    graded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
 class PracticeAttempt(Base):

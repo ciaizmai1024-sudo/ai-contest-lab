@@ -113,3 +113,12 @@
 - 题单数据库分页25条并增加难度筛选。13项HTTP集成PASS，包含教师重复提交计数、同名账号重建后的练习反馈隔离、变式与到期限制。
 - PostgreSQL备份实际在网络隔离tmpfs容器restore成功；课件卷备份实际解压并对比源/目标文件哈希一致；备份留在受保护的data/backups，未进入Git。
 - UUID/Hub/工作目录的身份迁移及考试仍未完成；旧数据库数据保留但不自动显示给新账号。
+
+## V0.4 作业提交与180分钟练习模拟考试
+- 在新增作业/考试四张表前再次`pg_dump -Fc`备份（`data/backups/portal_v04_homework_exam_*.dump`，权限600），并在`--network none`的临时tmpfs PostgreSQL里实际`pg_restore --exit-on-error`恢复核对计数（users=12/questions=285/v04表=7）。旧表和学生目录未改动。
+- 新增Portal独占volume `ai-contest-lab_assignment_files`（挂载`/srv/portal/assignment_files`，不在学生Notebook容器、不在Git）。快照目录结构`用户ID/随机快照ID(含版本号)/文件`，写入后目录`0550`、文件`0440`，含`manifest.json`（SHA256/大小/MIME/原名）；重复提交生成新版本，不覆盖旧快照（HTTP实测v1在v2后内容不变）。
+- 学生上传`.ipynb`+PNG/JPEG：服务端校验扩展名、图片魔数、Notebook必须是nbformat 4的合法JSON、单元格≤5000、单文件25MiB、单次50MiB、每用户500MiB。Portal不执行、不导入学生Notebook代码，只做快照与下载。
+- 教师可布置作业/练习模拟考试、下载快照、人工评分0–100（多次评分保留历史）并导出CSV（`= + - @ Tab CR`开头单元格加`'`前缀防公式注入）。学生只访问自己的提交，第二个学生访问他人作业/文件均404。
+- `practice_exam`固定180分钟、需三模块已发布课程；首次开始由服务端写`started_at/deadline_at`，Portal重启后deadline不变且会话仍有效（实测docker restart + 健康等待）；未开始/过期交卷返409。课程release校验和变化后开始与提交被拒绝（该分支未写自动化测试）。
+- 当前只称“练习模拟模式”：使用已发布公开训练材料、无每场隔离Notebook工作目录、无idle-culler豁免、不自动抓取Jupyter里最新保存文件，学生必须自行上传；正式保密考试仍未实现。
+- 测试：unit 30项PASS（新增`tests/unit/test_submissions` 4项）；集成`test_phase1/test_session_security/test_course_day/test_practice/test_course_materials`共42项PASS（仓库根目录运行，`test_session_security`需`PYTHONPATH=tests/integration`）；`test_unified_env` 7项中3项FAIL，原因是宿主GPU被其他项目（Strata，仅16MiB可用）占用，平台按设计降级CPU并给出提示，不是代码回归。

@@ -1,13 +1,16 @@
+import csv
+import io
 import json
 import os
 import secrets
 import sys
 import time
+import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
@@ -419,13 +422,17 @@ def student_home(request: Request, user=Depends(current_user)):
         due = db.scalar(select(func.count()).select_from(models.ReviewState).where(
             models.ReviewState.user_id == user.id, models.ReviewState.state != "mastered",
             models.ReviewState.due_at <= datetime.now(timezone.utc))) or 0
+        assignment_count = db.scalar(select(func.count()).select_from(models.HomeworkAssignment).where(
+            models.HomeworkAssignment.student_id == user.id)) or 0
         course_by_id = {c.get("release_id"): c for c in courses}
         assigned = [{"course": course_by_id[a.release_id], "completed": a.completed}
                     for a in assignments if a.release_id in course_by_id]
         stats = {"submitted": submissions, "independent": independent, "due": due,
-                 "assigned": len(assigned), "completed": sum(bool(a["completed"]) for a in assigned)}
+                 "assigned": len(assigned), "completed": sum(bool(a["completed"]) for a in assigned),
+                 "tasks": assignment_count}
     return render(request, "student_home.html", user=user, schedule=course_schedule(user), bank=bank,
-                  assigned=assigned, stats=stats, resource_alert=_student_resource_alert(),
+                  assigned=assigned, stats=stats, assignment_count=assignment_count,
+                  resource_alert=_student_resource_alert(),
                   module2_courses=published_training(user, "module2"),
                   module3_courses=published_training(user, "module3"),
                   sample_courses=samples, lab_root=f"/hub/user/{user.username}/lab/tree/")
@@ -808,6 +815,272 @@ def teacher_learning_verify(request: Request, student_id: int = Form(...), relea
     audit(db, user.username, "course_verify", str(student_id), release_id)
     db.commit()
     return RedirectResponse("/teacher/learning", status_code=303)
+
+
+def _assignment_snapshot(release_ids):
+    entries = {c["release_id"]: c for c in load_courses()}
+    missing = [rid for rid in release_ids if rid not in entries]
+    if missing:
+        raise HTTPException(status_code=400, detail=f"课程未发布：{', '.join(missing)}")
+    return [{"release_id": rid, "version": entries[rid].get("version", "1"),
+             "checksum": (entries[rid].get("checksum") or {}).get("value", ""),
+             "title": entries[rid].get("title", ""),
+             "destination": entries[rid]["destination"],
+             "notebooks": entries[rid].get("notebooks", [])} for rid in release_ids]
+
+
+def _assignment_resources_current(assignment):
+    try:
+        old = json.loads(assignment.resource_snapshot or "[]")
+        new = {x["release_id"]: x for x in _assignment_snapshot(
+            [x["release_id"] for x in old])}
+        return all(new[x["release_id"]]["checksum"] == x.get("checksum") for x in old)
+    except Exception:
+        return False
+
+
+def _clean_csv(value):
+    text = str(value or "")
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
+
+
+@app.get("/assignments/", response_class=HTMLResponse)
+def student_assignments(request: Request, user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    with SessionLocal() as db:
+        assignments = list(db.scalars(select(models.HomeworkAssignment).where(
+            models.HomeworkAssignment.student_id == user.id).order_by(models.HomeworkAssignment.created_at.desc())))
+        rows = []
+        for a in assignments:
+            session = db.get(models.ExamSession, (a.id, user.id))
+            count = db.scalar(select(func.count()).select_from(models.AssignmentSubmission).where(
+                models.AssignmentSubmission.assignment_id == a.id,
+                models.AssignmentSubmission.student_id == user.id)) or 0
+            rows.append({"assignment": a, "session": session, "submissions": count,
+                         "resources_current": _assignment_resources_current(a)})
+    return render(request, "assignments.html", user=user, rows=rows, teacher=False)
+
+
+@app.post("/assignments/{assignment_id}/start")
+def start_practice_exam(assignment_id: str, request: Request, csrf: str = Form(""),
+                        user=Depends(current_user), db: Session = Depends(get_db)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    assignment = db.get(models.HomeworkAssignment, assignment_id)
+    if assignment is None or assignment.student_id != user.id:
+        raise HTTPException(status_code=404)
+    if assignment.mode != "practice_exam" or assignment.duration_minutes != 180:
+        raise HTTPException(status_code=400)
+    if not _assignment_resources_current(assignment):
+        raise HTTPException(status_code=409, detail="试卷引用课程版本已变化；请联系教师重新发布")
+    session = db.get(models.ExamSession, (assignment.id, user.id))
+    if session is None:
+        now = datetime.now(timezone.utc)
+        session = models.ExamSession(assignment_id=assignment.id, student_id=user.id,
+                                     started_at=now, deadline_at=now+timedelta(minutes=180), status="running")
+        db.add(session); db.commit()
+    elif session.status != "running" or session.deadline_at <= datetime.now(timezone.utc):
+        if session.status == "running": session.status = "expired"
+        db.commit()
+        raise HTTPException(status_code=409, detail="考试时间已结束")
+    return RedirectResponse(f"/assignments/{assignment.id}", status_code=303)
+
+
+@app.get("/assignments/{assignment_id}", response_class=HTMLResponse)
+def student_assignment_detail(assignment_id: str, request: Request, user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    with SessionLocal() as db:
+        assignment = db.get(models.HomeworkAssignment, assignment_id)
+        if assignment is None or assignment.student_id != user.id:
+            raise HTTPException(status_code=404)
+        session = db.get(models.ExamSession, (assignment.id, user.id))
+        if session and session.status == "running" and session.deadline_at <= datetime.now(timezone.utc):
+            session.status = "expired"; db.commit()
+        submissions = list(db.scalars(select(models.AssignmentSubmission).where(
+            models.AssignmentSubmission.assignment_id == assignment.id,
+            models.AssignmentSubmission.student_id == user.id)
+            .order_by(models.AssignmentSubmission.version_no.desc())))
+        submission_rows = [{"row": s, "files": json.loads(s.metadata_json or "[]")} for s in submissions]
+        latest_grade = None
+        if submissions:
+            latest_grade = db.scalar(select(models.AssignmentGrade).where(
+                models.AssignmentGrade.submission_id == submissions[0].id)
+                .order_by(models.AssignmentGrade.graded_at.desc()).limit(1))
+    resources = json.loads(assignment.resource_snapshot or "[]")
+    current = _assignment_resources_current(assignment)
+    return render(request, "assignment_detail.html", user=user, assignment=assignment,
+                  session=session, submissions=submission_rows, latest_grade=latest_grade,
+                  resources=resources, resources_current=current)
+
+
+@app.post("/assignments/{assignment_id}/submit")
+def submit_assignment(assignment_id: str, request: Request, csrf: str = Form(""),
+                      files: list[UploadFile] = File(...), user=Depends(current_user),
+                      db: Session = Depends(get_db)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    assignment = db.get(models.HomeworkAssignment, assignment_id)
+    if assignment is None or assignment.student_id != user.id:
+        raise HTTPException(status_code=404)
+    if not _assignment_resources_current(assignment):
+        raise HTTPException(status_code=409, detail="课程版本已变化，提交已暂停；请联系教师")
+    now = datetime.now(timezone.utc)
+    session = db.get(models.ExamSession, (assignment.id, user.id))
+    if assignment.mode == "practice_exam":
+        if session is None or session.status != "running" or session.deadline_at <= now:
+            if session and session.status == "running": session.status = "expired"
+            db.commit()
+            raise HTTPException(status_code=409, detail="练习模拟考试尚未开始或已到截止时间")
+    elif assignment.due_at and assignment.due_at <= now:
+        raise HTTPException(status_code=409, detail="作业已超过截止时间")
+    try:
+        # Serialize per student ID to allocate monotonic immutable snapshot versions.
+        db.scalar(select(models.User).where(models.User.id == user.id).with_for_update())
+        latest = db.scalar(select(func.max(models.AssignmentSubmission.version_no)).where(
+            models.AssignmentSubmission.assignment_id == assignment.id,
+            models.AssignmentSubmission.student_id == user.id)) or 0
+        from .services import submissions as submission_store
+        root = os.environ.get("ASSIGNMENT_FILES_DIR", "")
+        if not root:
+            raise HTTPException(status_code=503, detail="作业存储未配置")
+        snapshot_id, snapshot_path, metadata = submission_store.store_snapshot(
+            root, user.id, assignment.id, latest+1, [(f.filename, f.file) for f in files])
+        row = models.AssignmentSubmission(id=snapshot_id, assignment_id=assignment.id,
+            student_id=user.id, version_no=latest+1,
+            snapshot_path=os.path.relpath(snapshot_path, root),
+            metadata_json=json.dumps(metadata, ensure_ascii=False))
+        db.add(row)
+        audit(db, user.username, "assignment_submit", assignment.id, f"version={latest+1};files={len(metadata)}")
+        if session and assignment.mode == "practice_exam":
+            session.status, session.submitted_at = "submitted", now
+        db.commit()
+    except submission_store.SubmissionError as exc:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    finally:
+        for f in files: f.file.close()
+    return RedirectResponse(f"/assignments/{assignment.id}", status_code=303)
+
+
+@app.get("/assignments/{assignment_id}/files/{submission_id}/{stored_name}")
+def download_own_submission(assignment_id: str, submission_id: str, stored_name: str,
+                            request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    assignment = db.get(models.HomeworkAssignment, assignment_id)
+    sub = db.get(models.AssignmentSubmission, submission_id)
+    if not assignment or assignment.student_id != user.id or not sub or sub.assignment_id != assignment_id or sub.student_id != user.id:
+        raise HTTPException(status_code=404)
+    from .services import submissions as submission_store
+    root = os.environ.get("ASSIGNMENT_FILES_DIR", "")
+    path = submission_store.safe_file(os.path.join(root, sub.snapshot_path), stored_name) if root else None
+    if not path:
+        raise HTTPException(status_code=404)
+    return FileResponse(path, filename=stored_name, headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+
+
+@app.get("/teacher/assignments", response_class=HTMLResponse)
+def teacher_assignments(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
+    if not _require_teacher(user): return RedirectResponse("/", status_code=303)
+    students = list(db.scalars(select(models.User).where(models.User.role == "student", models.User.active.is_(True)).order_by(models.User.username)))
+    listing = select(models.HomeworkAssignment)
+    if user.role == "teacher":
+        # a teacher only sees the assignments they created; admin sees all
+        listing = listing.where(models.HomeworkAssignment.created_by == user.id)
+    assignments = list(db.scalars(listing.order_by(models.HomeworkAssignment.created_at.desc())))
+    rows=[]
+    for a in assignments:
+        student=db.get(models.User,a.student_id)
+        count=db.scalar(select(func.count()).select_from(models.AssignmentSubmission).where(models.AssignmentSubmission.assignment_id==a.id)) or 0
+        rows.append({"assignment":a,"student":student.display_name or student.username if student else "(deleted)","submissions":count})
+    courses=[c for c in load_courses() if c.get("day")]
+    return render(request,"teacher_assignments.html",user=user,students=students,assignments=rows,courses=courses)
+
+
+@app.post("/teacher/assignments")
+def create_assignment(request: Request, student_id: int = Form(...), title: str = Form(""),
+                      description: str = Form(""), release_ids: str = Form(""), mode: str = Form("homework"),
+                      csrf: str = Form(""), user=Depends(current_user), db: Session=Depends(get_db)):
+    if not _require_teacher(user): raise HTTPException(status_code=403)
+    check_csrf(request,csrf)
+    student=db.get(models.User,student_id)
+    if not student or not student.active or student.role!="student": raise HTTPException(status_code=404)
+    if mode not in ("homework","practice_exam"): raise HTTPException(status_code=400)
+    rids=list(dict.fromkeys(x.strip() for x in release_ids.split(",") if x.strip()))
+    if not rids: raise HTTPException(status_code=400,detail="至少选择一个已发布课程")
+    snapshot=_assignment_snapshot(rids)
+    if mode=="practice_exam" and len(rids)<3:
+        raise HTTPException(status_code=400,detail="练习模拟考试需包含模块一、模块二、模块三至少三个模块的课程")
+    assignment=models.HomeworkAssignment(id=uuid.uuid4().hex,student_id=student.id,created_by=user.id,
+        title=title.strip()[:160] or ("180分钟练习模拟考试" if mode=="practice_exam" else "课程作业"),
+        description=description[:5000],release_ids=json.dumps(rids),resource_snapshot=json.dumps(snapshot,ensure_ascii=False),
+        mode=mode,version="v1",duration_minutes=180 if mode=="practice_exam" else 0)
+    db.add(assignment);audit(db,user.username,"assignment_create",student.username,f"{assignment.id};{mode};{','.join(rids)}")
+    db.commit()
+    return RedirectResponse("/teacher/assignments",status_code=303)
+
+
+@app.get("/teacher/assignments/{assignment_id}", response_class=HTMLResponse)
+def teacher_assignment_detail(assignment_id: str, request: Request, user=Depends(current_user), db: Session=Depends(get_db)):
+    if not _require_teacher(user): return RedirectResponse("/",status_code=303)
+    assignment=db.get(models.HomeworkAssignment,assignment_id)
+    if assignment is None or (user.role=="teacher" and assignment.created_by!=user.id): raise HTTPException(status_code=404)
+    subs=list(db.scalars(select(models.AssignmentSubmission).where(models.AssignmentSubmission.assignment_id==assignment_id)
+                         .order_by(models.AssignmentSubmission.submitted_at.desc())))
+    root=os.environ.get("ASSIGNMENT_FILES_DIR",""); items=[]
+    for s in subs:
+        files=json.loads(s.metadata_json); grades=list(db.scalars(select(models.AssignmentGrade).where(models.AssignmentGrade.submission_id==s.id).order_by(models.AssignmentGrade.graded_at.desc())))
+        items.append({"submission":s,"files":files,"grade":grades[0] if grades else None})
+    return render(request,"teacher_assignment_detail.html",user=user,assignment=assignment,items=items)
+
+
+@app.get("/teacher/assignments/{assignment_id}/files/{submission_id}/{stored_name}")
+def teacher_download_submission(assignment_id: str, submission_id: str, stored_name: str,
+                               request: Request, user=Depends(current_user), db: Session=Depends(get_db)):
+    if not _require_teacher(user): raise HTTPException(status_code=403)
+    assignment=db.get(models.HomeworkAssignment,assignment_id); sub=db.get(models.AssignmentSubmission,submission_id)
+    if not assignment or (user.role=="teacher" and assignment.created_by!=user.id) or not sub or sub.assignment_id!=assignment_id: raise HTTPException(status_code=404)
+    root=os.environ.get("ASSIGNMENT_FILES_DIR","")
+    from .services import submissions as submission_store
+    path=submission_store.safe_file(os.path.join(root,sub.snapshot_path),stored_name) if root else None
+    if not path: raise HTTPException(status_code=404)
+    return FileResponse(path,filename=stored_name,headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"})
+
+
+@app.post("/teacher/assignments/{assignment_id}/grade")
+def grade_submission(assignment_id: str, request: Request, submission_id: str = Form(...),
+                     score: float = Form(...), comments: str = Form(""), csrf: str = Form(""),
+                     user=Depends(current_user), db: Session=Depends(get_db)):
+    if not _require_teacher(user): raise HTTPException(status_code=403)
+    check_csrf(request,csrf)
+    if score<0 or score>100: raise HTTPException(status_code=400,detail="分数须在0到100之间")
+    assignment=db.get(models.HomeworkAssignment,assignment_id); sub=db.get(models.AssignmentSubmission,submission_id)
+    if not assignment or (user.role=="teacher" and assignment.created_by!=user.id) or not sub or sub.assignment_id!=assignment_id: raise HTTPException(status_code=404)
+    db.add(models.AssignmentGrade(submission_id=submission_id,graded_by=user.id,score=score,comments=comments[:5000]))
+    audit(db,user.username,"assignment_grade",submission_id,f"score={score}")
+    db.commit()
+    return RedirectResponse(f"/teacher/assignments/{assignment_id}",status_code=303)
+
+
+@app.get("/teacher/assignment-grades.csv")
+def export_assignment_grades(request: Request, user=Depends(current_user), db: Session=Depends(get_db)):
+    if not _require_teacher(user): raise HTTPException(status_code=403)
+    writer_io=io.StringIO();writer=csv.writer(writer_io)
+    writer.writerow(["课程/考试","学生","提交版本","提交时间UTC","分数","评语"])
+    statement=select(models.HomeworkAssignment,models.AssignmentSubmission,models.User,models.AssignmentGrade).join(
+        models.AssignmentSubmission,models.AssignmentSubmission.assignment_id==models.HomeworkAssignment.id).join(
+        models.User,models.User.id==models.AssignmentSubmission.student_id).outerjoin(
+        models.AssignmentGrade,models.AssignmentGrade.submission_id==models.AssignmentSubmission.id)
+    if user.role=="teacher": statement=statement.where(models.HomeworkAssignment.created_by==user.id)
+    for a,s,student,grade in db.execute(statement.order_by(models.AssignmentSubmission.submitted_at)):
+        vals=[a.title,student.username,s.version_no,s.submitted_at.isoformat(),grade.score if grade else "",grade.comments if grade else ""]
+        writer.writerow([_clean_csv(x) for x in vals])
+    return Response("\\ufeff"+writer_io.getvalue(),media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition":"attachment; filename=assignment-grades.csv","Cache-Control":"private, no-store"})
 
 
 @app.get("/teacher/resources", response_class=HTMLResponse)

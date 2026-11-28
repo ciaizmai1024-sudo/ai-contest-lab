@@ -19,7 +19,17 @@
 - 实践集成测试：`tests.integration.test_practice`含提示顺序、错答反馈、防URL伪造及复习队列；`test_course_materials`额外覆盖教师布置与人工确认、学生无权确认。
 
 ## 本轮最终测试
-- PASS：`python3 -m unittest tests.unit.test_course_materials tests.unit.test_resource_monitor tests.unit.test_gpu_slots tests.unit.test_seeding_security`，26项。
-- PASS：`tests.integration.test_course_materials tests.integration.test_practice`，12项。
-- NOT RUN：实际浏览器PDF/PPTX渲染、还原备份到隔离数据库、数据并发迁移、作业提交及180分钟模拟考试。
-- BLOCKED/未实施：账号UUID及Hub路径迁移、Hub Token即时撤销、学生网络隔离。现有系统不可宣称严格考试安全。
+- PASS：`python3 -m unittest discover -s tests/unit`，30项（新增`tests/unit/test_submissions` 4项）。
+- PASS：`tests.integration.test_course_materials tests.integration.test_practice`，14项（含新增作业/模拟考试集成测试）。
+- PASS：`tests.integration.test_phase1 tests.integration.test_session_security tests.integration.test_course_day tests.integration.test_practice tests.integration.test_course_materials`合计42项（在仓库根目录执行，`test_session_security`需要`PYTHONPATH=tests/integration`；见KNOWN_ISSUES #46）。
+- FAIL（环境原因，非代码回归）：`tests.integration.test_unified_env` 7项中`test_04/05/06`共3项失败——宿主RTX3080被其他项目占用11.8GiB、可用显存16MiB低于2048MiB门槛，Hub按设计将GPU学生降级为`cpu-fallback`并写入提示；其余4项PASS。需GPU空闲时重测GPU模式。
+- NOT RUN：实际浏览器PDF/PPTX渲染、Portal镜像重建后的全场景重启回归（仅重建了Portal）、并发写入压测。
+- BLOCKED/未实施：账号UUID及Hub路径迁移、Hub Token即时撤销、学生网络隔离、正式保密考试安全机制。现有系统不可宣称严格考试安全。
+
+## 作业提交与180分钟练习模拟（本轮新增）
+- 实现教师指派课程作业、学生上传`.ipynb`+PNG/JPEG、教师下载/人工评分0–100与CSV导出；Portal不执行Notebook代码，只看快照。
+- 快照存Portal专用volume `ai-contest-lab_assignment_files`→`/srv/portal/assignment_files`，目录`用户ID/作业UUID-v版本-随机ID/`；快照目录与文件只读（`0550`/`0440`）且包含`manifest.json`（SHA256/大小/MIME/原始名）；重交递增版本且不覆盖旧快照（数据库唯一约束+写后chmod+重复名拒）。学生/教师下载均经服务端权限与文件名正则校验，不执行代码。
+- 限额：单文件25MiB、单次提交50MiB、每用户总量500MiB（超出拒新提交，不删旧数据）；`.ipynb`必须是合法JSON且`nbformat==4`、单元格上限5000（防超大展开），图片校验PNG/JPEG/WEBP魔数。
+- 180分钟计时在服务器：首次“开始”写入`started_at/deadline_at`，重启Portal不重置，提交时服务端重新校验截止；前端倒计时仅展示。集成测试验证deadline与`started_at`相差10800秒，并把会话deadline改到过去后提交返`409`。
+- **当前只是练习模拟**：使用已发布的3个模块公开训练资源（Day09、学生组Module2样题、`sample-student-m3-v1`）；不隔离Notebook工作区、无idle-culler豁免、不自动从Jupyter拉取最新保存文件（学生必须自己上传）。正式/保密考试尚未实现。
+- 数据变化：新增`homework_assignments_v04/exam_sessions_v04/assignment_submissions_v04/assignment_grades_v04`等表；变更前备份`data/backups/portal_v04_homework_exam_*.dump`（权限600）已在`--network none`隔离PostgreSQL完整恢复，计数users=12/questions=285/v04表=7。测试账号与测试作业已清除（现assignments=0、snapshot目录空）。

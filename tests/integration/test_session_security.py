@@ -91,7 +91,7 @@ class Accounts(unittest.TestCase):
         self.assertEqual(code, 200, body[:200])
         self.assertIn("竞赛训练工作台", body)
         # the course table is generated from curriculum/manifest.json
-        self.assertIn("打开 Notebook", body)
+        self.assertIn('href="/courses/day01-numpy-v1"', body)
         self.assertIn("Day01", body)
 
     def test_02_forced_password_change_gates_every_page(self):

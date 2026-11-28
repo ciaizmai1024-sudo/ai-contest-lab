@@ -30,9 +30,29 @@ def main(argv=None) -> int:
     b.add_argument("--username", required=True)
     b.add_argument("--password-file", default="-")
     sub.add_parser("refresh-question-bank", help="import/refresh curriculum question bank without portal restart")
+    sub.add_parser("verify-assignments", help="recheck stored homework/exam snapshots against their SHA256 manifest")
     args = p.parse_args(argv)
 
     Base.metadata.create_all(engine)
+    if args.cmd == "verify-assignments":
+        import json
+        import os
+        from .services import submissions as store
+        root = os.environ.get("ASSIGNMENT_FILES_DIR", "")
+        if not root:
+            print("ASSIGNMENT_FILES_DIR 未配置", file=sys.stderr)
+            return 2
+        bad = 0
+        with SessionLocal() as db:
+            rows = list(db.scalars(select(models.AssignmentSubmission)))
+            for row in rows:
+                ok, problems = store.verify_snapshot(
+                    os.path.join(root, row.snapshot_path), json.loads(row.metadata_json))
+                if not ok:
+                    bad += 1
+                    print(f"MISMATCH {row.id} v{row.version_no}: {'; '.join(problems)}")
+        print(f"{'FAIL' if bad else 'PASS'}: 已校验{len(rows)}个提交快照，异常{bad}个")
+        return 1 if bad else 0
     if args.cmd == "refresh-question-bank":
         from .main import import_question_bank
         report = import_question_bank()

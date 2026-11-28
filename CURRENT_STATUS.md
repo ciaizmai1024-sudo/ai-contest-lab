@@ -18,7 +18,7 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 
 - Root volume: 本轮`df -h /`显示457G总量、165G已用、270G可用（38%）。先前96%为历史快照；空间变化非本轮清理操作造成。仍不要prune或删除未知数据。
 - Memory: about 60GB MemAvailable; host memory threshold is not currently the bottleneck.
-- RTX 3080: current `nvidia-smi` snapshot ~11.9GiB free, 0% utilization. A disposable GPU telemetry probe has successfully returned model/VRAM/utilization/temperature.
+- RTX 3080: latest `nvidia-smi` snapshot shows ~11.9GiB used at 100% utilization by another host project (`/home/wubin/Strata/engine/strata`); only ~16MiB free. A disposable GPU telemetry probe still returns model/VRAM/utilization/temperature, so GPU-allowed students are intentionally downgraded to `cpu-fallback` (see KNOWN_ISSUES #45). No other project's process was stopped.
 - Docker build cache ~13GB; not assumed safe to delete. Old images/other projects were not removed.
 - Migration plan exists at `docs/disk_migration_plan.md`; no migration executed.
 
@@ -67,3 +67,10 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 学生首页不再调用题库导入，仅读取数据库题目数量；错误提交后不再自动显示答案，自学按钮需明确POST。答题反馈来自数据库而非URL。提示行为及独立正确率尚未记录。
 - Hub资源探针、Docker状态采样、课程下发移出异步事件循环，使用自定义Spawner代替全局Monkey Patch；保留98%临界值并新增5GiB绝对可用空间门槛。
 - 实测资源/下发单元23项PASS、练习与GPU切换集成11项PASS；完整需求及浏览器截图尚未验收，见`reports/v04/acceptance_matrix.md`。
+
+## V0.4 作业提交与模拟考试（本轮）
+- 新增作业/考试四张表前已`pg_dump -Fc`备份，并在`--network none`临时tmpfs PostgreSQL中真实`pg_restore --exit-on-error`恢复核对（users=12、questions=285、v04表=7）。旧表与学生目录未迁移、未删除。
+- 学生可上传`.ipynb`+PNG/JPEG截图；Portal不执行学生代码。快照存Portal独占volume `ai-contest-lab_assignment_files`（不在Notebook容器、不在Git），快照目录只读、文件带SHA256清单，重复提交生成新版本不覆盖旧快照。
+- 教师可布置、下载快照、人工评分0–100（保留多次评分）与导出CSV（公式注入前缀防护）；学生只见自己的提交，第二个学生访问他人作业/文件404。
+- `practice_exam`模式固定180分钟且需三模块已发布课程；deadline由服务端写入并在Portal重启后保持不变，未开始/过期提交409。当前标注为“练习模拟模式”，正式保密考试（隔离工作目录、自动抓取最新Notebook、idle-culler豁免、审计）仍未实现。
+- 测试：unit 30项PASS（含新增`test_submissions`4项）；集成42项PASS（`test_phase1`/`test_session_security`/`test_course_day`/`test_practice`/`test_course_materials`）；`test_unified_env` 7项中3项FAIL，原因是宿主GPU被其他项目占满，平台按设计CPU降级（KNOWN_ISSUES #45）。详见`reports/v04/homework_exam.md`。

@@ -27,3 +27,10 @@
 
 ## V0.3 follow-up (2026-11-28)
 No repo visibility change, Git-history rewrite or credential rotation was performed without admin approval. New teacher material remains under ignored `teacher_resources/`; student Module2 learning state_dicts are intentionally part of the published training resource. See `reports/v03/security_regression.md` for current statuses. UUID migration and strict notebook network separation are still open.
+
+## V0.4 作业/模拟考试提交（本轮）
+- 上传文件只作为证据快照保存：Portal不执行、不导入学生`.ipynb`代码，也不把提交文件挂载进任何Notebook容器；存储位于Portal独占volume `ai-contest-lab_assignment_files`（`/srv/portal/assignment_files`）。
+- 校验：扩展名白名单、图片魔数与PNG像素上限、Notebook必须是nbformat 4的合法JSON且单元格≤5000；单文件25MiB、单次50MiB、每用户500MiB，避免学生用超大上传压垮宿主磁盘。
+- 完整性：每次提交随机快照ID目录+`manifest.json`（SHA256/大小/MIME/原名），目录`0550`、文件`0440`；后续提交只能新增版本，不能覆盖旧快照。`python -m app.cli verify-assignments`重算哈希并比对，异常返非0。
+- 访问控制：学生只读取自己的提交（HTTP测试确认第二个学生404）；教师只读取/导出自己布置的作业，管理员可全部；文件读取经服务端归属校验+文件名正则+路径校验，响应`nosniff`、`no-store`。CSV导出对`= + - @ Tab CR`开头单元格加`'`前缀防公式注入。
+- **考试安全边界**：180分钟`practice_exam`的deadline由Portal服务端保存与校验（重启不重置），但学生Notebook工作目录未做每场隔离、无考试专用网络/进程限制、idle-culler不豁免、且不自动抓取Jupyter最新保存文件；因此只能作为练习模拟，不能当作正式保密考试。评分必须结合快照SHA256、提交时间、截图与教师人工核验。

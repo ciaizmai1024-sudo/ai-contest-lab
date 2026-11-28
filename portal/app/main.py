@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -270,10 +270,8 @@ def load_courses(module: str = "") -> list:
 
 def _lab_link(user, course) -> str:
     """One click into the first course notebook (the Hub starts the server if needed)."""
-    first = (course.get("notebooks") or [""])[0]
-    if not first:
-        return ""
-    return f"/hub/user/{user.username}/lab/tree/{course['destination']}/{first}"
+    from urllib.parse import quote
+    return "/courses/" + quote(course["release_id"], safe="")
 
 
 def course_schedule(user) -> list:
@@ -300,6 +298,34 @@ def published_training(user, module: str) -> list:
         rows.append((course.get("day"), course.get("title", ""), course.get("estimated_minutes", 0),
                      course.get("difficulty", ""), _lab_link(user, course)))
     return sorted(rows, key=lambda row: row[0])
+
+
+@app.get("/courses/", response_class=HTMLResponse)
+def courses_page(request: Request, user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    courses = sorted(load_courses(), key=lambda c: (0 if c.get("module") == "module1" else
+                     1 if c.get("module") == "module3" else 2, c.get("day", 0)))
+    return render(request, "courses.html", user=user, courses=courses)
+
+
+@app.get("/courses/{release_id}", response_class=HTMLResponse)
+def course_detail(release_id: str, request: Request, user=Depends(current_user)):
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    course = next((c for c in load_courses() if c.get("release_id") == release_id), None)
+    if course is None:
+        raise HTTPException(status_code=404)
+    from urllib.parse import quote
+    notebooks = []
+    for name in course.get("notebooks", []):
+        # Manifest can contain nested assets, but only list relative .ipynb paths.
+        if (not isinstance(name, str) or not name.endswith(".ipynb") or name.startswith("/")
+                or "\\" in name or any(p in ("", ".", "..") for p in name.split("/"))):
+            continue
+        path = course["destination"] + "/" + name
+        notebooks.append({"name": name, "url": f"/hub/user/{quote(user.username, safe='')}/lab/tree/{quote(path, safe='/')}"})
+    return render(request, "course_detail.html", user=user, course=course, notebooks=notebooks)
 
 
 def _student_resource_alert():
@@ -329,7 +355,10 @@ def student_home(request: Request, user=Depends(current_user)):
                 "minutes": c.get("estimated_minutes", 0), "difficulty": c.get("difficulty", ""),
                 "kp": ", ".join(c.get("knowledge_points", [])[:6]),
                 "link": _lab_link(user, c)} for c in courses if not c.get("day")]
-    bank = import_question_bank()
+    # The bank is imported on startup or by the explicit administrative refresh command only.
+    # A page view must never perform hundreds of upserts or change question versions.
+    with SessionLocal() as db:
+        bank = {"total": db.scalar(select(func.count()).select_from(models.Question)) or 0}
     return render(request, "student_home.html", user=user, schedule=course_schedule(user), bank=bank,
                   resource_alert=_student_resource_alert(),
                   module2_courses=published_training(user, "module2"),
@@ -397,10 +426,16 @@ def grade(q_row, given: str) -> bool:
         accepted = json.loads(q_row.accepted or "[]")
     except Exception:  # noqa: BLE001
         accepted = []
-    got = normalize_answer(given)
+    if q_row.kind == "output":
+        # Preserve meaningful whitespace and line boundaries in program output.
+        # Normalize CRLF transport only and ignore the final line terminator, not spaces.
+        normalize = lambda value: str(value or "").replace("\r\n", "\n").rstrip("\n")
+    else:
+        normalize = normalize_answer
+    got = normalize(given)
     if not got:
         return False
-    return got in {normalize_answer(a) for a in accepted + [q_row.answer]}
+    return got in {normalize(a) for a in accepted + [q_row.answer]}
 
 
 def _question_ctx(q_row) -> dict:
@@ -476,14 +511,13 @@ def practice_mistakes(request: Request, user=Depends(current_user)):
         for qid, givens in wrong.items():
             q = db.get(models.Question, qid)
             if q:
-                rows.append({**_question_ctx(q), "tries": givens[-3:], "answer": q.answer, "why": q.why})
+                rows.append({**_question_ctx(q), "tries": givens[-3:]})
         rows.sort(key=lambda r: r["qid"])
         return render(request, "practice_mistakes.html", user=user, rows=rows)
 
 
 @app.get("/practice/{qid}", response_class=HTMLResponse)
-def practice_question(request: Request, qid: str, feedback: str = "", correct: str = "",
-                      user=Depends(current_user)):
+def practice_question(request: Request, qid: str, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
     with SessionLocal() as db:
@@ -493,12 +527,17 @@ def practice_question(request: Request, qid: str, feedback: str = "", correct: s
         history = list(db.scalars(select(models.PracticeAttempt)
                                   .where(models.PracticeAttempt.username == user.username,
                                          models.PracticeAttempt.qid == qid)
-                                  .order_by(models.PracticeAttempt.created_at.desc())))
-        # 答过一次之后就把参考答案与讲解给学生 (自学模式; 教师端仍能看到全部提交记录)
+                                  .order_by(models.PracticeAttempt.created_at.desc(), models.PracticeAttempt.id.desc())))
+        # Independent practice never reveals answers merely because an answer was wrong.
+        # Learning-mode answer display requires an explicit CSRF-protected POST and is kept
+        # in the signed session for this question only. Feedback comes from stored attempts,
+        # not attacker-controlled query parameters.
+        reveal = request.session.pop("practice_reveal", "") == qid
+        latest = history[0] if history else None
         return render(request, "practice_question.html", user=user, q=_question_ctx(q),
-                      answer=q.answer if history else "",
-                      why=q.why if history else "",
-                      feedback=feedback, correct=correct, history=history[:5])
+                      answer=q.answer if reveal else "", why=q.why if reveal else "",
+                      feedback=("正确" if latest.correct else "不对，请再试一次") if latest else "",
+                      correct="1" if latest and latest.correct else "0", history=history[:5])
 
 
 @app.post("/practice/{qid}", response_class=HTMLResponse)
@@ -514,8 +553,21 @@ def practice_submit(qid: str, request: Request, answer: str = Form(""), csrf: st
         ok = grade(q, answer)
         db.add(models.PracticeAttempt(username=user.username, qid=qid, given=answer[:500], correct=ok))
         db.commit()
-    return RedirectResponse(f"/practice/{qid}?feedback={'正确' if ok else '不对, 再看一遍代码'}"
-                            f"&correct={'1' if ok else '0'}", status_code=303)
+    return RedirectResponse(f"/practice/{qid}", status_code=303)
+
+
+@app.post("/practice/{qid}/answer")
+def practice_reveal_answer(qid: str, request: Request, csrf: str = Form(""),
+                           user=Depends(current_user)):
+    """Explicit self-study reveal; this is not a timed-test or exam endpoint."""
+    if user is None:
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    with SessionLocal() as db:
+        if db.get(models.Question, qid) is None:
+            raise HTTPException(status_code=404)
+    request.session["practice_reveal"] = qid
+    return RedirectResponse(f"/practice/{qid}", status_code=303)
 
 
 @app.get("/teacher/resources", response_class=HTMLResponse)

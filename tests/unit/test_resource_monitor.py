@@ -26,6 +26,7 @@ class ResourceMonitorTests(unittest.TestCase):
 
     def monitor(self, **kw):
         d = tempfile.mkdtemp(prefix="resource-monitor-")
+        kw.setdefault("min_disk_available_mb", 0)
         return ResourceMonitor(data_dir=d, notebook_image="not-used", **kw)
 
     def test_host_memory_below_admission_floor_blocks(self):
@@ -43,6 +44,16 @@ class ResourceMonitorTests(unittest.TestCase):
              patch("hub.services.resource_monitor._disk", return_value=disk):
             self.assertTrue(m.admit_cpu()["disk_warning"])
             disk["used_percent_including_reserved"] = 98.0
+            with self.assertRaises(ResourceProbeError):
+                m.admit_cpu()
+
+    def test_absolute_free_space_blocks_even_below_percent(self):
+        m = self.monitor(min_disk_available_mb=5120)
+        disk = {"path": "/tmp", "total_bytes": 100 * 1024**3,
+                "free_bytes": 4 * 1024**3, "available_bytes": 4 * 1024**3,
+                "used_percent_including_reserved": 96.0}
+        with patch("hub.services.resource_monitor._mem_available_mb", return_value=9000), \
+             patch("hub.services.resource_monitor._disk", return_value=disk):
             with self.assertRaises(ResourceProbeError):
                 m.admit_cpu()
 

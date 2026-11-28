@@ -4,6 +4,7 @@ Flow: a student logs in ONCE at the portal. nginx checks the portal session (aut
 every /hub/ request and forwards X-Remote-User, X-Portal-GPU and X-Gateway-Token.
 This handler trusts the identity only when the gateway secret matches. Notebook containers
 share the Docker network but do not know the secret, so they cannot impersonate a student."""
+import asyncio
 import hmac
 import os
 import re
@@ -36,7 +37,7 @@ class GatewayLoginHandler(BaseHandler):
     async def get(self):
         user = await self.login_user(None)
         if user:
-            _deliver_new_releases(user.name)
+            await asyncio.to_thread(_deliver_new_releases, user.name)
             self._jupyterhub_user = user
             self.redirect(self.get_next_url(user))
         else:

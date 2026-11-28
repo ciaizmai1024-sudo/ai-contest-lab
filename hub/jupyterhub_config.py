@@ -1,4 +1,5 @@
 """JupyterHub configuration (Phase 1). All paths/values come from environment variables."""
+import asyncio
 import json
 import os
 import sys
@@ -35,7 +36,16 @@ c.Spawner.start_timeout = 300
 c.Spawner.http_timeout = 120
 c.Spawner.default_url = "/lab"
 
-c.JupyterHub.spawner_class = DockerSpawner
+class ContestDockerSpawner(DockerSpawner):
+    """Release only this spawn's reservation, even when Docker startup raises."""
+    async def start(self):
+        try:
+            return await super().start()
+        finally:
+            GPU_SLOTS.release(self.user.name)
+
+
+c.JupyterHub.spawner_class = ContestDockerSpawner
 # One student image for CPU and GPU. GPU is a per-spawn resource choice (see _choose_device).
 c.DockerSpawner.image = os.environ.get("NOTEBOOK_IMAGE", "ai-contest-notebook:stable")
 c.DockerSpawner.use_internal_hostname = True
@@ -67,11 +77,11 @@ def _count_gpu_containers():
     """Number of running notebook containers that hold a GPU device request."""
     import docker
     client = docker.DockerClient(base_url="unix://var/run/docker.sock")
-    n = 0
-    for ctr in client.containers.list(filters={"name": "nb-"}):
-        if (ctr.attrs.get("HostConfig") or {}).get("DeviceRequests"):
-            n += 1
-    return n
+    try:
+        return sum(bool((ctr.attrs.get("HostConfig") or {}).get("DeviceRequests"))
+                   for ctr in client.containers.list(filters={"name": "nb-"}))
+    finally:
+        client.close()
 
 
 GPU_SLOTS = GpuSlots(GPU_LIMIT, _count_gpu_containers)
@@ -82,7 +92,8 @@ RESOURCE_MONITOR = ResourceMonitor(
     warning_memory_mb=int(os.environ.get("HOST_MEMORY_WARNING_MB", "8192")),
     min_gpu_free_mb=int(os.environ.get("MIN_GPU_FREE_MEMORY_MB", "2048")),
     disk_warning_percent=float(os.environ.get("DISK_WARNING_PERCENT", "90")),
-    disk_critical_percent=float(os.environ.get("DISK_CRITICAL_PERCENT", "98")))
+    disk_critical_percent=float(os.environ.get("DISK_CRITICAL_PERCENT", "98")),
+    min_disk_available_mb=int(os.environ.get("MIN_DISK_AVAILABLE_MB", "5120")))
 
 
 # Course delivery: curriculum/ is bind mounted read only and listed in curriculum/manifest.json.
@@ -122,28 +133,31 @@ async def _choose_device(spawner):
     state = await spawner.user.get_auth_state() or {}
     # Admission is checked before creating/chowning workdir or starting Docker.
     try:
-        snapshot = RESOURCE_MONITOR.admit_cpu()
+        snapshot = await asyncio.to_thread(RESOURCE_MONITOR.admit_cpu)
     except ResourceProbeError as exc:
-        _persist_resource_snapshot(exc.snapshot)
+        await asyncio.to_thread(_persist_resource_snapshot, exc.snapshot)
         spawner.log.warning("resource admission refused %s: %s", spawner.user.name, exc)
         raise RuntimeError(str(exc)) from exc
-    _persist_resource_snapshot(snapshot)
+    await asyncio.to_thread(_persist_resource_snapshot, snapshot)
     spawner.extra_host_config = dict(BASE_HOST_CONFIG)
     mode, reason = "cpu", ""
     if state.get("gpu_allowed"):
-        if not GPU_SLOTS.try_reserve(spawner.user.name):
+        if not await asyncio.to_thread(GPU_SLOTS.try_reserve, spawner.user.name):
             reason = f"GPU并发数已达上限 {GPU_LIMIT}"
         else:
-            snapshot, reason = RESOURCE_MONITOR.gpu_admission()
-            if snapshot:
-                snapshot["gpu_slot_limit"] = GPU_LIMIT
-                snapshot["gpu_slot_usage"] = _count_gpu_containers()
-            _persist_resource_snapshot(snapshot)
+            gpu_snapshot, reason = await asyncio.to_thread(RESOURCE_MONITOR.gpu_admission)
+            if gpu_snapshot:
+                gpu_snapshot["gpu_slot_limit"] = GPU_LIMIT
+                gpu_snapshot["gpu_slot_usage"] = await asyncio.to_thread(_count_gpu_containers)
+                snapshot = gpu_snapshot
+            await asyncio.to_thread(_persist_resource_snapshot, gpu_snapshot)
             if reason:
                 GPU_SLOTS.release(spawner.user.name)
             else:
                 spawner.extra_host_config["device_requests"] = GPU_DEVICE_REQUEST
                 mode = "gpu"
+    if reason:
+        mode = "cpu-fallback"
     env = {**(spawner.environment or {}), "AI_CONTEST_GPU_MODE": mode}
     if reason:
         env["AI_CONTEST_RESOURCE_NOTICE"] = reason
@@ -158,8 +172,12 @@ async def _choose_device(spawner):
 
 
 async def _pre_spawn(spawner):
-    await _choose_device(spawner)
-    _prepare_user_dir(spawner)
+    try:
+        await _choose_device(spawner)
+        await asyncio.to_thread(_prepare_user_dir, spawner)
+    except BaseException:
+        GPU_SLOTS.release(spawner.user.name)
+        raise
 
 
 def _release_slot(spawner):
@@ -168,16 +186,6 @@ def _release_slot(spawner):
 
 c.Spawner.pre_spawn_hook = _pre_spawn
 c.Spawner.post_stop_hook = _release_slot
-
-# JupyterHub Spawner has no post-start hook. Wrap the actual DockerSpawner.start lifecycle so a
-# reserved slot is always released on success OR exception (the running-container count then owns it).
-_original_spawner_start = DockerSpawner.start
-async def _start_and_release_slot(spawner):
-    try:
-        return await _original_spawner_start(spawner)
-    finally:
-        GPU_SLOTS.release(spawner.user.name)
-DockerSpawner.start = _start_and_release_slot
 
 # Idle culler: stop servers that have been inactive for IDLE_TIMEOUT seconds (frees GPU slots).
 IDLE_TIMEOUT = int(os.environ.get("IDLE_TIMEOUT", "3600"))

@@ -51,3 +51,12 @@
 - [ ] Implement first 180-minute `EXAM-STUDENT-A-V1` only after module samples and security controls; currently NOT RUN/NOT IMPLEMENTED.
 - [ ] Day21 NLTK + Day22 worker SMS classification, 15 questions.
 - [ ] Backup/restore drills, Alembic migrations, exam snapshots/export/manual scoring.
+
+## V0.4 后续（阶段性）
+- [x] 学生首页停止重复导入题库；课程详情列出已发布Notebook；独立答题错后不自动泄露答案；Hub阻塞调用转线程并替换Monkey Patch。
+- [ ] 课程PPT/PDF上传/预览、教师私有附件访问控制与备份。
+- [ ] 基于用户ID的学习进度、任务分配、历史数据迁移、显式提示/查看行为记录与复测队列。
+- [ ] 题目分页/难度状态筛选、限时模式及服务端答案访问策略。
+- [ ] 98%以外的存储配额、日志轮转、GPU权限实时验证/预约对账；完整503与网络异常回归。
+- [ ] Day20、职工组15题、三套强度模拟卷、首套180分钟练习模拟。
+- [ ] Playwright及两种分辨率真实截图（需隔离环境可用浏览器）。

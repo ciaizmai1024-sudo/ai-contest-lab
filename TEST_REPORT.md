@@ -309,3 +309,10 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：资源监控单元测试6项，包括96%允许启动并预警、98%拒绝启动。
 - PASS：Hub实际环境变量`DISK_CRITICAL_PERCENT=98`，实测使用率95.64%、critical=false；Hub healthy。
 - PASS：`tests.integration.test_unified_env.UnifiedEnv.test_06_mode_switch_keeps_files`（隔离测试账号，CPU→GPU及文件保留）。
+
+## V0.4 阶段测试
+- PASS: `python3 -m unittest tests.unit.test_resource_monitor tests.unit.test_gpu_slots tests.unit.test_seeding_security`，23项。
+- PASS: `tests.integration.test_practice` + `tests.integration.test_unified_env.UnifiedEnv.test_06_mode_switch_keeps_files`，11项：课程详情、错答不泄露、伪造反馈拒绝、空格敏感、显式自学查看、CPU→GPU文件保留。
+- PASS: 最后一次Hub重建后独立GPU模式切换单项。
+- BLOCKED: 未找到项目`.venv`、Playwright与浏览器；未安装宿主依赖，浏览器自动化和截图未运行。
+- NOT RUN: 大并发/异常退出/断网、教师上传、正式模拟考试、UUID迁移与网络隔离；不得据此声称V0.4完成。

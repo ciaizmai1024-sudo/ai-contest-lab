@@ -141,6 +141,12 @@ class Test02StudentPractice(unittest.TestCase):
         self.assertIn("OpenCV图像基础：NumPy数组、颜色空间、ROI与缩放", page)
         self.assertIn("模块二 PyTorch专项训练", page)
         self.assertIn("模块三 OpenCV专项训练", page)
+        code, page = self.s.get("/courses/day01-numpy-v1")
+        self.assertEqual(code, 200)
+        self.assertIn("课程材料", page)
+        self.assertIn("01_知识点讲解.ipynb", page)
+        code, _ = self.s.get("/courses/does-not-exist")
+        self.assertEqual(code, 404)
 
     def test_02_list_and_question_pages(self):
         code, page = self.s.get("/practice/")
@@ -162,8 +168,11 @@ class Test02StudentPractice(unittest.TestCase):
         code, page = self.s.get("/practice/mistakes")
         self.assertEqual(code, 200)
         self.assertIn(qid, page)
-        # 参考答案此时可见, 按参考答案重做应当判对
-        code, page = self.s.get(f"/practice/{qid}")
+        # 错误后不可自动泄露答案，也不能通过伪造查询参数伪造正确反馈。
+        code, page = self.s.get(f"/practice/{qid}?feedback=FAKE&correct=1")
+        self.assertNotIn("参考答案：</b>", page)
+        self.assertIn("不对", page)
+        code, page = self.s.post(f"/practice/{qid}/answer", {"csrf": self.s.csrf(page)})
         m = re.search(r"参考答案：</b><code>(.*?)</code>", page)
         self.assertIsNotNone(m)
         code, page = self.s.post(f"/practice/{qid}", {"answer": m.group(1), "csrf": self.s.csrf(page)})
@@ -175,6 +184,14 @@ class Test02StudentPractice(unittest.TestCase):
         anon = Session()
         code, page = anon.get("/practice/")     # 重定向到登录页 (urllib 会自动跟随)
         self.assertNotIn("模块一专项练习", page)
+
+    def test_06_output_whitespace_is_not_collapsed(self):
+        code, page = self.s.get("/practice/np-01")
+        self.assertEqual(code, 200)
+        code, page = self.s.post("/practice/np-01", {"answer": "[1,  2, 3]", "csrf": self.s.csrf(page)})
+        self.assertIn("不对", page)
+        code, page = self.s.post("/practice/np-01", {"answer": "[1, 2, 3]", "csrf": self.s.csrf(page)})
+        self.assertIn("正确", page)
 
     def test_05_answer_is_not_in_code_before_submit(self):
         _, page = self.s.get("/practice/np-15")

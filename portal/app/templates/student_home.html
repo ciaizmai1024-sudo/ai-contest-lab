@@ -12,14 +12,15 @@
   <a href="/practice/mistakes">我的错题本</a>
 </p>
 
-<h3>今日训练</h3>
-<p class="hint">先完成 <b>模块一专项训练</b> 的最新已发布课程（下面的列表中标为“已发布”的最后一项），再做学生组样题。</p>
+<h3>开始学习</h3>
+<p class="hint">建议按照模块一 → 模块三 → 模块二的顺序学习。个人训练日与完成进度暂未记录，请按照教师安排选择课程。</p>
+<p><a class="btn" href="/courses/">查看全部课程</a></p>
 
 <h3>模块一专项训练（9 天）</h3>
 <p class="hint">点击“打开”直接进入对应 Notebook，不需要自己找目录。未发布的课程会在下次发布后出现。</p>
 <table><tr><th>课程</th><th>内容</th><th>状态</th><th>打开</th></tr>
 {% for d, title, status, link in schedule %}<tr><td>{{ d }}</td><td>{{ title }}</td><td>{{ status }}</td>
-<td>{% if link %}<a href="{{ link }}">打开 Notebook</a>{% else %}-{% endif %}</td></tr>{% endfor %}
+<td>{% if link %}<a href="{{ link }}">课程详情</a>{% else %}-{% endif %}</td></tr>{% endfor %}
 </table>
 
 <h3>模块二 PyTorch专项训练</h3>

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}训练课程{% endblock %}{% block content %}
+<section class="card"><h1>训练课程</h1><p class="hint">建议按模块一 → 模块三 → 模块二的顺序学习。进入课程可选择具体 Notebook。</p>
+<div class="course-grid">{% for c in courses %}
+<a class="course-card" href="/courses/{{ c.release_id|urlencode }}"><span class="badge">{% if c.day %}Day {{ '%02d'|format(c.day) }}{% else %}样题{% endif %}</span>
+<h3>{{ c.title }}</h3><p>{{ c.knowledge_points|join(' · ') }}</p><small>{{ c.estimated_minutes }} 分钟 · {{ c.difficulty }}</small></a>
+{% endfor %}</div></section>{% endblock %}

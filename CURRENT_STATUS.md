@@ -49,3 +49,9 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - Credential rotation is still an administrator action; no real student credentials were changed.
 - Username-based historical identity remains; UUID migration not started.
 - Hub API token/active server revocation on account disable, strict container network partitioning, exams, NLTK, and spaced-repetition learning state are not complete.
+
+## V0.4 阶段性交付
+- 学生页使用本地浅色布局与导航；`/courses/`和`/courses/<release_id>`列出已发布课程和各Notebook。PPT/PDF上传、真实课程进度尚未实现。
+- 学生首页不再调用题库导入，仅读取数据库题目数量；错误提交后不再自动显示答案，自学按钮需明确POST。答题反馈来自数据库而非URL。提示行为及独立正确率尚未记录。
+- Hub资源探针、Docker状态采样、课程下发移出异步事件循环，使用自定义Spawner代替全局Monkey Patch；保留98%临界值并新增5GiB绝对可用空间门槛。
+- 实测资源/下发单元23项PASS、练习与GPU切换集成11项PASS；完整需求及浏览器截图尚未验收，见`reports/v04/acceptance_matrix.md`。

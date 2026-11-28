@@ -128,7 +128,7 @@ def gpu_probe(image, timeout=8):
 class ResourceMonitor:
     def __init__(self, *, data_dir, notebook_image, min_memory_mb=4096,
                  warning_memory_mb=8192, min_gpu_free_mb=2048,
-                 disk_warning_percent=90, disk_critical_percent=98):
+                 disk_warning_percent=90, disk_critical_percent=98, min_disk_available_mb=5120):
         self.data_dir = data_dir
         self.notebook_image = notebook_image
         self.min_memory_mb = int(min_memory_mb)
@@ -136,6 +136,7 @@ class ResourceMonitor:
         self.min_gpu_free_mb = int(min_gpu_free_mb)
         self.disk_warning_percent = float(disk_warning_percent)
         self.disk_critical_percent = float(disk_critical_percent)
+        self.min_disk_available_mb = int(min_disk_available_mb)
 
     def host_snapshot(self, *, with_gpu=False):
         mem = _mem_available_mb()
@@ -146,7 +147,8 @@ class ResourceMonitor:
                 "memory_available_mb": mem, "memory_warning": mem < self.warning_memory_mb,
                 "docker": _docker_snapshot(),
                 "disk": disk, "disk_warning": disk["used_percent_including_reserved"] >= self.disk_warning_percent,
-                "disk_critical": disk["used_percent_including_reserved"] >= self.disk_critical_percent}
+                "disk_critical": (disk["used_percent_including_reserved"] >= self.disk_critical_percent or
+                                  disk["available_bytes"] < self.min_disk_available_mb * 1024 * 1024)}
         if with_gpu:
             snap["gpu"] = gpu_probe(self.notebook_image)
         return snap
@@ -155,7 +157,7 @@ class ResourceMonitor:
         snap = self.host_snapshot()
         if snap["memory_available_mb"] < self.min_memory_mb:
             raise ResourceProbeError(f"主机可用内存仅{snap['memory_available_mb']}MB，低于启动门槛{self.min_memory_mb}MB", snapshot=snap)
-        if snap["disk"]["used_percent_including_reserved"] >= self.disk_critical_percent:
+        if snap["disk_critical"]:
             raise ResourceProbeError("宿主机磁盘达到临界水位，已暂停新Notebook启动以保护学生数据", snapshot=snap)
         return snap
 
@@ -168,7 +170,7 @@ class ResourceMonitor:
         reason = ""
         if snap["memory_available_mb"] < self.min_memory_mb:
             reason = f"主机可用内存低于{self.min_memory_mb}MB"
-        elif snap["disk"]["used_percent_including_reserved"] >= self.disk_critical_percent:
+        elif snap["disk_critical"]:
             reason = "宿主机磁盘达到临界水位"
         elif snap["gpu"]["memory_free_mb"] < self.min_gpu_free_mb:
             reason = f"GPU可用显存{snap['gpu']['memory_free_mb']}MB，低于门槛{self.min_gpu_free_mb}MB"

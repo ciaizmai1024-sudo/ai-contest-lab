@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ course.title }}{% endblock %}{% block content %}
+<section class="card"><a href="/courses/">← 返回课程列表</a><h1>{{ course.title }}</h1>
+<p><span class="badge">{% if course.day %}Day {{ '%02d'|format(course.day) }}{% else %}样题训练{% endif %}</span> {{ course.difficulty }} · 约 {{ course.estimated_minutes }} 分钟</p>
+<h2>学习目标与知识点</h2><p>{{ course.description or '按讲解、填空、错误修复、独立实训和限时测试的顺序练习；具体目标与说明请查看知识点讲解 Notebook。' }}</p>
+<p>{% for kp in course.knowledge_points %}<span class="tag">{{ kp }}</span>{% endfor %}</p>
+<h2>课程材料</h2><p class="hint">点击指定项目可进入实验环境。课程文件首次登录 Hub 时下发；若已在运行中，请重新登录后查看。</p>
+<ul class="materials">{% for n in notebooks %}<li><span>{{ n.name }}</span><a class="btn" href="{{ n.url }}">打开 Notebook</a></li>{% else %}<li>暂无已发布 Notebook。</li>{% endfor %}</ul>
+<p><a href="/practice/{% if course.day %}?day={{ course.day }}{% endif %}">练习本课程知识点 →</a></p>
+<p class="hint">课件上传、PDF 预览及作业提交尚未上线，不能将课程打开视为已完成。</p></section>{% endblock %}

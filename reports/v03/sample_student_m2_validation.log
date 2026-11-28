@@ -1,0 +1,15 @@
+# Sample Module2 validation
+
+Evidence source: `reports/v03/sample_student_m2_validation.json`, `reports/v03/sample-m2-teacher-cpu.log`, and saved `curriculum/releases/sample-student-m2-v1/classification.ipynb` outputs.
+
+- Student classification notebook was executed from a clean kernel in the released data directory with `--gpus all`.
+- The executed output reported `device: cuda`, `GPU: NVIDIA GeForce RTX 3080`; training ran 2 epochs and reported finite loss (epoch1=1.3710, epoch2=1.3482).
+- Reported synthetic validation: 6/7 (0.857). This is a tiny generated dataset, not real-weather model performance.
+- Network shape observed: input 3×200×200 → 12×100×100 → 24×50×50; fc input=60000.
+- A separate copy of the same notebook was executed from a clean kernel without GPU; it reported `device: cpu`, completed training, test, state_dict save/load, with no notebook cell errors. Evidence: `sample-m2-teacher-cpu.log`.
+- Eight separate generated test images ran through inference; synthetic test output reported 0.75. It is explicitly not a real-world performance claim.
+- Two state_dict files are present and verified tensor-by-tensor equivalent; both load with `weights_only=True` into the expected model architecture.
+- Notebook and report mark images as generated/ synthetic. Categories cloudy/rain/shine/sunrise are project-defined, not asserted to be official source classes.
+- Bundled images: 32 synthetic train + 8 synthetic test. Dataset is created by script; no external download.
+- Full checker: `python tools/courses/check_sample_m2.py` -> 8 checks PASS; report SHA256 binds release tree and image ID.
+- `sample-student-m2-v1` was published from manifest with an evidence-bound PASS report; teacher notebook/data/checkpoints stay under ignored `teacher_resources/`.

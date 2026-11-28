@@ -1,0 +1,673 @@
+[
+  {
+    "release_id": "day14-pytorch-tensor",
+    "result": "PASS",
+    "required_test_count": 9,
+    "release_checksum": "00d69395dc3441d63fe066cf7759eaa39832b65387b7b6029c32b51f4f2a5293",
+    "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+    "checks": [
+      {
+        "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+        "result": "PASS",
+        "detail": [
+          "PASS cell 0: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 1: buggy_fails=True fixed_passes=True ['IndexError: index 3 is out of bounds for dimension 0 with size 3'] ",
+          "PASS cell 2: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 3: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 4: buggy_fails=True fixed_passes=True ['RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx'] "
+        ]
+      },
+      {
+        "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 12 error outputs: 0"
+        ]
+      },
+      {
+        "check": "教师演示可执行: 02_教师演示.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 14 error outputs: 0"
+        ]
+      },
+      {
+        "check": "跨文件答案泄露",
+        "result": "PASS",
+        "detail": [
+          "PASS release leak check (exempt teaching lines: 82)",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "release_id": "day15-pytorch-dataset",
+    "result": "PASS",
+    "required_test_count": 9,
+    "release_checksum": "d211a40df1a9e6b21d6e82a0d25cb28ac2b638b7c1d164a0c96704d82cc5da1c",
+    "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+    "checks": [
+      {
+        "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 3 - found 3",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 3 - found 3",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+        "result": "PASS",
+        "detail": [
+          "PASS cell 0: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 1: buggy_fails=True fixed_passes=True ['RuntimeError: The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 0'] ",
+          "PASS cell 2: buggy_fails=True fixed_passes=True ['AssertionError: Size mismatch between tensors'] ",
+          "PASS cell 3: buggy_fails=True fixed_passes=True ['ValueError: Sum of input lengths does not equal the length of the input dataset!'] ",
+          "PASS cell 4: buggy_fails=True fixed_passes=True ['AssertionError'] "
+        ]
+      },
+      {
+        "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 12 error outputs: 0"
+        ]
+      },
+      {
+        "check": "教师演示可执行: 02_教师演示.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 14 error outputs: 0"
+        ]
+      },
+      {
+        "check": "跨文件答案泄露",
+        "result": "PASS",
+        "detail": [
+          "PASS release leak check (exempt teaching lines: 126)",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "release_id": "day16-pytorch-cnn",
+    "result": "PASS",
+    "required_test_count": 9,
+    "release_checksum": "b0a64bff1d2d661cf755969900f6a30ecd57f0a4df18cbfaca1fc11c1f7f73bc",
+    "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+    "checks": [
+      {
+        "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 6 - found 6",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 9 - found 9",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 3 - found 3",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 3 - found 3",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+        "result": "PASS",
+        "detail": [
+          "PASS cell 0: buggy_fails=True fixed_passes=True ['RuntimeError: Given groups=1, weight of size [12, 3, 5, 5], expected input[1, 1, 32, 32] to have 3 channels, but got 1 channels instead'] ",
+          "PASS cell 1: buggy_fails=True fixed_passes=True ['RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x53016 and 60000x3)'] ",
+          "PASS cell 2: buggy_fails=True fixed_passes=True ['RuntimeError: Given groups=1, weight of size [24, 24, 5, 5], expected input[1, 12, 40, 40] to have 24 channels, but got 12 channels instead'] ",
+          "PASS cell 3: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 4: buggy_fails=True fixed_passes=True ['AssertionError'] "
+        ]
+      },
+      {
+        "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 9 error outputs: 0"
+        ]
+      },
+      {
+        "check": "教师演示可执行: 02_教师演示.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 11 error outputs: 0"
+        ]
+      },
+      {
+        "check": "跨文件答案泄露",
+        "result": "PASS",
+        "detail": [
+          "PASS release leak check (exempt teaching lines: 102)",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "release_id": "day17-pytorch-training",
+    "result": "PASS",
+    "required_test_count": 9,
+    "release_checksum": "6f7b00ccdc00520ed641cdb6102bd5efaf09fbd46c328b6d92d73dfafbaf3ddb",
+    "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+    "checks": [
+      {
+        "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+        "result": "PASS",
+        "detail": [
+          "PASS cell 0: buggy_fails=True fixed_passes=True ['RuntimeError: expected target dtype to be Long or Byte, but got Float'] ",
+          "PASS cell 1: buggy_fails=True fixed_passes=True ['ValueError: Expected input batch_size (2) to match target batch_size (3).'] ",
+          "PASS cell 2: buggy_fails=True fixed_passes=True ['RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn'] ",
+          "PASS cell 3: buggy_fails=True fixed_passes=True ['TypeError: params argument given to the optimizer should be an iterable of Tensors or dicts, but got torch.FloatTensor'] ",
+          "PASS cell 4: buggy_fails=True fixed_passes=True ['IndexError: Target 2 is out of bounds.'] "
+        ]
+      },
+      {
+        "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 11 error outputs: 0"
+        ]
+      },
+      {
+        "check": "教师演示可执行: 02_教师演示.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 13 error outputs: 0"
+        ]
+      },
+      {
+        "check": "跨文件答案泄露",
+        "result": "PASS",
+        "detail": [
+          "PASS release leak check (exempt teaching lines: 93)",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "release_id": "day18-pytorch-save-eval",
+    "result": "PASS",
+    "required_test_count": 9,
+    "release_checksum": "37fdd525bd8d52bbdf909caa993143973d1d0a275b3ad553edfc29c0b9cf81d9",
+    "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+    "checks": [
+      {
+        "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+        "result": "PASS",
+        "detail": [
+          "PASS cell 0: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 1: buggy_fails=True fixed_passes=True ['Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.'] ",
+          "PASS cell 2: buggy_fails=True fixed_passes=True ['RuntimeError: Parent directory missing_dir does not exist.'] ",
+          "PASS cell 3: buggy_fails=True fixed_passes=True [\"RuntimeError: don't know how to restore data location of torch.storage.UntypedStorage (tagged with invalid-device)\"] ",
+          "PASS cell 4: buggy_fails=True fixed_passes=True ['\\tsize mismatch for bias: copying a param with shape torch.Size([2]) from checkpoint, the shape in current model is torch.Size([4]).'] "
+        ]
+      },
+      {
+        "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 10 error outputs: 0"
+        ]
+      },
+      {
+        "check": "教师演示可执行: 02_教师演示.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 12 error outputs: 0"
+        ]
+      },
+      {
+        "check": "跨文件答案泄露",
+        "result": "PASS",
+        "detail": [
+          "PASS release leak check (exempt teaching lines: 99)",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "release_id": "day19-pytorch-predict",
+    "result": "PASS",
+    "required_test_count": 9,
+    "release_checksum": "a5dc120ddd8b8c05c435be7b9393fbec9cdf77b174e470cbecbb0a156faf96cc",
+    "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+    "checks": [
+      {
+        "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "04_参数填空.ipynb vs 04_参数填空答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "05_完整代码补全.ipynb vs 05_完整代码补全答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 3 - found 3",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "07_独立实训.ipynb vs 07_独立实训参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 5 - found 5",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "08_限时测试.ipynb vs 08_测试参考答案.ipynb",
+        "result": "PASS",
+        "detail": [
+          "PASS blank count == 4 - found 4",
+          "PASS teacher has no blanks - found 0",
+          "PASS no answer leak at blank positions - none (shared boilerplate: 0)",
+          "PASS student solution (blanks filled) runs - ran",
+          "PASS teacher notebook runs from clean kernel - ran from clean kernel",
+          "PASS filled student outputs == teacher outputs - "
+        ]
+      },
+      {
+        "check": "错误修复: 错误代码必须报错, 修正代码必须通过",
+        "result": "PASS",
+        "detail": [
+          "PASS cell 0: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 1: buggy_fails=True fixed_passes=True ['RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx'] ",
+          "PASS cell 2: buggy_fails=True fixed_passes=True ['TypeError: only integer tensors of a single element can be converted to an index'] ",
+          "PASS cell 3: buggy_fails=True fixed_passes=True ['AssertionError'] ",
+          "PASS cell 4: buggy_fails=True fixed_passes=True ['AssertionError'] "
+        ]
+      },
+      {
+        "check": "学生讲解可执行: 01_知识点讲解.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 7 error outputs: 0"
+        ]
+      },
+      {
+        "check": "教师演示可执行: 02_教师演示.ipynb",
+        "result": "PASS",
+        "detail": [
+          "cells: 9 error outputs: 0"
+        ]
+      },
+      {
+        "check": "跨文件答案泄露",
+        "result": "PASS",
+        "detail": [
+          "PASS release leak check (exempt teaching lines: 96)",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "release_id": "sample-student-m2-v1",
+    "result": "PASS",
+    "required_test_count": 8,
+    "release_checksum": "cb64712d1a6fb5da5ed5692b55fd2b78cf133f7c6344e0273232d26c49f3e555",
+    "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+    "checks": [
+      {
+        "check": "4 synthetic class folders",
+        "result": "PASS",
+        "detail": [
+          "cloudy",
+          "rain",
+          "shine",
+          "sunrise"
+        ]
+      },
+      {
+        "check": "non-empty train/test synthetic image sets",
+        "result": "PASS",
+        "detail": {
+          "dataset": 32,
+          "test_images": 8
+        }
+      },
+      {
+        "check": "all synthetic images decode",
+        "result": "PASS",
+        "detail": "PIL verify passed"
+      },
+      {
+        "check": "executed notebook shows real CUDA training, validation, 8-image test, reload",
+        "result": "PASS",
+        "detail": "no cell errors"
+      },
+      {
+        "check": "trusted state_dict loads into architecture; values finite",
+        "result": "PASS",
+        "detail": {
+          "tensors": 6
+        }
+      },
+      {
+        "check": "test_weather.pth and weather.pth carry equivalent state_dict",
+        "result": "PASS",
+        "detail": "tensor-by-tensor equality"
+      },
+      {
+        "check": "teacher notebook and isolated data/weights exist",
+        "result": "PASS",
+        "detail": "classification_teacher.ipynb"
+      },
+      {
+        "check": "teacher copy executed clean-kernel on CPU",
+        "result": "PASS",
+        "detail": "reports/v03/sample-m2-teacher-cpu.log"
+      }
+    ]
+  }
+]

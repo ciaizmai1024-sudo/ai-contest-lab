@@ -1,5 +1,7 @@
 # 已知问题
 
+> 维护说明：编号1–36部分为早期历史记录，可能被后续版本解决；每次判断当前状态请以CURRENT_STATUS.md、TEST_REPORT.md末尾的V0.3回归和`reports/v03/acceptance_matrix.md`为准。V0.3新问题/当前阻塞从#40起。
+
 1. **磁盘**: 根分区 457G 已用 95% (剩余约 24G)。GPU 镜像和数据集会挤占空间, 需要扩容或把 DATA_DIR 迁移到其他盘。
 2. **Hub 与 Notebook 容器状态不同步**: 若在 Hub 之外停止/删除学生容器, Hub 会在下一次轮询前保持"运行中"记录并返回 503。正常流程经 Hub API 停止则无问题。计划在 Phase 2 增加对账任务。
 2b. **已在线 Notebook 与 Hub 重启**: 已通过固定 IP 解决 (D14)。若将来更换网络子网, 需要先停止所有学生 Notebook 再重建网络。
@@ -24,9 +26,9 @@
 21. **GPU 权限变更需要重新登录才生效**: 权限在登录时写入 Hub auth_state, 教师修改后学生需要重新登录 (门户会话结束后登录) 才能获得或失去 GPU。
 22. **Hub 登出不会结束门户会话**: 点击 Hub 的登出后, 再次打开 /hub/ 会自动重新进入 (门户会话仍有效)。结束全部访问请在门户点击“退出”。
 23. **Hub REST API 不经过门户会话校验**: /hub/api/ 仍由 API Token 或 Hub Cookie 保护。登出门户后, 已持有的 Hub API Token 仍然有效, 需要管理员撤销 (后续实现 Token 管理)。
-24. **当前无教师/管理员账号**: 按要求删除了全部账号 (含 admin 与教师账号)。现有 stu1、stu2 为学生账号。需要新建教师账号才能使用教师后台: `scripts/create_teacher.sh <账号> <姓名>`。
+24. **当前账号与早期记录可能变化**: 该条为历史快照，不应据此判断当前账号清单。教师账号需以Portal数据库当前状态为准。
 25. **Hub 内部用户记录未清理**: JupyterHub 的 SQLite 中仍保留已删除账号的历史记录。这些记录不含密码, 登录时由门户决定权限, 不影响安全, 但会在 Hub 的用户列表中残留。
-26. **默认密码 asdfzxcv**: stu1、stu2 使用了默认密码, 未强制首次修改。正式开放前应要求学生修改或由教师重置。
+26. **历史默认凭证泄露风险**: 早期默认口令曾写入公开Git历史；不要继续使用，管理员仍需确认实际轮换。
 27. **admin 原密码无法恢复**: 备份中的哈希与初始文件不符, 说明删除前 admin 已修改密码。当前 admin 密码已重置为随机值 (data/secrets/initial_admin.txt), 请登录后修改。
 28. **首次改密码只在登录时强制**: 账号 must_change_password 为真时, 登录后会跳转到修改密码页, 但其它页面仍可直接访问 (未做全站强制)。需要在后续版本统一强制。
 29. **删除账号后, 其运行中的 Notebook 不会立即停止**: 门户已阻断该账号访问 (无法再通过 /user/ 或 /hub/ 进入), 但容器要到空闲回收才会停止。需要时由管理员用 Hub API 停止。
@@ -59,3 +61,19 @@
 重复下发 30 次, fd 增量 <=5 (PASS)。已重建并重启 Hub 镜像。
 回归: test_practice 9/9 + 一轮综合回归曾 40/40 PASS。后续另一次综合回归发生 notebook 503 (容器启动期 ECONNREFUSED),
 完整回归不稳定; test_unified_env 的 GPU mode-switch 有一项因 GPU slot 已被占用显示 cpu-fallback, 不代表 GPU 不可用。
+
+## 40. Critical root-disk admission now intentionally blocks new Notebook spawns
+- Current `/` has ~23.6GB user-available but `f_bavail`-based usage including reserved blocks is 95.38%; configured `DISK_CRITICAL_PERCENT=95`.
+- Resource monitor refuses *new* Notebook creation before DockerSpawner; existing servers/files are not terminated. Controlled test account got a Chinese error page and test account was removed.
+- Do not override threshold or delete unknown Docker cache/images/volumes. Admin should expand/migrate disk according to `docs/disk_migration_plan.md`. New startup/GPU regression tests are BLOCKED until capacity is remediated.
+
+## 41. Nginx startup retry page and Hub resource refusal page
+- Per-user startup `ECONNREFUSED` may occur while Jupyter Server `:8888` is not ready. Nginx `/user/` converts 502/503/504 to Chinese 3s retry page.
+- Hub resource admission refusal appears as a Chinese `Notebook没有启动` page. Teacher resource snapshot at `/teacher/resources` is aggregate and may be stale; timestamp must be checked.
+- Historical Hub per-user API timeout (120s) was seen once but container was removed at test teardown. One post-ready 40-test suite passed; the current disk gate now blocks later server-start attempts, so this old timeout is not declared fully resolved.
+
+## 42. Bugfix checks no longer run in immutable release directory
+`tools/check_bugfix.py` now creates a disposable temporary working directory (copies the course `data/` folder only). This prevents generated checkpoints/images from being written into release trees and invalidating checksums. Day15/Day18 residual generated test artifacts were explicitly removed before rerunning the full gate and republishing.
+
+## 43. PyTorch/OpenCV data and reported performance are synthetic
+Module3 lessons and `sample-student-m2-v1` generate their own small images. Module2 report logs record actual CUDA and CPU workflow execution but the generated 4-class icon metrics are not real-weather performance or official competition results.

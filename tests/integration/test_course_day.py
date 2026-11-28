@@ -95,8 +95,13 @@ class LoginDelivery(unittest.TestCase):
         t.sh(f"docker compose exec -T portal python -m app.cli delete-user --username {cls.NAME}", check=False)
 
     def test_01_login_delivers_course(self):
-        op, _, code, _, body = t.Phase1().hub_login(self.NAME)
-        self.assertEqual(code, 200, body[:200])
+        op, _, code, url, body = t.Phase1().hub_login(self.NAME)
+        # The portal SSO callback may redirect straight to the newly spawned notebook. During
+        # JupyterLab readiness the proxy legitimately returns 503; Nginx now shows a Chinese
+        # auto-retry page. This test verifies login-time delivery, not that a fresh kernel is ready.
+        self.assertIn(code, (200, 503), body[:300])
+        if code == 503:
+            self.assertIn("Notebook正在启动", body)
         work = os.path.join(t.DATA, "users", self.NAME, "模块一专项训练", "Day01_NumPy")
         self.assertTrue(os.path.isfile(os.path.join(work, "03_代码填空.ipynb")))
         # the folder must be writable by the notebook user (ownership fixed)

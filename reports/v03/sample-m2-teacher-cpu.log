@@ -1,0 +1,29 @@
+[NbClientApp] Executing /work/classification.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbClientApp] Executing notebook with kernel: python3
+[NbClientApp] Save executed results to /work/classification.ipynb
+
+CELL ERRORS: []
+device: cpu
+
+classes: ['cloudy', 'rain', 'shine', 'sunrise'] mapping: {'cloudy': 0, 'rain': 1, 'shine': 2, 'sunrise': 3}
+samples: 32 sample shape: (3, 200, 200)
+
+train/val: 25 7 batch: (4, 3, 200, 200) (4,)
+
+conv1/pool: (1, 12, 100, 100) conv2/pool: (1, 24, 50, 50) fc: 60000
+
+epoch 1/2 loss=1.3710
+
+epoch 2/2 loss=1.3482
+
+synthetic validation accuracy: 0.857 (6/7)
+
+saved bytes: 995537
+
+synthetic sample: test_images/cloudy/cloudy_01.png predicted: cloudy score: 0.063
+
+independent synthetic images: 8 synthetic test accuracy: 0.75
+
+reloaded: cloudy 0.063
+

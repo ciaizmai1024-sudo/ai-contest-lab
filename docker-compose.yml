@@ -1,6 +1,9 @@
 # AI Contest Lab - Phase 1 core stack. Versions pinned; see DECISIONS.md.
 name: ai-contest-lab
 
+volumes:
+  resource_status: {}
+
 networks:
   ai-contest-network:
     name: ${DOCKER_NETWORK:-ai-contest-network}
@@ -42,9 +45,11 @@ services:
       CURRICULUM_MANIFEST: /srv/curriculum/manifest.json
       QUESTION_BANK_FILE: /srv/curriculum/question_bank/bank.json
       PUBLIC_HTTPS_HOSTS: ${PUBLIC_HTTPS_HOSTS:-858144.xyz}
+      RESOURCE_STATUS_FILE: /srv/portal/resource_status/latest.json
     volumes:
       - ./curriculum:/srv/curriculum:ro
       - ./shared:/srv/portal/shared:ro
+      - resource_status:/srv/portal/resource_status:ro
     networks: [ai-contest-network]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
@@ -71,6 +76,11 @@ services:
       WELCOME_SRC_DIR: /srv/curriculum/welcome
       NOTEBOOK_IMAGE: ai-contest-notebook:stable   # single unified student image
       GPU_CONCURRENCY: ${GPU_CONCURRENCY:-4}
+      MIN_HOST_MEMORY_AVAILABLE_MB: ${MIN_HOST_MEMORY_AVAILABLE_MB:-4096}
+      HOST_MEMORY_WARNING_MB: ${HOST_MEMORY_WARNING_MB:-8192}
+      MIN_GPU_FREE_MEMORY_MB: ${MIN_GPU_FREE_MEMORY_MB:-2048}
+      DISK_WARNING_PERCENT: ${DISK_WARNING_PERCENT:-90}
+      DISK_CRITICAL_PERCENT: ${DISK_CRITICAL_PERCENT:-95}
       IDLE_TIMEOUT: ${IDLE_TIMEOUT:-3600}
       PORTAL_INTERNAL_URL: http://portal:8000
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
@@ -94,11 +104,22 @@ services:
       # Course content is served from here (read only): publishing a new course never requires
       # rebuilding the hub or notebook image. Teacher answers live outside this tree.
       - ./curriculum:/srv/curriculum:ro
+      - resource_status:/run/ai-contest-resource-status:rw
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/hub/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
 
   nginx:
     image: nginx:1.27.2-bookworm
     restart: unless-stopped
-    depends_on: [portal, jupyterhub]
+    depends_on:
+      portal:
+        condition: service_healthy
+      jupyterhub:
+        condition: service_healthy
     ports:
       - "${HTTP_PORT:-80}:80"
     environment:

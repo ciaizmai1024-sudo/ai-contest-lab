@@ -32,3 +32,18 @@ curriculum/manifest.json 是唯一发布清单 (sha256-tree 校验), hub 与 por
 ## D24 每节课固定 9 项质量门
 `tools/courses/daykit.py` 生成学生版+教师版, `tools/courses/run_gates.py <id>` 按 `tools/courses/gates/<id>.json`
 跑 9 项检查, 报告写在 reports/courses/。不过门就不发布 (publish 有 --skip-gates 但必须写理由)。
+
+## D25 Host admission is fail-closed for new spawns
+Host MemAvailable, DATA_DIR disk waterline and Docker Notebook counts are sampled before server creation; GPU telemetry is queried by an ephemeral constrained container. `MemAvailable<4096MB`, GPU free VRAM<2048MB, telemetry failure, or disk>=95% blocks or CPU-fallbacks new sessions according to resource type. Already running Notebook containers are never killed by this gate. RTX3080 VRAM is not hard partitioned.
+
+## D26 V0.3 generated-weather data is workflow-only synthetic material
+Module2 sample uses program-generated cloudy/rain/shine/sunrise icons, clearly declares them non-official, and reports only synthetic validation/test behavior. Actual RTX3080/CUDA training and state_dict creation were observed, but no real-weather accuracy claim is made.
+
+## D27 Quality evidence is bound to a release tree
+`tools/courses/run_gates.py` reports release tree checksum, full required check set, notebook image ID and execution time. `publish_course.py --quality-report` verifies the report matches the current release checksum before recording PASS; pair-only/skip releases are explicitly UNVERIFIED. Bugfix snippets execute in temp dirs to avoid modifying immutable student material.
+
+## D28 可查看但需标注时间的资源快照
+Hub将聚合CPU/内存/磁盘/Docker/GPU指标原子写入独立named volume；Portal只读挂载，teacher/admin可看，学生工作台仅显示当前准入告警，不展示容器名称/账号。快照来源于最近一次spawn尝试，超过10分钟必须标陈旧，不代表实时容量。Hub拒绝时也持久化资源快照。
+
+## D29 模块三/模块二公开课程与考试资源区分
+Day10–19和sample-student-m2-v1是公开练习资源；合成数据、公开训练权重和答案学习内容不得用作秘密正式试卷。模拟考试/hidden test仍需独立权限存储和安全验收后才能发布。

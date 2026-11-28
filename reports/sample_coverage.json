@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "source_documents": ["docs/raw/学生组.txt", "docs/sample_analysis_student.md"],
+  "note": "Coverage maps teaching material to the analyzed public task descriptions, not official archive execution. Images/datasets are synthetic unless explicitly stated. Details not specified in PDFs remain design choices.",
+  "modules": [
+    {
+      "module": "module1",
+      "source_steps": "Student-group Telco churn, 13 step groups (analysis in docs/sample_analysis_student.md)",
+      "release_ids": ["day03-data-cleaning", "day04-boolean-iqr", "day05-feature-engineering", "day06-matplotlib", "day07-seaborn", "day08-sklearn", "day09-module1-mock", "sample-student-m1-v1"],
+      "status": "PARTIAL",
+      "mapped_topics": ["read/quality/cleaning", "IQR", "feature engineering", "7 chart families", "label/one-hot", "scaling", "correlation", "train_test_split", "RandomForest/feature importance"],
+      "gap": "Day09 is a 13-step course/17-blank short test, not the requested 45-60 blank 60-70 minute exam. Telco variant exists; Bank/E-commerce full variants not built."
+    },
+    {
+      "module": "module2",
+      "source_steps": [
+        {"step": 2, "topic": "device", "release": "sample-student-m2-v1 / day14-pytorch-tensor", "status": "PASS"},
+        {"step": 5, "topic": "ImageFolder/transforms", "release": "sample-student-m2-v1 / day15-pytorch-dataset", "status": "PASS"},
+        {"step": 6, "topic": "80/20 random_split", "release": "sample-student-m2-v1 / day15-pytorch-dataset", "status": "PASS"},
+        {"step": 7, "topic": "CNN Conv/Pool/Linear/view", "release": "day16-pytorch-cnn / sample-student-m2-v1", "status": "PASS"},
+        {"step": 8, "topic": "SGD lr=1e-4", "release": "day17-pytorch-training / sample-student-m2-v1", "status": "PASS"},
+        {"step": 9, "topic": "forward/loss/zero_grad/backward/step", "release": "day17-pytorch-training / sample-student-m2-v1", "status": "PASS"},
+        {"step": 10, "topic": "test/evaluation", "release": "day18-pytorch-save-eval / sample-student-m2-v1", "status": "PASS"},
+        {"step": 11, "topic": "save state_dict/test_weather.pth", "release": "day18-pytorch-save-eval / sample-student-m2-v1", "status": "PASS"},
+        {"step": 13, "topic": "independent predict_image", "release": "day19-pytorch-predict / sample-student-m2-v1", "status": "PASS"},
+        {"step": 14, "topic": "load weather.pth/eval/predict", "release": "day18/day19 / sample-student-m2-v1", "status": "PASS"}
+      ],
+      "status": "PASS_WITH_SYNTHETIC_DATA_LIMITATION",
+      "gap": "PDF says steps 1,3,4,12 are provided without blanks; recreated as complete working code. Dataset uses self-generated synthetic icons (cloudy/rain/shine/sunrise), not actual weather images. RTX3080 training produced real state_dict weights, but synthetic metrics are not real-weather performance."
+    },
+    {
+      "module": "module3",
+      "source_steps": [
+        {"step": 1, "topic": "threshold inverse", "release": "sample-student-m3-v1 / day11-opencv-morphology", "status": "PASS"},
+        {"step": 2, "topic": "RETR_EXTERNAL/CHAIN_APPROX_SIMPLE", "release": "day12-opencv-contours-template / day13-opencv-card-digits", "status": "PASS"},
+        {"step": 3, "topic": "resize ROI", "release": "day10-opencv-basics / day12 / day13", "status": "PASS"},
+        {"step": 4, "topic": "MORPH_TOPHAT", "release": "day11-opencv-morphology", "status": "PASS"},
+        {"step": 5, "topic": "Sobel CV_32F dx/dy/ksize=-1", "release": "day11-opencv-morphology", "status": "PASS"},
+        {"step": 6, "topic": "MORPH_CLOSE", "release": "day11-opencv-morphology", "status": "PASS"},
+        {"step": 7, "topic": "drawContours", "release": "day12-opencv-contours-template", "status": "PASS"},
+        {"step": 8, "topic": "TM_CCOEFF template matching", "release": "day12-opencv-contours-template / day13-opencv-card-digits", "status": "PASS"}
+      ],
+      "status": "PASS_WITH_SYNTHETIC_VARIANT_LIMITATION",
+      "gap": "Existing sample-student-m3-v1 retains the original 8-blank fictional sample. Day13 additionally performs actual contour/ROI/template matching on program-generated test strings; it does not claim genuine camera/OCR accuracy."
+    }
+  ]
+}

@@ -2,13 +2,10 @@
 
 | 发布ID | 内容 | 状态 | 学生可见 | 备注 |
 |---|---|---|---|---|
-| welcome-v2 | 欢迎页 / 环境说明 | 已发布 | 是 | 首次启动复制到 work/ |
-| sample-student-m3-v1 | 学生组模块三: OpenCV 银行卡号识别 (学生版 8 空 + README, data/) | 已发布 (首次启动下发到 work/学生组样题/模块三_银行卡号识别/) | 是 | 合成卡号 1234 5678 9012 3456 (虚构). 教师答案: teacher_resources/sample-student-m3-v1/ (未发布) |
-| sample-student-m1-v1 | 学生组模块一: 电信客户流失分析 样题流程版 A (53 空, 合成数据, 字段与样题一致) | 已发布 (下发到 work/学生组样题/模块一_电信客户分析/) | 是 | 教师答案: teacher_resources/sample-student-m1-v1/ |
-| (待做) 模块一 工程规范版 B (训练集拟合标准化器、防数据泄漏) | 说明与对比代码 | 未开始 | 否 | |
-| (待做) sample-student-m3 Level 0/1/2/4 | 完整讲解版、函数名填空、参数填空、正式考试版 | 未开始 | 否 | |
-| sample-student-m1 | 学生组模块一 | 未发布 | 否 | |
-| sample-student-m2 | 学生组模块二 | 未发布 | 否 | |
+| welcome-v2 | 欢迎页/环境说明 | 已发布 | 是 | 首次启动复制到work/ |
+| sample-student-m1-v1 | 学生组模块一 Telco 53空样题复刻 | 已发布 | 是 | 合成教学数据；答案留在teacher_resources/ |
+| sample-student-m3-v1 | 学生组模块三 OpenCV 8空样题复刻 | 已发布 | 是 | 虚构合成号码；答案留在teacher_resources/ |
+| sample-student-m2-v1 | 学生组模块二完整CNN训练流程 | 已发布 | 是 | 32训练图/8测试图均为合成图；两个真实训练生成的state_dict；校验报告reports/v03/sample_student_m2_validation.json |
 
 教师参考答案不在任何学生可访问目录, 存放于 teacher_resources/ (不进入镜像, 不挂载到学生容器)。
 
@@ -33,17 +30,46 @@ sample-student-m3-v1: 8 空 / 无答案泄露 / 教师答案填空后可运行 /
 
 质量门 (全部在镜像内实跑, 逐天报告见 reports/courses/<发布ID>_gates.log / .json):
 - 每天 9 项: 每对(03/04/05/07/08) 空数正确、教师版无空、空位无答案泄露、学生填空版可运行、教师答案版干净内核可运行、填空输出与教师输出一致；错误修复 5 个错误全部真实报错且修正后通过；01 讲解与 02 教师演示可从干净内核执行；跨文件答案泄露检查。
-- Day01–Day09: 全部 GATES PASS。Day01/Day02 用当时的检查脚本记录为 PASS（reports/courses/day01-*, day02-*），
-  Day03–Day05 在检查脚本升级后重跑仍全部 PASS。
+- Day01–Day09: 本轮全部使用当前`run_gates.py`重跑并GATES PASS；manifest记录了对应全套报告SHA256、发布树SHA256和Notebook镜像ID。报告路径为`reports/courses/<release-id>_gates.json`。
 - 发布: tools/publish_course.py 写入 curriculum/manifest.json（含 sha256-tree 校验），Hub/门户按 manifest 下发, 不需要重建镜像。
 - 端到端: tests/integration/test_course_day.py（下发、不含教师材料、镜像干净、讲解可运行、泄露检查、仅登录即下发）+ test_releases / test_gateway_security / test_session_security / test_locale 共 31 项 PASS。
-- 已下发验证: 对现有账号执行 backfill 后 data/users/<账号>/模块一专项训练/ 下 Day01–Day09 齐全（ stu01/stu02/stu03 抽查）。
+- 已下发验证: 对现有账号执行backfill后，抽查账号的模块一Day01–Day09目录齐全（账号标识不写入报告）。
 
-## 在线专项练习题库 (2026-11-28)
-- curriculum/question_bank/bank.json: **165 题** (NumPy 25 / Pandas 80 / Matplotlib 20 / Seaborn 20 / sklearn 20)。
-- 题型: 看代码写输出 83 题、补全一个空 82 题; 每题含唯一/可接受答案、知识点、解释。无外部文件依赖。
-- 质量门: `sg docker -c "docker run --rm -v $PWD:/work -w /work -u 1000 -e HOME=/tmp ai-contest-notebook:stable python tools/check_question_bank.py"`
-  结果 **165 题 / 0 失败 / 0 未运行, PASS**。反向验证: 故意改错 pd-34 参考答案后，校验器返回 FAIL。
+## 在线专项练习题库 (V0.2历史基线，2026-11-28)
+本段是165题初版历史记录；当前V0.3扩至285题，准确状态和题类配额见下方“专项题库扩充”。
 - 学生端 `/practice/`: 按 Day/知识点筛选，输出题/代码填空、即时判分、错题订正与统计; 首次提交后展示答案/讲解。
 - `/practice/mistakes`: 个人未订正错题本。`/teacher/practice`: 学生答题次数/正确数/易错题统计。
 - 集成测试: `tests/integration/test_practice.py` 9 项 PASS (题库结构、逐题运行、错误答案反向测试、页面登录、错/对提交、错题进出、答案未提前暴露、教师统计)。
+
+## V0.3 OpenCV / PyTorch专项课程 (2026-11-28)
+
+| 发布ID | 模块/内容 | 学生交付 | 质量证据 | 状态 |
+|---|---|---|---|---|
+| day10-opencv-basics | 模块三 Day10 OpenCV图像基础 | NumPy图像/shape/dtype、imread/imwrite、BGR/RGB、resize、ROI、灰度；合成图 | `reports/courses/day10-opencv-basics_gates.json` 9/9 PASS | 已发布 |
+| day11-opencv-morphology | Day11 阈值、形态学、Sobel/Scharr | threshold/OTSU、腐蚀膨胀、OPEN/CLOSE/TOPHAT/BLACKHAT、Sobel CV_32F | 对应报告 9/9 PASS | 已发布 |
+| day12-opencv-contours-template | Day12 轮廓、ROI、模板匹配 | findContours、boundingRect、drawContours、matchTemplate、minMaxLoc最佳值方向 | 对应报告 9/9 PASS | 已发布 |
+| day13-opencv-card-digits | Day13 OpenCV综合数字识别 | 合成字符分割与真实模板匹配；训练版/函数名/参数/完整补全/限时版 | 对应报告 9/9 PASS；多个合成号码实际识别 | 已发布 |
+| day14-pytorch-tensor | 模块二 Day14 Tensor | Tensor创建、shape、索引、reshape、unsqueeze、argmax、device | 对应报告 9/9 PASS | 已发布 |
+| day15-pytorch-dataset | Day15 图像数据管线 | PIL/transforms/ImageFolder、80/20 split、DataLoader、batch shape；合成图 | 对应报告 9/9 PASS | 已发布 |
+| day16-pytorch-cnn | Day16 CNN形状 | 输入3×200×200、卷积3→12→24、两次池化、24×50×50、Linear 60000 | 对应报告 9/9 PASS | 已发布 |
+| day17-pytorch-training | Day17 训练循环 | CrossEntropyLoss、SGD lr=1e-4、五步训练、有限Loss与权重变化 | 对应报告 9/9 PASS；CPU小batch执行 | 已发布 |
+| day18-pytorch-save-eval | Day18 eval/保存/加载 | Accuracy、eval/no_grad、state_dict、weights_only、map_location、两个文件名 | 对应报告9/9 PASS | 已发布 |
+| day19-pytorch-predict | Day19 单图预测 | 独立predict_image完整函数、RGB、预处理、batch/device、类别与分数 | 对应报告9/9 PASS | 已发布 |
+| sample-student-m2-v1 | 学生组模块二端到端CNN样题复刻 | classification.ipynb、4类合成图片32 train/8 test、双state_dict、teacher copy | `reports/v03/sample_student_m2_validation.json` 8检查PASS；CUDA与CPU实际运行 | 已发布 |
+
+Day15示例与模块二样题均明确使用程序合成天气图标，不宣称真实天气数据或准确率。sample-m2的CUDA训练是在RTX3080实际执行（报告可见device/GPU/loss）；CPU副本 clean-kernel也通过。
+
+## 专项题库扩充
+
+| 类别 | 题数 | 验证 |
+|---|---:|---|
+| NumPy | 25 | 包含于全题库校验 |
+| Pandas | 80 | 同上 |
+| Matplotlib | 20 | 同上 |
+| Seaborn | 20 | 同上 |
+| Scikit-learn | 20 | 同上 |
+| OpenCV | 50 | `reports/v03/opencv_bank_validation.log`，实际容器运行0失败 |
+| PyTorch | 70 | `reports/v03/pytorch_bank_validation.log`，CPU小Tensor实际运行0失败 |
+| 总计 | 285 | `full_question_bank_validation.log`: 285/0失败；距300还缺15道NLTK/文本题 |
+
+Portal显式刷新命令：`docker compose exec portal python -m app.cli refresh-question-bank`；本轮加载到PostgreSQL的实际问题数285。

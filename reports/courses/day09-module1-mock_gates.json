@@ -1,6 +1,12 @@
 {
   "release_id": "day09-module1-mock",
   "result": "PASS",
+  "all_required_tests": true,
+  "required_test_count": 9,
+  "release_checksum": "acbbfaaa56781811034138851d8cf702229f06acc3bc481a311182e041e7851d",
+  "notebook_image": "ai-contest-notebook:stable",
+  "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+  "executed_at_utc": "2026-11-28T13:21:33.439130+00:00",
   "checks": [
     {
       "check": "03_函数名填空.ipynb vs 03_函数名填空答案.ipynb",

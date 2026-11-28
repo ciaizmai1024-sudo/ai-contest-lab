@@ -1,0 +1,59 @@
+release: day17-pytorch-training
+image: ai-contest-notebook:stable
+result: PASS
+
+### 03_函数名填空.ipynb (5 空)
+PASS blank count == 5 - found 5
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 04_参数填空.ipynb (4 空)
+PASS blank count == 4 - found 4
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 05_完整代码补全.ipynb (5 空)
+PASS blank count == 5 - found 5
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 07_独立实训.ipynb (5 空)
+PASS blank count == 5 - found 5
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 08_限时测试.ipynb (5 空)
+PASS blank count == 5 - found 5
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 错误修复
+PASS cell 0: buggy_fails=True fixed_passes=True ['RuntimeError: expected target dtype to be Long or Byte, but got Float'] 
+PASS cell 1: buggy_fails=True fixed_passes=True ['ValueError: Expected input batch_size (2) to match target batch_size (3).'] 
+PASS cell 2: buggy_fails=True fixed_passes=True ['RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn'] 
+PASS cell 3: buggy_fails=True fixed_passes=True ['TypeError: params argument given to the optimizer should be an iterable of Tensors or dicts, but got torch.FloatTensor'] 
+PASS cell 4: buggy_fails=True fixed_passes=True ['IndexError: Target 2 is out of bounds.'] 
+
+### 执行 01_知识点讲解.ipynb
+cells: 11 error outputs: 0
+
+### 执行 02_教师演示.ipynb
+cells: 13 error outputs: 0
+
+### 泄露检查
+PASS release leak check (exempt teaching lines: 93)

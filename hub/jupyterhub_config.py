@@ -1,4 +1,5 @@
 """JupyterHub configuration (Phase 1). All paths/values come from environment variables."""
+import json
 import os
 import sys
 
@@ -6,6 +7,7 @@ from dockerspawner import DockerSpawner
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services.gpu_slots import GpuSlots  # noqa: E402
+from services.resource_monitor import ResourceMonitor, ResourceProbeError  # noqa: E402
 
 c = get_config()  # noqa: F821
 
@@ -73,12 +75,33 @@ def _count_gpu_containers():
 
 
 GPU_SLOTS = GpuSlots(GPU_LIMIT, _count_gpu_containers)
+RESOURCE_STATUS_PATH = "/run/ai-contest-resource-status/latest.json"
+RESOURCE_MONITOR = ResourceMonitor(
+    data_dir=DATA_DIR, notebook_image=os.environ.get("NOTEBOOK_IMAGE", "ai-contest-notebook:stable"),
+    min_memory_mb=int(os.environ.get("MIN_HOST_MEMORY_AVAILABLE_MB", "4096")),
+    warning_memory_mb=int(os.environ.get("HOST_MEMORY_WARNING_MB", "8192")),
+    min_gpu_free_mb=int(os.environ.get("MIN_GPU_FREE_MEMORY_MB", "2048")),
+    disk_warning_percent=float(os.environ.get("DISK_WARNING_PERCENT", "90")),
+    disk_critical_percent=float(os.environ.get("DISK_CRITICAL_PERCENT", "95")))
 
 
 # Course delivery: curriculum/ is bind mounted read only and listed in curriculum/manifest.json.
 # Publishing a course never requires rebuilding this image. Teacher answers are not mounted here.
 from services.seeding import seeder_for  # noqa: E402
 SEEDER = seeder_for(USERS_DIR)
+
+
+def _persist_resource_snapshot(snapshot):
+    """Publish one aggregate, non-secret metrics snapshot for the teacher portal."""
+    if not snapshot:
+        return
+    os.makedirs(os.path.dirname(RESOURCE_STATUS_PATH), mode=0o755, exist_ok=True)
+    tmp = RESOURCE_STATUS_PATH + f".{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(snapshot, f, ensure_ascii=False)
+        f.write("\n")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, RESOURCE_STATUS_PATH)
 
 
 def _prepare_user_dir(spawner):
@@ -97,22 +120,46 @@ def _prepare_user_dir(spawner):
 async def _choose_device(spawner):
     """Decide CPU or GPU for this spawn. Never mutate the shared class-level config dicts."""
     state = await spawner.user.get_auth_state() or {}
+    # Admission is checked before creating/chowning workdir or starting Docker.
+    try:
+        snapshot = RESOURCE_MONITOR.admit_cpu()
+    except ResourceProbeError as exc:
+        _persist_resource_snapshot(exc.snapshot)
+        spawner.log.warning("resource admission refused %s: %s", spawner.user.name, exc)
+        raise RuntimeError(str(exc)) from exc
+    _persist_resource_snapshot(snapshot)
     spawner.extra_host_config = dict(BASE_HOST_CONFIG)
-    mode = "cpu"
+    mode, reason = "cpu", ""
     if state.get("gpu_allowed"):
-        if GPU_SLOTS.try_reserve(spawner.user.name):
-            spawner.extra_host_config["device_requests"] = GPU_DEVICE_REQUEST
-            mode = "gpu"
+        if not GPU_SLOTS.try_reserve(spawner.user.name):
+            reason = f"GPU并发数已达上限 {GPU_LIMIT}"
         else:
-            # GPU is full: the student still gets a working CPU notebook.
-            mode = "cpu-fallback"
-    spawner.environment = {**(spawner.environment or {}), "AI_CONTEST_GPU_MODE": mode}
-    spawner.log.info("device for %s: %s", spawner.user.name, mode)
+            snapshot, reason = RESOURCE_MONITOR.gpu_admission()
+            if snapshot:
+                snapshot["gpu_slot_limit"] = GPU_LIMIT
+                snapshot["gpu_slot_usage"] = _count_gpu_containers()
+            _persist_resource_snapshot(snapshot)
+            if reason:
+                GPU_SLOTS.release(spawner.user.name)
+            else:
+                spawner.extra_host_config["device_requests"] = GPU_DEVICE_REQUEST
+                mode = "gpu"
+    env = {**(spawner.environment or {}), "AI_CONTEST_GPU_MODE": mode}
+    if reason:
+        env["AI_CONTEST_RESOURCE_NOTICE"] = reason
+    if snapshot["memory_warning"]:
+        env["AI_CONTEST_HOST_WARNING"] = f"宿主机可用内存 {snapshot['memory_available_mb']}MB，资源紧张"
+    if snapshot["disk_warning"]:
+        env["AI_CONTEST_DISK_WARNING"] = f"数据盘使用率 {snapshot['disk']['used_percent_including_reserved']}%，请及时告知教师"
+    spawner.environment = env
+    spawner.log.info("resource admission %s: mem=%sMB disk=%s%% device=%s reason=%s",
+                     spawner.user.name, snapshot["memory_available_mb"],
+                     snapshot["disk"]["used_percent_including_reserved"], mode, reason or "-")
 
 
 async def _pre_spawn(spawner):
-    _prepare_user_dir(spawner)
     await _choose_device(spawner)
+    _prepare_user_dir(spawner)
 
 
 def _release_slot(spawner):
@@ -120,8 +167,17 @@ def _release_slot(spawner):
 
 
 c.Spawner.pre_spawn_hook = _pre_spawn
-c.Spawner.post_start_hook = _release_slot   # container is now counted by Docker itself
 c.Spawner.post_stop_hook = _release_slot
+
+# JupyterHub Spawner has no post-start hook. Wrap the actual DockerSpawner.start lifecycle so a
+# reserved slot is always released on success OR exception (the running-container count then owns it).
+_original_spawner_start = DockerSpawner.start
+async def _start_and_release_slot(spawner):
+    try:
+        return await _original_spawner_start(spawner)
+    finally:
+        GPU_SLOTS.release(spawner.user.name)
+DockerSpawner.start = _start_and_release_slot
 
 # Idle culler: stop servers that have been inactive for IDLE_TIMEOUT seconds (frees GPU slots).
 IDLE_TIMEOUT = int(os.environ.get("IDLE_TIMEOUT", "3600"))

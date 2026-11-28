@@ -12,6 +12,7 @@ The quality gates run inside the student image (docker). They are mandatory unle
 is given, in which case the reason MUST be recorded with --skip-gates-reason (audit trail).
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -39,7 +40,7 @@ def scan(release_id):
             rel = os.path.relpath(os.path.join(dirpath, f), root)
             if f.endswith(".ipynb"):
                 notebooks.append(rel)
-            elif f.endswith((".csv", ".png", ".jpg", ".txt", ".json")):
+            elif f.endswith((".csv", ".png", ".jpg", ".jpeg", ".txt", ".json", ".pth", ".pt")):
                 datasets.append(rel)
     return root, notebooks, datasets
 
@@ -74,6 +75,7 @@ def main():
     ap.add_argument("--kp", default="", help="comma separated knowledge point tags")
     ap.add_argument("--prereq", default="", help="comma separated release_ids")
     ap.add_argument("--pair", action="append", default=[], help="student:teacher:blanks quality gate")
+    ap.add_argument("--quality-report", default="", help="full PASS report JSON with matching release checksum and image ID")
     ap.add_argument("--skip-gates", action="store_true")
     ap.add_argument("--skip-gates-reason", default="")
     ap.add_argument("--retract", action="store_true")
@@ -123,19 +125,47 @@ def main():
         entry["published"] = False
     else:
         gates = []
-        if args.pair and not args.skip_gates:
+        if args.quality_report:
+            report_path = os.path.realpath(os.path.join(ROOT, args.quality_report))
+            if os.path.commonpath([ROOT, report_path]) != ROOT or not os.path.isfile(report_path):
+                raise SystemExit("quality report must be an existing file inside this repository")
+            report = json.load(open(report_path, encoding="utf-8"))
+            current = cm.tree_checksum(root)
+            if (report.get("release_id") != args.release_id or report.get("result") != "PASS"
+                    or not report.get("all_required_tests")
+                    or report.get("release_checksum") != current.get("value")
+                    or not report.get("notebook_image_id") or not report.get("executed_at_utc")):
+                print("NOT PUBLISHED: quality report missing/failing or stale for current release tree")
+                return 1
+            report_sha = cm.file_sha256(report_path)
+            entry["quality_gates"] = [{
+                "result": "PASS", "report": os.path.relpath(report_path, ROOT),
+                "report_sha256": report_sha, "release_checksum": current["value"],
+                "notebook_image": report["notebook_image"],
+                "notebook_image_id": report["notebook_image_id"],
+                "executed_at_utc": report["executed_at_utc"],
+                "required_test_count": report["required_test_count"],
+                "teacher_answers_validated": True}]
+        elif args.pair and not args.skip_gates:
             gates = run_gates(args.release_id, args.pair)
             for spec, ok, tail in gates:
                 print(("GATE PASS " if ok else "GATE FAIL ") + spec + (" | " + tail if tail else ""))
             if not all(ok for _, ok, _ in gates):
                 print("NOT PUBLISHED: quality gates failed")
                 return 1
-            entry["quality_gates"] = [{"pair": s, "result": "pass"} for s, _, _ in gates]
+            # Pair-only legacy validation does not constitute the complete day gate set.
+            # Keep the artifact publishable only when explicitly identified as unverified.
+            entry["quality_gates"] = [{"pair": s, "result": "UNVERIFIED",
+                                       "reason": "pair-only validation; no bound full quality report"}
+                                      for s, _, _ in gates]
         elif args.skip_gates:
             if not args.skip_gates_reason:
                 raise SystemExit("--skip-gates requires --skip-gates-reason (audit trail)")
-            entry["quality_gates"] = [{"pair": "none", "result": "skipped",
+            entry["quality_gates"] = [{"pair": "none", "result": "UNVERIFIED",
                                        "reason": args.skip_gates_reason}]
+        elif not args.pair:
+            print("NOT PUBLISHED: supply a full --quality-report or explicitly mark emergency release UNVERIFIED")
+            return 1
         entry["published"] = bool(args.publish)
     entry = cm.validate(entry)
     by_id[args.release_id] = entry

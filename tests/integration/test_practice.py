@@ -1,4 +1,4 @@
-"""165 题在线专项练习 (题库加载 + 学生答题 + 错题本 + 教师统计).
+"""285 题在线专项练习 (题库加载 + 学生答题 + 错题本 + 教师统计).
 
 真实运行的 compose 栈; 学生账号通过门户 HTTP 界面操作 (不直接写数据库)。
 """
@@ -73,8 +73,8 @@ class Test01QuestionBank(unittest.TestCase):
     def test_01_counts_and_shape(self):
         data = json.load(open(BANK, encoding="utf-8"))
         qs = data["questions"]
-        self.assertEqual(len(qs), 165)
-        quota = {"NumPy": 25, "Pandas": 80, "Matplotlib": 20, "Seaborn": 20, "sklearn": 20}
+        self.assertEqual(len(qs), 285)
+        quota = {"NumPy": 25, "Pandas": 80, "Matplotlib": 20, "Seaborn": 20, "sklearn": 20, "OpenCV": 50, "PyTorch": 70}
         got = {}
         for q in qs:
             got[q["topic"].split("/")[0]] = got.get(q["topic"].split("/")[0], 0) + 1
@@ -112,7 +112,7 @@ class Test01QuestionBank(unittest.TestCase):
             os.remove(bad)
 
     def test_02_bank_validator_passes_in_image(self):
-        """在 notebook 镜像里真的把 165 题各跑一遍 (答案错了必须失败)。"""
+        """在 notebook 镜像里逐题运行题库 (答案错了必须失败)。"""
         r = sh(f'docker run --rm -v $PWD:/work -w /work -u 1000 -e HOME=/tmp '
                f'ai-contest-notebook:stable python tools/check_question_bank.py')
         self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-800:])
@@ -136,12 +136,16 @@ class Test02StudentPractice(unittest.TestCase):
         _, page = self.s.get("/student/")
         m = re.search(r"在线专项练习（(\d+) 题）", page)
         self.assertIsNotNone(m, page[:300])
-        self.assertEqual(int(m.group(1)), 165)
+        self.assertEqual(int(m.group(1)), 285)
+        self.assertIn("Tensor创建、维度、索引与设备迁移", page)
+        self.assertIn("OpenCV图像基础：NumPy数组、颜色空间、ROI与缩放", page)
+        self.assertIn("模块二 PyTorch专项训练", page)
+        self.assertIn("模块三 OpenCV专项训练", page)
 
     def test_02_list_and_question_pages(self):
         code, page = self.s.get("/practice/")
         self.assertEqual(code, 200)
-        self.assertEqual(page.count("<tr>") - 1, 165)
+        self.assertEqual(page.count("<tr>") - 1, 285)
         qid = re.search(r'href="/practice/([a-z]+-\d+)"', page).group(1)
         code, page = self.s.get(f"/practice/{qid}")
         self.assertEqual(code, 200)
@@ -190,9 +194,14 @@ class Test03TeacherView(unittest.TestCase):
         code, page = t.get("/teacher/practice")
         self.assertEqual(code, 200)
         self.assertIn("专项练习进度", page)
+        code, page = t.get("/teacher/resources")
+        self.assertEqual(code, 200)
+        self.assertIn("宿主机与Notebook资源状态", page)
+        self.assertIn("数据目录磁盘使用率", page)
         s = Session()
         code, page = s.get("/teacher/practice")   # 匿名访问会被重定向到登录页
         self.assertNotIn("专项练习进度", page)
+        self.assertNotIn("宿主机与Notebook资源状态", page)
         self.assertEqual(code, 200)
 
 

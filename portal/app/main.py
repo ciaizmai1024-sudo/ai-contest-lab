@@ -2,6 +2,7 @@ import json
 import os
 import secrets
 import sys
+import time
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Form, HTTPException, Request
@@ -290,6 +291,35 @@ def course_schedule(user) -> list:
     return rows
 
 
+def published_training(user, module: str) -> list:
+    """Published module 2/3 lesson links; returns only entries present in manifest."""
+    rows = []
+    for course in load_courses(module):
+        if not course.get("day"):
+            continue
+        rows.append((course.get("day"), course.get("title", ""), course.get("estimated_minutes", 0),
+                     course.get("difficulty", ""), _lab_link(user, course)))
+    return sorted(rows, key=lambda row: row[0])
+
+
+def _student_resource_alert():
+    """Expose only an aggregate current admission warning; no usernames/container IDs."""
+    path = os.environ.get("RESOURCE_STATUS_FILE", "")
+    try:
+        with open(path, encoding="utf-8") as f:
+            snapshot = json.load(f)
+        if time.time() - float(snapshot.get("observed_at", 0)) > 600:
+            return "资源快照过期；新环境启动状态请联系教师确认。"
+        if snapshot.get("disk_critical"):
+            pct = snapshot.get("disk", {}).get("used_percent_including_reserved", "?")
+            return f"宿主机磁盘已达临界水位（{pct}%）；为保护学生文件，暂时暂停新的Notebook启动，已运行环境不受影响。请联系教师/管理员。"
+        if snapshot.get("memory_available_mb", 10**9) < int(os.environ.get("MIN_HOST_MEMORY_AVAILABLE_MB", "4096")):
+            return "宿主机可用内存不足，暂时无法启动新的Notebook；请联系教师。"
+        return ""
+    except Exception:
+        return ""
+
+
 @app.get("/student/", response_class=HTMLResponse)
 def student_home(request: Request, user=Depends(current_user)):
     if user is None:
@@ -301,6 +331,9 @@ def student_home(request: Request, user=Depends(current_user)):
                 "link": _lab_link(user, c)} for c in courses if not c.get("day")]
     bank = import_question_bank()
     return render(request, "student_home.html", user=user, schedule=course_schedule(user), bank=bank,
+                  resource_alert=_student_resource_alert(),
+                  module2_courses=published_training(user, "module2"),
+                  module3_courses=published_training(user, "module3"),
                   sample_courses=samples, lab_root=f"/hub/user/{user.username}/lab/tree/")
 
 
@@ -483,6 +516,25 @@ def practice_submit(qid: str, request: Request, answer: str = Form(""), csrf: st
         db.commit()
     return RedirectResponse(f"/practice/{qid}?feedback={'正确' if ok else '不对, 再看一遍代码'}"
                             f"&correct={'1' if ok else '0'}", status_code=303)
+
+
+@app.get("/teacher/resources", response_class=HTMLResponse)
+def teacher_resource_status(request: Request, user=Depends(current_user)):
+    if not _require_teacher(user):
+        return RedirectResponse("/", status_code=303)
+    path = os.environ.get("RESOURCE_STATUS_FILE", "")
+    data, error = {}, ""
+    try:
+        if not path or not os.path.isfile(path):
+            error = "Hub 尚未写入资源快照（学生下一次启动环境时更新）。"
+        else:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            if time.time() - float(data.get("observed_at", 0)) > 600:
+                error = "资源快照超过10分钟，属于过期数据；请勿据此判断当前准入。"
+    except Exception as exc:  # noqa: BLE001
+        error = f"资源快照读取失败：{type(exc).__name__}"
+    return render(request, "teacher_resources.html", user=user, data=data, error=error)
 
 
 @app.get("/teacher/practice", response_class=HTMLResponse)

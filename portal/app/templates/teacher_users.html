@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
 <section class="card">
-<p><a href="/teacher/practice">练习进度与错题统计</a></p><h2>账号与权限管理</h2>
+<p><a href="/teacher/practice">练习进度与错题统计</a> · <a href="/teacher/resources">宿主机资源状态</a></p><h2>账号与权限管理</h2>
 {% if error %}<p class="err">{{ error }}</p>{% endif %}
 {% if notice and not error %}<p class="ok">{{ notice }}</p>{% endif %}
 {% if new_account %}<p class="ok">账号 <b>{{ new_account[0] }}</b> 的随机初始密码为 <b>{{ new_account[1] }}</b>（只显示一次，请立即告知本人，首次登录需修改）。</p>{% endif %}

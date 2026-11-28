@@ -1,0 +1,43 @@
+release: day02-pandas-v1
+image: ai-contest-notebook:stable
+result: PASS
+
+### 03_代码填空.ipynb (10 空)
+PASS blank count == 10 - found 10
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 06_独立实训.ipynb (6 空)
+PASS blank count == 6 - found 6
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 07_限时测试.ipynb (6 空)
+PASS blank count == 6 - found 6
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none (shared boilerplate: 0)
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 
+
+### 错误修复
+PASS cell 0: buggy_fails=True fixed_passes=True ["KeyError: 'Math'"] 
+PASS cell 1: buggy_fails=True fixed_passes=True ["TypeError: 'tuple' object is not callable"] 
+PASS cell 2: buggy_fails=True fixed_passes=True ["FileNotFoundError: [Errno 2] No such file or directory: 'day02_students.csv'"] 
+PASS cell 3: buggy_fails=True fixed_passes=True ['AssertionError'] 
+PASS cell 4: buggy_fails=True fixed_passes=True ["TypeError: float() argument must be a string or a real number, not 'method'"] 
+
+### 执行 01_知识点讲解.ipynb
+cells: 12 error outputs: 0
+
+### 执行 02_教师演示.ipynb
+cells: 13 error outputs: 0
+
+### 泄露检查
+PASS release leak check (exempt teaching lines: 59)

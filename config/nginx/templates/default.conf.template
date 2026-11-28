@@ -37,6 +37,8 @@ server {
         auth_request_set $portal_role $upstream_http_x_portal_role;
         auth_request_set $portal_gpu $upstream_http_x_portal_gpu;
         error_page 401 = @portal_login;
+        proxy_intercept_errors on;
+        error_page 500 = @hub_spawn_failure;
 
         proxy_pass http://hub;
         # Identity comes only from the portal session check; proxy_set_header also removes any
@@ -79,6 +81,10 @@ server {
         auth_request /_portal_auth;
         error_page 401 = @portal_login;
         proxy_pass http://hub;
+        # A newly spawned server can briefly refuse port 8888 while JupyterLab initializes.
+        # Keep HTTP/WebSocket clients on a clear retry page instead of a generic 502/503.
+        proxy_intercept_errors on;
+        error_page 502 503 504 = @notebook_starting;
         proxy_set_header X-Remote-User "";
         proxy_set_header X-Portal-Role "";
         proxy_set_header X-Portal-GPU "";
@@ -91,6 +97,17 @@ server {
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_read_timeout 3600s;
+    }
+
+    location @hub_spawn_failure {
+        default_type text/html;
+        return 500 '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验环境未启动</title><body style="font:16px sans-serif;max-width:42rem;margin:4rem auto;padding:1rem"><h2>Notebook没有启动</h2><p>可能原因包括主机资源准入拒绝、Docker启动失败或Hub服务异常。你的个人文件不会因此被删除。</p><p>请返回<a href="/student/">学生工作台</a>，稍后重试；若重复失败，请联系教师并提供失败时间。教师可在后台查看宿主机资源快照。</p></body></html>';
+    }
+
+    location @notebook_starting {
+        default_type text/html;
+        add_header Retry-After 3 always;
+        return 503 '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验环境启动中</title><body style="font:16px sans-serif;max-width:42rem;margin:4rem auto;padding:1rem"><h2>Notebook正在启动或暂时不可用</h2><p>新环境启动时JupyterLab可能需要短暂初始化。系统不会因此删除你的文件。</p><p>页面将自动重试；如果超过2分钟仍未恢复，请返回<a href="/hub/">实验环境控制面板</a>检查启动状态，或联系教师。不要在多个标签页重复点击启动。</p><meta http-equiv="refresh" content="3"></body></html>';
     }
 
     location / {

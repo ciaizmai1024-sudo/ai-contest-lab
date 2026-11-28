@@ -11,12 +11,15 @@ Checks (all executed for real in ai-contest-notebook:stable):
   * answers never appear in any student-visible notebook
 Writes reports/courses/<release>_gates.log and <release>_gates.json.
 """
+import datetime
 import json
 import os
 import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "shared"))
+import course_manifest  # noqa: E402
 IMAGE = os.environ.get("NB_IMAGE", "ai-contest-notebook:stable")
 
 
@@ -69,9 +72,22 @@ def main():
 
     os.makedirs(os.path.join(ROOT, "reports", "courses"), exist_ok=True)
     ok = all(r["passed"] for r in results)
-    summary = {"release_id": rid, "result": "PASS" if ok else "FAIL",
-               "checks": [{"check": r["check"], "result": "PASS" if r["passed"] else "FAIL",
-                           "detail": r["detail"]} for r in results]}
+    image_id_run = subprocess.run(
+        ["sg", "docker", "-c", f"docker image inspect {IMAGE} --format '{{{{.Id}}}}'"],
+        capture_output=True, text=True, timeout=30)
+    image_id = image_id_run.stdout.strip() if image_id_run.returncode == 0 else ""
+    rel_root = os.path.join(ROOT, "curriculum", "releases", rid)
+    summary = {
+        "release_id": rid,
+        "result": "PASS" if ok else "FAIL",
+        "all_required_tests": bool(ok and results),
+        "required_test_count": len(results),
+        "release_checksum": course_manifest.tree_checksum(rel_root)["value"] if os.path.isdir(rel_root) else "",
+        "notebook_image": IMAGE,
+        "notebook_image_id": image_id,
+        "executed_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "checks": [{"check": r["check"], "result": "PASS" if r["passed"] else "FAIL",
+                    "detail": r["detail"]} for r in results]}
     with open(os.path.join(ROOT, "reports", "courses", rid + "_gates.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, ensure_ascii=False, indent=2)
     with open(os.path.join(ROOT, "reports", "courses", rid + "_gates.log"), "w", encoding="utf-8") as fh:

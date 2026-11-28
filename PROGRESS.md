@@ -33,7 +33,7 @@
 - 删除门户全部 23 个账号 (含 admin、教师账号、测试账号、stutest_a/stutest_b), 审计日志保留 (action=purge_all_users)。
 - 删除前已通过 Hub API 停止这些账号的运行中 Notebook (0 个剩余)。
 - 学生工作目录 data/users/* 未删除 (数据不属于账号记录)。
-- 新建: stu1、stu2 (学生, 默认密码 asdfzxcv, 未强制首次修改)。验证: 门户登录成功, 单点登录进入 Hub, 错误密码被拒绝。
+- 历史账号恢复记录：曾创建两个学生测试账号并使用默认口令；用户名/口令细节从当前文档移除。该口令曾进入公开Git历史，必须由管理员轮换（见docs/SECURITY.md）。
 - **当前没有教师或管理员账号**。需要创建后才能在网页端管理学生。
 
 ## admin 恢复与账号管理 (操作记录)
@@ -53,7 +53,7 @@
 - 本机 ~/frpc-llama.toml 新增代理 ai-contest-lab: 127.0.0.1:80 -> 858144.xyz:18006 (已 frpc reload, 其它隧道未受影响)。frpc 配置含令牌, 不在仓库内。
 - VPS: /etc/nginx/sites-available/858144.xyz 恢复 443 块, 反代 127.0.0.1:18006, X-Forwarded-Proto https。备份: /root/858144.xyz.before-platform.<时间戳>。
 - 本地 nginx 模板新增 absolute_redirect off, 使跳转保持 https 公网地址与局域网 http 地址。
-- 验证: https://858144.xyz/healthz 200; http 301 到 https; 门户登录 (stu01) 后 /hub/ 自动进入 /user/stu01/lab (SSO 在公网 https 下通过)。
+- 验证: https://858144.xyz/healthz 200; http 301 到 https; 测试学生门户登录后 /hub/ 自动进入其个人Notebook (SSO 在公网 https 下通过)。
 - 注意: COOKIE_SECURE 仍为 0 (局域网 http 仍需可登录); 公网访问 cookie 未加 Secure 标记。
 
 ## 课程下发修复 (学生看不到 Day01/Day02)
@@ -62,3 +62,30 @@
   1) 对所有现有学生目录执行一次补发 (python -m services.seeding backfill), 正在运行的 Notebook 无需重启即可看到;
   2) 学生登录 Hub 时也会补发 (gateway_auth), 以后发布新课程, 学生下次登录即可获得。
 - 验证: tests/integration/test_course_day.py (6 项, 含“只登录即下发”); test_releases 等回归通过。
+
+## V0.3 continuation (2026-11-28)
+
+### Baseline / operational findings
+- Verified latest baseline HEAD `78b5d6fbccbf69c7870d51ab7b1cdd20e5d1a359`, initial worktree clean; reports/v03 holds baseline and host snapshots.
+- LAN and public `/healthz` returned 200. Root disk changed during the session and currently measures 95.18% used including reserved blocks (about 23.6GB user-available); MemAvailable about60GB; RTX3080 current sample ~11.9GB free.
+- Historical 503s are primarily observed at fresh-user proxy readiness (`ECONNREFUSED` before per-user Jupyter server listens); one prior Jupyter API readiness timed out at 120s and could not be reproduced in current 40-test run. Nginx now serves Chinese retry/error pages; Hub healthcheck added.
+- Resource admission now samples host-visible CPU, memory, DATA_DIR disk, Docker notebook/memory counts and GPU telemetry through a disposable constrained GPU probe. At current disk 95.18% the policy correctly refuses new spawn; existing notebooks are not stopped. Controlled refusal returned Chinese page and persisted a teacher resource snapshot.
+- Seeder bugfix test now executes code in disposable temporary cwd to avoid generated artifacts contaminating release hashes.
+
+### OpenCV delivery
+- Day10–Day13 built using existing daykit/run_gates/publish_course workflow and published immediately. Each full report has 9/9 PASS and evidence-bound manifest report SHA/release checksum/image ID.
+- Day13 uses actual contour segmentation + normalized template matching on several generated fictional digit strings; no hard-coded number lookup.
+- Added 50 self-contained OpenCV practice questions. Image-container validation: 50 questions, 0 failed.
+
+### PyTorch/Module2 delivery
+- Day14–Day19 built/published, each nine quality checks PASS. Covers Tensor, ImageFolder, CNN shape, CPU training, evaluation/state_dict persistence and image prediction.
+- Built `sample-student-m2-v1` with 32 synthetic train and 8 synthetic test weather icons in cloudy/rain/shine/sunrise classes. It is explicitly not official weather data and its metrics are not real-world performance claims.
+- Executed full sample notebook on RTX3080 CUDA (device/GPU identified by notebook output, two epochs, finite loss, actual state_dict save/load, 8 independent images). Also clean-kernel CPU execution passed. Both checkpoint names exist; tensors equivalent and load safely.
+- Added 70 PyTorch mini questions; validator CPU-run: 70, 0 failed. Total bank 285 (target 300 still short 15 worker/NLTK questions).
+
+### Regression/current limits
+- Resource monitor unit tests: 5 PASS; GPU slot + seeding unit tests: 16 PASS in the last run.
+- Practice integration: 9 PASS with DB question count 285; teacher resource page access checks included.
+- Unified CPU/GPU integration: 7 tests passed before the disk threshold crossed critical. A later run was refused at admission due to current disk critical threshold; do not treat as GPU failure.
+- Full 40-test mixed integration passed before the current disk-critical state. At the current 95.18% disk occupancy, do not rerun suites that create Notebook containers; new starts are intentionally gated.
+- Formal Module1 variants/180-minute exam, username→UUID migration, strict network isolation, private repo/history cleanup and credential rotation remain unresolved/admin-dependent.

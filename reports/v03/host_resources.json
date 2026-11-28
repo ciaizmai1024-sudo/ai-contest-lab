@@ -1,0 +1,53 @@
+{
+  "observed_at": "2026-11-28T21:37:37+0800",
+  "git_head": "78b5d6fbccbf69c7870d51ab7b1cdd20e5d1a359",
+  "disk_root": {
+    "size_bytes": 490577010688,
+    "available_user_bytes": 22678024192,
+    "used_percent_including_reserved": 95.38
+  },
+  "memory_available_mb": 58306,
+  "memory_total_mb": 64109,
+  "gpu_query": "NVIDIA GeForce RTX 3080, 12288, 1, 11912, 0, 36",
+  "question_count_db": "285",
+  "compose_ps": "ai-contest-lab-jupyterhub-1 Up 55 seconds (healthy)\nai-contest-lab-nginx-1 Up 41 minutes\nai-contest-lab-portal-1 Up 5 minutes (healthy)\nai-contest-lab-postgres-1 Up 11 hours (healthy)",
+  "docker_system_df": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          8         5         13.24GB   1.136GB (8%)\nContainers      5         5         5.284MB   0B (0%)\nLocal Volumes   1         1         666B      0B (0%)\nBuild Cache     164       0         13.47GB   1GB",
+  "last_resource_snapshot": {
+    "observed_at": 1795873019.0428264,
+    "cpu_count": 20,
+    "cpu_utilization_percent": 10.5,
+    "load_average": [
+      5.22119140625,
+      3.66015625,
+      3.69970703125
+    ],
+    "memory_available_mb": 59106,
+    "memory_warning": false,
+    "docker": {
+      "notebook_count": 1,
+      "gpu_notebook_count": 1,
+      "notebook_memory_usage_bytes": 397123584,
+      "memory_stats_errors": 0,
+      "memory_stats_complete": true,
+      "notebooks": [
+        {
+          "gpu_requested": true,
+          "memory_usage_bytes": 397123584
+        }
+      ]
+    },
+    "disk": {
+      "path": "/home/wubin/github/ai-contest-lab/data",
+      "total_bytes": 490577010688,
+      "free_bytes": 22739111936,
+      "available_bytes": 22739111936,
+      "used_percent_including_reserved": 95.36
+    },
+    "disk_warning": true,
+    "disk_critical": true
+  },
+  "urls": {
+    "lan_healthz": "200",
+    "public_healthz": "200"
+  }
+}

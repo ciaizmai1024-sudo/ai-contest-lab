@@ -5,6 +5,7 @@ Each code cell is self-contained and ends with asserts. For every cell pair:
 Usage: python tools/check_bugfix.py <student.ipynb> <teacher.ipynb> [--cwd <folder>]"""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,9 +27,7 @@ def run(src, cwd):
         os.unlink(name)
 
 
-def main():
-    s, t = sys.argv[1], sys.argv[2]
-    cwd = sys.argv[sys.argv.index("--cwd") + 1] if "--cwd" in sys.argv else os.path.dirname(os.path.abspath(s))
+def check_in_cwd(s, t, cwd):
     sc, tc = code_cells(s), code_cells(t)
     assert len(sc) == len(tc), "cell count differs"
     bad = False
@@ -41,7 +40,21 @@ def main():
         bad |= not ok
         print("PASS" if ok else "FAIL", f"cell {i}: buggy_fails={rc_s != 0} fixed_passes={rc_t == 0}",
               msg_s[:1] if rc_s else "", msg_t[:1] if rc_t else "")
-    sys.exit(1 if bad else 0)
+    return 1 if bad else 0
+
+
+def main():
+    s, t = sys.argv[1], sys.argv[2]
+    if "--cwd" in sys.argv:
+        return check_in_cwd(s, t, sys.argv[sys.argv.index("--cwd") + 1])
+    # Bugfix gates must not pollute immutable release directories with generated figures,
+    # checkpoints, or temporary files. Copy only the course data into a throwaway workdir.
+    source_dir = os.path.dirname(os.path.abspath(s))
+    with tempfile.TemporaryDirectory(prefix="course-bugfix-") as cwd:
+        data_dir = os.path.join(source_dir, "data")
+        if os.path.isdir(data_dir):
+            shutil.copytree(data_dir, os.path.join(cwd, "data"))
+        return check_in_cwd(s, t, cwd)
 
 
 if __name__ == "__main__":

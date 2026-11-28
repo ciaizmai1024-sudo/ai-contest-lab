@@ -74,9 +74,15 @@
       },
       "quality_gates": [
         {
-          "pair": "none",
-          "result": "skipped",
-          "reason": "质量门已在本轮通过, 证据 reports/course/day_delivery_integration.log 与 regression.log"
+          "result": "PASS",
+          "report": "reports/courses/day01-numpy-v1_gates.json",
+          "report_sha256": "9cc1325f6398fe21168660ec1fdb47c8b26dd3bf672dc6b7e908118a41dd9dc0",
+          "release_checksum": "868b4f17d8f17080e63341d1466cec7166448eab313e044f8902892b22150cb0",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:16:57.127604+00:00",
+          "required_test_count": 7,
+          "teacher_answers_validated": true
         }
       ],
       "published": true
@@ -121,9 +127,15 @@
       },
       "quality_gates": [
         {
-          "pair": "none",
-          "result": "skipped",
-          "reason": "质量门已在本轮通过, 证据 reports/course/*.log"
+          "result": "PASS",
+          "report": "reports/courses/day02-pandas-v1_gates.json",
+          "report_sha256": "07f90ce274be5a4bf2e021fd6620043f207fc439b716c61f0e9ffc92ef2ae553",
+          "release_checksum": "b4a5027c95f1bd8fadfd468fd7930546bbcabd3461dc9966e4a75a3a64fafdc7",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:17:17.746669+00:00",
+          "required_test_count": 7,
+          "teacher_answers_validated": true
         }
       ],
       "published": true
@@ -170,9 +182,15 @@
       },
       "quality_gates": [
         {
-          "pair": "none",
-          "result": "skipped",
-          "reason": "质量门 9/9 PASS, 证据 reports/courses/day03-data-cleaning_gates.log"
+          "result": "PASS",
+          "report": "reports/courses/day03-data-cleaning_gates.json",
+          "report_sha256": "ff5e7666e521a4e906cd8f547c08321b2759d656784e61da268924222ca925ab",
+          "release_checksum": "9ba50ff43ccc026107fab5892536ac24c27f83b970377f8bf9bf387f7c8aa135",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:17:46.186184+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
         }
       ],
       "published": true
@@ -217,9 +235,15 @@
       },
       "quality_gates": [
         {
-          "pair": "none",
-          "result": "skipped",
-          "reason": "质量门 9/9 PASS, 证据 reports/courses/day04-boolean-iqr_gates.log"
+          "result": "PASS",
+          "report": "reports/courses/day04-boolean-iqr_gates.json",
+          "report_sha256": "111267024999484d8d1c5c1512c7a2af800474bd82bdaa9edba21471d0438dea",
+          "release_checksum": "20dc1c5ecb23b5424cbeb9a7cb878a801cc322c484fdedb755128df98b141219",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:18:14.189452+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
         }
       ],
       "published": true
@@ -264,9 +288,15 @@
       },
       "quality_gates": [
         {
-          "pair": "none",
-          "result": "skipped",
-          "reason": "质量门 9/9 PASS, 证据 reports/courses/day05-feature-engineering_gates.log"
+          "result": "PASS",
+          "report": "reports/courses/day05-feature-engineering_gates.json",
+          "report_sha256": "eabf33f69377a1e6e909a877cc24fa7a80e7b2dfe68a0925748d85fbc417b851",
+          "release_checksum": "a458b107db4d7959fe2b18dc69b0a622507a4b4695eead8ffde7d37c7cf2f781",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:18:42.579101+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
         }
       ],
       "published": true
@@ -312,9 +342,15 @@
       },
       "quality_gates": [
         {
-          "pair": "none",
-          "result": "skipped",
-          "reason": "质量门 9/9 PASS, 证据 reports/courses/day06-matplotlib_gates.log"
+          "result": "PASS",
+          "report": "reports/courses/day06-matplotlib_gates.json",
+          "report_sha256": "70a2a7103b7514f7206e416a08504adbf48076b35d86e7a8ceb6b282b5b2a961",
+          "release_checksum": "111f6928db59c3f3b6cdd05e20716f946c5a0dff37821204f17aabe6f9fbd480",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:19:18.602825+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
         }
       ],
       "published": true
@@ -358,7 +394,20 @@
         "value": "6cb442d448882379b00ded2158728991a27393b559e022c9f2f9ffc00617a46d",
         "files": 10
       },
-      "published": true
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day07-seaborn_gates.json",
+          "report_sha256": "9d88bec9aca1cf2bdd2e919f43d22723b9e3c57d468e337b76adb568886e9d60",
+          "release_checksum": "6cb442d448882379b00ded2158728991a27393b559e022c9f2f9ffc00617a46d",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:20:04.430180+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ]
     },
     {
       "release_id": "day08-sklearn",
@@ -397,7 +446,20 @@
         "value": "1340f958ff4e3d4c956430c338f20dda691490b6fee614c2adcfe60f1cd74b5c",
         "files": 9
       },
-      "published": true
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day08-sklearn_gates.json",
+          "report_sha256": "a6a4b46327a435a11e746cfc445f300c8d4049997e8c0baf4f850e3bfba7d3ff",
+          "release_checksum": "1340f958ff4e3d4c956430c338f20dda691490b6fee614c2adcfe60f1cd74b5c",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:20:49.639389+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ]
     },
     {
       "release_id": "day09-module1-mock",
@@ -437,6 +499,423 @@
         "value": "acbbfaaa56781811034138851d8cf702229f06acc3bc481a311182e041e7851d",
         "files": 9
       },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day09-module1-mock_gates.json",
+          "report_sha256": "2f8703e89b1f0635dd62b73a8e63a570e361539479cd2f1f50aef2ef498fbcb5",
+          "release_checksum": "acbbfaaa56781811034138851d8cf702229f06acc3bc481a311182e041e7851d",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:21:33.439130+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ]
+    },
+    {
+      "release_id": "sample-student-m2-v1",
+      "module": "module2",
+      "day": 0,
+      "title": "学生组模块二：天气图片分类（合成教学数据版）",
+      "description": "PyTorch CNN完整训练、state_dict保存加载与独立图像预测；图像由程序合成，非官方天气数据。",
+      "version": "1",
+      "destination": "学生组样题/模块二_天气图像分类",
+      "knowledge_points": [
+        "ImageFolder",
+        "CNN",
+        "CrossEntropyLoss",
+        "SGD",
+        "train_loop",
+        "state_dict",
+        "predict_image"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "classification.ipynb"
+      ],
+      "datasets": [
+        "manifest.json",
+        "dataset/cloudy/cloudy_00.png",
+        "dataset/cloudy/cloudy_01.png",
+        "dataset/cloudy/cloudy_02.png",
+        "dataset/cloudy/cloudy_03.png",
+        "dataset/cloudy/cloudy_04.png",
+        "dataset/cloudy/cloudy_05.png",
+        "dataset/cloudy/cloudy_06.png",
+        "dataset/cloudy/cloudy_07.png",
+        "dataset/rain/rain_00.png",
+        "dataset/rain/rain_01.png",
+        "dataset/rain/rain_02.png",
+        "dataset/rain/rain_03.png",
+        "dataset/rain/rain_04.png",
+        "dataset/rain/rain_05.png",
+        "dataset/rain/rain_06.png",
+        "dataset/rain/rain_07.png",
+        "dataset/shine/shine_00.png",
+        "dataset/shine/shine_01.png",
+        "dataset/shine/shine_02.png",
+        "dataset/shine/shine_03.png",
+        "dataset/shine/shine_04.png",
+        "dataset/shine/shine_05.png",
+        "dataset/shine/shine_06.png",
+        "dataset/shine/shine_07.png",
+        "dataset/sunrise/sunrise_00.png",
+        "dataset/sunrise/sunrise_01.png",
+        "dataset/sunrise/sunrise_02.png",
+        "dataset/sunrise/sunrise_03.png",
+        "dataset/sunrise/sunrise_04.png",
+        "dataset/sunrise/sunrise_05.png",
+        "dataset/sunrise/sunrise_06.png",
+        "dataset/sunrise/sunrise_07.png",
+        "models/test_weather.pth",
+        "models/weather.pth",
+        "test_images/cloudy/cloudy_00.png",
+        "test_images/cloudy/cloudy_01.png",
+        "test_images/rain/rain_00.png",
+        "test_images/rain/rain_01.png",
+        "test_images/shine/shine_00.png",
+        "test_images/shine/shine_01.png",
+        "test_images/sunrise/sunrise_00.png",
+        "test_images/sunrise/sunrise_01.png"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "综合",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "cb64712d1a6fb5da5ed5692b55fd2b78cf133f7c6344e0273232d26c49f3e555",
+        "files": 45
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/v03/sample_student_m2_validation.json",
+          "report_sha256": "5e870ca0c74e27245d364a94404db7d678368d3a3f9f29fbd8b7a0309344247c",
+          "release_checksum": "cb64712d1a6fb5da5ed5692b55fd2b78cf133f7c6344e0273232d26c49f3e555",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T13:11:39.764536+00:00",
+          "required_test_count": 8,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day14-pytorch-tensor",
+      "module": "module2",
+      "day": 14,
+      "title": "PyTorch Tensor创建、维度、索引与设备迁移",
+      "description": "",
+      "version": "1",
+      "destination": "模块二专项训练/Day14_Tensor基础",
+      "knowledge_points": [
+        "Tensor",
+        "shape",
+        "dtype",
+        "reshape",
+        "unsqueeze",
+        "argmax",
+        "torch.device"
+      ],
+      "prerequisites": [
+        "day13-opencv-card-digits"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 180,
+      "difficulty": "基础",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "00d69395dc3441d63fe066cf7759eaa39832b65387b7b6029c32b51f4f2a5293",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day14-pytorch-tensor_gates.json",
+          "report_sha256": "6b0c4c9f6dfda1b46e3ad7e15ffc220d3d6be39cfcea4de68e4de7eb0f6625a0",
+          "release_checksum": "00d69395dc3441d63fe066cf7759eaa39832b65387b7b6029c32b51f4f2a5293",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:47:14.276938+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day15-pytorch-dataset",
+      "module": "module2",
+      "day": 15,
+      "title": "PyTorch图像数据集、transforms、ImageFolder与DataLoader",
+      "description": "",
+      "version": "1",
+      "destination": "模块二专项训练/Day15_图像数据集",
+      "knowledge_points": [
+        "PIL",
+        "transforms",
+        "ImageFolder",
+        "class_to_idx",
+        "random_split",
+        "DataLoader",
+        "batch"
+      ],
+      "prerequisites": [
+        "day14-pytorch-tensor"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 190,
+      "difficulty": "基础",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "d211a40df1a9e6b21d6e82a0d25cb28ac2b638b7c1d164a0c96704d82cc5da1c",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day15-pytorch-dataset_gates.json",
+          "report_sha256": "016cbf79331668d67c8a2436b02e2f9f646e7f5e81dbfdcba8cbc591e4d0070a",
+          "release_checksum": "d211a40df1a9e6b21d6e82a0d25cb28ac2b638b7c1d164a0c96704d82cc5da1c",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:54:23.038848+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day16-pytorch-cnn",
+      "module": "module2",
+      "day": 16,
+      "title": "PyTorch CNN结构、卷积池化与特征维度",
+      "description": "",
+      "version": "1",
+      "destination": "模块二专项训练/Day16_CNN结构",
+      "knowledge_points": [
+        "nn.Module",
+        "Conv2d",
+        "ReLU",
+        "MaxPool2d",
+        "Flatten",
+        "Linear",
+        "60000"
+      ],
+      "prerequisites": [
+        "day15-pytorch-dataset"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "b0a64bff1d2d661cf755969900f6a30ecd57f0a4df18cbfaca1fc11c1f7f73bc",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day16-pytorch-cnn_gates.json",
+          "report_sha256": "ccc7a0937232bcef5ff0d33018d646448e8cc3712ad4f504a79b05bdd4f073f1",
+          "release_checksum": "b0a64bff1d2d661cf755969900f6a30ecd57f0a4df18cbfaca1fc11c1f7f73bc",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:49:05.211595+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day17-pytorch-training",
+      "module": "module2",
+      "day": 17,
+      "title": "PyTorch交叉熵、SGD与训练五步循环",
+      "description": "",
+      "version": "1",
+      "destination": "模块二专项训练/Day17_模型训练",
+      "knowledge_points": [
+        "CrossEntropyLoss",
+        "SGD",
+        "zero_grad",
+        "backward",
+        "step",
+        "epoch",
+        "batch",
+        "Accuracy"
+      ],
+      "prerequisites": [
+        "day16-pytorch-cnn"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "6f7b00ccdc00520ed641cdb6102bd5efaf09fbd46c328b6d92d73dfafbaf3ddb",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day17-pytorch-training_gates.json",
+          "report_sha256": "e13b475a1a3a6b796c74aecfb53f2bbf6b69ddaa5f5b46a7fad2e744ec3d97bc",
+          "release_checksum": "6f7b00ccdc00520ed641cdb6102bd5efaf09fbd46c328b6d92d73dfafbaf3ddb",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:50:08.438558+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day18-pytorch-save-eval",
+      "module": "module2",
+      "day": 18,
+      "title": "PyTorch模型评估、准确率与state_dict保存加载",
+      "description": "",
+      "version": "1",
+      "destination": "模块二专项训练/Day18_模型评估与保存",
+      "knowledge_points": [
+        "model.eval",
+        "no_grad",
+        "accuracy",
+        "torch.save",
+        "state_dict",
+        "torch.load",
+        "weights_only",
+        "map_location"
+      ],
+      "prerequisites": [
+        "day17-pytorch-training"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 180,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "37fdd525bd8d52bbdf909caa993143973d1d0a275b3ad553edfc29c0b9cf81d9",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day18-pytorch-save-eval_gates.json",
+          "report_sha256": "17373f14a265e8ef451ee57d39fafc1f218a117af05b66518d35189ae56b04c6",
+          "release_checksum": "37fdd525bd8d52bbdf909caa993143973d1d0a275b3ad553edfc29c0b9cf81d9",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:51:01.013489+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day19-pytorch-predict",
+      "module": "module2",
+      "day": 19,
+      "title": "独立编写PyTorch单图像预测函数",
+      "description": "",
+      "version": "1",
+      "destination": "模块二专项训练/Day19_单图预测",
+      "knowledge_points": [
+        "Image.open",
+        "RGB",
+        "preprocess",
+        "unsqueeze",
+        "device",
+        "eval",
+        "no_grad",
+        "torch.max",
+        "item"
+      ],
+      "prerequisites": [
+        "day18-pytorch-save-eval"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "a5dc120ddd8b8c05c435be7b9393fbec9cdf77b174e470cbecbb0a156faf96cc",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day19-pytorch-predict_gates.json",
+          "report_sha256": "9feb76a52725c2b8a916f3caa0dd088c636cee98bf64ec8a48ee2280c0e01d14",
+          "release_checksum": "a5dc120ddd8b8c05c435be7b9393fbec9cdf77b174e470cbecbb0a156faf96cc",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:52:03.807873+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
       "published": true
     },
     {
@@ -473,6 +952,216 @@
           "pair": "none",
           "result": "skipped",
           "reason": "质量门 6/6 已通过, 证据 reports/sprint1/m3_quality_gate.txt"
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day10-opencv-basics",
+      "module": "module3",
+      "day": 10,
+      "title": "OpenCV图像基础：NumPy数组、颜色空间、ROI与缩放",
+      "description": "",
+      "version": "1",
+      "destination": "模块三专项训练/Day10_OpenCV图像基础",
+      "knowledge_points": [
+        "imread",
+        "imwrite",
+        "shape",
+        "dtype",
+        "BGR_RGB",
+        "resize",
+        "ROI",
+        "cvtColor"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 180,
+      "difficulty": "基础",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "bcd27710f2716f587987ee8dd3b53acac0c0b79137b1e7964b9a138715d5b337",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day10-opencv-basics_gates.json",
+          "report_sha256": "e988364ce613e9638c5fbfcc0686ea985e0467c42d7fe5998b96ea91512e325d",
+          "release_checksum": "bcd27710f2716f587987ee8dd3b53acac0c0b79137b1e7964b9a138715d5b337",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:44:57.704891+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day11-opencv-morphology",
+      "module": "module3",
+      "day": 11,
+      "title": "OpenCV二值化、形态学操作与Sobel梯度",
+      "description": "",
+      "version": "1",
+      "destination": "模块三专项训练/Day11_二值化与形态学",
+      "knowledge_points": [
+        "threshold",
+        "THRESH_BINARY_INV",
+        "erode",
+        "dilate",
+        "morphologyEx",
+        "TOPHAT",
+        "CLOSE",
+        "Sobel",
+        "Scharr"
+      ],
+      "prerequisites": [
+        "day10-opencv-basics"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "037b06a4831207e3575a4952b5a83e6ceaed93b196efc35cdbda39ed4e55933c",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day11-opencv-morphology_gates.json",
+          "report_sha256": "3d177bf57e5bc2599e0ba00ede31627c989d27a02d2db66b84a55d4a586edc00",
+          "release_checksum": "037b06a4831207e3575a4952b5a83e6ceaed93b196efc35cdbda39ed4e55933c",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:45:26.694774+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day12-opencv-contours-template",
+      "module": "module3",
+      "day": 12,
+      "title": "OpenCV轮廓检测、ROI字符分割与模板匹配",
+      "description": "",
+      "version": "1",
+      "destination": "模块三专项训练/Day12_轮廓与模板匹配",
+      "knowledge_points": [
+        "findContours",
+        "RETR_EXTERNAL",
+        "CHAIN_APPROX_SIMPLE",
+        "boundingRect",
+        "drawContours",
+        "matchTemplate",
+        "TM_CCOEFF_NORMED",
+        "minMaxLoc"
+      ],
+      "prerequisites": [
+        "day11-opencv-morphology"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "2daa697b99b1b59be2ab3b319e56a9db95bc5ca6a111f30f987ff3e96dc437e2",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day12-opencv-contours-template_gates.json",
+          "report_sha256": "cfecadc82ae36bb4df2352505bcbf339e169584cda139ac2c40f5927fd170311",
+          "release_checksum": "2daa697b99b1b59be2ab3b319e56a9db95bc5ca6a111f30f987ff3e96dc437e2",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:45:55.681480+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "published": true
+    },
+    {
+      "release_id": "day13-opencv-card-digits",
+      "module": "module3",
+      "day": 13,
+      "title": "模块三综合实训：合成银行卡号轮廓分割与模板匹配识别",
+      "description": "",
+      "version": "1",
+      "destination": "模块三专项训练/Day13_银行卡号识别综合",
+      "knowledge_points": [
+        "二值化",
+        "findContours",
+        "ROI",
+        "字符排序",
+        "模板匹配",
+        "TM_CCOEFF_NORMED",
+        "minMaxLoc"
+      ],
+      "prerequisites": [
+        "day12-opencv-contours-template"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 240,
+      "difficulty": "综合",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "5ddd1995b0c69b6b62cad84d42230a1b1e9556ce7120aad1dfbc4dc342b95803",
+        "files": 8
+      },
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day13-opencv-card-digits_gates.json",
+          "report_sha256": "e1df856d5317ee967ad2853d19827b9f4246dbe7e2726a09b7f019f33769170a",
+          "release_checksum": "5ddd1995b0c69b6b62cad84d42230a1b1e9556ce7120aad1dfbc4dc342b95803",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-11-28T12:46:27.121116+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
         }
       ],
       "published": true

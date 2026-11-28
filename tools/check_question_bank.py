@@ -30,9 +30,18 @@ def run(code):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "curriculum", "question_bank", "bank.json")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("path", nargs="?", default=os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "curriculum", "question_bank", "bank.json"))
+    ap.add_argument("--topic", help="validate just one topic prefix, e.g. OpenCV or PyTorch")
+    args = ap.parse_args()
+    path = args.path
     bank = json.load(open(path, encoding="utf-8"))["questions"]
+    if args.topic:
+        bank = [q for q in bank if q["topic"].split("/", 1)[0] == args.topic]
+        if not bank:
+            raise SystemExit(f"no questions for topic {args.topic}")
     fails, skipped = [], 0
     for q in bank:
         qid = q["id"]

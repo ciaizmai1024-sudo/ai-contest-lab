@@ -1695,13 +1695,13 @@
    "topic": "Matplotlib/保存图片",
    "kind": "blank",
    "level": "基础",
-   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nplt.____('out_bar.png')     # 把图保存成文件\nimport os\nassert os.path.exists('out_bar.png')\nprint('saved')",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'city': ['南京', '苏州', '无锡'],\n                   'amount': [120, 80, 60],\n                   'month': ['1月', '2月', '3月'],\n                   'sales': [10, 25, 40]})\nplt.figure(figsize=(4, 2))\nplt.bar(df['city'], df['amount'])\nimport os, tempfile\npath = os.path.join(tempfile.gettempdir(), 'ai_contest_mpl_tmp.png')\nplt.____(path)             # 保存到临时目录，避免污染题库工作区\nassert os.path.exists(path)\nos.remove(path)\nprint('saved')",
    "answer": "savefig",
    "expected": "saved",
    "accepted": [
     "savefig"
    ],
-   "why": "savefig 保存当前图"
+   "why": "savefig保存当前图；题库验证使用临时文件"
   },
   {
    "id": "mp-16",
@@ -2339,6 +2339,1693 @@
     "feature_importances_"
    ],
    "why": "特征重要性加起来等于 1(没有括号)"
+  },
+  {
+   "id": "cv-01",
+   "day": 10,
+   "topic": "OpenCV/图像属性",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimg=np.zeros((40,60,3),dtype=np.uint8)\nprint(img.shape)",
+   "answer": "(40, 60, 3)",
+   "expected": null,
+   "accepted": [
+    "(40, 60, 3)"
+   ],
+   "why": "shape顺序为高、宽、通道"
+  },
+  {
+   "id": "cv-02",
+   "day": 10,
+   "topic": "OpenCV/图像属性",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimg=np.zeros((12,18,3),dtype=np.uint8)\nprint(img.____)",
+   "answer": "dtype",
+   "expected": "uint8",
+   "accepted": [
+    "dtype"
+   ],
+   "why": "常见图像像素类型为uint8"
+  },
+  {
+   "id": "cv-03",
+   "day": 10,
+   "topic": "OpenCV/图像属性",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimg=np.zeros((5,7,3),dtype=np.uint8);img[2,3]=(10,20,30)\nprint(img[2,3].tolist())",
+   "answer": "[10, 20, 30]",
+   "expected": null,
+   "accepted": [
+    "[10, 20, 30]"
+   ],
+   "why": "彩色数组索引是[行,列]"
+  },
+  {
+   "id": "cv-04",
+   "day": 10,
+   "topic": "OpenCV/图像读取",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nimg=np.zeros((16,20,3),dtype=np.uint8)\nencoded=cv2.imencode('.png',img)[1]\nread=cv2.____(encoded,cv2.IMREAD_COLOR)\nprint(read.shape)",
+   "answer": "imdecode",
+   "expected": "(16, 20, 3)",
+   "accepted": [
+    "imdecode"
+   ],
+   "why": "imdecode从编码数据读回图像"
+  },
+  {
+   "id": "cv-05",
+   "day": 10,
+   "topic": "OpenCV/图像读取",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nimg=np.zeros((9,11),dtype=np.uint8)\nok,data=cv2.imencode('.png',img)\nprint(ok, data.size>0)",
+   "answer": "True True",
+   "expected": null,
+   "accepted": [
+    "True True"
+   ],
+   "why": "imencode编码图片，不必依赖文件路径"
+  },
+  {
+   "id": "cv-06",
+   "day": 10,
+   "topic": "OpenCV/图像属性",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimg=np.zeros((12,13,3),dtype=np.uint8)\nprint(img.____)",
+   "answer": "ndim",
+   "expected": "3",
+   "accepted": [
+    "ndim"
+   ],
+   "why": "彩色图是三维数组"
+  },
+  {
+   "id": "cv-07",
+   "day": 10,
+   "topic": "OpenCV/图像属性",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimg=np.zeros((20,30,3),dtype=np.uint8)\nroi=img[4:10,5:17]\nprint(roi.shape)",
+   "answer": "(6, 12, 3)",
+   "expected": null,
+   "accepted": [
+    "(6, 12, 3)"
+   ],
+   "why": "ROI切片不包含右端点"
+  },
+  {
+   "id": "cv-08",
+   "day": 10,
+   "topic": "OpenCV/图像读取",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nimg=np.zeros((8,10),dtype=np.uint8)\nbuf=cv2.imencode('.png',img)[1]\nread=cv2.imdecode(buf,cv2.IMREAD_GRAYSCALE)\nprint(read.____ == img.shape)",
+   "answer": "shape",
+   "expected": "True",
+   "accepted": [
+    "shape"
+   ],
+   "why": "读图失败时imread/imdecode会返回None"
+  },
+  {
+   "id": "cv-09",
+   "day": 10,
+   "topic": "OpenCV/颜色空间",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nbgr=np.array([[[0,0,255]]],dtype=np.uint8)\nrgb=cv2.cvtColor(bgr,cv2.COLOR_BGR2RGB)\nprint(rgb[0,0].tolist())",
+   "answer": "[255, 0, 0]",
+   "expected": null,
+   "accepted": [
+    "[255, 0, 0]"
+   ],
+   "why": "BGR红色通道次序转换为RGB"
+  },
+  {
+   "id": "cv-10",
+   "day": 10,
+   "topic": "OpenCV/灰度",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nbgr=np.array([[[0,0,255]]],dtype=np.uint8)\ng=cv2.cvtColor(bgr,cv2.COLOR_BGR2GRAY)\nprint(int(g[0,0]))",
+   "answer": "76",
+   "expected": null,
+   "accepted": [
+    "76"
+   ],
+   "why": "OpenCV按加权亮度转换灰度"
+  },
+  {
+   "id": "cv-11",
+   "day": 10,
+   "topic": "OpenCV/颜色空间",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nbgr=np.zeros((5,7,3),dtype=np.uint8)\nrgb=cv2.cvtColor(bgr,cv2.____)\nprint(rgb.shape)",
+   "answer": "COLOR_BGR2RGB",
+   "expected": "(5, 7, 3)",
+   "accepted": [
+    "COLOR_BGR2RGB"
+   ],
+   "why": "颜色转换码需与源通道次序匹配"
+  },
+  {
+   "id": "cv-12",
+   "day": 10,
+   "topic": "OpenCV/resize",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nimg=np.zeros((20,30,3),dtype=np.uint8)\nsmall=cv2.resize(img,(____))\nprint(small.shape)",
+   "answer": "12, 8",
+   "expected": "(8, 12, 3)",
+   "accepted": [
+    "12, 8",
+    "(12, 8)"
+   ],
+   "why": "resize参数是(宽,高)"
+  },
+  {
+   "id": "cv-13",
+   "day": 10,
+   "topic": "OpenCV/ROI",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimg=np.zeros((40,60),dtype=np.uint8)\nroi=img[____]\nprint(roi.shape)",
+   "answer": "5:15, 8:28",
+   "expected": "(10, 20)",
+   "accepted": [
+    "5:15, 8:28"
+   ],
+   "why": "二维ROI切片先y后x"
+  },
+  {
+   "id": "cv-14",
+   "day": 10,
+   "topic": "OpenCV/颜色空间",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nbgr=np.zeros((3,4,3),dtype=np.uint8)\ngray=cv2.cvtColor(bgr,cv2.COLOR_BGR2GRAY)\nprint(gray.ndim,gray.shape)",
+   "answer": "2 (3, 4)",
+   "expected": null,
+   "accepted": [
+    "2 (3, 4)"
+   ],
+   "why": "灰度图没有通道维"
+  },
+  {
+   "id": "cv-15",
+   "day": 10,
+   "topic": "OpenCV/通道",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimg=np.zeros((4,5,3),dtype=np.uint8);img[:,:,1]=100\nprint(int(img[:,:,1].mean()))",
+   "answer": "100",
+   "expected": null,
+   "accepted": [
+    "100"
+   ],
+   "why": "第三个索引选通道"
+  },
+  {
+   "id": "cv-16",
+   "day": 10,
+   "topic": "OpenCV/resize",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nimg=np.zeros((20,30),dtype=np.uint8)\nr=cv2.resize(img,(15,10))\nprint(r.shape)",
+   "answer": "(10, 15)",
+   "expected": null,
+   "accepted": [
+    "(10, 15)"
+   ],
+   "why": "输出数组shape按高宽排列"
+  },
+  {
+   "id": "cv-17",
+   "day": 11,
+   "topic": "OpenCV/threshold",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nsrc=np.array([[0,100,200]],dtype=np.uint8)\n_,dst=cv2.threshold(src,127,255,cv2.____)\nprint(dst.tolist())",
+   "answer": "THRESH_BINARY",
+   "expected": "[[0, 0, 255]]",
+   "accepted": [
+    "THRESH_BINARY"
+   ],
+   "why": "大于阈值置为maxval"
+  },
+  {
+   "id": "cv-18",
+   "day": 11,
+   "topic": "OpenCV/threshold",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nsrc=np.array([[0,100,200]],dtype=np.uint8)\n_,dst=cv2.threshold(src,127,255,cv2.THRESH_BINARY_INV)\nprint(dst.tolist())",
+   "answer": "[[255, 255, 0]]",
+   "expected": null,
+   "accepted": [
+    "[[255, 255, 0]]"
+   ],
+   "why": "反二值化反转高低区域"
+  },
+  {
+   "id": "cv-19",
+   "day": 11,
+   "topic": "OpenCV/threshold",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nsrc=np.array([[0,100,200]],dtype=np.uint8)\nret,dst=cv2.threshold(src,____,255,cv2.THRESH_BINARY)\nprint(int(ret),dst.tolist())",
+   "answer": "127",
+   "expected": "127 [[0, 0, 255]]",
+   "accepted": [
+    "127"
+   ],
+   "why": "threshold返回实际阈值和输出图"
+  },
+  {
+   "id": "cv-20",
+   "day": 11,
+   "topic": "OpenCV/threshold",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nsrc=np.array([[0,0,255,255]],dtype=np.uint8)\n_,dst=cv2.threshold(src,100,255,cv2.THRESH_BINARY)\nprint(int(cv2.countNonZero(dst)))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "统计非零像素数量"
+  },
+  {
+   "id": "cv-21",
+   "day": 11,
+   "topic": "OpenCV/threshold",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nsrc=np.array([[0,40,220,255]],dtype=np.uint8)\nret,dst=cv2.threshold(src,0,255,cv2.THRESH_BINARY | cv2.____)\nprint(int(ret),dst.shape)",
+   "answer": "THRESH_OTSU",
+   "expected": "40 (1, 4)",
+   "accepted": [
+    "THRESH_OTSU"
+   ],
+   "why": "OTSU从直方图估计阈值"
+  },
+  {
+   "id": "cv-22",
+   "day": 11,
+   "topic": "OpenCV/threshold",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2\nsrc=np.array([[1,2,3]],dtype=np.uint8)\nret,dst=cv2.threshold(src,2,9,cv2.THRESH_BINARY)\nprint(dst.tolist())",
+   "answer": "[[0, 0, 9]]",
+   "expected": null,
+   "accepted": [
+    "[[0, 0, 9]]"
+   ],
+   "why": "阈值比较是严格大于"
+  },
+  {
+   "id": "cv-23",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((15,15),np.uint8);img[4:11,4:11]=255\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nprint(int(cv2.countNonZero(cv2.erode(img,k))) < int(cv2.countNonZero(img)))",
+   "answer": "True",
+   "expected": null,
+   "accepted": [
+    "True"
+   ],
+   "why": "腐蚀缩小白色前景"
+  },
+  {
+   "id": "cv-24",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((15,15),np.uint8);img[6:9,6:9]=255\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nout=cv2.____(img,k)\nprint(int(cv2.countNonZero(out)) > int(cv2.countNonZero(img)))",
+   "answer": "dilate",
+   "expected": "True",
+   "accepted": [
+    "dilate"
+   ],
+   "why": "膨胀扩大白色前景"
+  },
+  {
+   "id": "cv-25",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((30,30),np.uint8);img[10:20,10:20]=255;img[2,2]=255\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nout=cv2.morphologyEx(img,____,k)\nprint(int(out[2,2]),int(out[15,15]))",
+   "answer": "cv2.MORPH_OPEN",
+   "expected": "0 255",
+   "accepted": [
+    "cv2.MORPH_OPEN"
+   ],
+   "why": "开运算去除小白噪点"
+  },
+  {
+   "id": "cv-26",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.full((20,20),255,np.uint8);img[9:11,9:11]=0\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nout=cv2.morphologyEx(img,____,k)\nprint(int(out[9,9]))",
+   "answer": "cv2.MORPH_CLOSE",
+   "expected": "255",
+   "accepted": [
+    "cv2.MORPH_CLOSE"
+   ],
+   "why": "闭运算填补小黑孔洞"
+  },
+  {
+   "id": "cv-27",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(5,3))\nprint(k.shape)",
+   "answer": "(3, 5)",
+   "expected": null,
+   "accepted": [
+    "(3, 5)"
+   ],
+   "why": "kernel参数宽高，数组shape高宽"
+  },
+  {
+   "id": "cv-28",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((12,12),np.uint8);img[4:8,4:8]=255\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nout=cv2.erode(img,k,iterations=____)\nprint(int(cv2.countNonZero(out)) < 16)",
+   "answer": "1",
+   "expected": "True",
+   "accepted": [
+    "1"
+   ],
+   "why": "iterations控制重复腐蚀次数"
+  },
+  {
+   "id": "cv-29",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((10,10),np.uint8);img[3:7,3:7]=255\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nt=cv2.morphologyEx(img,cv2.MORPH_TOPHAT,k)\nprint(t.shape,t.dtype)",
+   "answer": "(10, 10) uint8",
+   "expected": null,
+   "accepted": [
+    "(10, 10) uint8"
+   ],
+   "why": "Top-hat输出与输入同shape"
+  },
+  {
+   "id": "cv-30",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.full((10,10),200,np.uint8);img[4:6,4:6]=100\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nb=cv2.morphologyEx(img,cv2.MORPH_BLACKHAT,k)\nprint(int(b.max())>0)",
+   "answer": "True",
+   "expected": null,
+   "accepted": [
+    "True"
+   ],
+   "why": "Black-hat突出暗小目标"
+  },
+  {
+   "id": "cv-31",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((20,20),np.uint8);img[5:15,5:15]=255\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nopened=cv2.morphologyEx(img,____,k)\nprint(opened.shape)",
+   "answer": "cv2.MORPH_OPEN",
+   "expected": "(20, 20)",
+   "accepted": [
+    "cv2.MORPH_OPEN"
+   ],
+   "why": "morphologyEx第二参数是操作码"
+  },
+  {
+   "id": "cv-32",
+   "day": 11,
+   "topic": "OpenCV/morphology",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((12,12),np.uint8);img[4:8,4:8]=255\nk=cv2.getStructuringElement(cv2.MORPH_RECT,(3,3))\nprint(cv2.dilate(img,k).dtype)",
+   "answer": "uint8",
+   "expected": null,
+   "accepted": [
+    "uint8"
+   ],
+   "why": "形态学操作保留图像类型"
+  },
+  {
+   "id": "cv-33",
+   "day": 11,
+   "topic": "OpenCV/Sobel",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.tile(np.arange(20,dtype=np.uint8),(10,1))\ngx=cv2.Sobel(img,____,1,0,ksize=3)\nprint(str(gx.dtype))",
+   "answer": "cv2.CV_32F",
+   "expected": "float32",
+   "accepted": [
+    "cv2.CV_32F"
+   ],
+   "why": "CV_32F可保留有符号梯度"
+  },
+  {
+   "id": "cv-34",
+   "day": 11,
+   "topic": "OpenCV/Sobel",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.tile(np.arange(20,dtype=np.uint8),(10,1))\ngx=cv2.Sobel(img,cv2.CV_32F,1,0,ksize=3)\nprint(int(np.count_nonzero(np.abs(gx)))>0)",
+   "answer": "True",
+   "expected": null,
+   "accepted": [
+    "True"
+   ],
+   "why": "dx=1计算x方向变化"
+  },
+  {
+   "id": "cv-35",
+   "day": 11,
+   "topic": "OpenCV/Sobel",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.tile(np.arange(20,dtype=np.uint8),(10,1))\ndy=____\ngx=cv2.Sobel(img,cv2.CV_32F,0,dy,ksize=3)\nprint(int(np.count_nonzero(gx)))",
+   "answer": "1",
+   "expected": "0",
+   "accepted": [
+    "1"
+   ],
+   "why": "dy方向导数对水平方向渐变为零"
+  },
+  {
+   "id": "cv-36",
+   "day": 11,
+   "topic": "OpenCV/Sobel",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.tile(np.arange(20,dtype=np.uint8),(10,1))\ng=cv2.Sobel(img,cv2.CV_32F,1,0,ksize=____)\nprint(g.shape)",
+   "answer": "-1",
+   "expected": "(10, 20)",
+   "accepted": [
+    "-1"
+   ],
+   "why": "ksize=-1选择Scharr算子"
+  },
+  {
+   "id": "cv-37",
+   "day": 11,
+   "topic": "OpenCV/Sobel",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nx=np.array([[-10.0,0,10]],dtype=np.float32)\ny=cv2.convertScaleAbs(x)\nprint(y.tolist(),str(y.dtype))",
+   "answer": "[[10, 0, 10]] uint8",
+   "expected": null,
+   "accepted": [
+    "[[10, 0, 10]] uint8"
+   ],
+   "why": "convertScaleAbs取绝对值并转uint8"
+  },
+  {
+   "id": "cv-38",
+   "day": 12,
+   "topic": "OpenCV/轮廓",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nbw=np.zeros((40,50),np.uint8);cv2.rectangle(bw,(5,5),(15,20),255,-1);cv2.rectangle(bw,(30,5),(40,20),255,-1)\ncs=cv2.findContours(bw.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]\nprint(len(cs))",
+   "answer": "2",
+   "expected": null,
+   "accepted": [
+    "2"
+   ],
+   "why": "两个分离的白色区域对应两个外轮廓"
+  },
+  {
+   "id": "cv-39",
+   "day": 12,
+   "topic": "OpenCV/轮廓",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nbw=np.zeros((30,40),np.uint8);cv2.rectangle(bw,(7,5),(20,18),255,-1)\nc=cv2.findContours(bw.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0][0]\nprint(cv2.____(c))",
+   "answer": "boundingRect",
+   "expected": "(7, 5, 14, 14)",
+   "accepted": [
+    "boundingRect"
+   ],
+   "why": "boundingRect返回x,y,w,h"
+  },
+  {
+   "id": "cv-40",
+   "day": 12,
+   "topic": "OpenCV/轮廓",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nbw=np.zeros((30,40),np.uint8);cv2.rectangle(bw,(7,5),(20,18),255,-1)\nc=cv2.findContours(bw.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0][0]\nx,y,w,h=cv2.boundingRect(c)\nprint(bw[y:y+h,x:x+w].shape)",
+   "answer": "(14, 14)",
+   "expected": null,
+   "accepted": [
+    "(14, 14)"
+   ],
+   "why": "ROI切片顺序是行y再列x"
+  },
+  {
+   "id": "cv-41",
+   "day": 12,
+   "topic": "OpenCV/轮廓",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nbw=np.zeros((30,40),np.uint8);cv2.rectangle(bw,(7,5),(20,18),255,-1)\ncs=cv2.findContours(bw.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]\nout=cv2.cvtColor(bw,cv2.COLOR_GRAY2BGR)\ncv2.____(out,cs,-1,(0,255,0),1)\nprint(out.shape)",
+   "answer": "drawContours",
+   "expected": "(30, 40, 3)",
+   "accepted": [
+    "drawContours"
+   ],
+   "why": "轮廓绘制到副本上"
+  },
+  {
+   "id": "cv-42",
+   "day": 12,
+   "topic": "OpenCV/轮廓",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nbw=np.zeros((40,60),np.uint8);cv2.rectangle(bw,(30,5),(40,20),255,-1);cv2.rectangle(bw,(5,5),(15,20),255,-1)\ncs=cv2.findContours(bw.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]\nxs=sorted(cv2.boundingRect(c)[0] for c in cs)\nprint(xs)",
+   "answer": "[5, 30]",
+   "expected": null,
+   "accepted": [
+    "[5, 30]"
+   ],
+   "why": "轮廓检测返回顺序不固定，按x排序"
+  },
+  {
+   "id": "cv-43",
+   "day": 12,
+   "topic": "OpenCV/轮廓",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nbw=np.zeros((30,40),np.uint8);cv2.rectangle(bw,(5,5),(20,20),255,-1)\nc=cv2.findContours(bw.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0][0]\nout=cv2.cvtColor(bw,cv2.COLOR_GRAY2BGR)\ncv2.rectangle(out,(5,5),(20,20),(0,0,255),____)\nprint(out[5,5].tolist())",
+   "answer": "1",
+   "expected": "[0, 0, 255]",
+   "accepted": [
+    "1"
+   ],
+   "why": "厚度正数画边框，负数填充"
+  },
+  {
+   "id": "cv-44",
+   "day": 12,
+   "topic": "OpenCV/轮廓",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nbw=np.zeros((20,20),np.uint8);cv2.rectangle(bw,(4,4),(10,10),255,-1)\ncs=cv2.findContours(bw.copy(),____,cv2.CHAIN_APPROX_SIMPLE)[0]\nprint(len(cs))",
+   "answer": "cv2.RETR_EXTERNAL",
+   "expected": "1",
+   "accepted": [
+    "cv2.RETR_EXTERNAL"
+   ],
+   "why": "RETR_EXTERNAL只提取最外层轮廓"
+  },
+  {
+   "id": "cv-45",
+   "day": 12,
+   "topic": "OpenCV/模板匹配",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((40,50),np.uint8);t=np.zeros((8,8),np.uint8);cv2.circle(t,(4,4),2,255,-1);img[12:20,21:29]=t\nr=cv2.matchTemplate(img,t,cv2.TM_CCOEFF_NORMED)\nprint(cv2.minMaxLoc(r)[3])",
+   "answer": "(21, 12)",
+   "expected": null,
+   "accepted": [
+    "(21, 12)"
+   ],
+   "why": "minMaxLoc第四个返回值是最大值位置"
+  },
+  {
+   "id": "cv-46",
+   "day": 12,
+   "topic": "OpenCV/模板匹配",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((40,50),np.uint8);t=np.zeros((8,8),np.uint8);cv2.circle(t,(4,4),2,255,-1);img[12:20,21:29]=t\nr=cv2.____(img,t,cv2.TM_CCOEFF_NORMED)\nprint(r.shape)",
+   "answer": "matchTemplate",
+   "expected": "(33, 43)",
+   "accepted": [
+    "matchTemplate"
+   ],
+   "why": "模板匹配返回滑动窗口的响应图"
+  },
+  {
+   "id": "cv-47",
+   "day": 12,
+   "topic": "OpenCV/模板匹配",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nr=np.array([[0.2,0.9,0.4]],np.float32)\n_,maxv,_,loc=cv2.minMaxLoc(r)\nprint(loc,round(maxv,1))",
+   "answer": "(1, 0) 0.9",
+   "expected": null,
+   "accepted": [
+    "(1, 0) 0.9"
+   ],
+   "why": "相关系数方法取最大值位置"
+  },
+  {
+   "id": "cv-48",
+   "day": 12,
+   "topic": "OpenCV/模板匹配",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nr=np.array([[0.1,0.8]],np.float32)\nminv,maxv,minloc,maxloc=cv2.minMaxLoc(r)\nprint(minloc,maxloc)",
+   "answer": "(0, 0) (1, 0)",
+   "expected": null,
+   "accepted": [
+    "(0, 0) (1, 0)"
+   ],
+   "why": "minLoc和maxLoc是不同返回项"
+  },
+  {
+   "id": "cv-49",
+   "day": 12,
+   "topic": "OpenCV/模板匹配",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((30,40),np.uint8);t=np.zeros((6,6),np.uint8);cv2.rectangle(t,(1,1),(4,4),255,-1);img[8:14,15:21]=t\nr=cv2.matchTemplate(img,t,cv2.TM_SQDIFF_NORMED)\n_,_,loc,_=cv2.____(r)\nprint(loc)",
+   "answer": "minMaxLoc",
+   "expected": "(15, 8)",
+   "accepted": [
+    "minMaxLoc"
+   ],
+   "why": "SQDIFF方法取最小值位置"
+  },
+  {
+   "id": "cv-50",
+   "day": 12,
+   "topic": "OpenCV/模板匹配",
+   "kind": "output",
+   "level": "基础",
+   "code": "import numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\nimport cv2,numpy as np\nimg=np.zeros((20,30),np.uint8);t=np.zeros((5,7),np.uint8)\nr=cv2.matchTemplate(img,t,cv2.TM_CCOEFF_NORMED)\nprint(r.shape)",
+   "answer": "(16, 24)",
+   "expected": null,
+   "accepted": [
+    "(16, 24)"
+   ],
+   "why": "响应图尺寸是(H-h+1,W-w+1)"
+  },
+  {
+   "id": "pt-01",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.____([[1,2],[3,4]])\nprint(tuple(x.shape),str(x.dtype))",
+   "answer": "tensor",
+   "expected": "(2, 2) torch.int64",
+   "accepted": [
+    "tensor"
+   ],
+   "why": "torch.tensor将列表转Tensor"
+  },
+  {
+   "id": "pt-02",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.zeros((2,3))\nprint(tuple(x.shape),float(x.sum()))",
+   "answer": "(2, 3) 0.0",
+   "expected": null,
+   "accepted": [
+    "(2, 3) 0.0"
+   ],
+   "why": "zeros创建全零张量"
+  },
+  {
+   "id": "pt-03",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.____((2,2),dtype=torch.int32)\nprint(x.dtype,x.numel())",
+   "answer": "ones",
+   "expected": "torch.int32 4",
+   "accepted": [
+    "ones"
+   ],
+   "why": "ones填充为1"
+  },
+  {
+   "id": "pt-04",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.arange(6).reshape(2,3)\nprint(x[1,2].item())",
+   "answer": "5",
+   "expected": null,
+   "accepted": [
+    "5"
+   ],
+   "why": "二维索引先行后列"
+  },
+  {
+   "id": "pt-05",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.arange(6).____(2,3)\nprint(x.tolist())",
+   "answer": "reshape",
+   "expected": "[[0, 1, 2], [3, 4, 5]]",
+   "accepted": [
+    "reshape",
+    "view"
+   ],
+   "why": "元素总数需要保持不变"
+  },
+  {
+   "id": "pt-06",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([[1,2,3],[4,5,6]])\nprint(x[:,1].tolist())",
+   "answer": "[2, 5]",
+   "expected": null,
+   "accepted": [
+    "[2, 5]"
+   ],
+   "why": "冒号选取整行/列"
+  },
+  {
+   "id": "pt-07",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([2.0,4.0])\nprint(float(x.____()))",
+   "answer": "mean",
+   "expected": "3.0",
+   "accepted": [
+    "mean"
+   ],
+   "why": "张量均值"
+  },
+  {
+   "id": "pt-08",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([1,2,3],dtype=torch.float32)\nprint(str(x.dtype),x.tolist())",
+   "answer": "torch.float32 [1.0, 2.0, 3.0]",
+   "expected": null,
+   "accepted": [
+    "torch.float32 [1.0, 2.0, 3.0]"
+   ],
+   "why": "dtype决定元素类型"
+  },
+  {
+   "id": "pt-09",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.arange(12)\ny=x.____(3,4)\nprint(tuple(y.shape))",
+   "answer": "view",
+   "expected": "(3, 4)",
+   "accepted": [
+    "view",
+    "reshape"
+   ],
+   "why": "view/reshape改变张量外形"
+  },
+  {
+   "id": "pt-10",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([[1,2],[3,4]])\nprint(x.ndim,x.numel())",
+   "answer": "2 4",
+   "expected": null,
+   "accepted": [
+    "2 4"
+   ],
+   "why": "ndim维数，numel元素数"
+  },
+  {
+   "id": "pt-11",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([7,8])\ny=x.____(0)\nprint(tuple(y.shape))",
+   "answer": "unsqueeze",
+   "expected": "(1, 2)",
+   "accepted": [
+    "unsqueeze"
+   ],
+   "why": "增加长度为1的维度"
+  },
+  {
+   "id": "pt-12",
+   "day": 14,
+   "topic": "PyTorch/Tensor基础",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.arange(6).reshape(2,3).unsqueeze(0)\nprint(tuple(x.squeeze(0).shape))",
+   "answer": "(2, 3)",
+   "expected": null,
+   "accepted": [
+    "(2, 3)"
+   ],
+   "why": "squeeze移除指定的长度1维"
+  },
+  {
+   "id": "pt-13",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([[0.1,0.8,0.1]])\nprint(torch.____(x,dim=1).tolist())",
+   "answer": "argmax",
+   "expected": "[1]",
+   "accepted": [
+    "argmax"
+   ],
+   "why": "argmax取每行最大类别索引"
+  },
+  {
+   "id": "pt-14",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([[0.1,0.8,0.1]])\nv,i=torch.max(x,dim=1)\nprint(round(v.item(),1),i.item())",
+   "answer": "0.8 1",
+   "expected": null,
+   "accepted": [
+    "0.8 1"
+   ],
+   "why": "max返回最大值和索引"
+  },
+  {
+   "id": "pt-15",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nimage=torch.zeros(3,28,28)\nbatch=image.____(0)\nprint(tuple(batch.shape))",
+   "answer": "unsqueeze",
+   "expected": "(1, 3, 28, 28)",
+   "accepted": [
+    "unsqueeze"
+   ],
+   "why": "CNN需batch-first四维输入"
+  },
+  {
+   "id": "pt-16",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.arange(24).reshape(2,3,4)\nprint(x.flatten(1).shape)",
+   "answer": "torch.Size([2, 12])",
+   "expected": null,
+   "accepted": [
+    "torch.Size([2, 12])"
+   ],
+   "why": "flatten(1)保留batch维"
+  },
+  {
+   "id": "pt-17",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\ndevice=torch.device('____')\nx=torch.ones(2).to(device)\nprint(x.device.type)",
+   "answer": "cpu",
+   "expected": "cpu",
+   "accepted": [
+    "cpu"
+   ],
+   "why": "CPU总是可选设备"
+  },
+  {
+   "id": "pt-18",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\narr=torch.tensor([1.,2.])\nprint(arr.device.type)",
+   "answer": "cpu",
+   "expected": null,
+   "accepted": [
+    "cpu"
+   ],
+   "why": "普通torch.tensor默认在CPU"
+  },
+  {
+   "id": "pt-19",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.ones(2,3)\nprint(x.____(0).tolist())",
+   "answer": "sum",
+   "expected": "[2.0, 2.0, 2.0]",
+   "accepted": [
+    "sum"
+   ],
+   "why": "axis/dim=0沿第一维聚合"
+  },
+  {
+   "id": "pt-20",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.arange(6).reshape(2,3)\nprint(x.sum(dim=1).tolist())",
+   "answer": "[3, 12]",
+   "expected": null,
+   "accepted": [
+    "[3, 12]"
+   ],
+   "why": "dim=1对每行聚合"
+  },
+  {
+   "id": "pt-21",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.ones(2,3,4)\nprint(x.____(0,2,1).shape)",
+   "answer": "permute",
+   "expected": "torch.Size([2, 4, 3])",
+   "accepted": [
+    "permute"
+   ],
+   "why": "permute重新排列维度顺序"
+  },
+  {
+   "id": "pt-22",
+   "day": 14,
+   "topic": "PyTorch/维度设备",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.arange(3).float()\nprint((x+1).tolist())",
+   "answer": "[1.0, 2.0, 3.0]",
+   "expected": null,
+   "accepted": [
+    "[1.0, 2.0, 3.0]"
+   ],
+   "why": "Tensor支持逐元素运算"
+  },
+  {
+   "id": "pt-23",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torch.utils.data import TensorDataset\nx=torch.zeros(4,3);y=torch.arange(4)\nds=____(x,y)\nprint(len(ds),ds[2][1].item())",
+   "answer": "TensorDataset",
+   "expected": "4 2",
+   "accepted": [
+    "TensorDataset"
+   ],
+   "why": "TensorDataset配对样本和标签"
+  },
+  {
+   "id": "pt-24",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torch.utils.data import TensorDataset,DataLoader\nx=torch.arange(10).reshape(5,2);y=torch.arange(5)\nloader=DataLoader(TensorDataset(x,y),batch_size=2,shuffle=False)\na,b=next(iter(loader))\nprint(tuple(a.shape),b.tolist())",
+   "answer": "(2, 2) [0, 1]",
+   "expected": null,
+   "accepted": [
+    "(2, 2) [0, 1]"
+   ],
+   "why": "DataLoader按batch返回数据和标签"
+  },
+  {
+   "id": "pt-25",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torch.utils.data import TensorDataset,random_split\nds=TensorDataset(torch.arange(10))\na,b=random_split(ds,[8,2],generator=torch.Generator().____(1))\nprint(len(a),len(b))",
+   "answer": "manual_seed",
+   "expected": "8 2",
+   "accepted": [
+    "manual_seed"
+   ],
+   "why": "固定随机种子让划分可复现"
+  },
+  {
+   "id": "pt-26",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torchvision import transforms\nfrom PIL import Image\nx=transforms.ToTensor()(Image.new('RGB',(12,8)))\nprint(tuple(x.shape),str(x.dtype))",
+   "answer": "(3, 8, 12) torch.float32",
+   "expected": null,
+   "accepted": [
+    "(3, 8, 12) torch.float32"
+   ],
+   "why": "ToTensor转换成CHW float"
+  },
+  {
+   "id": "pt-27",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torchvision import transforms\ntr=transforms.Compose([transforms.Resize(____),transforms.ToTensor()])\nfrom PIL import Image\nprint(tuple(tr(Image.new('RGB',(50,40))).shape))",
+   "answer": "(32,32)",
+   "expected": "(3, 32, 32)",
+   "accepted": [
+    "(32,32)",
+    "(32, 32)"
+   ],
+   "why": "Resize目标尺寸为高宽"
+  },
+  {
+   "id": "pt-28",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torchvision import transforms\nx=torch.tensor([[[0.0]]])\n# Normalize: (0-0.5)/0.5 = -1\nprint(float(transforms.Normalize((____,),(0.5,))(x)[0,0,0]))",
+   "answer": "0.5",
+   "expected": "-1.0",
+   "accepted": [
+    "0.5"
+   ],
+   "why": "Normalize按通道使用mean和std"
+  },
+  {
+   "id": "pt-29",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torch.utils.data import TensorDataset,DataLoader\nloader=DataLoader(TensorDataset(torch.arange(6)),batch_size=4)\nprint([len(b[0]) for b in loader])",
+   "answer": "[4, 2]",
+   "expected": null,
+   "accepted": [
+    "[4, 2]"
+   ],
+   "why": "最后一个batch可小于batch_size"
+  },
+  {
+   "id": "pt-30",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torch.utils.data import TensorDataset,DataLoader\nloader=DataLoader(TensorDataset(torch.arange(3)),batch_size=2,shuffle=____)\nprint(len(list(loader)))",
+   "answer": "False",
+   "expected": "2",
+   "accepted": [
+    "False"
+   ],
+   "why": "验证阶段通常不打乱样本"
+  },
+  {
+   "id": "pt-31",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torchvision import transforms\nfrom PIL import Image\ntr=transforms.Compose([transforms.Resize((10,12)),transforms.ToTensor()])\nprint(list(tr(Image.new('RGB',(8,8))).shape[1:]))",
+   "answer": "[10, 12]",
+   "expected": null,
+   "accepted": [
+    "[10, 12]"
+   ],
+   "why": "输出shape中高宽顺序"
+  },
+  {
+   "id": "pt-32",
+   "day": 15,
+   "topic": "PyTorch/DataLoader",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom torchvision import datasets\nfrom PIL import Image\nimport tempfile,os\nroot=tempfile.mkdtemp();os.makedirs(os.path.join(root,'cat'));os.makedirs(os.path.join(root,'dog'))\nImage.new('RGB',(4,4)).save(os.path.join(root,'cat','a.png'))\nImage.new('RGB',(4,4)).save(os.path.join(root,'dog','b.png'))\nprint(datasets.____(root).classes)",
+   "answer": "ImageFolder",
+   "expected": "['cat', 'dog']",
+   "accepted": [
+    "ImageFolder"
+   ],
+   "why": "ImageFolder按子目录自动生成类别"
+  },
+  {
+   "id": "pt-33",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nlayer=nn.____(3,12,kernel_size=5,padding=2)\nprint(layer.in_channels,layer.out_channels)",
+   "answer": "Conv2d",
+   "expected": "3 12",
+   "accepted": [
+    "Conv2d"
+   ],
+   "why": "卷积层输入输出通道"
+  },
+  {
+   "id": "pt-34",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nconv=nn.Conv2d(3,12,5,padding=2)\ny=conv(torch.zeros(1,3,20,20))\nprint(tuple(y.shape))",
+   "answer": "(1, 12, 20, 20)",
+   "expected": null,
+   "accepted": [
+    "(1, 12, 20, 20)"
+   ],
+   "why": "padding=2保持5x5卷积的空间大小"
+  },
+  {
+   "id": "pt-35",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\npool=nn.____(2)\ny=pool(torch.zeros(1,12,20,20))\nprint(tuple(y.shape))",
+   "answer": "MaxPool2d",
+   "expected": "(1, 12, 10, 10)",
+   "accepted": [
+    "MaxPool2d"
+   ],
+   "why": "2x2池化使高宽减半"
+  },
+  {
+   "id": "pt-36",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.zeros(2,24,50,50)\nprint(x.reshape(x.size(0),-1).shape)",
+   "answer": "torch.Size([2, 60000])",
+   "expected": null,
+   "accepted": [
+    "torch.Size([2, 60000])"
+   ],
+   "why": "24*50*50=60000，每样本特征数"
+  },
+  {
+   "id": "pt-37",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfc=nn.Linear(24*50*50,____)\nprint(fc.out_features)",
+   "answer": "4",
+   "expected": "4",
+   "accepted": [
+    "4"
+   ],
+   "why": "全连接输出维等于类别数"
+  },
+  {
+   "id": "pt-38",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Sequential(nn.Conv2d(3,12,3,padding=1),nn.ReLU())\nprint(model(torch.zeros(2,3,16,16)).shape)",
+   "answer": "torch.Size([2, 12, 16, 16])",
+   "expected": null,
+   "accepted": [
+    "torch.Size([2, 12, 16, 16])"
+   ],
+   "why": "ReLU不改变张量shape"
+  },
+  {
+   "id": "pt-39",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.tensor([-1.0,0.0,2.0])\nprint(torch.____(x).tolist())",
+   "answer": "relu",
+   "expected": "[0.0, 0.0, 2.0]",
+   "accepted": [
+    "relu"
+   ],
+   "why": "ReLU负数变0"
+  },
+  {
+   "id": "pt-40",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.zeros(1,3,200,200)\na=nn.MaxPool2d(2)(nn.Conv2d(3,12,5,padding=2)(x))\nb=nn.MaxPool2d(2)(nn.Conv2d(12,24,5,padding=2)(a))\nprint(tuple(a.shape),tuple(b.shape))",
+   "answer": "(1, 12, 100, 100) (1, 24, 50, 50)",
+   "expected": null,
+   "accepted": [
+    "(1, 12, 100, 100) (1, 24, 50, 50)"
+   ],
+   "why": "两次池化将200缩至50"
+  },
+  {
+   "id": "pt-41",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nclass Net(nn.Module):\n def __init__(self):\n  super().__init__()\n  self.fc=nn.Linear(24*50*50,3)\n def forward(self,x):\n  x=x.____(x.size(0),-1)\n  return self.fc(x)\nprint(Net()(torch.zeros(2,24,50,50)).shape)",
+   "answer": "view",
+   "expected": "torch.Size([2, 3])",
+   "accepted": [
+    "view",
+    "reshape"
+   ],
+   "why": "展平保留batch维"
+  },
+  {
+   "id": "pt-42",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfc=nn.Linear(60000,4)\nprint(fc.weight.shape)",
+   "answer": "torch.Size([4, 60000])",
+   "expected": null,
+   "accepted": [
+    "torch.Size([4, 60000])"
+   ],
+   "why": "Linear权重shape为(out_features,in_features)"
+  },
+  {
+   "id": "pt-43",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nnet=nn.Sequential(nn.Flatten(),nn.Linear(12,2))\nx=torch.zeros(3,3,2,2)\nprint(net(x).____)",
+   "answer": "shape",
+   "expected": "torch.Size([3, 2])",
+   "accepted": [
+    "shape"
+   ],
+   "why": "Flatten默认从batch后开始展平"
+  },
+  {
+   "id": "pt-44",
+   "day": 16,
+   "topic": "PyTorch/CNN",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nprint(torch.nn.Conv2d(3,12,5,padding=2).kernel_size)",
+   "answer": "(5, 5)",
+   "expected": null,
+   "accepted": [
+    "(5, 5)"
+   ],
+   "why": "kernel_size是卷积核高宽"
+  },
+  {
+   "id": "pt-45",
+   "day": 17,
+   "topic": "PyTorch/Loss",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nloss=nn.____()(torch.tensor([[0.1,0.9]]),torch.tensor([1]))\nprint(round(loss.item(),3))",
+   "answer": "CrossEntropyLoss",
+   "expected": "0.371",
+   "accepted": [
+    "CrossEntropyLoss"
+   ],
+   "why": "CrossEntropyLoss输入logits和类别索引"
+  },
+  {
+   "id": "pt-46",
+   "day": 17,
+   "topic": "PyTorch/Loss",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nlogits=torch.tensor([[0.0,2.0]])\ny=torch.tensor([1])\nprint(nn.CrossEntropyLoss()(logits,y).item()>0)",
+   "answer": "True",
+   "expected": null,
+   "accepted": [
+    "True"
+   ],
+   "why": "交叉熵损失是正值"
+  },
+  {
+   "id": "pt-47",
+   "day": 17,
+   "topic": "PyTorch/Optimizer",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\np=nn.Parameter(torch.tensor(1.0))\nopt=optim.____([p],lr=0.1)\nprint(type(opt).__name__)",
+   "answer": "SGD",
+   "expected": "SGD",
+   "accepted": [
+    "SGD"
+   ],
+   "why": "随机梯度下降优化器"
+  },
+  {
+   "id": "pt-48",
+   "day": 17,
+   "topic": "PyTorch/Optimizer",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\np=nn.Parameter(torch.tensor(1.0));opt=optim.SGD([p],lr=0.1)\nloss=p*p;opt.zero_grad();loss.backward();opt.step()\nprint(round(p.item(),2))",
+   "answer": "0.8",
+   "expected": null,
+   "accepted": [
+    "0.8"
+   ],
+   "why": "梯度下降更新参数"
+  },
+  {
+   "id": "pt-49",
+   "day": 17,
+   "topic": "PyTorch/Optimizer",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\np=nn.Parameter(torch.tensor(2.0));opt=optim.SGD([p],lr=0.1)\nloss=p*p\nopt.____()\nloss.backward();opt.step()\nprint(round(p.item(),2))",
+   "answer": "zero_grad",
+   "expected": "1.6",
+   "accepted": [
+    "zero_grad"
+   ],
+   "why": "每个batch反传前清理旧梯度"
+  },
+  {
+   "id": "pt-50",
+   "day": 17,
+   "topic": "PyTorch/Loss",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\np=nn.Parameter(torch.tensor(3.0));loss=p**2;loss.backward()\nprint(round(p.grad.item(),1))",
+   "answer": "6.0",
+   "expected": null,
+   "accepted": [
+    "6.0"
+   ],
+   "why": "d(x^2)/dx=2x"
+  },
+  {
+   "id": "pt-51",
+   "day": 17,
+   "topic": "PyTorch/Optimizer",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\np=nn.Parameter(torch.tensor(1.0));opt=optim.SGD([p],lr=0.1)\nloss=p*p;opt.zero_grad();loss.____();opt.step()\nprint(round(p.item(),1))",
+   "answer": "backward",
+   "expected": "0.8",
+   "accepted": [
+    "backward"
+   ],
+   "why": "backward计算参数梯度"
+  },
+  {
+   "id": "pt-52",
+   "day": 17,
+   "topic": "PyTorch/Optimizer",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\np=nn.Parameter(torch.tensor(1.0));opt=optim.SGD([p],lr=0.1)\nloss=p*p;opt.zero_grad();loss.backward();opt.step()\nprint(p.grad.item()!=0)",
+   "answer": "True",
+   "expected": null,
+   "accepted": [
+    "True"
+   ],
+   "why": "step后梯度仍在，下一轮需zero_grad"
+  },
+  {
+   "id": "pt-53",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.randn(2,3);model=nn.Linear(3,2)\noptimizer=optim.SGD(model.parameters(),lr=0.1)\npred=model(x)\nprint(pred.____)",
+   "answer": "shape",
+   "expected": "torch.Size([2, 2])",
+   "accepted": [
+    "shape"
+   ],
+   "why": "logits第一维是batch"
+  },
+  {
+   "id": "pt-54",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(2,2);x=torch.ones(3,2);y=model(x)\nprint(y.shape[0])",
+   "answer": "3",
+   "expected": null,
+   "accepted": [
+    "3"
+   ],
+   "why": "batch大小沿第0维传递"
+  },
+  {
+   "id": "pt-55",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(2,2);model.____()\nprint(model.training)",
+   "answer": "train",
+   "expected": "True",
+   "accepted": [
+    "train"
+   ],
+   "why": "训练阶段开启train模式"
+  },
+  {
+   "id": "pt-56",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(2,2);x=torch.ones(3,2);y=torch.tensor([0,1,0])\nloss=nn.CrossEntropyLoss()(model(x),y)\nprint(loss.ndim)",
+   "answer": "0",
+   "expected": null,
+   "accepted": [
+    "0"
+   ],
+   "why": "默认交叉熵对batch取平均，得到标量"
+  },
+  {
+   "id": "pt-57",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(2,2);x=torch.ones(2,2);y=torch.tensor([0,1])\nopt=optim.SGD(model.parameters(),lr=0.01);loss=nn.CrossEntropyLoss()(model(x),y)\nopt.zero_grad();loss.backward();opt.____()\nprint('updated')",
+   "answer": "step",
+   "expected": "updated",
+   "accepted": [
+    "step"
+   ],
+   "why": "step应用梯度更新模型"
+  },
+  {
+   "id": "pt-58",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nlabels=torch.tensor([1,0,1,1])\npred=torch.tensor([1,1,1,0])\nprint((labels==pred).sum().item()/len(labels))",
+   "answer": "0.5",
+   "expected": null,
+   "accepted": [
+    "0.5"
+   ],
+   "why": "accuracy=正确数/样本数"
+  },
+  {
+   "id": "pt-59",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(2,2);x=torch.ones(2,2);y=torch.tensor([0,1])\nopt=optim.SGD(model.parameters(),lr=0.1);criterion=nn.CrossEntropyLoss()\nlogits=model(x);loss=____(logits,y)\nprint(loss.item()>0)",
+   "answer": "criterion",
+   "expected": "True",
+   "accepted": [
+    "criterion",
+    "nn.CrossEntropyLoss()"
+   ],
+   "why": "损失函数比较预测与标签"
+  },
+  {
+   "id": "pt-60",
+   "day": 17,
+   "topic": "PyTorch/训练循环",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(2,2);model.train()\nprint(model.training)",
+   "answer": "True",
+   "expected": null,
+   "accepted": [
+    "True"
+   ],
+   "why": "train模式会影响Dropout/BatchNorm"
+  },
+  {
+   "id": "pt-61",
+   "day": 18,
+   "topic": "PyTorch/保存加载",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(2,2)\nstate=model.____()\nprint(len(state))",
+   "answer": "state_dict",
+   "expected": "2",
+   "accepted": [
+    "state_dict"
+   ],
+   "why": "state_dict保存各层参数字典"
+  },
+  {
+   "id": "pt-62",
+   "day": 18,
+   "topic": "PyTorch/保存加载",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nimport io\nm=nn.Linear(2,1);buf=io.BytesIO();torch.save(m.state_dict(),buf)\nprint(buf.tell()>0)",
+   "answer": "True",
+   "expected": null,
+   "accepted": [
+    "True"
+   ],
+   "why": "state_dict可写入二进制缓冲区"
+  },
+  {
+   "id": "pt-63",
+   "day": 18,
+   "topic": "PyTorch/保存加载",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nimport io\nm=nn.Linear(2,1);buf=io.BytesIO();torch.save(m.state_dict(),buf);buf.seek(0)\nw=torch.load(buf,map_location=____,weights_only=True)\nprint(len(w))",
+   "answer": "'cpu'",
+   "expected": "2",
+   "accepted": [
+    "'cpu'",
+    "\"cpu\""
+   ],
+   "why": "map_location将权重映射到CPU"
+  },
+  {
+   "id": "pt-64",
+   "day": 18,
+   "topic": "PyTorch/保存加载",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nm=nn.Linear(2,1).eval()\nwith torch.no_grad():y=m(torch.ones(1,2))\nprint(y.requires_grad)",
+   "answer": "False",
+   "expected": null,
+   "accepted": [
+    "False"
+   ],
+   "why": "eval/no_grad推理不保留梯度图"
+  },
+  {
+   "id": "pt-65",
+   "day": 18,
+   "topic": "PyTorch/保存加载",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nscores=torch.tensor([[0.1,0.9],[0.7,0.3]])\npred=____(scores,dim=1)\nprint(pred.tolist())",
+   "answer": "torch.argmax",
+   "expected": "[1, 0]",
+   "accepted": [
+    "torch.argmax"
+   ],
+   "why": "分类预测取最大logit类别"
+  },
+  {
+   "id": "pt-66",
+   "day": 19,
+   "topic": "PyTorch/单图预测",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nfrom PIL import Image\nim=Image.new('RGB',(16,16))\nprint(im.____)",
+   "answer": "size",
+   "expected": "(16, 16)",
+   "accepted": [
+    "size"
+   ],
+   "why": "PIL尺寸顺序宽高"
+  },
+  {
+   "id": "pt-67",
+   "day": 19,
+   "topic": "PyTorch/单图预测",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nx=torch.zeros(3,32,32).unsqueeze(0)\nprint(tuple(x.shape))",
+   "answer": "(1, 3, 32, 32)",
+   "expected": null,
+   "accepted": [
+    "(1, 3, 32, 32)"
+   ],
+   "why": "单张图补batch维"
+  },
+  {
+   "id": "pt-68",
+   "day": 19,
+   "topic": "PyTorch/单图预测",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nclasses=['cloudy','rain','shine']\nidx=torch.tensor(2)\nprint(classes[idx.____()])",
+   "answer": "item",
+   "expected": "shine",
+   "accepted": [
+    "item"
+   ],
+   "why": "索引Tensor转换成Python整数"
+  },
+  {
+   "id": "pt-69",
+   "day": 19,
+   "topic": "PyTorch/单图预测",
+   "kind": "output",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nlogits=torch.tensor([[0.2,0.5,0.3]])\nconf,idx=torch.max(logits,dim=1)\nprint(idx.item(),round(conf.item(),1))",
+   "answer": "1 0.5",
+   "expected": null,
+   "accepted": [
+    "1 0.5"
+   ],
+   "why": "torch.max返回最高分及索引"
+  },
+  {
+   "id": "pt-70",
+   "day": 19,
+   "topic": "PyTorch/单图预测",
+   "kind": "blank",
+   "level": "基础",
+   "code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nmodel=nn.Linear(3,2).eval()\nwith torch.____():\n    out=model(torch.ones(1,3))\nprint(out.requires_grad)",
+   "answer": "torch.no_grad",
+   "expected": "False",
+   "accepted": [
+    "torch.no_grad"
+   ],
+   "why": "推理不用保留梯度图"
   }
  ]
 }

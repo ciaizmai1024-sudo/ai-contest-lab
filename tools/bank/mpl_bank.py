@@ -88,10 +88,12 @@ print(type(fig.axes[0].containers[0]).__name__)""", "0", expected="BarContainer"
 q("mp-15", 6, "Matplotlib/保存图片", "blank", PRE + S + """
 plt.figure(figsize=(4, 2))
 plt.bar(df['city'], df['amount'])
-plt.____('out_bar.png')     # 把图保存成文件
-import os
-assert os.path.exists('out_bar.png')
-print('saved')""", "savefig", expected="saved", accepted=["savefig"], why="savefig 保存当前图"),
+import os, tempfile
+path = os.path.join(tempfile.gettempdir(), 'ai_contest_mpl_tmp.png')
+plt.____(path)             # 保存到临时目录，避免污染题库工作区
+assert os.path.exists(path)
+os.remove(path)
+print('saved')""", "savefig", expected="saved", accepted=["savefig"], why="savefig保存当前图；题库验证使用临时文件"),
 q("mp-16", 6, "Matplotlib/刻度", "blank", PRE + S + """
 plt.figure(figsize=(4, 2))
 plt.bar(df['city'], df['amount'])

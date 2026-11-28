@@ -146,6 +146,10 @@
 | 删除账号时学生工作目录保留 | PASS (设计) | 删除接口不删除 data/users/* |
 | 删除后已运行的 Notebook 停止 (服务器立即停止) | NOT DONE | 仅阻断门户访问 (auth_request), 容器在空闲回收 (默认 3600 秒) 后停止 |
 
+## V0.2历史快照（后续状态见文末V0.3章节）
+
+本节及下方此前“Day03–Day09 NOT DONE / 165题”行是在课程/题库扩充之前记录的历史验收，不表示当前状态。当前以文末“V0.3 follow-up final state”与`reports/v03/acceptance_matrix.md`为准。
+
 ## 模块一专项训练 Day01 / Day02 (2026 冲刺版)
 | 验收项 | 状态 | 证据 |
 |---|---|---|
@@ -209,14 +213,14 @@ tests.integration.test_gateway_security tests.integration.test_session_security 
 |---|---|
 | 学生登录后自动获得 Day03–Day09 学生文件 | PASS |
 | 学生目录/镜像内均无教师答案 | PASS |
-| 已存在账号 backfill 补齐 (stu01/stu02/stu03 抽查目录齐全, 属主 uid 1000) | PASS |
+| 已存在账号 backfill 补齐 (抽查目录齐全, 属主uid 1000；账号标识不在报告中记录) | PASS |
 | 教师答案仅在宿主机 teacher_resources/ (Hub/Portal 容器不可见) | PASS |
 | 课程发布不需要重建镜像 (只读挂载 curriculum) | PASS |
 | GPU 训练/推理相关测试 | BLOCKED (宿主机 GPU 被本机 AI 项目占用, 未重复运行) |
 | 门户学生首页显示 Day01–Day09 已发布 (按 manifest) | PASS (代码按 manifest 渲染; 人工浏览确认 Day03–Day09 已发布) |
 
 
-## 165 题在线题库 / 门户集成
+## V0.2历史：165 题在线题库初版 / 门户集成
 | 验收项 | 状态 | 证据 |
 |---|---|---|
 | NumPy25/Pandas80/Matplotlib20/Seaborn20/sklearn20 配额、唯一题号 | PASS | tests/integration/test_practice.py::test_01_counts_and_shape |
@@ -229,3 +233,74 @@ tests.integration.test_gateway_security tests.integration.test_session_security 
 | 在线练习集成组 | PASS | `Ran 9 tests ... OK` |
 | 混合课程/会话/门户综合回归 (最后尝试) | NOT PASS | 35 tests; 3 errors/failures: 两次 notebook 503 ECONNREFUSED (启动期), 详见 KNOWN_ISSUES #39; 之前一轮 40 tests OK |
 | GPU mode-switch test | BLOCKED | GPU slot 正被活跃 Notebook 占用, 收到 cpu-fallback; GPU 单测不可作为本轮验收 |
+
+---
+
+# V0.3 stability / OpenCV / PyTorch validation (2026-11-28)
+
+## Baseline & host guard
+- Baseline recorded at `reports/v03/baseline.md`; current snapshot at `reports/v03/host_resources.json`.
+- Current root disk is 95.38% including reserved blocks (~23.6GB user available); 62GiB memory, ~60GB MemAvailable; RTX3080 snapshot ~11.9GB free.
+- No image/volume/cache deletion, Docker prune, disk migration, student container stop, public repo visibility change, or real credential rotation was performed.
+- LAN `/healthz`: 200; public HTTPS `/healthz`: 200 (rechecked after service changes).
+
+## Notebook readiness / resource admission
+- Hub `/hub/health` reports healthy; nginx starts after Hub/Portal healthchecks.
+- `/user/` startup upstream 502/503/504 is transformed into a Chinese 3-second retry page. Hub spawn 500 resource refusal is transformed into Chinese “Notebook没有启动” guidance.
+- A controlled disposable student test at current disk usage got the admission refusal before DockerSpawner created a new server. Teacher resource status snapshot wrote `disk_critical=true`, disk=95.38%, CPU short sample, Docker counts. Disposable test account was deleted.
+- CPU/memory/disk/GPU monitor logic: `tests.unit.test_resource_monitor` 5/5 PASS; `test_gpu_slots` + `test_seeding_security` combined 16/16 PASS in preceding unit run. Direct GPU telemetry probe returned RTX 3080 12GiB, ~11.9GiB free, 0% util. GPU probe is an ephemeral non-privileged, no-network, read-only-lower-root container; no full VRAM isolation claim.
+- GPU mode switch integration `tests.integration.test_unified_env`: a complete 7/7 PASS was observed before root disk reached critical. Current retry is BLOCKED by intended disk gate; do not lower safety threshold merely to make the test pass.
+- The full mixed integration group produced `Ran 40 tests ... OK` before the latest critical disk crossing. A subsequent run at critical disk was blocked at resource admission. See `reports/v03/notebook_startup_regression.md`; historical 120s per-user API readiness failure is documented, not declared fully solved.
+
+## OpenCV Day10–Day13
+
+| Release | Full quality gate | Report |
+|---|---|---|
+| day10-opencv-basics | PASS (9/9) | `reports/courses/day10-opencv-basics_gates.json` |
+| day11-opencv-morphology | PASS (9/9) | `reports/courses/day11-opencv-morphology_gates.json` |
+| day12-opencv-contours-template | PASS (9/9) | `reports/courses/day12-opencv-contours-template_gates.json` |
+| day13-opencv-card-digits | PASS (9/9) | `reports/courses/day13-opencv-card-digits_gates.json` |
+| New OpenCV bank | PASS | 50题、0失败：`reports/v03/opencv_bank_validation.log` |
+
+Each day generated student/teacher versions using current daykit, validated answer fill execution, fixed-code behavior, clean-kernel lesson/demo and cross-file leak checks, then was published. Synthetic images are declared fictional; Day13 algorithm performs actual contour/ROI/template matching on multiple generated strings.
+
+## PyTorch Day14–Day19 / sample Module2
+
+| Release | Full quality gate | Report |
+|---|---|---|
+| day14-pytorch-tensor | PASS (9/9) | `reports/courses/day14-pytorch-tensor_gates.json` |
+| day15-pytorch-dataset | PASS (9/9) | `reports/courses/day15-pytorch-dataset_gates.json` |
+| day16-pytorch-cnn | PASS (9/9) | `reports/courses/day16-pytorch-cnn_gates.json` |
+| day17-pytorch-training | PASS (9/9) | `reports/courses/day17-pytorch-training_gates.json` |
+| day18-pytorch-save-eval | PASS (9/9) | `reports/courses/day18-pytorch-save-eval_gates.json` |
+| day19-pytorch-predict | PASS (9/9) | `reports/courses/day19-pytorch-predict_gates.json` |
+| New PyTorch bank | PASS | 70题、0失败：`reports/v03/pytorch_bank_validation.log` |
+| sample-student-m2-v1 | PASS (8 checks) | `reports/v03/sample_student_m2_validation.json` + `.log` |
+
+Student sample notebook was actually clean-kernel executed with CUDA on RTX 3080; output records `device=cuda`, 2 epochs, finite losses, state_dict save/load and 8 separate generated test images. A separate clean CPU execution also completed and is logged in `reports/v03/sample-m2-teacher-cpu.log`. Synthetic validation 6/7 and test 6/8 are generated-icon results only, not real-weather performance claims. Weights exist, load with `weights_only=True`, and two official-task-compatible filenames contain equivalent tensors.
+
+## Practice system
+- Bank DB count after explicit refresh: 285.
+- Full question bank in notebook image: 285 questions, 0 failed/0 not run (`reports/v03/full_question_bank_validation.log`).
+- `tests.integration.test_practice`: 9 tests PASS after 285 bank and resource-view changes (portal routes, wrong/right/mistake workflow, teacher-only status, bank check).
+- Three hundred total remains PARTIAL (285/300); NLTK 15 not built. Practice-mode state machine, hints, AST grading and spaced review remain NOT IMPLEMENTED.
+
+## Not implemented / blocked
+- 180-minute full exam and formal exam security: NOT RUN / NOT IMPLEMENTED (`reports/v03/exam_validation.md`).
+- Module1 Telco/Bank/E-commerce 45–60-blank variants: NOT RUN.
+- UUID account migration, network partition, full role/token revocation: NOT RUN/PARTIAL.
+- Private repo/history scrubbing and real credential rotation: BLOCKED on administrator action.
+- Docker/DATA_DIR disk migration: plan only, BLOCKED on administrator approval.
+
+## V0.3 follow-up final state (current host waterline; see reports/v03)
+
+- `day10-opencv-basics` through `day19-pytorch-predict`: all ten latest full reports show 9/9 PASS. Each manifest record has PASS, quality report SHA256, release tree checksum, notebook image ID and execution time. Verify with `python3 tools/publish_course.py --check`.
+- `sample-student-m2-v1`: full package checker 8/8 PASS, CUDA notebook execution observed on RTX3080 and a separate CPU clean-kernel run passed. `manifest.json` package-local file hashes and student release manifest checksum match. Synthetic dataset only.
+- Question bank at current state: 285 questions (142 output/143 blank); full validator 0 failed/0 not run. OpenCV 50 and PyTorch 70 isolated validator runs each 0 failed.
+- Resource monitor unit suite plus GPU slots/seeding: 21 tests PASS after CPU utilization, Docker container stats and fail-closed disk update. Portal practice integration `tests.integration.test_practice`: 9 PASS after 285 bank, Module2/3 links and teacher resource page.
+- Full 40-test mixed course/session/practice integration previously passed before disk crossed 95%; current host at 95.38% so new notebook starts are intentionally denied. The latest unified GPU rerun fails at admission on critical disk and is recorded BLOCKED, not treated as GPU malfunction. Existing student notebook(s) were left running.
+- Controlled spawn refusal with disposable account produced Chinese Hub resource error; account deleted; latest resource snapshot is JSON-readable and visible to teachers. No Docker prune, migration, production data deletion, real student password change, repo visibility change or history rewrite was done.
+- Remaining NOT RUN: Day20 separate course quality package (the student sample package was validated), full 180-minute examination, Module1 Bank/E-commerce variants, Day21/22 NLTK, UUID history migration, strict network isolation, spaced review and reaching 300 questions.
+
+## V0.3 full-report binding for earlier Module1 releases
+After adding report metadata (`release tree SHA256`, test report SHA256, execution time, notebook image ID), Day01–Day09 full course gates were re-run sequentially and all report `PASS` (9/9); their manifest entries were updated to bind the matching current report and release checksum. `tools/publish_course.py --check` validates all 22 published release checksums.

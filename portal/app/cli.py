@@ -29,9 +29,15 @@ def main(argv=None) -> int:
     b = sub.add_parser("set-password", help="operator reset (audited); password from stdin/file")
     b.add_argument("--username", required=True)
     b.add_argument("--password-file", default="-")
+    sub.add_parser("refresh-question-bank", help="import/refresh curriculum question bank without portal restart")
     args = p.parse_args(argv)
 
     Base.metadata.create_all(engine)
+    if args.cmd == "refresh-question-bank":
+        from .main import import_question_bank
+        report = import_question_bank()
+        print(report)
+        return 0 if report.get("status") == "ok" else 1
     uname = args.username.strip().lower()
     if not valid_username(uname):
         print("账号格式无效", file=sys.stderr)

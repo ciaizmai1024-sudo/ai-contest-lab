@@ -87,3 +87,15 @@
 ## 未执行 / 阻塞
 - GPU 容器内 PyTorch CUDA 训练: NOT RUN (Phase 2)
 - 样题 Notebook、题库、考试、评分沙箱、压力测试、备份恢复、离线部署: NOT RUN
+
+## Sprint 1 (2026 冲刺版)
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 学生登录后自动下发学生组样题模块三 (只补缺, 不覆盖) | PASS | tests/integration/test_releases.py (4 项) |
+| 教师答案不进入 Hub 镜像与学生目录 | PASS | test_releases.test_03; tools/check_release_leak.py |
+| 模块三学生版 8 空, 无答案泄露 | PASS | reports/sprint1/m3_quality_gate.txt |
+| 模块三学生版用教师答案填空后可运行, 输出与教师版一致 | PASS | 同上 |
+| 模块三教师版干净内核执行 (卡号 1234 5678 9012 3456) | PASS | teacher_resources/.../教师答案.ipynb 输出 |
+| 回归 (unit 5 + phase1 14 + unified 7 + releases 4) | PASS 30/30 | reports/sprint1/regression_unittest.log |
+| 模块三 L0/L1/L2/L4 版本 | NOT DONE | |
+| 模块一 / 模块二 / 职工组 / Day01-26 / 300 题 / 模拟赛 | NOT DONE | |

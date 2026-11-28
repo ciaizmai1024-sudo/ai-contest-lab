@@ -15,6 +15,7 @@ COPY hub/authenticator/portal_auth.py /srv/hub/portal_auth.py
 COPY hub/jupyterhub_config.py /srv/hub/jupyterhub_config.py
 COPY hub/services /srv/hub/services
 COPY curriculum/welcome /srv/hub/welcome
+COPY curriculum/releases /srv/hub/releases
 ENV PYTHONPATH=/srv/hub
 EXPOSE 8000
 CMD ["jupyterhub", "-f", "/srv/hub/jupyterhub_config.py"]

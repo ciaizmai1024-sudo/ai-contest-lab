@@ -1,0 +1,8 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS blank count == 8 - found 8
+PASS teacher has no blanks - found 0
+PASS no answer leak at blank positions - none
+PASS student solution (blanks filled) runs - ran
+PASS teacher notebook runs from clean kernel - ran from clean kernel
+PASS filled student outputs == teacher outputs - 

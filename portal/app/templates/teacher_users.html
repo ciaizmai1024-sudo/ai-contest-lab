@@ -32,6 +32,9 @@
   <input type="hidden" name="csrf" value="{{ csrf }}">
   <input name="password" type="text" minlength="8" placeholder="新密码（留空则随机）" style="width:170px">
   <button class="link">重置密码</button></form>
+  <form method="post" action="/teacher/users/{{ u.username }}/delete" class="inline"
+        onsubmit="return confirm('确定删除账号 {{ u.username }}？删除后不可恢复（工作目录保留）。');">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" style="color:#b00020">删除账号</button></form>
 {% else %}<span class="hint">{{ '（当前登录账号）' if u.id == user.id else '（无权管理）' }}</span>{% endif %}
 </td></tr>
 {% endfor %}</table></section>

@@ -316,6 +316,28 @@ def teacher_set_permissions(username: str, request: Request, role: str = Form(""
     return _page(request, user, db, notice=f"已保存 {username} 的权限")
 
 
+@app.post("/teacher/users/{username}/delete", response_class=HTMLResponse)
+def teacher_delete_user(username: str, request: Request, csrf: str = Form(""),
+                        user=Depends(current_user), db: Session = Depends(get_db)):
+    """Permanently delete an account. Student work folders on disk are NOT removed."""
+    if not _require_teacher(user):
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    target = db.scalar(select(models.User).where(models.User.username == username))
+    if target is None:
+        return _page(request, user, db, error="账号不存在", status=404)
+    if target.id == user.id:
+        return _page(request, user, db, error="不能删除当前登录的账号", status=400)
+    if not can_manage(user, target.role):
+        return _page(request, user, db, error="权限不足：不能删除该账号", status=403)
+    if target.role == "admin" and target.active and _admin_count(db) <= 1:
+        return _page(request, user, db, error="至少需要保留一个启用中的管理员账号", status=400)
+    audit(db, user.username, "user_delete", username, f"role={target.role}")
+    db.delete(target)
+    db.commit()
+    return _page(request, user, db, notice=f"已删除账号 {username}（学生工作目录已保留）")
+
+
 @app.post("/teacher/users/{username}/gpu")
 def teacher_toggle_gpu(username: str, request: Request, csrf: str = Form(""),
                        user=Depends(current_user), db: Session = Depends(get_db)):

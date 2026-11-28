@@ -68,7 +68,7 @@ class AdminAccounts(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        for name in (TEACH, STU):
+        for name in (TEACH, STU, "adm_del_t", "adm_dt_t", "adm_dt2_t", "adm_pw_t", "adm_ext_t"):
             t.sh(f"docker compose exec -T portal python -m app.cli delete-user --username {name}", check=False)
 
     def test_01_admin_creates_teacher_with_chosen_password(self):
@@ -158,6 +158,60 @@ class AdminAccounts(unittest.TestCase):
         self.assertEqual(st, 400)
         self.assertIn("至少8位", body)
         self.assertEqual(db_user("adm_weak_t"), "")
+
+    def test_10_admin_deletes_account_and_login_stops(self):
+        post(self.admin, "/teacher/users", {"username": "adm_del_t", "role": "student",
+                                            "password": "DelPw-2026", "csrf": csrf_of(self.admin)})
+        self.assertTrue(db_user("adm_del_t").startswith("student|"))
+        st, body = post(self.admin, "/teacher/users/adm_del_t/delete", {"csrf": csrf_of(self.admin)})
+        self.assertEqual(st, 200, body[:200])
+        self.assertIn("已删除账号 adm_del_t", body)
+        self.assertEqual(db_user("adm_del_t"), "")
+        _, st, _ = session("adm_del_t", "DelPw-2026")
+        self.assertEqual(st, 401)
+
+    def test_11_teacher_cannot_delete_teacher_or_admin(self):
+        post(self.admin, "/teacher/users", {"username": "adm_dt_t", "role": "teacher",
+                                            "password": PW_T, "csrf": csrf_of(self.admin)})
+        post(self.admin, "/teacher/users", {"username": "adm_dt2_t", "role": "teacher",
+                                            "password": PW_T, "csrf": csrf_of(self.admin)})
+        t1, st, _ = session("adm_dt_t", PW_T)
+        self.assertEqual(st, 200)
+        st, _ = post(t1, "/teacher/users/adm_dt2_t/delete", {"csrf": csrf_of(t1)})
+        self.assertEqual(st, 403)
+        st, _ = post(t1, "/teacher/users/admin/delete", {"csrf": csrf_of(t1)})
+        self.assertEqual(st, 403)
+        self.assertNotEqual(db_user("adm_dt2_t"), "")
+        self.assertTrue(db_user("admin").startswith("admin|"))
+
+    def test_12_admin_cannot_delete_self(self):
+        st, body = post(self.admin, "/teacher/users/admin/delete", {"csrf": csrf_of(self.admin)})
+        self.assertEqual(st, 400)
+        self.assertIn("不能删除当前登录的账号", body)
+        self.assertTrue(db_user("admin").startswith("admin|"))
+
+    def test_13_admin_changes_own_password(self):
+        # Uses a temporary admin so the real admin password (kept in the protected file) stays valid.
+        post(self.admin, "/teacher/users", {"username": "adm_pw_t", "role": "admin",
+                                            "password": "OldPass-2026", "csrf": csrf_of(self.admin)})
+        op, st, _ = session("adm_pw_t", "OldPass-2026")
+        self.assertEqual(st, 200)
+        st, body = post(op, "/password", {"old_password": "WrongOld-1", "new_password": "NewPass-2026",
+                                          "csrf": csrf_of(op)})
+        self.assertEqual(st, 400)
+        self.assertIn("原密码错误", body)
+        st, body = post(op, "/password", {"old_password": "OldPass-2026", "new_password": "NewPass-2026",
+                                          "csrf": csrf_of(op)})
+        self.assertEqual(st, 200)
+        self.assertIn("密码已修改", body)
+        _, st, _ = session("adm_pw_t", "OldPass-2026")
+        self.assertEqual(st, 401)
+        _, st, _ = session("adm_pw_t", "NewPass-2026")
+        self.assertEqual(st, 200)
+
+    def test_14_nav_has_change_password_link(self):
+        html = self.admin.open(t.BASE + "/teacher/", timeout=20).read().decode()
+        self.assertIn('href="/password"', html)
 
 
 if __name__ == "__main__":

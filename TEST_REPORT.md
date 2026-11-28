@@ -134,3 +134,14 @@
 | 回归 43 项 | PASS | reports/sprint1/regression_sso.log |
 | 教师/服务 API (Token) 不受门户校验影响 | PASS | 测试 tearDown 中的 stop_via_hub 使用 API Token |
 | GPU 权限变更即时生效 | NOT DONE | 需重新登录 (KNOWN_ISSUES 21) |
+
+## 账号删除与管理员改密码
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 管理员可在网页删除任意账号 (确认提示, 删除后无法登录) | PASS | tests/integration/test_admin_accounts.py test_10 |
+| 教师不能删除教师或管理员 | PASS | test_11 |
+| 不能删除当前登录的账号 | PASS | test_12 |
+| 管理员修改自己的密码 (需原密码, 改后旧密码失效) | PASS | test_13 |
+| 导航栏提供"修改密码"入口 | PASS | test_14 |
+| 删除账号时学生工作目录保留 | PASS (设计) | 删除接口不删除 data/users/* |
+| 删除后已运行的 Notebook 停止 (服务器立即停止) | NOT DONE | 仅阻断门户访问 (auth_request), 容器在空闲回收 (默认 3600 秒) 后停止 |

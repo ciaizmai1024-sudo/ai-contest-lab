@@ -41,3 +41,10 @@
 - 已为 admin 生成新随机密码, 保存在 data/secrets/initial_admin.txt (权限600), 首次登录须修改。
 - 账号管理页面 (/teacher/) 已改为: admin 可以创建/修改学生、教师、管理员账号, 可以设置用户名、初始密码、角色、GPU 权限、启用状态; 教师只能管理学生账号。
 - 新增 CLI: delete-user (拒绝删除最后一个启用中的管理员)。
+
+## VPS 858144.xyz 释放 443 端口 (操作记录)
+- 原状态: nginx 443 由 /etc/nginx/sites-available/858144.xyz 的 server 块反向代理到 127.0.0.1:30141 (pi-web.service, Pi Web v0.18.0)。30141 仅被该站点引用。
+- 操作: 备份 /root/backup-443-20261128_040540 (完整 /etc/nginx、pi-web.service unit、原站点文件); systemctl stop pi-web.service; 去掉 443 server 块 (保留 80 块); nginx -t 通过后 reload。
+- 结果: 443 与 30141 不再监听; pi-web.service 为 inactive (仍为 enabled, 重启后会自动启动); 3000、8787、8443、30140 正常; 11434 的 502 为原有状态 (frp 18003 后端未连接)。
+- 回滚: 将备份中的 nginx 目录与 pi-web.service 复制回原位, 执行 systemctl start pi-web.service 与 nginx -t && systemctl reload nginx。
+- 副作用: 80 端口的 301 跳转指向 https://858144.xyz, 但 443 已关闭, 访问 http 会失败, 需要按新的443服务重新配置。

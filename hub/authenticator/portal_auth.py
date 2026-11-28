@@ -39,4 +39,9 @@ class PortalAuthenticator(Authenticator):
         if not username or not password:
             return None
         result = await asyncio.to_thread(self._verify_sync, username, password)
-        return username if result.get("ok") else None
+        if not result.get("ok"):
+            return None
+        return {
+            "name": username,
+            "auth_state": {"role": result.get("role"), "gpu_allowed": bool(result.get("gpu_allowed"))},
+        }

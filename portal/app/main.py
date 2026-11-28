@@ -188,7 +188,7 @@ def teacher_home(request: Request, user=Depends(current_user), db: Session = Dep
 
 @app.post("/teacher/users", response_class=HTMLResponse)
 def teacher_create_user(request: Request, username: str = Form(""), display_name: str = Form(""),
-                        role: str = Form("student"), csrf: str = Form(""),
+                        role: str = Form("student"), gpu: str = Form(""), csrf: str = Form(""),
                         user=Depends(current_user), db: Session = Depends(get_db)):
     if not _require_teacher(user):
         return RedirectResponse("/", status_code=303)
@@ -202,8 +202,9 @@ def teacher_create_user(request: Request, username: str = Form(""), display_name
         return _teacher_error(request, user, db, f"账号 {uname} 已存在")
     pwd = generate_password()
     db.add(models.User(username=uname, display_name=display_name.strip()[:64],
-                       password_hash=hash_password(pwd), role=role, must_change_password=True))
-    audit(db, user.username, "user_create", uname, f"role={role}")
+                       password_hash=hash_password(pwd), role=role, must_change_password=True,
+                       gpu_allowed=bool(gpu)))
+    audit(db, user.username, "user_create", uname, f"role={role} gpu={bool(gpu)}")
     db.commit()
     return render(request, "teacher_users.html", user=user, users=_all_users(db), roles=ROLES,
                   notice=None, error=None, new_account=(uname, pwd))
@@ -238,6 +239,20 @@ def teacher_reset_password(username: str, request: Request, csrf: str = Form("")
                   notice=None, error=None, new_account=(username, pwd))
 
 
+@app.post("/teacher/users/{username}/gpu")
+def teacher_toggle_gpu(username: str, request: Request, csrf: str = Form(""),
+                       user=Depends(current_user), db: Session = Depends(get_db)):
+    if not _require_teacher(user):
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    target = db.scalar(select(models.User).where(models.User.username == username))
+    if target and target.role == "student":
+        target.gpu_allowed = not target.gpu_allowed
+        audit(db, user.username, "gpu_grant" if target.gpu_allowed else "gpu_revoke", username)
+        db.commit()
+    return RedirectResponse("/teacher/", status_code=303)
+
+
 @app.post("/teacher/users/{username}/toggle")
 def teacher_toggle_user(username: str, request: Request, csrf: str = Form(""),
                         user=Depends(current_user), db: Session = Depends(get_db)):
@@ -268,6 +283,7 @@ async def internal_verify(request: Request):
         if ok is False and user is not None:
             audit(db, uname, "hub_login_fail")
             db.commit()
-        return {"ok": ok, "role": user.role if ok else None}
+        return {"ok": ok, "role": user.role if ok else None,
+                "gpu_allowed": bool(user.gpu_allowed) if ok else False}
     finally:
         db.close()

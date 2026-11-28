@@ -1,0 +1,8 @@
+# Unified student notebook: extra packages on top of the cu130 base. Versions pinned.
+opencv-python-headless==4.12.0.88
+nltk==3.10.4
+openpyxl==3.1.5
+python-docx==1.2.0
+pytest==9.2.0
+tqdm==4.70.1
+jupyterhub-idle-culler==2.0.0

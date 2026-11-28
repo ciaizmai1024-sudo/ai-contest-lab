@@ -12,3 +12,9 @@
 9. **测试账号**: stutest_a、stutest_b、stutest_teacher 及 stc* 账号保留在数据库中, 正式使用前需删除。
 10. **构建使用宿主机网络**: docker-compose.yml 的 build.network=host, 因为宿主 DNS (systemd-resolved) 对默认 bridge 容器不可达。
 11. **学生可自行修改密码**: 教师重置后学生可能改成教师不知道的密码, 这是预期行为; 教师只能再次重置。
+12. **GPU 不是显存硬隔离**: RTX 3080 无 MIG。当前仅做并发数量准入; 单个学生可能用满显存并影响同机其他 GPU 学生。
+13. **GPU 满时静默回退 CPU**: 学生能继续工作, 但需要在 Notebook 首页明确提示 (目前欢迎页只显示 CPU 模式, 未说明原因)。
+14. **idle culler 与考试**: 考试期间未豁免回收。考试前必须修改 IDLE_TIMEOUT 或加入豁免, 这一点在 Phase 5 处理。
+15. **pycurl 警告**: idle culler 启动时提示未安装 pycurl, 当前不影响运行 (使用默认 HTTP 客户端)。
+16. **旧 CPU 镜像仍被占用**: stutest_a/stutest_b 容器仍基于 ai-contest-notebook-cpu:dev (真实学生在用)。空闲回收生效后可删除该镜像 (释放约1.3G)。
+17. **磁盘**: 根分区约 7.5G 剩余 (99%)。统一镜像 10.8G。扩容前不得做大型构建。

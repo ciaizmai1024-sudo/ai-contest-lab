@@ -1,0 +1,8 @@
+PASS libs-import numpy=2.2.6 pandas=3.1.1 cv2=4.12.0 sklearn=1.9.1
+PASS nltk-offline punkt/stopwords/wordnet OK (offline)
+PASS opencv contours=1
+   当前计算设备： cpu
+PASS torch-device-select device=cpu torch=2.14.1+cu130
+PASS torch-same-device device=cpu
+PASS cnn-train-save-load-predict device=cpu samples=64 epoch_time=0.22s pred=1
+RESULT PASS []

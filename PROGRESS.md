@@ -20,3 +20,10 @@
 - GPU 版 PyTorch 镜像 ai-contest-notebook-gpu:dev 已构建并在 RTX 3080 上验证 (torch 2.14.1+cu130)。
 - **磁盘警告**: 根分区 98% 已用, 剩余约 8.9G。GPU 镜像 10.1G。需要管理员扩容或迁移 Docker 数据目录后再继续 (CPU 依赖补齐、样题 Notebook 都需要空间)。
 - 尚未做: CPU 镜像补 OpenCV/NLTK/数据 (已暂停, 等待磁盘决策); 样题 Notebook。
+
+## 会话 4 (统一 Notebook 架构)
+- 只保留 ai-contest-notebook:stable 一个学生镜像; CPU/GPU 为启动时选择。
+- 新增: GPU 准入 (上限4, 超限回退 CPU), GPU 权限 (教师开关 + CLI), idle culler, 欢迎页设备显示, 统一环境测试 (7 项) 与 CPU/GPU 环境检查脚本。
+- 修复: 缺少 JUPYTERHUB_CRYPT_KEY 导致 Hub 崩溃循环 (已写入 .env 并由 install.sh 生成)。
+- 测试: test_phase1 14 项 + test_unified_env 7 项 + 单元测试 5 项 通过。
+- 未做: 样题/课程/题库/考试 (按指令优先级, 尚未开始); 并发压测; 显存监控页。

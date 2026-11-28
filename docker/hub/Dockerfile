@@ -13,6 +13,7 @@ RUN pip install -r /tmp/requirements.txt && rm /tmp/requirements.txt
 WORKDIR /srv/hub
 COPY hub/authenticator/portal_auth.py /srv/hub/portal_auth.py
 COPY hub/jupyterhub_config.py /srv/hub/jupyterhub_config.py
+COPY hub/services /srv/hub/services
 COPY curriculum/welcome /srv/hub/welcome
 ENV PYTHONPATH=/srv/hub
 EXPOSE 8000

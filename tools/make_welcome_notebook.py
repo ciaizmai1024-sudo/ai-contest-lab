@@ -27,16 +27,28 @@ cells = [
        "左侧文件浏览器中的 **work** 目录是你的个人空间，只有你自己能看到。\n"
        "停止服务器后文件仍然保留。请**不要**把重要文件只放在其他位置。\n\n"
        "菜单 **File → Hub Control Panel → Stop My Server** 可以停止环境（释放资源）。"),
-    md("## 3. 先运行一段代码试试"),
+    md("## 3. 我的实验环境\n运行下面的单元格，查看当前计算设备（CPU 或 GPU）、Python 与 PyTorch 版本。"),
+    code("import sys, torch\n\n"
+         "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n"
+         "print(\"Python 版本：\", sys.version.split()[0])\n"
+         "print(\"PyTorch 版本：\", torch.__version__)\n"
+         "print(\"当前计算设备：\", device)\n"
+         "if torch.cuda.is_available():\n"
+         "    print(\"GPU 型号：\", torch.cuda.get_device_name(0))\n"
+         "else:\n"
+         "    print(\"本环境为 CPU 模式：所有练习都可以在 CPU 上完成，GPU 训练会自动改为 CPU。\")"),
+    md("> **写 PyTorch 代码的统一写法**：模型和数据都要放到同一个 `device` 上，没有 GPU 时代码也能运行。\n"
+       "> ```python\n> device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n> model = model.to(device)\n> X = X.to(device)\n> ```"),
+    md("## 4. 先运行一段代码试试"),
     code("print('你好，AI Contest Lab！')\n\nsum_value = sum(range(1, 101))\nprint('1 到 100 的和 =', sum_value)"),
-    md("## 4. 常用库是否可用\n运行下面的单元格，确认环境中已安装的库和版本。"),
+    md("## 5. 常用库是否可用\n运行下面的单元格，确认环境中已安装的库和版本。"),
     code("import sys\nprint('Python', sys.version.split()[0])\n\nfor name in ['numpy', 'pandas', 'matplotlib', 'seaborn', 'sklearn', 'PIL']:\n"
          "    try:\n        mod = __import__(name)\n        print(f'{name:12s} OK  {getattr(mod, \"__version__\", \"\")}')\n"
          "    except ImportError as e:\n        print(f'{name:12s} 缺失: {e}')"),
-    md("## 5. 中文显示\nMatplotlib 已配置中文字体，下面的图表标题应能正常显示中文。"),
+    md("## 6. 中文显示\nMatplotlib 已配置中文字体，下面的图表标题应能正常显示中文。"),
     code("import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\n"
          "fig, ax = plt.subplots(figsize=(4, 2.5))\nax.bar(['客服', '技术', '社交'], [3, 5, 2])\nax.set_title('中文标题测试')\nplt.show()"),
-    md("## 6. 注意事项\n"
+    md("## 7. 注意事项\n"
        "- 请勿在代码中写入他人的账号、密码或银行卡等真实敏感信息。\n"
        "- 考试期间，考试环境与日常练习环境分开使用，请按教师要求操作。\n"
        "- 遇到问题先看运行结果中的错误信息（最后一行通常是错误类型），再向教师求助。"),

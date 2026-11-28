@@ -64,6 +64,26 @@
 | GPU 显存/利用率监控页 | NOT DONE | |
 | GPU 并发压测 | NOT RUN | |
 
+## 统一 Notebook 镜像 (ai-contest-notebook:stable), 按指令 2026 统一 GPU 架构
+| 验收项 | 状态 | 证据 |
+|---|---|---|
+| 同一镜像不分配 GPU 正常启动 (CPU 模式) | PASS | reports/phase2/env_cpu_mode.txt; test_unified_env.test_03 |
+| 同一镜像分配 GPU 正常启动 (GPU 模式) | PASS | reports/phase2/env_gpu_mode.txt; test_04/05 |
+| Pandas/NumPy/OpenCV/NLTK 两种模式可运行 (NLTK 离线) | PASS | env_check: libs-import, nltk-offline, opencv |
+| PyTorch 自动选择 CPU/CUDA; 模型与张量同设备 | PASS | env_check: torch-device-select, torch-same-device |
+| GPU 模式 CNN 训练/保存/加载/预测 | PASS | env_check cnn-train-save-load-predict device=cuda (冒烟规模: 256 样本 1 轮, 0.19s; 非性能基准) |
+| CPU 模式小型 CNN 快速训练 | PASS | env_check device=cpu (64 样本 1 轮) |
+| 切换资源配置后学生文件保留 | PASS | test_06_mode_switch_keeps_files |
+| 欢迎 Notebook 在 CPU/GPU 模式可执行 (12 单元格) | PASS | reports/phase2/welcome_notebook_check.txt |
+| GPU 权限由教师配置 (门户按钮 + CLI set-gpu) | PASS (CLI 与 API 已测; 网页按钮未单独自动化) | test_unified_env test_04 依赖 DB 标记 |
+| GPU 并发上限 (默认4) 准入控制 | PASS (单元测试) | tests/unit/test_gpu_slots.py 5 项 |
+| GPU 满时普通 Notebook 仍可用 (CPU 回退) | PASS (代码路径) / NOT RUN (真实满载) | hub/jupyterhub_config.py _choose_device; 需压测验证 |
+| 多学生 GPU 并发压测 / 显存占用实测 | NOT RUN | 需 4 个 GPU 学生同时启动的压测 |
+| 显存监控页面 | NOT DONE | 仅有 GpuSlots.status() 计数 |
+| 空闲回收 (idle culler, 3600s) | PARTIAL | 服务已注册并通过 API 认证; 未做回收实测 |
+| 考试期间保护实验环境不被回收 | NOT DONE | |
+| 评分容器默认不分配 GPU | NOT DONE | 评分沙箱属于 Phase 5 |
+
 ## 未执行 / 阻塞
 - GPU 容器内 PyTorch CUDA 训练: NOT RUN (Phase 2)
 - 样题 Notebook、题库、考试、评分沙箱、压力测试、备份恢复、离线部署: NOT RUN

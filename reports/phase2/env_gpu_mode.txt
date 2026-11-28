@@ -1,0 +1,9 @@
+PASS libs-import numpy=2.2.6 pandas=3.1.1 cv2=4.12.0 sklearn=1.9.1
+PASS nltk-offline punkt/stopwords/wordnet OK (offline)
+PASS opencv contours=1
+   当前计算设备： cuda
+   GPU型号： NVIDIA GeForce RTX 3080
+PASS torch-device-select device=cuda torch=2.14.1+cu130
+PASS torch-same-device device=cuda
+PASS cnn-train-save-load-predict device=cuda samples=256 epoch_time=0.19s pred=0 gpu_peak_MiB=261
+RESULT PASS []

@@ -19,6 +19,11 @@ def main(argv=None) -> int:
     a.add_argument("--name", default="")
     a.add_argument("--role", default="student", choices=ROLES)
     a.add_argument("--password-file", default="-", help="'-' reads stdin")
+    a.add_argument("--gpu", action="store_true", help="grant GPU notebook permission")
+    g = sub.add_parser("set-gpu", help="grant/revoke GPU notebook permission (audited)")
+    g.add_argument("--username", required=True)
+    g.add_argument("--on", action="store_true")
+    g.add_argument("--off", action="store_true")
     b = sub.add_parser("set-password", help="operator reset (audited); password from stdin/file")
     b.add_argument("--username", required=True)
     b.add_argument("--password-file", default="-")
@@ -29,6 +34,17 @@ def main(argv=None) -> int:
     if not valid_username(uname):
         print("账号格式无效", file=sys.stderr)
         return 2
+    if args.cmd == "set-gpu":
+        with SessionLocal() as db:
+            user = db.scalar(select(models.User).where(models.User.username == uname))
+            if user is None or args.on == args.off:
+                print("账号不存在或参数错误（需指定 --on 或 --off）", file=sys.stderr)
+                return 1
+            user.gpu_allowed = bool(args.on)
+            db.add(models.AuditLog(actor="cli", action="gpu_grant" if args.on else "gpu_revoke", target=uname))
+            db.commit()
+        print(f"{uname} GPU 权限: {'允许' if args.on else '禁止'}")
+        return 0
     pwd = (sys.stdin.readline() if args.password_file == "-" else open(args.password_file).readline()).strip("\n")
     err = validate_new_password(pwd)
     if err:
@@ -51,7 +67,8 @@ def main(argv=None) -> int:
             print(f"账号 {uname} 已存在", file=sys.stderr)
             return 1
         db.add(models.User(username=uname, display_name=args.name, role=args.role,
-                           password_hash=hash_password(pwd), must_change_password=False))
+                           password_hash=hash_password(pwd), must_change_password=False,
+                           gpu_allowed=args.gpu))
         db.add(models.AuditLog(actor="cli", action="user_create", target=uname, detail=f"role={args.role}"))
         db.commit()
     print(f"已创建 {args.role} 账号 {uname}")

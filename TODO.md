@@ -1,9 +1,12 @@
-# TODO
-- [ ] Phase 1 收尾: 批量导入学生 (CSV)、Alembic、门户-Hub 单点登录 (OAuth)、审计页面
-- [ ] Phase 2: notebook-gpu 镜像 (torch cu12x), GPU 排队与准入, 空闲回收, GPU 监控页
-- [ ] 容器状态对账 (Notebook 被外部停止后 Hub 陈旧记录)
-- [ ] Phase 3: 样题 6 个 Notebook (学生版/教师版) + 数据集 + 自动验证
-- [ ] Phase 4: 30 天课程、850 题题库及质量检查器
-- [ ] Phase 5: 模拟考试 (SAMPLE-STUDENT/WORKER + EXAM-A~J), 评分沙箱
-- [ ] Phase 6: 压力测试, 安全测试, 备份恢复, 离线镜像包
-- [ ] 磁盘空间扩容或迁移 DATA_DIR
+# TODO (按指令优先级)
+- [ ] 统一镜像后的 GPU 并发压测 (2/4 人), 记录显存、耗时、回退行为
+- [ ] 显存监控页面 (教师端) 与 GPU 排队提示
+- [ ] 欢迎页显示 GPU 回退原因
+- [ ] 考试期间豁免空闲回收
+- [ ] 学生组样题复刻 Notebook (学生版/教师版) + 配套数据集 + 自动验证
+- [ ] 26 天冲刺课程
+- [ ] 300 道专项练习 (质量检查器 + 参考答案验证)
+- [ ] 五套模拟考试 (SAMPLE-STUDENT 等, 按指令降为 5 套)
+- [ ] 磁盘扩容 / 迁移 Docker 根目录 (阻塞项)
+- [ ] 删除旧 ai-contest-notebook-cpu:dev 镜像 (待 stutest 容器回收)
+- [ ] 删除测试账号 itest_* / stutest_* (正式使用前)

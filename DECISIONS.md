@@ -14,3 +14,10 @@
 - D13 portal 使用 uvicorn --forwarded-allow-ips *, 依赖"端口不对外发布"这一前提。
 - D14 Hub 使用固定 IP 172.28.10.10 (compose ipam 子网 172.28.10.0/24, 环境变量 DOCKER_SUBNET/HUB_IP)。Notebook 缓存 Hub 地址, 重启 Hub 时地址必须不变。
 - D15 运维命令 `app.cli set-password` (审计记录); 测试账号每次运行时重置为已知密码。
+- D16 (2026 统一架构) 只维护一个学生镜像 ai-contest-notebook:stable。CPU/GPU 不再分开镜像, GPU 作为启动时资源选择。
+  - 基础层 ai-contest-notebook-base:cu130 (由 docker/notebook-gpu/Dockerfile 构建, torch 2.14.1+cu130), 上层 docker/notebook/Dockerfile 添加 OpenCV/NLTK 离线数据/办公与测试库。
+  - GPU 准入: hub/services/gpu_slots.py, 上限 GPU_CONCURRENCY (默认4); 超限自动回退 CPU 并在环境变量 AI_CONTEST_GPU_MODE=cpu-fallback 中标记。
+  - 权限: portal.users.gpu_allowed -> verify 接口返回 -> Hub auth_state。
+  - 空闲回收: jupyterhub-idle-culler 2.0.0, IDLE_TIMEOUT 默认3600秒。
+  - auth_state 需要 JUPYTERHUB_CRYPT_KEY (已写入 .env, install.sh 生成)。
+- D17 基础镜像仍以 docker/notebook-gpu/Dockerfile 为可复现来源, 但不再作为独立学生镜像维护。

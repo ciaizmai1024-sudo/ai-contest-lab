@@ -1,0 +1,17 @@
+/home/wubin/github/ai-contest-lab/tests/integration/test_admin_accounts.py:63: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/wubin/github/ai-contest-lab/data/secrets/initial_admin.txt' mode='r' encoding='UTF-8'>
+  cls.admin_pw = open(ADMIN_PW_FILE).read().strip()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_01_admin_creates_teacher_with_chosen_password (tests.integration.test_admin_accounts.AdminAccounts.test_01_admin_creates_teacher_with_chosen_password) ... ok
+test_02_admin_creates_student_with_chosen_password_and_gpu (tests.integration.test_admin_accounts.AdminAccounts.test_02_admin_creates_student_with_chosen_password_and_gpu) ... ok
+test_03_teacher_cannot_create_teacher_or_admin (tests.integration.test_admin_accounts.AdminAccounts.test_03_teacher_cannot_create_teacher_or_admin) ... ok
+test_04_teacher_cannot_reset_or_disable_admin (tests.integration.test_admin_accounts.AdminAccounts.test_04_teacher_cannot_reset_or_disable_admin) ... ok
+test_05_admin_sets_permissions_of_student (tests.integration.test_admin_accounts.AdminAccounts.test_05_admin_sets_permissions_of_student) ... ok
+test_06_admin_promotes_and_disables_teacher (tests.integration.test_admin_accounts.AdminAccounts.test_06_admin_promotes_and_disables_teacher) ... ok
+test_07_admin_cannot_demote_or_disable_self (tests.integration.test_admin_accounts.AdminAccounts.test_07_admin_cannot_demote_or_disable_self) ... ok
+test_08_admin_resets_student_password_to_chosen_value (tests.integration.test_admin_accounts.AdminAccounts.test_08_admin_resets_student_password_to_chosen_value) ... ok
+test_09_weak_password_rejected (tests.integration.test_admin_accounts.AdminAccounts.test_09_weak_password_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 12.933s
+
+OK

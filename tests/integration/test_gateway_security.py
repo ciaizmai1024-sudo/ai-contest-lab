@@ -13,6 +13,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import test_phase1 as t  # noqa: E402
+import test_unified_env as u  # noqa: E402
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -30,6 +31,14 @@ def raw_get(url, headers=None):
 
 
 class GatewaySecurity(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Self-contained: create/reset the student used below (other suites may have removed it).
+        t.sh("docker compose exec -T portal python -m app.cli add-user --username itest_a --name 测试A "
+             "--password-file -", check=False, input_text=t.PW + "\n")
+        t.sh("docker compose exec -T portal python -m app.cli set-password --username itest_a "
+             "--password-file -", input_text=t.PW + "\n")
+
     def test_01_anonymous_hub_redirects_to_portal_login(self):
         code, headers, _ = raw_get(t.BASE + "/hub/")
         self.assertEqual(code, 302)
@@ -74,8 +83,7 @@ class GatewaySecurity(unittest.TestCase):
             self.assertIsNone(cookie, f"{key}: hub must not set a login cookie")
 
     def test_06_portal_logout_ends_notebook_access(self):
-        op, _, code, _, body = t.Phase1().hub_login("itest_a")
-        self.assertEqual(code, 200, body[:200])
+        op = u.spawn("itest_a")  # logged in through the portal and notebook running
         with op.open(t.BASE + "/user/itest_a/api/status", timeout=30) as r:
             self.assertEqual(r.status, 200)  # logged in: notebook reachable
         with op.open(t.BASE + "/", timeout=20) as r:

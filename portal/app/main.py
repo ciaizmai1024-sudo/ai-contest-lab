@@ -171,72 +171,149 @@ def student_home(request: Request, user=Depends(current_user)):
     return render(request, "student_home.html", user=user)
 
 
+ROLE_LABEL = {"student": "学生", "teacher": "教师", "admin": "管理员"}
+
+
 def _require_teacher(user):
-    if user is None or user.role not in ("teacher", "admin"):
-        return False
-    return True
+    return user is not None and user.role in ("teacher", "admin")
+
+
+def can_manage(actor, target_role: str) -> bool:
+    """Admin manages every account. A teacher manages students only."""
+    if actor.role == "admin":
+        return True
+    return actor.role == "teacher" and target_role == "student"
+
+
+def can_assign(actor, role: str) -> bool:
+    """Admin may create/assign any role. A teacher may create students only."""
+    if actor.role == "admin":
+        return role in ROLES
+    return actor.role == "teacher" and role == "student"
+
+
+def _admin_count(db) -> int:
+    return len(db.scalars(select(models.User).where(models.User.role == "admin",
+                                                    models.User.active.is_(True))).all())
 
 
 @app.get("/teacher/", response_class=HTMLResponse)
 def teacher_home(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
     if not _require_teacher(user):
         return RedirectResponse("/", status_code=303)
-    students = db.scalars(select(models.User).order_by(models.User.username)).all()
-    return render(request, "teacher_users.html", user=user, users=students, roles=ROLES,
-                  notice=request.query_params.get("msg"), error=None)
+    return render(request, "teacher_users.html", user=user, users=_all_users(db), roles=ROLES,
+                  notice=request.query_params.get("msg"), error=None, new_account=None,
+                  can_manage=can_manage, can_assign=can_assign, role_label=ROLE_LABEL)
+
+
+def _all_users(db):
+    return db.scalars(select(models.User).order_by(models.User.role, models.User.username)).all()
+
+
+def _page(request, user, db, *, error=None, notice=None, new_account=None, status=200):
+    return render(request, "teacher_users.html", user=user, users=_all_users(db), roles=ROLES,
+                  notice=notice, error=error, new_account=new_account, status=status,
+                  can_manage=can_manage, can_assign=can_assign, role_label=ROLE_LABEL)
+
+
+def _chosen_password(password: str):
+    """Returns (password, generated?) or raises ValueError with a Chinese message."""
+    if not password:
+        return generate_password(), True
+    err = validate_new_password(password)
+    if err:
+        raise ValueError(err)
+    return password, False
 
 
 @app.post("/teacher/users", response_class=HTMLResponse)
 def teacher_create_user(request: Request, username: str = Form(""), display_name: str = Form(""),
-                        role: str = Form("student"), gpu: str = Form(""), csrf: str = Form(""),
+                        role: str = Form("student"), gpu: str = Form(""), password: str = Form(""),
+                        force_change: str = Form(""), csrf: str = Form(""),
                         user=Depends(current_user), db: Session = Depends(get_db)):
     if not _require_teacher(user):
         return RedirectResponse("/", status_code=303)
     check_csrf(request, csrf)
     uname = username.strip().lower()
     if not valid_username(uname):
-        return _teacher_error(request, user, db, "账号只能是3~32位小写字母、数字或下划线")
-    if role not in ROLES or (role == "admin" and user.role != "admin"):
-        return _teacher_error(request, user, db, "角色无效或权限不足")
+        return _page(request, user, db, error="账号只能是3~32位小写字母、数字或下划线", status=400)
+    if role not in ROLES or not can_assign(user, role):
+        return _page(request, user, db, error="角色无效或权限不足", status=403)
     if db.scalar(select(models.User).where(models.User.username == uname)):
-        return _teacher_error(request, user, db, f"账号 {uname} 已存在")
-    pwd = generate_password()
+        return _page(request, user, db, error=f"账号 {uname} 已存在", status=400)
+    try:
+        pwd, generated = _chosen_password(password)
+    except ValueError as e:
+        return _page(request, user, db, error=str(e), status=400)
     db.add(models.User(username=uname, display_name=display_name.strip()[:64],
-                       password_hash=hash_password(pwd), role=role, must_change_password=True,
+                       password_hash=hash_password(pwd), role=role,
+                       must_change_password=bool(force_change) or generated,
                        gpu_allowed=bool(gpu)))
-    audit(db, user.username, "user_create", uname, f"role={role} gpu={bool(gpu)}")
+    audit(db, user.username, "user_create", uname,
+          f"role={role} gpu={bool(gpu)} generated_pw={generated}")
     db.commit()
-    return render(request, "teacher_users.html", user=user, users=_all_users(db), roles=ROLES,
-                  notice=None, error=None, new_account=(uname, pwd))
-
-
-def _all_users(db):
-    return db.scalars(select(models.User).order_by(models.User.username)).all()
-
-
-def _teacher_error(request, user, db, msg):
-    return render(request, "teacher_users.html", user=user, users=_all_users(db), roles=ROLES,
-                  notice=None, error=msg, new_account=None, status=400)
+    return _page(request, user, db, notice=f"已创建{ROLE_LABEL[role]}账号 {uname}",
+                 new_account=(uname, pwd) if generated else None)
 
 
 @app.post("/teacher/users/{username}/reset", response_class=HTMLResponse)
-def teacher_reset_password(username: str, request: Request, csrf: str = Form(""),
-                           user=Depends(current_user), db: Session = Depends(get_db)):
+def teacher_reset_password(username: str, request: Request, password: str = Form(""),
+                           csrf: str = Form(""), user=Depends(current_user),
+                           db: Session = Depends(get_db)):
     if not _require_teacher(user):
         return RedirectResponse("/", status_code=303)
     check_csrf(request, csrf)
     target = db.scalar(select(models.User).where(models.User.username == username))
     if target is None:
-        return _teacher_error(request, user, db, "账号不存在")
-    if target.role == "admin" and user.role != "admin":
-        return _teacher_error(request, user, db, "权限不足")
-    pwd = generate_password()
+        return _page(request, user, db, error="账号不存在", status=404)
+    if not can_manage(user, target.role):
+        return _page(request, user, db, error="权限不足：不能管理该账号", status=403)
+    try:
+        pwd, generated = _chosen_password(password)
+    except ValueError as e:
+        return _page(request, user, db, error=str(e), status=400)
     target.password_hash = hash_password(pwd)
     target.must_change_password = True
-    audit(db, user.username, "password_reset", username)
+    audit(db, user.username, "password_reset", username, f"generated={generated}")
     db.commit()
-    return render(request, "teacher_users.html", user=user, users=_all_users(db), roles=ROLES,
-                  notice=None, error=None, new_account=(username, pwd))
+    return _page(request, user, db, notice=f"已重置 {username} 的密码",
+                 new_account=(username, pwd) if generated else None)
+
+
+@app.post("/teacher/users/{username}/permissions", response_class=HTMLResponse)
+def teacher_set_permissions(username: str, request: Request, role: str = Form(""),
+                            gpu: str = Form(""), active: str = Form(""), csrf: str = Form(""),
+                            user=Depends(current_user), db: Session = Depends(get_db)):
+    """Set role, GPU permission and enabled state of one account."""
+    if not _require_teacher(user):
+        return RedirectResponse("/", status_code=303)
+    check_csrf(request, csrf)
+    target = db.scalar(select(models.User).where(models.User.username == username))
+    if target is None:
+        return _page(request, user, db, error="账号不存在", status=404)
+    if target.id == user.id and (role != target.role or not active):
+        return _page(request, user, db, error="不能修改自己的角色或禁用自己", status=400)
+    if not can_manage(user, target.role):
+        return _page(request, user, db, error="权限不足：不能管理该账号", status=403)
+    if role not in ROLES or not can_assign(user, role):
+        return _page(request, user, db, error="角色无效或权限不足", status=403)
+    new_active = bool(active)
+    if target.role == "admin" and (role != "admin" or not new_active) and _admin_count(db) <= 1:
+        return _page(request, user, db, error="至少需要保留一个启用中的管理员账号", status=400)
+    changes = []
+    if target.role != role:
+        changes.append(f"role {target.role}->{role}")
+        target.role = role
+    if target.gpu_allowed != bool(gpu):
+        changes.append(f"gpu->{bool(gpu)}")
+        target.gpu_allowed = bool(gpu)
+    if target.active != new_active:
+        changes.append(f"active->{new_active}")
+        target.active = new_active
+    if changes:
+        audit(db, user.username, "permissions_set", username, "; ".join(changes))
+        db.commit()
+    return _page(request, user, db, notice=f"已保存 {username} 的权限")
 
 
 @app.post("/teacher/users/{username}/gpu")
@@ -246,7 +323,7 @@ def teacher_toggle_gpu(username: str, request: Request, csrf: str = Form(""),
         return RedirectResponse("/", status_code=303)
     check_csrf(request, csrf)
     target = db.scalar(select(models.User).where(models.User.username == username))
-    if target and target.role == "student":
+    if target and target.role == "student" and can_manage(user, target.role):
         target.gpu_allowed = not target.gpu_allowed
         audit(db, user.username, "gpu_grant" if target.gpu_allowed else "gpu_revoke", username)
         db.commit()
@@ -260,7 +337,9 @@ def teacher_toggle_user(username: str, request: Request, csrf: str = Form(""),
         return RedirectResponse("/", status_code=303)
     check_csrf(request, csrf)
     target = db.scalar(select(models.User).where(models.User.username == username))
-    if target and target.id != user.id:
+    if target and target.id != user.id and can_manage(user, target.role):
+        if target.active and target.role == "admin" and _admin_count(db) <= 1:
+            return RedirectResponse("/teacher/", status_code=303)
         target.active = not target.active
         audit(db, user.username, "user_enable" if target.active else "user_disable", username)
         db.commit()

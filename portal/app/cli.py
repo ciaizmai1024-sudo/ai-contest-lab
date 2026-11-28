@@ -24,6 +24,8 @@ def main(argv=None) -> int:
     g.add_argument("--username", required=True)
     g.add_argument("--on", action="store_true")
     g.add_argument("--off", action="store_true")
+    d = sub.add_parser("delete-user", help="delete one account (audited); refuses to delete the last admin")
+    d.add_argument("--username", required=True)
     b = sub.add_parser("set-password", help="operator reset (audited); password from stdin/file")
     b.add_argument("--username", required=True)
     b.add_argument("--password-file", default="-")
@@ -34,6 +36,21 @@ def main(argv=None) -> int:
     if not valid_username(uname):
         print("账号格式无效", file=sys.stderr)
         return 2
+    if args.cmd == "delete-user":
+        with SessionLocal() as db:
+            user = db.scalar(select(models.User).where(models.User.username == uname))
+            if user is None:
+                print(f"账号 {uname} 不存在", file=sys.stderr)
+                return 1
+            if user.role == "admin" and db.scalar(select(models.User.id).where(
+                    models.User.role == "admin", models.User.active.is_(True), models.User.id != user.id)) is None:
+                print("拒绝删除最后一个启用中的管理员", file=sys.stderr)
+                return 1
+            db.delete(user)
+            db.add(models.AuditLog(actor="cli", action="user_delete", target=uname))
+            db.commit()
+        print(f"已删除账号 {uname}")
+        return 0
     if args.cmd == "set-gpu":
         with SessionLocal() as db:
             user = db.scalar(select(models.User).where(models.User.username == uname))

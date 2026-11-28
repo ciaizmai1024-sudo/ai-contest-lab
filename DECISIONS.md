@@ -23,3 +23,4 @@
 - D17 基础镜像仍以 docker/notebook-gpu/Dockerfile 为可复现来源, 但不再作为独立学生镜像维护。
 - D18 JupyterLab 界面默认中文: 语言包 jupyterlab-language-pack-zh-CN==4.5.post3 (PyPI 最新 zh-CN 包, 与 JupyterLab 4.6.6 一起使用, 实测翻译正常加载)。默认值通过 /usr/local/share/jupyter/lab/settings/overrides.json 设置 (插件 @jupyterlab/translation-extension:plugin, locale=zh_CN)。学生仍可在设置中切换语言。
 - D19 单点登录 (SSO) 设计: 学生只在门户登录。nginx 对 /hub/ 与 /user/ 做 auth_request (门户 /internal/whoami, 只认门户会话)。通过后 nginx 把 X-Remote-User、X-Portal-GPU 与共享密钥 X-Gateway-Token 设置为 Hub 的请求头 (客户端伪造的头被清除)。hub/authenticator/gateway_auth.py 只在密钥正确时信任身份。学生容器与 Hub 同网, 但不知道密钥, 不能伪造身份 (由测试 test_gateway_security 验证)。/hub/api/ 不走门户会话 (API Token 认证), 以便教师脚本和平台服务使用。
+- D20 账号权限规则 (portal/app/main.py can_manage / can_assign): admin 可管理全部账号并分配任意角色; teacher 只能创建和管理学生账号, 不能重置、禁用或提升教师/管理员账号。不能降级或禁用自己, 且至少保留一个启用中的管理员。

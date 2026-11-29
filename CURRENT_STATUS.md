@@ -89,7 +89,7 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。
 
 ## V0.5 阶段状态（2026-11-29，Portal教材/实验第一批已更新生产）
-- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`，现在最新代码`c652a21e835011d23754b7926611e8dd22872d73`。
+- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`；最新开发提交`712fadd99e9cb67c5275c28c0da32190c589db51`已push。生产当前Portal仍运行先前已部署镜像（`c652a21`功能快照，Image ID `sha256:d3f452...`），本轮新40实验/mastery/AST提交未部署。
 - 知识注册：97个现有题库topic稳定ID，285/285题映射，历史qid不变；真实教材章节已关联，未推断学生掌握度。
 - 学生教材目录/阅读：真实60页与123页学生PDF、页码目录和10个Notebook现已部署；入口`/materials/`，reader/file/notebook子路由。进度/收藏存当前浏览器且按用户ID隔开。教师答案PDF未提交。
 - 交互课堂：8个本地NumPy实验已部署，入口`/visual-lab/`；总目标40个，余32个未实现。

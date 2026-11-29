@@ -184,4 +184,5 @@
 - AST-only Day01分题和学生/教师页面：学生`/student/notebooks/`及详情/立即扫描；教师`/teacher/daily-progress/`、单生/单Notebook详情、评卷快照教师下载和CSV。日报UTC存储/北京时间日界线；mtime仅文件活动，不估计学生专注时长。
 - 隔离dev用户`v05day01`真实测试：填好的Day01 code-fill POST立即评卷9/9；通过JupyterHub启动同一用户Notebook，Contents API PUT修改源代码→worker读取相同bind-mounted文件→得分8/9，再改回→9/9；保存的输出不算证据。教师日报展示mtime/评分，快照下载teacher only，学生访问403。
 - 题目注册/私有rubric不含执行逻辑；Notebook目前只按AST匹配，不运行、不校验数组实际运算/hidden tests。执行判题runtime、超时/内存kill与动态图表/模型评分尚未做。生产环境仍未部署本轮worker/日报（按要求等待剩余功能测试稳定）。
-- 测试：host `unittest discover` 109 tests，104 PASS、5 worker SQL测试因host无SQLAlchemy而SKIP；同5项在Portal依赖镜像隔离SQLite测试PASS。Playwright学生页/教师日看板/Notebook明细截图已写入`reports/v05/screenshots/`。
+- 测试：host `unittest discover` 111 tests，106 PASS、5 worker SQL测试因host无SQLAlchemy而SKIP；同5项在Portal依赖镜像隔离SQLite测试PASS。Playwright学生页/教师日看板/Notebook明细截图已写入`reports/v05/screenshots/`。
+- 按用户要求，在线专项练习`main.grade`现在严格匹配accepted文本，标点/所有空格差异判错，只统一HTTP CRLF/LF。Portal镜像实际调用`grade()`验证了blank/output；Notebook worker的AST equivalence仍单独仅用于AST rubric，不会放宽专项练习。

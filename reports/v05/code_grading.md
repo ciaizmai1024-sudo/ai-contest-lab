@@ -1,14 +1,15 @@
 # Notebook自动评卷与代码判题当前状态
 
-状态：PARTIAL。隔离dev已运行独立自动扫描/AST评卷worker，Day01 4份Notebook可自动评分；完整的安全执行型判题仍BLOCKED/NOT IMPLEMENTED。
+状态：PARTIAL。开发分支已运行独立自动扫描/AST评卷worker，Day01 4份Notebook可自动评分；完整执行型判题仍BLOCKED/NOT IMPLEMENTED。在线专项练习的严格字符串判分也已在代码分支测试；按用户保持生产不变的要求，这两项改动尚未部署生产。
 
 ## 已有能力
 
-1. 现有在线题库 blank 在Portal使用`portal/app/services/grading.py`做AST结构等价比较；只parse不执行。单引号/双引号和格式空白等价；字符串内部空格严格保留。输出题保留精确空格/行语义。
-2. 独立`notebook_grader` Compose服务读PostgreSQL任务队列、只读挂载个人work目录与课程树、worker-only只读私有rubric、写入单独grading snapshot volume。**Portal无Docker socket，grader worker无Docker socket，Portal不执行学生代码**。
-3. 当前Day01私有rubric：03代码填空9题、05错误修复5题、06独立实训5题、07限时测试6题，合计25题/30分；只有AST结构/fragment比较，不运行题目代码。
-4. ID/marker定位Notebook题，cell序号不参与定位；文件变动稳定1秒再取snapshot；文件sha与code-content hash分别记录（忽略execution_count/outputs）；相同学生+Notebook+release/rubric版本+代码hash唯一任务。题目定位歧义进manual_review。
-5. 所有私有expected sources位于gitignored `teacher_resources/grading/`，不进curriculum学生资料、Hub单用户容器、Portal镜像build context或git。学生可见registry不含expected code。
+1. 现有在线专项练习 `/practice/` 按用户补充要求改为严格accepted-string匹配：标点、前后/内部空格均需完全一致；仅把HTTP表单CRLF行尾统一成LF，不strip也不压缩空白。输出与填空均使用严格对照。
+2. Notebook Day01私有rubric使用AST assignment/statement结构比较，只作用在该Notebook评分worker，不改变在线专项练习的严格判分。AST只parse，不执行；practice和Notebook评分逻辑分开。
+3. 独立`notebook_grader` Compose服务读PostgreSQL任务队列、只读挂载个人work目录与课程树、worker-only只读私有rubric、写入单独grading snapshot volume。**Portal无Docker socket，grader worker无Docker socket，Portal不执行学生代码**。
+4. 当前Day01私有rubric：03代码填空9题、05错误修复5题、06独立实训5题、07限时测试6题，合计25题/30分；只有AST结构/fragment比较，不运行题目代码。
+5. ID/marker定位Notebook题，cell序号不参与定位；文件变动稳定1秒再取snapshot；文件sha与code-content hash分别记录（忽略execution_count/outputs）；相同学生+Notebook+release/rubric版本+代码hash唯一任务。题目定位歧义进manual_review。
+6. 所有私有expected sources位于gitignored `teacher_resources/grading/`，不进curriculum学生资料、Hub单用户容器、Portal镜像build context或git。学生可见registry不含expected code。
 
 ## 已真实测试
 

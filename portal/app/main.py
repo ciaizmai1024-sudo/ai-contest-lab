@@ -542,31 +542,19 @@ def _load_bank() -> None:
     import_question_bank()
 
 
-def normalize_answer(text: str) -> str:
-    import re as _re
-    t = (text or "").replace("\u3000", " ").strip()
-    t = _re.sub(r"\s+", " ", t)
-    t = t.rstrip(";").strip()
-    return t
-
-
 def grade(q_row, given: str) -> bool:
+    """Strict byte-visible answer comparison for the online practice bank.
+
+    A browser may transport Windows newlines as CRLF, so canonicalize only line-ending encoding.
+    Never strip leading/trailing whitespace, collapse spaces, normalize punctuation, or AST-match:
+    punctuation and whitespace in a practice answer are part of the required answer.
+    """
     try:
         accepted = json.loads(q_row.accepted or "[]")
     except Exception:  # noqa: BLE001
         accepted = []
-    if q_row.kind == "output":
-        # Preserve meaningful whitespace and line boundaries in program output.
-        # Normalize CRLF transport only and ignore the final line terminator, not spaces.
-        normalize = lambda value: str(value or "").replace("\r\n", "\n").rstrip("\n")
-        got = normalize(given)
-        return bool(got) and got in {normalize(a) for a in accepted + [q_row.answer]}
-    if q_row.kind == "blank":
-        # Structural AST equality only compares expressions; student code is never executed here.
-        from .services.grading import accepted_blank
-        return accepted_blank(given, accepted + [q_row.answer])
-    got = normalize_answer(given)
-    return bool(got) and got in {normalize_answer(a) for a in accepted + [q_row.answer]}
+    from .services.grading import exact_answer_match
+    return exact_answer_match(given, accepted + [q_row.answer])
 
 
 def _question_ctx(q_row) -> dict:

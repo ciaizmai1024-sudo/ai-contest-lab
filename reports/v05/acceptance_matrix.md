@@ -18,7 +18,8 @@
 | 教师答案保密 | PASS | 教师PDF被ignore且未进入student catalog、Portal接口或提交Git；prod catalog/页面只暴露allow-listed学生文件。 |
 | 互动实验40个 | PARTIAL | 隔离dev已实现/验证40路由；Node DOM shim 32项高级默认计算+控件变更重算，真实NumPy/Pandas/sklearn/OpenCV/PyTorch关键路径对照PASS。真实浏览器截图/全操作未测；生产仍为已上线前8项版本。 |
 | 渐进训练60点×5级×变式 | NOT RUN | 本轮尚未建立任务/判题内容和证据表。 |
-| AST填空判题/Notebook worker | PARTIAL / BLOCKED | 题库blank有AST表达式对照；Day01 Notebook私有rubric/只读scanner/immutable snapshots/PG任务队列，AST-only评分dev 9/9。实际Notebook代码执行及隐藏运行测试BLOCKED/NOT RUN。 |
+| 在线专项练习严格判分 | PARTIAL | 开发分支`/practice`按accepted文本严格比较，标点/空白不归一化（CRLF/LF传输例外）；Portal.grade镜像直调和单测PASS，尚未部署生产。 |
+| AST填空判题/Notebook worker | PARTIAL / BLOCKED | 普通Practice blank AST语义已移除；Notebook Day01有私有AST rubric/只读scanner/immutable snapshot/PG任务队列，AST-only评分dev 9/9。实际Notebook代码执行及隐藏运行测试BLOCKED/NOT RUN。 |
 | 掌握度/个性化看板 | PARTIAL | dev学生/教师/详情页与7项评分单测完成，HTTP验证数据隔离和教师403/200；未部署生产、未审核全部topic、无专项布置/学习曲线。 |
 | 考试独立目录与自动收卷 | BLOCKED | 现有作业练习模拟不满足物理隔离和截止快照冻结。 |
 | 开发环境桌面/手机真实浏览器截图 | PARTIAL | Chromium Playwright已截图13张，覆盖Portal/教材/PDF/40实验/Mastery/Notebook评卷/教师日看板；390px页面检查通过。Firefox/Safari和生产截图未做。 |

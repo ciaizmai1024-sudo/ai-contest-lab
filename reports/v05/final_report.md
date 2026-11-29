@@ -8,14 +8,15 @@
 
 - 40个实验路由/本地计算及Playwright重点页面截图（见`visual_lab.md`和`screenshots/`）；
 - 掌握度学生/教师页面；
-- blank练习AST-only比较；
+- 在线专项练习的开发分支判分改为accepted文本严格匹配，空格/标点差异判错（仅兼容CRLF/LF传输）；此改动未部署生产。
+- blank练习AST-only比较（用于Notebook rubric，不用于严格`/practice`）；
 - Notebook文件稳定扫描、代码内容哈希去重、只读personal work目录、隐私rubric AST worker、Postgres `notebook_progress_v05`/`notebook_grade_tasks_v05`、不可变0440快照、学生立即检查、教师每日进度/CSV/教师快照下载。
 - Day01支持4份Notebook（03填空9分、05错误修复5分、06独立实训10分、07限时测试6分），AST rubric v2，25个小题30分。未覆盖Day01讲解文件和其他128份课程Notebook。确切清单/百分比见`notebook_coverage.md`。
 - AST grader只对照代码结构、不执行代码、不读saved outputs；不是任务书要求的执行型判题，不可把类型语义正确/Notebook实际运行成功当成已验证。
 
 ## 验证结果
 
-- PASS：当前host unit 109项，其中104 PASS、5项SQLAlchemy worker测试因宿主没有SQLAlchemy而SKIP；另在Portal依赖镜像运行`tests.unit.test_notebook_grader` 5项PASS。
+- PASS：当前host unit 111项，其中106 PASS、5项SQLAlchemy worker测试因宿主没有SQLAlchemy而SKIP；另在Portal依赖镜像运行`tests.unit.test_notebook_grader` 5项PASS。
 - PASS：40实验算法Node/真实库parity；25个Jinja模板解析、Python/JS语法。
 - PASS：Playwright/Chromium隔离dev真实页面截图13张（材料/PDF/40实验/Mastery/Notebook学生评卷/教师每日进度），390px检查、Conv2d交互；无pageerror/console error。
 - PASS：独立Postgres/Portal/Notebook-grader dev中真实Day01 03文件检测→请求评卷→9/9；JupyterHub Contents API通过同一student work path读取，HTTP PUT改错/改回使成绩8/9→9/9，说明扫描的是持久化目录内容；没有执行Notebook cells。

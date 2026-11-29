@@ -89,14 +89,14 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。
 
 ## V0.5 阶段状态（2026-11-29，Portal教材/实验第一批已更新生产）
-- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`；最新开发提交`712fadd99e9cb67c5275c28c0da32190c589db51`已push。生产当前Portal仍运行先前已部署镜像（`c652a21`功能快照，Image ID `sha256:d3f452...`），本轮新40实验/mastery/AST提交未部署。
+- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`；最新代码提交`712fadd99e9cb67c5275c28c0da32190c589db51`（随后仅有文档提交de7b69c）已push。生产Portal仍运行之前`c652a21`镜像快照（Image ID `sha256:d3f452c48d5bc813cb18714d44d6118d35ca41ae6dbdfee292423b86e4891680`）；40实验/mastery/AST新代码未部署。
 - 知识注册：97个现有题库topic稳定ID，285/285题映射，历史qid不变；真实教材章节已关联，未推断学生掌握度。
 - 学生教材目录/阅读：真实60页与123页学生PDF、页码目录和10个Notebook现已部署；入口`/materials/`，reader/file/notebook子路由。进度/收藏存当前浏览器且按用户ID隔开。教师答案PDF未提交。
-- 交互课堂：8个本地NumPy实验已部署，入口`/visual-lab/`；总目标40个，余32个未实现。
+- 生产交互课堂目前有已部署的8个NumPy实验；开发分支已扩成40个实验路由/本地计算，待完整验收后再更新生产。
 - 部署安全：生产PostgreSQL预备份`data/backups/portal_pre_v05_materials_20261129_025528.dump`（0600、115KiB、SHA见`reports/v05/final_report.md`）；无DB迁移。旧Portal镜像tag `ai-contest-portal:rollback-v05-20261129_025528`。只重建Portal；Hub/nginx/数据库容器未重启，已有`nb-stu03`仍运行。
 - 部署后Portal healthy；本机和`https://858144.xyz/healthz`均200；生产管理员只读HTTP smoke通过材料/实验路由和资产，未做视觉截图。
-- 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB（开发起始快照约6GiB）；四人并发仍NOT RUN。
-- 验证：unit 73 PASS、Jinja22模板/JS语法/Python编译PASS；10份Notebook离线执行0 error outputs；NumPy2.2.6对照PASS；隔离dev HTTP与生产管理员只读HTTP均PASS。V0.4集成套件、IDE回归和四人并发本轮NOT RUN。
+- 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB。四名临时学生隔离全栈Notebook/练习并发片段已PASS，判题/考试负载仍NOT RUN。
+- 验证：unit 101 PASS、Jinja25模板/JS语法/Python编译PASS；10份Notebook离线执行0 error outputs；NumPy/Pandas/sklearn/OpenCV/PyTorch关键库对照PASS；Playwright Chromium截图9张；四人并发片段PASS。V0.4集成套件/IDE回归未重跑。
 - 最新开发分支（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面及blank题AST比较；Playwright截图9张，4名临时学生隔离全栈并发Notebook/练习/Contents部分测试通过；全unit 101 PASS。详见`reports/v05/`。
 - 生产仍运行前次已部署Portal镜像（教材中心+NumPy前8实验）；本轮新32实验、mastery、AST改进尚未部署。
 - **V0.5仍未达标**：渐进训练60点×5级×变式、执行判题隔离worker、teacher针对性布置、考试独立目录/自动收卷/Idle Culler、四人判题/考试全链路未实现或未测。截图已对主要页执行但不是全40项/跨浏览器。详见`reports/v05/acceptance_matrix.md`。

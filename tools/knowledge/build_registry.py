@@ -14,12 +14,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BANK = ROOT / "curriculum/question_bank/bank.json"
 MANIFEST = ROOT / "curriculum/manifest.json"
+MATERIAL_CATALOG = ROOT / "curriculum/materials/catalog.json"
 OUTPUT = ROOT / "curriculum/knowledge/registry.json"
 REPORT = ROOT / "reports/v05/knowledge_coverage.md"
 MODULE_NAMES = {
     "NumPy": "NumPy", "Pandas": "Pandas", "Matplotlib": "Matplotlib",
     "Seaborn": "Seaborn", "sklearn": "Scikit-learn", "OpenCV": "OpenCV",
     "PyTorch": "PyTorch",
+}
+MATERIAL_SECTIONS = {
+    "Python": ["quickstart-python", "practice-120-python"],
+    "NumPy": ["quickstart-numpy", "practice-120-numpy"],
+    "Pandas": ["quickstart-pandas", "practice-120-pandas"],
+    "Matplotlib": ["quickstart-visualization", "practice-120-visualization"],
+    "Seaborn": ["quickstart-visualization", "practice-120-visualization"],
+    "sklearn": ["quickstart-sklearn", "practice-120-sklearn"],
+    "OpenCV": ["quickstart-opencv", "quickstart-card-recognition",
+               "practice-120-opencv", "practice-120-card-recognition"],
+    "PyTorch": ["quickstart-pytorch", "practice-120-pytorch", "practice-120-cnn"],
 }
 
 
@@ -35,6 +47,8 @@ def topic_id(topic: str) -> str:
 def build():
     bank = json.loads(BANK.read_text(encoding="utf-8"))
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    catalog = json.loads(MATERIAL_CATALOG.read_text(encoding="utf-8"))
+    valid_material_refs = {c["section_id"] for m in catalog["materials"] for c in m["chapters"]}
     releases = manifest["releases"]
     questions_by_topic: dict[str, list[dict]] = defaultdict(list)
     for q in bank["questions"]:
@@ -68,11 +82,15 @@ def build():
             "analogy": "",
             "sample_exam_refs": [],
             "lesson_ids": lesson_ids,
-            "material_refs": [],
+            "material_refs": MATERIAL_SECTIONS.get(raw_module, []),
             "experiment_ids": [],
             "question_ids": sorted(q["id"] for q in questions),
             "question_count": len(questions),
         })
+
+    invalid_refs = sorted({ref for e in entries for ref in e["material_refs"]} - valid_material_refs)
+    if invalid_refs:
+        raise ValueError(f"unknown material section refs: {invalid_refs}")
 
     registry = {"version": 1, "source_bank_version": bank.get("version"),
                 "id_strategy": "module.topic_<sha256(source_topic)[:10]>; deterministic, IDs do not replace question IDs",
@@ -97,7 +115,7 @@ def build():
         lines.append(f"| {module} | {count} | {topics} |")
     lines += ["", "## 待教师审核/补充", "", "- 目前只有题库明确的模块有映射；Python、综合实战、NLTK扩展尚无题库题目映射。",
               "- 无法由题库topic准确推断课程内每个知识点；`lesson_ids`只按题目day与同日已发布release关联。",
-              "- `prerequisites`、样题引用、教材页码、互动实验引用目前留空，不编造关系。",
+              "- `prerequisites`、样题引用、互动实验引用目前留空，不编造关系；教材章节关联按题库模块映射到真实目录章节，页码见materials/catalog.json。",
               "- 学生组/职工组分层还没有可靠的每题元数据，当前不从题目标签猜测竞赛组别。",
               "- 题目答案和教师参考答案不写入本注册表。"]
     if missing:

@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-29",
+  "note": "仅登记实际存在且面向学生的资料。教师答案不在此目录中。PDF页码为真实PDF物理页码，由pdfinfo/pdftotext检查。",
+  "materials": [
+    {
+      "id": "quickstart-60",
+      "title": "人工智能竞赛零基础图解速训手册",
+      "subtitle": "学生版 · 面向高一中职学生，学生组样题专项训练",
+      "kind": "pdf",
+      "file": "public/ai_competition_quickstart_60p.pdf",
+      "pages": 60,
+      "page_count_label": "60页",
+      "recommendation": "推荐首先学习",
+      "visibility": "student",
+      "sha256": "dd072d01344314f7bfb14dc6955a226224779217dca0913a63433587483990e1",
+      "size": 543394,
+      "tags": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "Scikit-learn",
+        "OpenCV",
+        "PyTorch",
+        "学生组核心"
+      ],
+      "chapters": [
+        {
+          "title": "Python基础",
+          "start": 3,
+          "end": 5,
+          "knowledge_prefix": "python.",
+          "section_id": "quickstart-python"
+        },
+        {
+          "title": "NumPy数组",
+          "start": 6,
+          "end": 10,
+          "knowledge_prefix": "numpy.",
+          "section_id": "quickstart-numpy"
+        },
+        {
+          "title": "Pandas数据清洗",
+          "start": 11,
+          "end": 22,
+          "knowledge_prefix": "pandas.",
+          "section_id": "quickstart-pandas"
+        },
+        {
+          "title": "数据可视化",
+          "start": 23,
+          "end": 29,
+          "knowledge_prefix": "matplotlib.",
+          "section_id": "quickstart-visualization"
+        },
+        {
+          "title": "机器学习",
+          "start": 30,
+          "end": 33,
+          "knowledge_prefix": "sklearn.",
+          "section_id": "quickstart-sklearn"
+        },
+        {
+          "title": "OpenCV图像处理",
+          "start": 34,
+          "end": 43,
+          "knowledge_prefix": "opencv.",
+          "section_id": "quickstart-opencv"
+        },
+        {
+          "title": "银行卡识别实战",
+          "start": 44,
+          "end": 45,
+          "knowledge_prefix": "opencv.",
+          "section_id": "quickstart-card-recognition"
+        },
+        {
+          "title": "PyTorch与CNN",
+          "start": 46,
+          "end": 60,
+          "knowledge_prefix": "torch.",
+          "section_id": "quickstart-pytorch"
+        }
+      ],
+      "description": "60页真实学生版PDF。封面及使用指南占前2页；目录与主题页码已按PDF逐页核对。原创训练资料，非正式试卷。"
+    },
+    {
+      "id": "practice-tutorial-120",
+      "title": "Python人工智能职业技能竞赛实战教程",
+      "subtitle": "学生版 · 正文120个学习单元，另含封面、目录和使用指南",
+      "kind": "pdf",
+      "file": "public/python_ai_competition_practice_student_123p.pdf",
+      "pages": 123,
+      "page_count_label": "123页PDF · 120页正文",
+      "recommendation": "进阶学习",
+      "visibility": "student",
+      "sha256": "e3e58135634bd030f508083aca5b9ea6291a5b308313b844bf4f932df9ac7545",
+      "size": 962012,
+      "tags": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "Scikit-learn",
+        "OpenCV",
+        "PyTorch",
+        "NLTK扩展"
+      ],
+      "chapters": [
+        {
+          "title": "Python必备基础",
+          "start": 4,
+          "end": 9,
+          "logical_start": 1,
+          "logical_end": 6,
+          "knowledge_prefix": "python.",
+          "section_id": "practice-120-python"
+        },
+        {
+          "title": "NumPy数组处理",
+          "start": 10,
+          "end": 21,
+          "logical_start": 7,
+          "logical_end": 18,
+          "knowledge_prefix": "numpy.",
+          "section_id": "practice-120-numpy"
+        },
+        {
+          "title": "Pandas数据处理",
+          "start": 22,
+          "end": 39,
+          "logical_start": 19,
+          "logical_end": 36,
+          "knowledge_prefix": "pandas.",
+          "section_id": "practice-120-pandas"
+        },
+        {
+          "title": "Matplotlib与Seaborn",
+          "start": 40,
+          "end": 51,
+          "logical_start": 37,
+          "logical_end": 48,
+          "knowledge_prefix": "matplotlib.",
+          "section_id": "practice-120-visualization"
+        },
+        {
+          "title": "Scikit-learn机器学习",
+          "start": 52,
+          "end": 61,
+          "logical_start": 49,
+          "logical_end": 58,
+          "knowledge_prefix": "sklearn.",
+          "section_id": "practice-120-sklearn"
+        },
+        {
+          "title": "OpenCV图像处理",
+          "start": 62,
+          "end": 79,
+          "logical_start": 59,
+          "logical_end": 76,
+          "knowledge_prefix": "opencv.",
+          "section_id": "practice-120-opencv"
+        },
+        {
+          "title": "银行卡号识别实战",
+          "start": 80,
+          "end": 87,
+          "logical_start": 77,
+          "logical_end": 84,
+          "knowledge_prefix": "opencv.",
+          "section_id": "practice-120-card-recognition"
+        },
+        {
+          "title": "PyTorch基础",
+          "start": 88,
+          "end": 99,
+          "logical_start": 85,
+          "logical_end": 96,
+          "knowledge_prefix": "torch.",
+          "section_id": "practice-120-pytorch"
+        },
+        {
+          "title": "CNN天气分类实战",
+          "start": 100,
+          "end": 113,
+          "logical_start": 97,
+          "logical_end": 110,
+          "knowledge_prefix": "torch.",
+          "section_id": "practice-120-cnn"
+        },
+        {
+          "title": "NLTK文本处理（职工组扩展）",
+          "start": 114,
+          "end": 123,
+          "logical_start": 111,
+          "logical_end": 120,
+          "knowledge_prefix": "nltk.",
+          "section_id": "practice-120-nltk"
+        }
+      ],
+      "description": "实际PDF为123页：封面1页、目录1页、使用指南/样题映射1页，正文逻辑页码001–120对应PDF物理页4–123。学生组核心为第1–9章；NLTK为职工组扩展。"
+    }
+  ],
+  "notebooks": [
+    {
+      "id": "nb-python",
+      "title": "Python必备基础",
+      "file": "notebooks/01_Python必备基础.ipynb",
+      "chapter": 1,
+      "module": "Python",
+      "description": "变量、类型、条件、循环和函数的独立示例。",
+      "size": 8808,
+      "sha256": "96c8e179bac5cd4fd0b5ec5245cef9f49863b8ac768632071ee11c25c301324f"
+    },
+    {
+      "id": "nb-numpy",
+      "title": "NumPy数组处理",
+      "file": "notebooks/02_NumPy数组处理.ipynb",
+      "chapter": 2,
+      "module": "NumPy",
+      "description": "数组创建、形状、索引、聚合和缺失值示例。",
+      "size": 17075,
+      "sha256": "f4a6ac3c3e9a0dc2bdb9f3f71137b6de11309718f29a0523873d0fe29c820d17"
+    },
+    {
+      "id": "nb-pandas",
+      "title": "Pandas数据处理",
+      "file": "notebooks/03_Pandas数据处理.ipynb",
+      "chapter": 3,
+      "module": "Pandas",
+      "description": "DataFrame读取、清洗、筛选、统计和特征工程示例。",
+      "size": 26617,
+      "sha256": "3174d423f7d21b3b71de3581d0771e6260c565769410eb78e026e37de0a5e72a"
+    },
+    {
+      "id": "nb-visualization",
+      "title": "Matplotlib与Seaborn",
+      "file": "notebooks/04_Matplotlib与Seaborn.ipynb",
+      "chapter": 4,
+      "module": "数据可视化",
+      "description": "图形绘制、统计图和子图示例。",
+      "size": 18797,
+      "sha256": "d2e6a856af29dbde3b44d2ae585d1831e5fdac57b62e4408a498e8f455063d2c"
+    },
+    {
+      "id": "nb-sklearn",
+      "title": "Scikit-learn机器学习",
+      "file": "notebooks/05_Scikit-learn机器学习.ipynb",
+      "chapter": 5,
+      "module": "Scikit-learn",
+      "description": "数据划分、标准化、模型训练和评估示例。",
+      "size": 15603,
+      "sha256": "7381fa5089bf0ae6d254742ff3ade5c4b61692798d9c9e9d6fe53f4601c0b30d"
+    },
+    {
+      "id": "nb-opencv",
+      "title": "OpenCV图像处理",
+      "file": "notebooks/06_OpenCV图像处理.ipynb",
+      "chapter": 6,
+      "module": "OpenCV",
+      "description": "像素、颜色空间、阈值、形态学和边缘示例。",
+      "size": 27224,
+      "sha256": "e28122e9119cc942340c0ac56e2a3b9a57142362c8beaf900889b7162846ce65"
+    },
+    {
+      "id": "nb-card",
+      "title": "银行卡号识别实战",
+      "file": "notebooks/07_银行卡号识别实战.ipynb",
+      "chapter": 7,
+      "module": "OpenCV综合实战",
+      "description": "使用教材生成的虚构卡片图像进行模板识别练习。",
+      "size": 14229,
+      "sha256": "3200c8a91926a1da56e9923c4655417dec4a04608d0aca826dc67acd8eb33616"
+    },
+    {
+      "id": "nb-torch",
+      "title": "PyTorch基础",
+      "file": "notebooks/08_PyTorch基础.ipynb",
+      "chapter": 8,
+      "module": "PyTorch",
+      "description": "Tensor、Dataset、DataLoader、训练和保存加载示例。",
+      "size": 17920,
+      "sha256": "5b7c53d33141146acc3374e7b9bcad44a69fbb958d5c133c245bd6478de30db9"
+    },
+    {
+      "id": "nb-cnn",
+      "title": "CNN天气分类实战",
+      "file": "notebooks/09_CNN天气分类实战.ipynb",
+      "chapter": 9,
+      "module": "PyTorch",
+      "description": "合成天气图像分类；准确率不代表真实数据性能。",
+      "size": 24179,
+      "sha256": "a8e832707d5bb78219a22fc394dd00f14c461a7cbee8dbae4bda1cdfd48d85af"
+    },
+    {
+      "id": "nb-nltk",
+      "title": "NLTK文本处理（扩展）",
+      "file": "notebooks/10_NLTK文本处理（扩展）.ipynb",
+      "chapter": 10,
+      "module": "NLTK扩展",
+      "description": "职工组扩展；依赖离线语料的步骤需按Notebook说明检查。",
+      "size": 16265,
+      "sha256": "7f2f0ad24921d785dd4049323c452e820f6baaa12da40e7bec674e4a82c2fab2"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}{{ material.title }}{% endblock %}{% block content %}
+<section class="card material-reader" data-material="{{ material.id }}" data-user-id="{{ user.id }}" data-total-pages="{{ material.pages }}" data-current-page="{{ page }}">
+<p><a class="btn btn-ghost btn-sm" href="/materials/">← 返回电子教材中心</a>
+<a class="btn btn-ghost btn-sm" href="{{ file_url }}?download=1">下载PDF</a></p>
+<h1>{{ material.title }}</h1><p>{{ material.subtitle }} · {{ material.page_count_label }}</p>
+<div class="reader-toolbar">
+  <button type="button" class="btn btn-ghost" id="page-prev">上一页</button>
+  <form id="page-form" method="get" action="/materials/reader/{{ material.id }}">
+    <label>跳转到PDF物理页 <input id="page-number" type="number" name="page" min="1" max="{{ material.pages }}" value="{{ page }}" required></label>
+    <button class="btn">打开页码</button>
+  </form>
+  <button type="button" class="btn btn-ghost" id="page-next">下一页</button>
+  <span>共 {{ material.pages }} 页</span>
+</div>
+<p class="hint">PDF内置阅读器支持滚动/缩放；页面滚动位置无法被跨浏览器读取。本页面保存的是你通过“打开页码”选择的页码，保存在本浏览器。</p>
+<div class="pdf-frame-wrap"><iframe title="{{ material.title }} PDF阅读器" src="{{ file_url }}#page={{ page }}&toolbar=1&navpanes=0" loading="lazy"></iframe></div>
+<details><summary>教材目录</summary><ol class="material-toc">{% for c in material.chapters %}
+<li><a href="/materials/reader/{{ material.id }}?page={{ c.start }}">{{ c.title }} · PDF第{{ c.start }}–{{ c.end }}页{% if c.logical_start %}（正文{{ c.logical_start }}–{{ c.logical_end }}）{% endif %}</a></li>{% endfor %}</ol></details>
+</section>
+<script src="/static/material-reader.js?v={{ static_version }}"></script>
+{% endblock %}

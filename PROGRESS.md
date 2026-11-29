@@ -153,5 +153,7 @@
 - 用户告知GPU释放；`nvidia-smi`复查仅1MiB使用。主机RAM available约6GiB。
 - 首批知识注册实现：`curriculum/knowledge/registry.json`含97个题库原topic，映射285/285原题；确定性哈希ID；题目ID/答题记录不变。无依据的先修、教材页、互动实验和样题引用保持空。
 - 新增registry只读服务、生成工具、覆盖报告和5项单测。知识覆盖仅指现有题库topic映射，不等价于教师审定能力体系/掌握度。
-- 新增首批8个本地NumPy互动实验和登录后`/visual-lab/`路由；纯JS算法8项单测PASS，Notebook镜像NumPy 2.2.6 parity PASS。其余32个未做；HTTP/browser尚未验证。
-- 验证：全unit 67 PASS；20模板解析PASS；JS语法检查PASS。旧集成测试/浏览器/四人并发NOT RUN。指定教材文件缺失；生产更新NOT RUN。证据及剩余阶段见`reports/v05/`。
+- 用户补充真实学生教材PDF和10份Notebook；两本PDF已核实际60/123页，真实目录索引与SHA入catalog；教师答案PDF被ignore，不进学生目录、Git或开发容器。登录后`/materials/`提供在线阅读、目录页跳转、下载、本浏览器本账号阅读页/收藏、Notebook下载；隔离dev HTTP实测PASS。
+- 10份Notebook共490 cells/240 code cells，使用已有Notebook镜像、无网络、4GiB/2CPU限额逐本执行，报告0 error outputs（不能据此宣称NLTK语料全路径覆盖）。
+- 新增首批8个本地NumPy互动实验和登录后`/visual-lab/`路由；纯JS算法单测、NumPy 2.2.6 parity PASS。其余32个未做；HTTP/browser尚未验证。
+- 验证：知识注册/材料服务/实验算法测试分别6/5/8 PASS；全unit与模板解析需在本轮末重跑。旧集成测试/浏览器/四人并发NOT RUN。生产更新NOT RUN。证据及剩余阶段见`reports/v05/`。

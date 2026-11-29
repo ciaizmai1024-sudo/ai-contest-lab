@@ -1577,3 +1577,5 @@ async def internal_verify(request: Request):
 # V0.5 browser-local lesson routes are registered after auth/render dependencies exist.
 from .routers.visual_lab import create_router as _create_visual_lab_router
 app.include_router(_create_visual_lab_router(current_user, render))
+from .routers.material_library import create_router as _create_material_library_router
+app.include_router(_create_material_library_router(current_user, render, Path(CURRICULUM_MANIFEST).parent))

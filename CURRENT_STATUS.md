@@ -91,10 +91,12 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 ## V0.5 开发状态（2026-11-29，本轮完成基线、注册表及首批交互实验；未部署）
 - 基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986` 与 origin/master 一致；工作从干净树开始。数据库已生成0600的自定义dump到 `/tmp/ai-contest-v05-preflight.dump`，未做restore演练。
 - 新增 `curriculum/knowledge/registry.json`、题库topic覆盖工具与只读service：97个source-topic知识点ID，285/285题关联，Question ID/答题历史未变。映射不等于已审核课程能力；先修/页码/实验/样题引用都留空。
-- 新增登录后 `/visual-lab/` 和8个浏览器本地NumPy互动实验（shape、切片、axis、reshape、NaN、布尔筛选、argsort、CSV）；未部署到生产，尚未验证HTTP/真实浏览器。
-- 单测：知识注册5 PASS、纯JS交互算法8 PASS；Notebook镜像里NumPy 2.2.6对照7类数值操作PASS。加入实验后全unit 67 PASS，Jinja 20模板解析PASS。
+- 用户新增`references/`真实学生教材PDF和10份配套Notebook；导入学生版到`curriculum/materials/`（教师答案PDF保持ignore/不入Git/dev容器），建立60页/123页真实物理页码目录。
+- 新增登录后`/materials/`基本目录、原生PDF阅读/下载、页码跳转、本浏览器本账号阅读位置/收藏、10份Notebook下载；隔离Portal HTTP实测PASS，生产未部署。
+- 新增登录后 `/visual-lab/` 和8个浏览器本地NumPy互动实验（shape、切片、axis、reshape、NaN、布尔筛选、argsort、CSV）；生产未部署，HTTP/真实浏览器未验收。
+- 验证：registry 6项、materials 5项、纯JS算法8项；全unit 73 PASS；Jinja 22模板解析PASS；JS/py_compile PASS。Notebook镜像NumPy 2.2.6对照7类数值操作PASS；10本教材Notebook离线执行0 error outputs；隔离Portal HTTP材料集成PASS。旧V0.4集成测试本轮未重跑。
 - GPU已按用户通知释放；09:11 `nvidia-smi`确认RTX3080只占1MiB。宿主RAM可用约6GiB。
-- **V0.5大部分目标尚未实现**：电子教材/阅读进度、其余32个互动实验、60知识点五级训练、隔离执行判题、掌握看板、独立考试目录/自动收卷、真实浏览器及4人并发均未完成。教材PDF缺失；生产栈未热更新。详见 `reports/v05/`。
+- **V0.5大部分目标尚未实现**：教师教材管理/跨设备阅读进度、其余32个互动实验、60知识点五级训练、隔离执行判题、掌握看板、独立考试目录/自动收卷、真实浏览器及4人并发均未完成。生产栈未热更新。详见 `reports/v05/`。
 
 ## V0.4 界面排版与静态资源（本轮，已上线到本机部署）
 - 样式现在真的被送达浏览器：`/static/app.css` 由 Portal `StaticFiles` 挂载提供（200，9305 字节，链接带 `?v=<mtime>`）。此前该路径一直 404，等于所有页面都是无样式纯文字。

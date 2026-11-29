@@ -17,7 +17,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-19"
@@ -38,7 +41,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-15"
@@ -59,7 +65,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-16"
@@ -80,7 +89,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-18"
@@ -101,7 +113,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-13",
@@ -123,7 +138,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-07",
@@ -145,7 +163,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-09"
@@ -166,7 +187,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-01",
@@ -190,7 +214,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-05"
@@ -211,7 +238,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-06"
@@ -232,7 +262,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-12"
@@ -253,7 +286,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-10",
@@ -275,7 +311,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-20"
@@ -296,7 +335,10 @@
       "lesson_ids": [
         "day06-matplotlib"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "mp-17"
@@ -317,7 +359,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-12",
@@ -340,7 +385,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-01",
@@ -365,7 +413,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-15",
@@ -388,7 +439,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-06",
@@ -411,7 +465,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-23",
@@ -433,7 +490,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-09",
@@ -456,7 +516,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-18",
@@ -479,7 +542,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-25"
@@ -500,7 +566,10 @@
       "lesson_ids": [
         "day01-numpy-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-numpy",
+        "practice-120-numpy"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "np-21",
@@ -522,7 +591,12 @@
       "lesson_ids": [
         "day10-opencv-basics"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-13"
@@ -543,7 +617,12 @@
       "lesson_ids": [
         "day11-opencv-morphology"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-33",
@@ -568,7 +647,12 @@
       "lesson_ids": [
         "day11-opencv-morphology"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-23",
@@ -598,7 +682,12 @@
       "lesson_ids": [
         "day10-opencv-basics"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-12",
@@ -620,7 +709,12 @@
       "lesson_ids": [
         "day11-opencv-morphology"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-17",
@@ -646,7 +740,12 @@
       "lesson_ids": [
         "day10-opencv-basics"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-01",
@@ -671,7 +770,12 @@
       "lesson_ids": [
         "day10-opencv-basics"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-04",
@@ -694,7 +798,12 @@
       "lesson_ids": [
         "day12-opencv-contours-template"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-45",
@@ -720,7 +829,12 @@
       "lesson_ids": [
         "day10-opencv-basics"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-10"
@@ -741,7 +855,12 @@
       "lesson_ids": [
         "day12-opencv-contours-template"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-38",
@@ -768,7 +887,12 @@
       "lesson_ids": [
         "day10-opencv-basics"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-15"
@@ -789,7 +913,12 @@
       "lesson_ids": [
         "day10-opencv-basics"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-opencv",
+        "quickstart-card-recognition",
+        "practice-120-opencv",
+        "practice-120-card-recognition"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "cv-09",
@@ -812,7 +941,10 @@
       "lesson_ids": [
         "day04-boolean-iqr"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-44",
@@ -834,7 +966,10 @@
       "lesson_ids": [
         "day05-feature-engineering"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-54"
@@ -855,7 +990,10 @@
       "lesson_ids": [
         "day05-feature-engineering"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-56"
@@ -876,7 +1014,10 @@
       "lesson_ids": [
         "day05-feature-engineering"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-55"
@@ -897,7 +1038,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-46",
@@ -921,7 +1065,10 @@
       "lesson_ids": [
         "day04-boolean-iqr"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-43"
@@ -943,7 +1090,10 @@
         "day02-pandas-v1",
         "day04-boolean-iqr"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-34",
@@ -968,7 +1118,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-06",
@@ -991,7 +1144,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-62"
@@ -1012,7 +1168,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-28"
@@ -1033,7 +1192,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-58",
@@ -1055,7 +1217,10 @@
       "lesson_ids": [
         "day05-feature-engineering"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-57"
@@ -1076,7 +1241,10 @@
       "lesson_ids": [
         "day04-boolean-iqr"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-17"
@@ -1097,7 +1265,10 @@
       "lesson_ids": [
         "day04-boolean-iqr"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-18"
@@ -1118,7 +1289,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-29",
@@ -1141,7 +1315,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-41",
@@ -1163,7 +1340,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-24",
@@ -1185,7 +1365,10 @@
       "lesson_ids": [
         "day05-feature-engineering"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-52",
@@ -1207,7 +1390,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-32",
@@ -1229,7 +1415,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-02",
@@ -1253,7 +1442,10 @@
       "lesson_ids": [
         "day04-boolean-iqr"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-11",
@@ -1279,7 +1471,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-26",
@@ -1301,7 +1496,10 @@
       "lesson_ids": [
         "day09-module1-mock"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-67",
@@ -1335,7 +1533,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-19",
@@ -1360,7 +1561,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-66"
@@ -1381,7 +1585,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-39",
@@ -1403,7 +1610,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-09",
@@ -1425,7 +1635,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-60"
@@ -1446,7 +1659,10 @@
       "lesson_ids": [
         "day02-pandas-v1"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-01"
@@ -1467,7 +1683,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-65"
@@ -1488,7 +1707,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-63",
@@ -1510,7 +1732,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-50",
@@ -1532,7 +1757,10 @@
       "lesson_ids": [
         "day03-data-cleaning"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pandas",
+        "practice-120-pandas"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pd-61"
@@ -1553,7 +1781,11 @@
       "lesson_ids": [
         "day16-pytorch-cnn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-33",
@@ -1585,7 +1817,11 @@
       "lesson_ids": [
         "day15-pytorch-dataset"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-23",
@@ -1615,7 +1851,11 @@
       "lesson_ids": [
         "day17-pytorch-training"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-45",
@@ -1638,7 +1878,11 @@
       "lesson_ids": [
         "day17-pytorch-training"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-47",
@@ -1663,7 +1907,11 @@
       "lesson_ids": [
         "day14-pytorch-tensor"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-01",
@@ -1695,7 +1943,11 @@
       "lesson_ids": [
         "day18-pytorch-save-eval"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-61",
@@ -1720,7 +1972,11 @@
       "lesson_ids": [
         "day19-pytorch-predict"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-66",
@@ -1745,7 +2001,11 @@
       "lesson_ids": [
         "day14-pytorch-tensor"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-13",
@@ -1775,7 +2035,11 @@
       "lesson_ids": [
         "day17-pytorch-training"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-pytorch",
+        "practice-120-pytorch",
+        "practice-120-cnn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "pt-53",
@@ -1803,7 +2067,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-18"
@@ -1824,7 +2091,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-15"
@@ -1845,7 +2115,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-19"
@@ -1866,7 +2139,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-10",
@@ -1888,7 +2164,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-12"
@@ -1909,7 +2188,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-13",
@@ -1931,7 +2213,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-16",
@@ -1953,7 +2238,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-08",
@@ -1975,7 +2263,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-03",
@@ -1997,7 +2288,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-05",
@@ -2020,7 +2314,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-20"
@@ -2041,7 +2338,10 @@
       "lesson_ids": [
         "day07-seaborn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-visualization",
+        "practice-120-visualization"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "se-01",
@@ -2063,7 +2363,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-04",
@@ -2086,7 +2389,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-07",
@@ -2110,7 +2416,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-16",
@@ -2132,7 +2441,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-11",
@@ -2156,7 +2468,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-15"
@@ -2177,7 +2492,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-01",
@@ -2200,7 +2518,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-20"
@@ -2221,7 +2542,10 @@
       "lesson_ids": [
         "day08-sklearn"
       ],
-      "material_refs": [],
+      "material_refs": [
+        "quickstart-sklearn",
+        "practice-120-sklearn"
+      ],
       "experiment_ids": [],
       "question_ids": [
         "sk-18",

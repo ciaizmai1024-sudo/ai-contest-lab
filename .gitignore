@@ -3,6 +3,12 @@ data/
 # Teacher answers: the public repository must not contain them (they live on the teacher machine,
 # and tools/teacher_backup.sh keeps a second copy). See docs/SECURITY.md.
 teacher_resources/
+# Private teacher answer PDFs and source copies remain local; approved student copies are catalogued
+# under curriculum/materials/ instead of duplicated from references in public Git.
+references/*教师*.pdf
+references/*学生版.pdf
+references/人工智能竞赛零基础图解速训手册_60页.pdf
+references/Python人工智能竞赛_配套Notebook.zip
 .env
 __pycache__/
 *.pyc

@@ -17,7 +17,7 @@ Portal现有认证/CSRF/RBAC中间件、SQLAlchemy模型及模板由 `portal/app
 ## 可迭代的数据流
 
 - `curriculum/knowledge/registry.json`：稳定知识点定义（ID、模块、名称、难度、优先级、描述、题目关联）。题库以独立映射文件/生成报告与注册表连接，不复制题目内容。
-- `curriculum/materials/catalog.json`（后续）：只登记真实存在文件的元数据；不存在的教材用 `awaiting_upload` 状态和空页码，不生成PDF或假页码。
+- `curriculum/materials/catalog.json`：登记真实学生版PDF、页码目录及Notebook下载资源；教师答案不在catalog。Portal只提供catalog allow-list中的资源，文件path相对且限定materials/public或materials/notebooks，校验size/SHA并拒绝symlink/path escape。页码读取由PDF原生浏览器viewer；阅读位置/收藏目前为账号ID命名空间的本地localStorage。
 - 互动实验前端本地计算，规范化配置和代码为静态同源资源；每个算法需和真实Python库参考测试对比。完成记录只有真正完成题目才可构成掌握证据。
 - 渐进式训练的题目模板与答案/公开测试/隐藏测试分离。执行判题需独立受限worker和任务队列表；Portal仅提交job、读状态，不import/exec学生内容。
 - mastery服务按账号ID绑定的独立答题、不同变式和ReviewState聚合，证据不足显式呈现；不得以点击、阅读、重复提交计为掌握。

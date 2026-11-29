@@ -118,10 +118,10 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 `static_version` 在进程导入时取 `app.css` 的 mtime，改样式后必须重建 Portal 镜像并重启容器才会换版本号；只把 css 拷进运行中的容器不会让浏览器重新取用。样式改动目前也没有 minify/hash 处理（文件约 9.3KB，可接受）。
 
 ## 57. V0.5大部分目标尚未实现；开发环境栈尚未隔离
-当前提交完成知识点注册表首版和8个NumPy浏览器本地交互实验（算法有Node单测和NumPy 2.2.6 parity，但Portal HTTP/浏览器未验收）；不包含电子教材中心、其余32个互动实验、渐进训练、判题worker、掌握看板或自动收卷。任务书相关验收仍为PARTIAL/NOT RUN/BLOCKED。开发前唯一运行Compose栈是当前师生使用的栈；用户要求开发验证通过后再热更新，故不能用它做破坏式迁移/压力测试，也不能将开发代码直接重建到生产。先创建独立project/数据库/数据路径与端口，并验证没有挂载生产用户目录。数据库备份只存`/tmp`且未恢复验证，不能作为长期回滚备份。
+当前提交完成知识点注册表首版、8个NumPy实验和教材中心首版（学生PDF、Notebook下载；隔离Portal HTTP已验收）；不包含其余32实验、渐进训练、判题worker、掌握看板或自动收卷。任务书相关验收仍为PARTIAL/NOT RUN/BLOCKED。已建立隔离Compose项目，但只启动独立Postgres+Portal（localhost:18080）验证材料HTTP；还没启动dev Hub/nginx或做全栈测试。生产栈未更改。数据库备份只存`/tmp`且未恢复验证，不能作为长期回滚备份。
 
 ## 58. 教材源文件缺失，知识topic映射不是审核过的教学能力表
-`curriculum/knowledge/registry.json`由现有285题的97种topic标签生成，覆盖率仅表示题目标签关联（285/285），不能代表“60核心知识点×五级训练”或掌握证据。source教材未找到，仅找到学生/职工组样题PDF；不可以样题冒充指定教材，不可编造页码。先等待教师提供真实材料及审核知识目标。
+`curriculum/knowledge/registry.json`由现有285题的97种topic标签生成，覆盖率仅表示题目标签关联（285/285），不能代表“60核心知识点×五级训练”或掌握证据。用户已补充真实学生版教材PDF与10个Notebook；页码已从PDF实际目录入catalog，V0.5材料页只登记学生版。教师答案仍不进Git/学生材料目录；知识目标仍需教师审核，教材关联也不代表已掌握。
 
 ## 59. GPU当前已释放，但主机RAM仍紧张
 用户在V0.5开发前通知GPU释放；随后`nvidia-smi`实测仅1MiB显存占用，无进程。基线中GPU阻塞已解除；宿主当时MemAvailable约6GiB、swap使用1.8GiB，4人测试仍需在隔离环境下逐步执行，不能直接对生产Hub并发启Notebook。

@@ -7,7 +7,8 @@
 </head><body>
 {% set path = request.path %}
 {% set active = 'home' %}
-{% if path.startswith('/courses') %}{% set active = 'courses' %}
+{% if path.startswith('/materials') %}{% set active = 'materials' %}
+{% elif path.startswith('/courses') %}{% set active = 'courses' %}
 {% elif path.startswith('/assignments') %}{% set active = 'assignments' %}
 {% elif path.startswith('/practice/mistakes') %}{% set active = 'mistakes' %}
 {% elif path.startswith('/practice') %}{% set active = 'practice' %}
@@ -27,6 +28,7 @@
 {% if user %}<nav class="sidebar" aria-label="主要导航">
   <span class="nav-title">学习与作业</span>
   <a href="/student/" class="{{ 'active' if active == 'home' }}"><span class="ico">🏠</span>学习首页</a>
+  <a href="/materials/" class="{{ 'active' if active == 'materials' }}"><span class="ico">📚</span>电子教材中心</a>
   <a href="/courses/" class="{{ 'active' if active == 'courses' }}"><span class="ico">📗</span>训练课程</a>
   <a href="/assignments/" class="{{ 'active' if active == 'assignments' }}"><span class="ico">📋</span>作业与模拟考试</a>
 

@@ -369,3 +369,12 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - NOT RUN：集成HTTP路由、隔离开发栈、Playwright、GPU Notebook、判题、自动收卷、4人并发。仅本地纯算法+容器参考库，不等于浏览器验收。
 - NOT RUN：DB dump恢复演练。本阶段未改数据库、未部署/重启生产栈。
 - 其余V0.5验收见`reports/v05/acceptance_matrix.md`，仍PARTIAL/NOT RUN/BLOCKED；不得将首批映射或8个实验当V0.5全面完成。
+
+## V0.5 教材素材入库与材料中心（续）
+- PASS：两个学生PDF真实文件校验：pdfinfo为60页与123页，TOC通过pdftotext逐页确认；目录是PDF物理页区间。学生版SHA见`curriculum/materials/catalog.json`。
+- PASS：Notebook包10本，共490 cells、240 code cells；既有学生镜像内逐本执行，使用网络关闭、4GiB、2 CPU、128 pids限制，报告cell总数与error outputs如下：25/0、49/0、73/0、49/0、41/0、73/0、33/0、49/0、57/0、41/0。此结果不等于单测NLTK外部语料所有分支。
+- PASS：`tests.unit.test_material_library` 5项（catalog实际页码、PDF/Notebook SHA与大小、Notebook结构、路径穿越/符号链接、教师可见资源拒绝）。`tests.unit.test_knowledge_registry`现6项（新增材料章节引用有效性）。
+- PASS：`python3 -m unittest discover -s tests/unit -v`最终73项全OK；Jinja 22模板解析、Python编译、Node语法检查与`git diff --check`均PASS。
+- PASS：新建隔离Compose项目`ai-contest-v05dev`（独立PostgreSQL目录、独立数据和卷、独立网络、独立镜像`ai-contest-portal:v05dev`，只绑定开发副本curriculum，仅启动Postgres/Portal，localhost:18080；未接触生产数据库/Hub/用户目录）。健康检查200。
+- PASS：`tools/materials/check_http.py`学生登录后访问隔离dev：匿名跳登录、材料目录、两本PDF页码reader、PDF inline+download、三个代表章节Notebook下载、未知材料ID404、目录无教师答案。该脚本拒绝除127.0.0.1:18080以外URL。
+- NOT RUN：真实Firefox/Playwright截图、真实浏览器PDF阅读器滚动和手机适配；教师管理台、进度服务端同步尚未实现。

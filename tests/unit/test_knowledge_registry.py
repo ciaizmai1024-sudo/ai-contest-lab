@@ -27,6 +27,13 @@ class KnowledgeRegistryTests(unittest.TestCase):
         for e in entries:
             self.assertEqual(e["id"], topic_id(e["source_topic"]))
 
+    def test_material_references_resolve_to_real_catalog_sections(self):
+        catalog = json.loads((ROOT / "curriculum/materials/catalog.json").read_text(encoding="utf-8"))
+        section_ids = {c["section_id"] for m in catalog["materials"] for c in m["chapters"]}
+        refs = {ref for e in self.registry["entries"] for ref in e["material_refs"]}
+        self.assertTrue(refs)
+        self.assertLessEqual(refs, section_ids)
+
     def test_sensitive_answers_are_not_copied_into_registry(self):
         text = (ROOT / "curriculum/knowledge/registry.json").read_text(encoding="utf-8")
         self.assertNotIn('"answer"', text)
@@ -37,7 +44,6 @@ class KnowledgeRegistryTests(unittest.TestCase):
         for e in self.registry["entries"]:
             self.assertEqual(e["prerequisites"], [])
             self.assertEqual(e["sample_exam_refs"], [])
-            self.assertEqual(e["material_refs"], [])
             self.assertEqual(e["experiment_ids"], [])
 
     def test_mapping_handles_question_linked_to_multiple_knowledge_points(self):

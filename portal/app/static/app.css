@@ -201,6 +201,24 @@ code { background: #f1f3f6; padding: 1px 5px; border-radius: 4px;
 .visual-code-panel pre { min-height: 70px; }
 .visual-experiment summary { cursor: pointer; color: #205a8f; }
 
+.material-search { display: block; max-width: 600px; color: var(--muted); }
+.material-search input { display: block; width: 100%; margin: 5px 0 15px; }
+.material-card { display: grid; grid-template-columns: 140px minmax(0,1fr); gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: 0 3px 14px rgba(25,55,90,.05); }
+.material-cover { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; border-radius: 7px; color: #fff; text-align: center; font-size: 23px; font-weight: 700; background: linear-gradient(150deg,#245d8b,#4d8cb0); }
+.material-cover small { font-size: 13px; font-weight: 400; }
+.material-card:nth-child(2) .material-cover { background: linear-gradient(150deg,#593f83,#8a69a8); }
+.material-card-body { min-width: 0; }
+.material-card-body h2 { margin: 7px 0; font-size: 19px; }
+.material-card-body p { color: var(--muted); }
+.material-toc { columns: 2; padding-left: 22px; font-size: 14px; }
+.material-toc li { break-inside: avoid; padding: 3px 5px; }
+.reader-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #f5f8fb; border: 1px solid var(--line); border-radius: 7px; padding: 10px; }
+.reader-toolbar form { display: flex; gap: 8px; align-items: center; }
+.reader-toolbar label { margin: 0; }
+.reader-toolbar input { width: 90px; }
+.pdf-frame-wrap { margin: 14px 0; height: min(78vh,1000px); min-height: 520px; border: 1px solid var(--line-strong); border-radius: 7px; overflow: hidden; background: #697887; }
+.pdf-frame-wrap iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+
 /* ---------- 窄屏 ---------- */
 @media (max-width: 860px) {
   .layout { display: block; }
@@ -211,5 +229,9 @@ code { background: #f1f3f6; padding: 1px 5px; border-radius: 4px;
   .layout main { padding: 14px; }
   .card { padding: 16px; }
   .visual-lesson-grid { grid-template-columns: 1fr; }
+  .material-card { grid-template-columns: 78px minmax(0,1fr); gap: 10px; padding: 10px; }
+  .material-cover { min-height: 120px; font-size: 17px; }
+  .material-toc { columns: 1; }
+  .pdf-frame-wrap { min-height: 55vh; height: 65vh; }
   .who { margin-left: 0; }
 }

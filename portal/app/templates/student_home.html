@@ -4,6 +4,7 @@
 {% if resource_alert %}<p class="err"><b>实验环境资源提示：</b>{{ resource_alert }}</p>{% endif %}
 
 <div class="actions">
+  <a class="btn" href="/materials/">电子教材中心</a>
   <a class="btn" href="/hub/">进入实验环境（Notebook）</a>
   <a class="btn btn-ghost" href="{{ lab_root }}">我的工作目录</a>
   <a class="btn btn-ghost" href="/practice/">在线专项练习（{% if bank.total %}{{ bank.total }} 题{% else %}题库接入中{% endif %}）</a>

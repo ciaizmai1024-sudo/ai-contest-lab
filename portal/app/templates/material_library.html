@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}电子教材中心{% endblock %}{% block content %}
+<section class="card"><h1>电子教材中心</h1>
+<p>教材PDF由浏览器原生阅读器打开；目录页码按文件实际页数核对。继续阅读和收藏保存在<b>本浏览器</b>，不会跨设备同步。</p>
+<label class="material-search">搜索教材、章节或知识点
+<input id="material-search" type="search" placeholder="例如：Pandas、卷积、NLTK"></label>
+<div class="course-grid" id="material-cards">
+{% for b in books %}<article class="material-card" data-material="{{ b.id }}" data-user-id="{{ user.id }}" data-search="{{ (b.title ~ ' ' ~ b.subtitle ~ ' ' ~ b.tags|join(' ') ~ ' ' ~ b.chapters|map(attribute='title')|join(' '))|lower }}">
+  <div class="material-cover"><span>AI<br>竞赛</span><small>{{ b.page_count_label }}</small></div>
+  <div class="material-card-body"><span class="badge">{{ b.recommendation }}</span>
+  <h2>{{ b.title }}</h2><p>{{ b.subtitle }}</p>
+  <div>{% for tag in b.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+  {% if b.available %}<div class="actions">
+    <a class="btn" href="/materials/reader/{{ b.id }}">在线阅读</a>
+    <a class="btn btn-ghost" href="/materials/file/{{ b.id }}?download=1">下载PDF</a>
+    <button type="button" class="btn btn-ghost favorite" data-favorite="{{ b.id }}">☆ 收藏</button>
+  </div><p class="hint last-page" data-last-page="{{ b.id }}">尚未在此浏览器记录阅读位置</p>
+  {% else %}<p class="pill bad">文件缺失或校验失败，请联系教师</p>{% endif %}
+  <details><summary>目录与页码（PDF物理页）</summary><ol class="material-toc">
+    {% for c in b.chapters %}<li><a href="/materials/reader/{{ b.id }}?page={{ c.start }}">{{ c.title }} · 第{{ c.start }}–{{ c.end }}页</a></li>{% endfor %}
+  </ol></details></div></article>{% endfor %}
+</div></section>
+
+<section class="card"><h2>配套Notebook</h2>
+<p>下载后可在JupyterLab的文件浏览器中上传到自己的练习目录，再打开运行。样题与数据为教材说明中的教学练习；不代表官方原始数据或真实模型准确率。</p>
+<div class="course-grid">{% for n in notebooks %}<article class="course-card notebook-card" data-search="{{ (n.title ~ ' ' ~ n.module ~ ' ' ~ n.description)|lower }}">
+<span class="badge">第{{ '%02d'|format(n.chapter) }}章 · {{ n.module }}</span><h3>{{ n.title }}</h3><p>{{ n.description }}</p>
+<a class="btn btn-sm" href="/materials/notebook/{{ n.id }}">下载Notebook</a></article>{% endfor %}</div>
+</section>
+<script src="/static/material-library.js?v={{ static_version }}"></script>
+{% endblock %}

@@ -1,27 +1,31 @@
 # V0.5 阶段性报告（未达到最终验收）
 
-本报告是启动后第一批可验证改动的记录，不代表任务书全部完成。当前仅完成基线盘点和知识点注册首版。
+本报告记录当前真实进度，不代表任务书全部完成。现完成基线、题库知识索引、真实教材中心第一版、8个NumPy图解实验及隔离Portal服务测试；其它主要模块仍未完成。
 
 ## 已完成
 
-- 基线检查、Git同步、Compose服务只读查看、GPU状态复查、DB pg_dump备份。
-- 新增稳定知识点注册表：97个原始题库topic各生成确定性ID；所有285道原题ID映射覆盖；未复制答案；未猜测先修、教材页码、互动实验或样题引用。
-- 新增注册表只读Service、构建/覆盖报告工具和5个单元测试。
-- 新增8个本地交互NumPy实验（纯JS算法8项测试；容器NumPy 2.2.6 parity通过），并加入登录后`/visual-lab/`页面代码。页面尚未在隔离Portal HTTP/真实浏览器验证。
-- 本批代码未部署、不重启生产服务。
+- 同步到`de6b9af`基线；初始PostgreSQL自定义dump 115KiB、权限0600；未改生产DB。
+- 知识注册表首版：97个题库topic确定性ID、285/285题覆盖，保留原qid；真实教材章节引用；未猜先修/样题/互动引用。
+- 用户补充的两个学生版PDF：实际页数60、123；核对真实目录/物理页码，SHA入catalog。教师答案PDF被`.gitignore`忽略，不进学生库、dev镜像、Git。
+- `/materials/`：登录后学生教材目录、原生PDF在线阅读和下载、页码跳转、目录、按账号ID命名空间分开的本浏览器上次打开页码/收藏、10份Notebook下载。页面代码已在隔离开发Portal HTTP验证。
+- 10份Notebook共490 cell/240 code cells，现有Notebook镜像内离线、4GiB/2CPU/128pids条件下逐本执行，0个error outputs。此项不是NLTK所有语料分支覆盖证明。
+- `/visual-lab/`第一批8个浏览器本地NumPy交互实验，纯JS算法测试与NumPy 2.2.6容器对照通过；尚未做浏览器HTTP/UI验收。
+- 独立开发Compose只运行Postgres+Portal，独立数据库目录、secret、网络、卷和`ai-contest-portal:v05dev`镜像，课程树为`/tmp`副本；HTTP访问限制在localhost:18080。生产compose服务、数据库、Hub和学生目录没有参与该测试。
 
-## 未完成（核心目标）
+## 本轮验证
 
-电子教材中心、教材上传/阅读位置；其余32个互动实验；≥60知识点的5级训练；隔离执行判题；学生证据模型和教师/学生掌握看板；专项训练布置；独立考试工作目录、自动保存/自动收卷；真实浏览器截图；四人并发验证均未完成。指定教材PDF未在仓库/课程树找到。相关项目状态见 `acceptance_matrix.md` 与各模块报告。
+- PASS：`python3 -m unittest discover -s tests/unit -v`，73项。
+- PASS：Jinja 22个模板解析；Portal/工具Python编译；四个JS模块语法检查。
+- PASS：`python3 tools/visual_lab/check_numpy_parity.py`，NumPy 2.2.6对照shape、切片、axis、reshape、NaN、boolean filter、argsort。
+- PASS：`python3 tools/materials/check_notebooks.py`，10/10 Notebook无error outputs。
+- PASS：`tools/materials/check_http.py`，隔离dev匿名门控、教材目录、PDF reader页码、inline/download、Notebook下载和未知资源404。
+- NOT RUN：真实浏览器截图/PDF Viewer、移动端视觉测试、旧V0.4集成套件、GPU Notebook、4人并发、判题及考试收卷。
+- NOT RUN：DB备份restore演练；本轮没有schema迁移。
 
-## 测试
+## 未完成
 
-- PASS：`python3 -m unittest tests.unit.test_knowledge_registry -v`，5项。
-- PASS：纯JS实验算法测试8项；`python3 tools/visual_lab/check_numpy_parity.py`在隔离Notebook镜像中与NumPy 2.2.6逐项比对通过。
-- PASS：`python3 -m unittest discover -s tests/unit -v`，67项；Jinja 20个模板解析PASS；Node语法检查PASS。
-- NOT RUN：旧集成测试、独立Compose开发栈、真实浏览器、GPU容器、判题worker、考试收卷和四人并发。
-- NOT RUN：数据库备份恢复演练（只有压缩dump及校验hash）。
+教师全站材料CRUD、跨设备阅读记录/收藏、封面/版本发布；余下32个互动实验；至少60个知识点×5级训练；安全执行判题worker；掌握模型/看板/针对性布置；独立考试目录/自动保存/幂等收卷；真实浏览器截图；四人端到端并发。细节看`acceptance_matrix.md`及各模块报告。
 
-## 生产部署
+## 部署
 
-NOT RUN，且本轮刻意不热更新。用户要求先在开发环境验证成功；目前没有配置/确认专属开发栈。生产服务仍保持本轮开始时运行状态。下一个部署前步骤应先建隔离测试Compose项目和PostgreSQL数据区，验证compose网络、数据路径及Hub/Portal配置不会冲突。
+生产更新NOT RUN，且刻意未热更新。当前新增代码只在`ai-contest-portal:v05dev`镜像里运行过，dev栈未包含Hub/nginx，也不代表整套V0.5验收。开发容器本轮测试后会停止；未删卷。完整功能验证后需另行安排分阶段上线和回滚。

@@ -156,4 +156,5 @@
 - 用户补充真实学生教材PDF和10份Notebook；两本PDF已核实际60/123页，真实目录索引与SHA入catalog；教师答案PDF被ignore，不进学生目录、Git或开发容器。登录后`/materials/`提供在线阅读、目录页跳转、下载、本浏览器本账号阅读页/收藏、Notebook下载；隔离dev HTTP实测PASS。
 - 10份Notebook共490 cells/240 code cells，使用已有Notebook镜像、无网络、4GiB/2CPU限额逐本执行，报告0 error outputs（不能据此宣称NLTK语料全路径覆盖）。
 - 新增首批8个本地NumPy互动实验和登录后`/visual-lab/`路由；纯JS算法单测、NumPy 2.2.6 parity PASS。其余32个未做；HTTP/browser尚未验证。
-- 验证：知识注册/材料服务/实验算法测试分别6/5/8 PASS；全unit与模板解析需在本轮末重跑。旧集成测试/浏览器/四人并发NOT RUN。生产更新NOT RUN。证据及剩余阶段见`reports/v05/`。
+- 验证：知识注册/材料服务/实验算法测试分别6/5/8 PASS；全unit 73 PASS；10 Notebook离线执行0 errors；NumPy 2.2.6 parity PASS。隔离Portal HTTP与生产管理员只读HTTP PASS。Playwright截图/四人并发NOT RUN。
+- 部署：按用户要求更新生产Portal（仅Portal镜像），部署前Postgres 0600 dump+sha256，保留旧镜像回滚tag；DB无迁移，Hub/nginx和现有`nb-stu03`未重启/停止。Portal健康、公网`/healthz`200，生产页面只读冒烟通过。其余V0.5阶段未实现。详见`reports/v05/final_report.md`。

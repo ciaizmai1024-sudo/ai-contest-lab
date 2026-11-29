@@ -117,11 +117,11 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 ## 56. 样式版本戳依赖进程重启
 `static_version` 在进程导入时取 `app.css` 的 mtime，改样式后必须重建 Portal 镜像并重启容器才会换版本号；只把 css 拷进运行中的容器不会让浏览器重新取用。样式改动目前也没有 minify/hash 处理（文件约 9.3KB，可接受）。
 
-## 57. V0.5大部分目标尚未实现；开发环境栈尚未隔离
-当前提交完成知识点注册表首版、8个NumPy实验和教材中心首版（学生PDF、Notebook下载；隔离Portal HTTP已验收）；不包含其余32实验、渐进训练、判题worker、掌握看板或自动收卷。任务书相关验收仍为PARTIAL/NOT RUN/BLOCKED。已建立隔离Compose项目，但只启动独立Postgres+Portal（localhost:18080）验证材料HTTP；还没启动dev Hub/nginx或做全栈测试。生产栈未更改。数据库备份只存`/tmp`且未恢复验证，不能作为长期回滚备份。
+## 57. V0.5大部分目标尚未实现；已部署的dev/生产验证只覆盖Portal子集
+当前提交完成知识点注册表首版、8个NumPy实验和教材中心首版（学生PDF、Notebook下载；隔离Portal HTTP已验收）；不包含其余32实验、渐进训练、判题worker、掌握看板或自动收卷。任务书相关验收仍为PARTIAL/NOT RUN/BLOCKED。已建立隔离Compose项目，只启动独立Postgres+Portal（localhost:18080）验证材料HTTP。随后按用户要求将已测的Portal子集增量部署到生产，部署前备份DB并留旧Portal镜像tag；Hub/nginx/学生容器未重建。仍未启动dev Hub/nginx或做判题/考试/四人全栈测试。数据库备份可在`data/backups/portal_pre_v05_materials_20261129_025528.dump`找到，`pg_restore --list`通过但未实际restore。
 
-## 58. 教材源文件缺失，知识topic映射不是审核过的教学能力表
+## 58. 知识topic映射不是审核过的教学能力表
 `curriculum/knowledge/registry.json`由现有285题的97种topic标签生成，覆盖率仅表示题目标签关联（285/285），不能代表“60核心知识点×五级训练”或掌握证据。用户已补充真实学生版教材PDF与10个Notebook；页码已从PDF实际目录入catalog，V0.5材料页只登记学生版。教师答案仍不进Git/学生材料目录；知识目标仍需教师审核，教材关联也不代表已掌握。
 
-## 59. GPU当前已释放，但主机RAM仍紧张
-用户在V0.5开发前通知GPU释放；随后`nvidia-smi`实测仅1MiB显存占用，无进程。基线中GPU阻塞已解除；宿主当时MemAvailable约6GiB、swap使用1.8GiB，4人测试仍需在隔离环境下逐步执行，不能直接对生产Hub并发启Notebook。
+## 59. GPU与RAM资源已释放；四人并发仍未测
+用户通知GPU释放；`nvidia-smi`在11:03实测RTX3080只使用1MiB、无进程，宿主MemAvailable约57GiB、swap使用265MiB（基线早些时候可用约6GiB）。GPU阻塞解除，但4人端到端并发仍NOT RUN；不可直接对生产Hub进行压力测试，应先搭独立完整栈。

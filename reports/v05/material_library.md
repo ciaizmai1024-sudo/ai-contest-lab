@@ -1,6 +1,6 @@
 # 电子教材中心状态（第一批已实现）
 
-状态：PARTIAL。`/materials/`在当前开发镜像已实现；生产Portal未重建，故生产入口尚不可用。教材文件来自用户新增的`references/`目录；只把学生版复制到`curriculum/materials/`。教师答案PDF被`.gitignore`保护，未进入catalog、Portal dev容器或本次Git变更。
+状态：PARTIAL（学生基本阅读/下载已部署）。`/materials/`于2026-11-29随Portal镜像更新部署；production经管理员只读会话验证reader、下载和Notebook入口。教师答案PDF被`.gitignore`保护，未进入catalog或Git提交。教材文件来自用户新增的`references/`目录；只把学生版复制到`curriculum/materials/`。
 
 ## 真实资产与页码
 
@@ -24,7 +24,8 @@
 - PDF使用浏览器内置阅读器iframe，目录跳转通过实际页码、支持下载。浏览器本地localStorage记录显式打开页码/收藏并按账号ID命名空间区分；无法读取PDF内置viewer滚动位置，不冒充自动阅读追踪/教师看板。
 - Notebook为下载，不自动复制进Jupyter工作目录；学生需在JupyterLab上传/放入个人练习目录。
 - PASS：`tests.unit.test_material_library` 5项（目录页范围、PDF真实大小/SHA、Notebook结构/sha、路径穿越/符号链接、拒绝教师可见资源）。
-- PASS：隔离开发Compose（localhost:18080，独立PostgreSQL、临时数据路径、独立镜像`ai-contest-portal:v05dev`，只运行Postgres+Portal）实际HTTP：匿名门控；学生登录后目录、2 PDF reader跳页、inline/download响应、3份Notebook下载、未知ID404、teacher answer文案不泄露。测试代码`tools/materials/check_http.py`限制只访问localhost:18080。
+- PASS：隔离开发Compose（localhost:18080，独立PostgreSQL、临时数据路径、独立镜像，只运行Postgres+Portal）HTTP：匿名门控；学生登录后目录、2 PDF reader跳页、inline/download响应、3份Notebook下载、未知ID404、teacher answer文案不泄露。`tools/materials/check_http.py`限制只访问localhost:18080。
+- PASS：生产部署后管理员只读会话核验 `/materials/`、PDF reader/下载、Notebook下载均200；公网匿名入口303到登录，公网健康和静态JS为200。
 - NOT RUN：真实浏览器截图/PDF原生viewer兼容性、手机布局、教师CRUD/封面/版本管理/阅读统计、PDF原生reader滚动追踪。
 
 ## 未完成

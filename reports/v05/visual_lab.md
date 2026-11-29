@@ -18,5 +18,6 @@
 - PASS：`python3 -m unittest tests.unit.test_visual_lab_math -v`，8项纯JS函数测试（Node.js执行）。覆盖shape、Python切片边界、axis、reshape校验、NaN、布尔筛选、argsort、CSV引号/delimiter。
 - PASS：`node --check` 两个JS文件。
 - PASS：`python3 tools/visual_lab/check_numpy_parity.py`。通过现有Notebook镜像在 `--network none`、1GiB内存、1 CPU、64 pids限制下，将JS结果和NumPy 2.2.6结果逐项比较：shape、slice、axis=0/1、reshape、NaN聚合、布尔筛选、argsort。只运行一次临时容器，没有更改Compose或持久卷。
-- NOT RUN：实际Portal HTTP页面/登录与手机桌面浏览器测试、Playwright截图；前端各交互控件完整浏览器DOM行为尚未由浏览器自动化验证。CSV超复杂格式不在演示范围。
+- PASS：隔离dev登录后首页/8个实验路由与JS/CSS资产HTTP 200；生产管理员只读HTTP验证同一批8路由及资产200。
+- NOT RUN：真实桌面/手机浏览器控件操作与截图；完整浏览器DOM行为尚未自动化验证。CSV超复杂格式不在演示范围。
 - 未实现：其余32实验（Pandas10、可视化/ML6、OpenCV8、PyTorch8、另4项具体清单见任务书）、全屏/步骤播放、真实图像资源实验及练习关联。

@@ -88,15 +88,16 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 安全语义变化：`/hub/api/`不再“有Token/Cookie即可用”，必须经Portal规则（账号启用、已改密、允许IDE、本人）；URL Token拒绝且日志遮蔽`token=`；管理员Token拒绝；Hub不可达fail-closed。
 - 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。
 
-## V0.5 开发状态（2026-11-29，本轮完成基线、注册表及首批交互实验；未部署）
-- 基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986` 与 origin/master 一致；工作从干净树开始。数据库已生成0600的自定义dump到 `/tmp/ai-contest-v05-preflight.dump`，未做restore演练。
-- 新增 `curriculum/knowledge/registry.json`、题库topic覆盖工具与只读service：97个source-topic知识点ID，285/285题关联，Question ID/答题历史未变。映射不等于已审核课程能力；先修/页码/实验/样题引用都留空。
-- 用户新增`references/`真实学生教材PDF和10份配套Notebook；导入学生版到`curriculum/materials/`（教师答案PDF保持ignore/不入Git/dev容器），建立60页/123页真实物理页码目录。
-- 新增登录后`/materials/`基本目录、原生PDF阅读/下载、页码跳转、本浏览器本账号阅读位置/收藏、10份Notebook下载；隔离Portal HTTP实测PASS，生产未部署。
-- 新增登录后 `/visual-lab/` 和8个浏览器本地NumPy互动实验（shape、切片、axis、reshape、NaN、布尔筛选、argsort、CSV）；生产未部署，HTTP/真实浏览器未验收。
-- 验证：registry 6项、materials 5项、纯JS算法8项；全unit 73 PASS；Jinja 22模板解析PASS；JS/py_compile PASS。Notebook镜像NumPy 2.2.6对照7类数值操作PASS；10本教材Notebook离线执行0 error outputs；隔离Portal HTTP材料集成PASS。旧V0.4集成测试本轮未重跑。
-- GPU已按用户通知释放；09:11 `nvidia-smi`确认RTX3080只占1MiB。宿主RAM可用约6GiB。
-- **V0.5大部分目标尚未实现**：教师教材管理/跨设备阅读进度、其余32个互动实验、60知识点五级训练、隔离执行判题、掌握看板、独立考试目录/自动收卷、真实浏览器及4人并发均未完成。生产栈未热更新。详见 `reports/v05/`。
+## V0.5 阶段状态（2026-11-29，Portal教材/实验第一批已更新生产）
+- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`，现在最新代码`c652a21e835011d23754b7926611e8dd22872d73`。
+- 知识注册：97个现有题库topic稳定ID，285/285题映射，历史qid不变；真实教材章节已关联，未推断学生掌握度。
+- 学生教材目录/阅读：真实60页与123页学生PDF、页码目录和10个Notebook现已部署；入口`/materials/`，reader/file/notebook子路由。进度/收藏存当前浏览器且按用户ID隔开。教师答案PDF未提交。
+- 交互课堂：8个本地NumPy实验已部署，入口`/visual-lab/`；总目标40个，余32个未实现。
+- 部署安全：生产PostgreSQL预备份`data/backups/portal_pre_v05_materials_20261129_025528.dump`（0600、115KiB、SHA见`reports/v05/final_report.md`）；无DB迁移。旧Portal镜像tag `ai-contest-portal:rollback-v05-20261129_025528`。只重建Portal；Hub/nginx/数据库容器未重启，已有`nb-stu03`仍运行。
+- 部署后Portal healthy；本机和`https://858144.xyz/healthz`均200；生产管理员只读HTTP smoke通过材料/实验路由和资产，未做视觉截图。
+- 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB（开发起始快照约6GiB）；四人并发仍NOT RUN。
+- 验证：unit 73 PASS、Jinja22模板/JS语法/Python编译PASS；10份Notebook离线执行0 error outputs；NumPy2.2.6对照PASS；隔离dev HTTP与生产管理员只读HTTP均PASS。V0.4集成套件、IDE回归和四人并发本轮NOT RUN。
+- **V0.5大部分目标尚未实现**：教师材料管理/跨设备进度、余32实验、60点五级训练、隔离判题、掌握看板、考试隔离/自动收卷、Playwright截图及4人并发。详见`reports/v05/acceptance_matrix.md`。
 
 ## V0.4 界面排版与静态资源（本轮，已上线到本机部署）
 - 样式现在真的被送达浏览器：`/static/app.css` 由 Portal `StaticFiles` 挂载提供（200，9305 字节，链接带 `?v=<mtime>`）。此前该路径一直 404，等于所有页面都是无样式纯文字。

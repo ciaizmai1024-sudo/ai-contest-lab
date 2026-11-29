@@ -378,3 +378,11 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：新建隔离Compose项目`ai-contest-v05dev`（独立PostgreSQL目录、独立数据和卷、独立网络、独立镜像`ai-contest-portal:v05dev`，只绑定开发副本curriculum，仅启动Postgres/Portal，localhost:18080；未接触生产数据库/Hub/用户目录）。健康检查200。
 - PASS：`tools/materials/check_http.py`学生登录后访问隔离dev：匿名跳登录、材料目录、两本PDF页码reader、PDF inline+download、三个代表章节Notebook下载、未知材料ID404、目录无教师答案。该脚本拒绝除127.0.0.1:18080以外URL。
 - NOT RUN：真实Firefox/Playwright截图、真实浏览器PDF阅读器滚动和手机适配；教师管理台、进度服务端同步尚未实现。
+
+## V0.5 Portal生产增量部署（2026-11-29）
+- PASS：部署前生产Postgres `pg_dump -Fc`备份`data/backups/portal_pre_v05_materials_20261129_025528.dump`（0600、115KiB、SHA256 `7185715a9ae3c08e37c4e8ce70be55b228a2a63683a137db85a4a77108b7ba95`）；`pg_restore --list`读出89项。实际恢复NOT RUN。
+- PASS：旧Portal容器Image ID `sha256:963d8beca55088b44c647e7d5ad2ea878ba8b4a7bb2a79956090305c2d3bb13a`另存为tag `ai-contest-portal:rollback-v05-20261129_025528`。
+- PASS：Portal-only构建并重建，未执行数据库迁移；Hub/nginx/Postgres不重建，已有`nb-stu03`仍运行。新Portal `sha256:d3f452c48d5bc813cb18714d44d6118d35ca41ae6dbdfee292423b86e4891680` healthy。
+- PASS：生产本机和公网`/healthz`200；管理员只读HTTP检查材料目录/页/文件/PDF/Notebook、视觉实验index与8路由/静态JS/CSS均200；匿名材料/实验为303登录；公网材料匿名303、静态JS200。
+- NOT RUN：Playwright/Firefox真实浏览器截图、IDE集成回归、V0.4全集成套件、4人并发、判题worker、考试收卷。部署仅含已验证Portal子集，不构成V0.5全功能验收。
+- 完整备份/回滚细节见`reports/v05/deployment_smoke.md`；回滚仅需retag旧Portal镜像并重新创建Portal容器，不恢复DB（没有schema变更）。

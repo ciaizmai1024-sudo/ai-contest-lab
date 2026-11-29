@@ -1,31 +1,29 @@
-# V0.5 阶段性报告（未达到最终验收）
+# V0.5 阶段性报告（本次Portal功能已部署；V0.5整体未达最终验收）
 
-本报告记录当前真实进度，不代表任务书全部完成。现完成基线、题库知识索引、真实教材中心第一版、8个NumPy图解实验及隔离Portal服务测试；其它主要模块仍未完成。
+## 已完成并部署到生产Portal
 
-## 已完成
+- 97个现有题库topic知识点ID，285/285原题关联；原题ID/答题记录不变。真实教材章节页码已关联；未推断掌握状态。
+- 学生教材中心：两本真实学生版PDF（60页、123页）及10份Notebook；登录后原生PDF阅读/下载、物理页码目录跳转、浏览器本地按用户分隔的阅读页/收藏、Notebook下载。
+- 8个NumPy浏览器本地交互实验：shape、切片、axis、reshape、NaN、筛选、argsort、CSV。
+- Portal代码镜像已更新；无数据库schema迁移，未重建Hub/nginx，不改学生工作目录；IDE Token代码未动。
+- 教师答案文件未进入Git/catalog/Portal学生下载接口；源PDF由`.gitignore`排除。
 
-- 同步到`de6b9af`基线；初始PostgreSQL自定义dump 115KiB、权限0600；未改生产DB。
-- 知识注册表首版：97个题库topic确定性ID、285/285题覆盖，保留原qid；真实教材章节引用；未猜先修/样题/互动引用。
-- 用户补充的两个学生版PDF：实际页数60、123；核对真实目录/物理页码，SHA入catalog。教师答案PDF被`.gitignore`忽略，不进学生库、dev镜像、Git。
-- `/materials/`：登录后学生教材目录、原生PDF在线阅读和下载、页码跳转、目录、按账号ID命名空间分开的本浏览器上次打开页码/收藏、10份Notebook下载。页面代码已在隔离开发Portal HTTP验证。
-- 10份Notebook共490 cell/240 code cells，现有Notebook镜像内离线、4GiB/2CPU/128pids条件下逐本执行，0个error outputs。此项不是NLTK所有语料分支覆盖证明。
-- `/visual-lab/`第一批8个浏览器本地NumPy交互实验，纯JS算法测试与NumPy 2.2.6容器对照通过；尚未做浏览器HTTP/UI验收。
-- 独立开发Compose只运行Postgres+Portal，独立数据库目录、secret、网络、卷和`ai-contest-portal:v05dev`镜像，课程树为`/tmp`副本；HTTP访问限制在localhost:18080。生产compose服务、数据库、Hub和学生目录没有参与该测试。
+完整部署检查与回滚命令另见 `reports/v05/deployment_smoke.md`。
 
-## 本轮验证
+## 部署前备份与回滚锚点
 
-- PASS：`python3 -m unittest discover -s tests/unit -v`，73项。
-- PASS：Jinja 22个模板解析；Portal/工具Python编译；四个JS模块语法检查。
-- PASS：`python3 tools/visual_lab/check_numpy_parity.py`，NumPy 2.2.6对照shape、切片、axis、reshape、NaN、boolean filter、argsort。
-- PASS：`python3 tools/materials/check_notebooks.py`，10/10 Notebook无error outputs。
-- PASS：`tools/materials/check_http.py`，隔离dev匿名门控、教材目录、PDF reader页码、inline/download、Notebook下载和未知资源404。
-- NOT RUN：真实浏览器截图/PDF Viewer、移动端视觉测试、旧V0.4集成套件、GPU Notebook、4人并发、判题及考试收卷。
-- NOT RUN：DB备份restore演练；本轮没有schema迁移。
+- PostgreSQL：`data/backups/portal_pre_v05_materials_20261129_025528.dump`，115KiB，权限0600，SHA256 `7185715a9ae3c08e37c4e8ce70be55b228a2a63683a137db85a4a77108b7ba95`。`pg_restore --list`读出89行目录项；**未做实际恢复演练**。没有应用DB迁移。
+- 旧Portal镜像已保留tag `ai-contest-portal:rollback-v05-20261129_025528`，旧Image ID `sha256:963d8beca55088b44c647e7d5ad2ea878ba8b4a7bb2a79956090305c2d3bb13a`。
+- 新Portal Image ID `sha256:d3f452c48d5bc813cb18714d44d6118d35ca41ae6dbdfee292423b86e4891680`。
+- 回滚代码镜像：`sg docker -c "docker tag ai-contest-portal:rollback-v05-20261129_025528 ai-contest-portal:dev && docker compose up -d --no-deps portal"`，随后核验Portal健康和网关认证路由。无需还原数据库；如遇意外数据问题，再从上述dump按正式恢复流程演练/恢复。
 
-## 未完成
+## 部署后验证
 
-教师全站材料CRUD、跨设备阅读记录/收藏、封面/版本发布；余下32个互动实验；至少60个知识点×5级训练；安全执行判题worker；掌握模型/看板/针对性布置；独立考试目录/自动保存/幂等收卷；真实浏览器截图；四人端到端并发。细节看`acceptance_matrix.md`及各模块报告。
+- PASS：Portal容器使用新Image ID，health `healthy`；`/healthz`在本机和`https://858144.xyz/healthz`均200。
+- PASS：以管理员网页会话只读验证生产 `/materials/`、reader PDF页码、PDF下载、Notebook下载、`/visual-lab/`及8实验路由、本地CSS/JS资产均200；未更改账号/作业/课程数据（正常成功登录会按平台已有逻辑写一条`login_ok`审计记录）。匿名 `/materials/`和`/visual-lab/`均303跳登录；公网教材入口303，公网静态JS 200。
+- PASS：V0.5隔离开发Portal先行检查；`python3 -m unittest discover -s tests/unit -v` 73项；10个Notebook于`--network none`、4GiB/2CPU限制下10/10执行0 error outputs；NumPy 2.2.6 parity通过。
+- 运行容器观察：Postgres、JupyterHub healthy；Hub未重建；已有`nb-stu03`仍运行。本次部署只重建Portal。未重启Nginx（网关路由经新Portal实际请求已成功）。
 
-## 部署
+## 仍未完成/未验证
 
-生产更新NOT RUN，且刻意未热更新。当前新增代码只在`ai-contest-portal:v05dev`镜像里运行过，dev栈未包含Hub/nginx，也不代表整套V0.5验收。开发容器本轮测试后会停止；未删卷。完整功能验证后需另行安排分阶段上线和回滚。
+互动实验仍8/40；没有渐进式训练、60点5级训练、代码执行判题worker、掌握看板/个性化布置、考试独立目录和自动收卷、Idle Culler豁免。教师材料CRUD、服务端/跨设备阅读进度未做；阅读进度目前只保存在本浏览器。无Playwright截图/真实浏览器视觉检查；全栈4人并发NOT RUN；V0.4 IDE旧集成套件此次未重跑。不能宣称V0.5整体完成。

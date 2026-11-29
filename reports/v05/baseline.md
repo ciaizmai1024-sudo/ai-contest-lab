@@ -4,6 +4,9 @@
 
 ## 主机与服务
 
+- 项目要求的`.venv`当前不存在；没有安装/更改宿主Python环境。纯Python单测由系统Python 3执行；依赖科学计算的Notebook验证在已构建学生镜像运行。
+
+
 | 项目 | 结果 |
 |---|---|
 | Compose | `docker compose ps` 首次因当前 shell docker socket 权限报 permission denied；改用项目约定 `sg docker -c` 后读取成功。nginx、portal、postgres、jupyterhub 均运行，Hub/Postgres healthy；Portal 状态正常（后续由冒烟确认）。未停止容器。 |
@@ -24,9 +27,9 @@
 ## 备份与保护
 
 - 开发前已对运行中PostgreSQL执行 `pg_dump -Fc`：`/tmp/ai-contest-v05-preflight.dump`，115KiB，权限0600，SHA256 `b1be23b36dfcde33a610aecc91d6cdb324fd076e3122a0660c66b51ad1480095`。这是同机临时备份，尚未做恢复演练，不能视为完整灾备。
-- 当前数据库/教材/作业卷没有修改；项目要求不影响生产，所以本轮迭代采用独立测试配置/不热更新生产。测试需避免复用生产DB或真实学生身份。
+- 部署前备份后无DB schema迁移；生产只读HTTP smoke以现有admin账户正常登录（会留下平台现有`login_ok`审计记录），未修改账号/课程/学生作业或材料卷内容。
 - 未打包 `teacher_resources/`、`.env`、数据库文件或个人数据到Git。
 
 ## 结论及限制
 
-用户给出的V0.5任务包括40个可交互实验、60个多级题目组、容器级判题、掌握度分析、独立考试目录+幂等收卷、截图及4人并发，显著大于一个安全变更批次。必须按可验证子阶段交付，不能将空壳页面称为功能完成。真实教材缺失；GPU目前已释放；宿主可用RAM仅约6GiB；没有生产旁路的第二套Compose环境尚未确认。其后已搭建`ai-contest-v05dev`独立Postgres+Portal最小开发栈（专用/tmp课程副本、数据库目录/网络/卷/端口/secret/镜像），只用于材料库HTTP检查；没有开发Hub/nginx，也没有运行整栈课程/IDE/判题/考试测试。开发栈资源仍由本轮后续记录。未经独立环境全套验证和明确部署步骤前不重建/重启生产服务。
+用户给出的V0.5任务包括40个可交互实验、60个多级题目组、容器级判题、掌握度分析、独立考试目录+幂等收卷、截图及4人并发，显著大于一个安全变更批次。必须按可验证子阶段交付，不能将空壳页面称为功能完成。用户补充真实学生教材；GPU在用户通知后实测仅1MiB占用；主机RAM初始快照available约6GiB，11:03复查available约57GiB。已建立`ai-contest-v05dev`独立Postgres+Portal栈用于Portal HTTP验收，未启动Hub/nginx/判题/考试全栈；只将已测Portal子集增量部署，剩余V0.5功能仍需隔离测试后分阶段发布。

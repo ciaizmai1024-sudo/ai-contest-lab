@@ -4,7 +4,7 @@
 {% if selected %}<p><a class="btn btn-ghost btn-sm" href="/visual-lab/">← 全部实验</a></p>{% endif %}
 <div class="course-grid">{% for e in experiments %}
 <a class="course-card" href="/visual-lab/{{ e[0] }}">
-  <span class="badge">NumPy · 实验 {{ '%02d'|format(loop.index) }}</span>
+  <span class="badge">{{ e[3] }} · 实验 {{ '%02d'|format(loop.index) }}</span>
   <h3>{{ e[1] }}</h3><p>{{ e[2] }}</p><small>浏览器本地交互 · 无需等待服务器</small>
 </a>{% endfor %}</div>
 </section>
@@ -22,5 +22,7 @@
 </section>
 <script src="/static/visual-lab/numpy-core.js?v={{ static_version }}"></script>
 <script src="/static/visual-lab/numpy-ui.js?v={{ static_version }}"></script>
+<script src="/static/visual-lab/advanced-core.js?v={{ static_version }}"></script>
+<script src="/static/visual-lab/advanced-ui.js?v={{ static_version }}"></script>
 {% endif %}
 {% endblock %}

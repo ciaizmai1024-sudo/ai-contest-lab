@@ -14,12 +14,12 @@
 | 电子教材基本中心/PDF阅读/下载 | PARTIAL | Portal已部署；生产管理员只读HTTP验证目录/reader/PDF下载，隔离开发栈验证学生登录/下载；缺教师CRUD/跨设备进度/真实浏览器。 |
 | 配套Notebook导入/运行 | PARTIAL | 10份教材学生Notebook；现有Notebook镜像隔离执行10本0 error output；门户可登录下载，尚未自动装入Hub工作目录。 |
 | 教师答案保密 | PASS | 教师PDF被ignore且未进入student catalog、Portal接口或提交Git；prod catalog/页面只暴露allow-listed学生文件。 |
-| 互动实验40个 | PARTIAL | 8个本地NumPy实验、JS测试和NumPy 2.2.6 parity通过；dev与生产登录HTTP均验证8实验路由/本地资产200；真实浏览器交互/截图未测，其余32个未实现。 |
+| 互动实验40个 | PARTIAL | 隔离dev已实现/验证40路由；Node DOM shim 32项高级默认计算+控件变更重算，真实NumPy/Pandas/sklearn/OpenCV/PyTorch关键路径对照PASS。真实浏览器截图/全操作未测；生产仍为已上线前8项版本。 |
 | 渐进训练60点×5级×变式 | NOT RUN | 本轮尚未建立任务/判题内容和证据表。 |
-| 安全执行判题 | BLOCKED | 尚无隔离worker；不在Portal执行代码。 |
-| 掌握度/个性化看板 | NOT RUN | 只有V0.4 PracticeAction/ReviewState证据，未定义最终算分/页面。 |
+| AST填空判题/安全执行判题 | PARTIAL / BLOCKED | 现有blank practice接入只解析AST的表达式等价比较；4项测试，危险表达式不执行。独立执行worker、队列、沙箱/限额/隐藏测试仍BLOCKED/NOT RUN。 |
+| 掌握度/个性化看板 | PARTIAL | dev学生/教师/详情页与7项评分单测完成，HTTP验证数据隔离和教师403/200；未部署生产、未审核全部topic、无专项布置/学习曲线。 |
 | 考试独立目录与自动收卷 | BLOCKED | 现有作业练习模拟不满足物理隔离和截止快照冻结。 |
-| 桌面/手机真实浏览器截图 | NOT RUN | 本轮尚未执行。 |
-| 4学生并发全链路 | NOT RUN | 未运行；11:03复测主机RAM available约57GiB、RTX3080只用1MiB，但生产Hub不用于压力测试，需独立全栈环境。 |
+| 开发环境桌面/手机真实浏览器截图 | PARTIAL | Chromium Playwright对主要Portal/教材/PDF/40实验/掌握页面截图；390px视图溢出检查通过。Firefox/Safari和生产截图未做。 |
+| 4学生并发全链路 | PARTIAL | 独立四学生全栈并发登录/启动Notebook/教材/实验/练习提交/contents隔离通过；自动判题/考试收卷未实现，不能算任务书完整并发。 |
 | V0.4 IDE Token不回归 | NOT RUN | 本阶段仅新增配置/服务，未动IDE路径；本轮未运行旧集成测试。 |
 | Portal增量生产更新 | PASS（仅已测Portal子集） | 预先备份DB+旧镜像，仅重建Portal；生产健康与新路由通过。无DB迁移、Hub/nginx/学生容器不变。V0.5全体验收和Hub/考试/判题尚未部署/验证。 |

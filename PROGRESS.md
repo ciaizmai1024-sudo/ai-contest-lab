@@ -158,3 +158,21 @@
 - 新增首批8个本地NumPy互动实验和登录后`/visual-lab/`路由；纯JS算法单测、NumPy 2.2.6 parity PASS。其余32个未做；HTTP/browser尚未验证。
 - 验证：知识注册/材料服务/实验算法测试分别6/5/8 PASS；全unit 73 PASS；10 Notebook离线执行0 errors；NumPy 2.2.6 parity PASS。隔离Portal HTTP与生产管理员只读HTTP PASS。Playwright截图/四人并发NOT RUN。
 - 部署：按用户要求更新生产Portal（仅Portal镜像），部署前Postgres 0600 dump+sha256，保留旧镜像回滚tag；DB无迁移，Hub/nginx和现有`nb-stu03`未重启/停止。Portal健康、公网`/healthz`200，生产页面只读冒烟通过。其余V0.5阶段未实现。详见`reports/v05/final_report.md`。
+
+## V0.5 继续：40实验、掌握看板、Playwright与四人部分并发（未更新生产）
+- 40个实验路由/浏览器本地calculator已实现：Python/NumPy8、Pandas10、可视化/ML6、OpenCV8、PyTorch8。32个新实验通过Node轻量DOM shim默认渲染+改控件触发重算；NumPy/Pandas/Scikit-learn/OpenCV/PyTorch关键操作在离线学生镜像和真实库对照通过。不是完整40项鼠标/设备兼容性/教师播放验收。
+- 掌握看板第一版：`PracticeAction.user_id` distinct qid/independent事件+ReviewState证据，证据不足不推断、不让重复题抬分；学生`/student/mastery/`，教师`/teacher/mastery/`和`/{student_id}`。7项service单测与dev student/teacher HTTP权限/fixture测试PASS。分数仍待教师审核，快速布置和曲线未实现。
+- Playwright 1.55+Chromium 140在临时`/tmp`工具链真实浏览器运行；9张桌面/390px页面截图在`reports/v05/screenshots/`。学生首页/材料/原生PDF/40实验/Conv2d交互/学生掌握/教师掌握；Conv2d输入变化导致结果变化；手机页面无横向溢出；无JS/console错误。截图为隔离dev synthetic test users，不含真实学生信息。
+- 四人全隔离Compose测试：4线程同时Portal SSO→JupyterHub→启动Notebook→请求学生首页/材料/40实验/练习题单、并提交`np-02`。四人server启动耗时5.44/5.58/7.61/9.60秒；每人4个Portal GET和Jupyter Contents API均200；各自Contents有5个课程条目。再对四个容器自有Contents API写入不同探针，互相访问403，各自读取内容一致；探针删除、经Hub API停四个容器，`nb-v05stu*`已清掉。
+- 瞬时资源样本：每个Notebook约113.9MiB，CPU 0.00–0.02%；host MemAvailable约57GiB，GPU显存1MiB。没有测峰值/长时/判题/考试/自动收卷，完整四人要求仍PARTIAL。
+- **本轮新增代码未部署生产**（生产仍为c652a21对应Portal版本，仅含前8 NumPy实验+教材中心）。按用户要求剩余训练、判题、考试收卷、其余验收稳定后再统一发布。全unit 97 PASS；真实浏览器和HTTP验证清单详见v05报告。
+
+## V0.5 后续阶段（截图/40实验/Mastery/四人部分并发，仍在dev）
+- 40个图解实验已在开发分支完成第一版；每实验有至少一个控件与动态计算，40条已登录HTTP路由。关键函数与真实Python科学库parity测试通过。随机森林数值明示为原理示意，torch预测标注模拟；OpenCV Sobel实验为连通区域框示意，不冒充完整findContours层级。
+- 掌握度服务/学生/教师/详情页开发完成首版：ID绑定独立答题去重，辅助作答单独计数，复习证据缺失/到期时显示待验证；隔离DB测试验证角色/数据范围。还没有训练任务自动布置。
+- Playwright+Chromium在临时`/tmp`工具中真实截图9张，desktop与390px页面；材料、PDF reader、40实验列表、Conv2d交互、两类Mastery；390px无水平溢出、无JS控制台/pageerror。screenshots见`reports/v05/screenshots/`。仅隔离测试账号。
+- 4个隔离学生并行登录→JupyterHub→Notebook→材料/交互/练习→独立提交和Contents API读写：4/4通过，启动耗时5.44–9.60s；各工作目录独立、cross-user contents 403。Snapshot资源约114MiB/Notebook，测试后经Hub API停服并清理探针。
+- 最新Unit 97 PASS；NumPy+Advanced真实库parity PASS；已安装的临时Playwright只在`/tmp`，没有产品外网依赖。**当前这批40实验与Mastery未更新生产**；生产仍为已上线8实验版本。
+- 仍未实现：60知识点×五级独立变式训练、隔离判题worker、正式隔离考试工作区/自动收卷/Idle Culler豁免、四人判题与考试并发。后续只有这些测试稳定后才考虑再次更新Portal/Hub。
+- 新增AST-only填空等价判题并集成旧`grade`（仅blank题，output仍空格敏感；不执行代码）；`tests.unit.test_grading` 4 PASS，验证原题285 blank答案维持命中和含恶意表达式不执行。尚无排队/执行判题worker。
+- 本阶段完成后再次全跑：unit 101 PASS；40实验node shim 40/40控件重算；真实库parity PASS；Dev HTTP/Playwright/四人部分全栈分别PASS。blank AST comparator 4项PASS。当前工作树开发代码尚未部署，生产仍是旧8实验Portal；训练/执行判题/自动考试未实现。

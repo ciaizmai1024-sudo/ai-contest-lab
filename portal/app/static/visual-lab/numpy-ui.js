@@ -17,7 +17,7 @@
   const inputMap={};
   function makeField(spec){const [name,label,initial,min,max]=spec,wrap=document.createElement("label");wrap.className="visual-field";wrap.append(document.createTextNode(label));let input;
     if(name==="text"){input=document.createElement("textarea");input.rows=5;input.value=initial;}
-    else if(name==="operation"||name==="descending"||name==="skip"){input=document.createElement("select");[min,max].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;input.append(o);});input.value=initial;}
+    else if(name==="operation"||name==="descending"||name==="skip"||name==="delimiter"){input=document.createElement("select");[min,max].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;input.append(o);});input.value=initial;}
     else {input=document.createElement("input");input.type=(name==="values")?"text":"number";input.value=initial;if(input.type==="number"&&Number.isFinite(min))input.min=min;if(input.type==="number"&&Number.isFinite(max))input.max=max;if(input.type==="number"&&Number.isFinite(min)&&Number.isFinite(max))input.step="1";}
     input.name=name;inputMap[name]=input;wrap.append(input);controls.append(wrap);input.addEventListener("input",update);}
   config.fields.forEach(makeField);

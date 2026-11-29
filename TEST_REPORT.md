@@ -386,3 +386,39 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：生产本机和公网`/healthz`200；管理员只读HTTP检查材料目录/页/文件/PDF/Notebook、视觉实验index与8路由/静态JS/CSS均200；匿名材料/实验为303登录；公网材料匿名303、静态JS200。
 - NOT RUN：Playwright/Firefox真实浏览器截图、IDE集成回归、V0.4全集成套件、4人并发、判题worker、考试收卷。部署仅含已验证Portal子集，不构成V0.5全功能验收。
 - 完整备份/回滚细节见`reports/v05/deployment_smoke.md`；回滚仅需retag旧Portal镜像并重新创建Portal容器，不恢复DB（没有schema变更）。
+
+## V0.5 图解课堂扩展、掌握看板、浏览器和四人测试（dev only，不部署生产）
+- PASS：`python3 -m unittest discover -s tests/unit -v` 共97项；新加advanced visual math 16、40项路由/前端配置契约+控件shim测试、mastery service 7项。
+- PASS：Node DOM shim逐项初始化40个实验，修改控件后计算结果均更新（40/40）；这不等于完整浏览器真实鼠标交互。
+- PASS：`tools/visual_lab/check_advanced_parity.py`以`--network none`、2GiB/2CPU限制，在实际Notebook镜像里对照Pandas、NumPy、Scikit-learn、OpenCV和PyTorch关键算法；`check_numpy_parity.py`仍PASS。
+- PASS：隔离dev HTTP登录后40实验页全200；student/teacher mastery显示账户范围与评分证据，学生访问teacher路径403，教师矩阵和详情200；材料服务回归PASS。
+- PASS：Playwright 1.55.0/Chromium 140真实浏览器，9张截图：student home、materials、native PDF reader、40实验列表、Conv2d桌面交互、student/teacher mastery及390px材料/实验页。Conv2d输入变化后结果更新；mobile无横向溢出；console/pageerror无错误。截图均基于临时dev账号/合成fixture，无真实学生/密码/Token，见`reports/v05/screenshots/`。
+- PASS（部分并发）：隔离完整Compose启动4个临时学生，4线程同步Portal登录、JHub启动、材料/交互/练习页面访问、np-02独立提交、Contents API；启动5.44–9.60秒，各API 200。临时个人文件相互不串号（cross-user 403）、读回一致，之后删除并通过Hub API停服。每Notebook瞬时约114MiB；非峰值/持续SLA测试。
+- NOT RUN：四人同时代码自动判题/考试/自动收卷、长时负载/服务重启断网演练。因为这三个模块尚未实现，不能将部分四人测试称作完整任务验收。
+- NOT RUN：真实Firefox/Safari、多OS视觉、教师实时投影/全屏演示及实验逐项真人教学评估。
+- 生产保持不变：本轮没有重建生产Portal/HUB/Nginx/DB；新40实验、mastery看板代码仅在隔离dev镜像验收。生产当前仍为上一已部署Portal版本。
+
+## V0.5 继续验收：40图解实验、Mastery、Playwright与四人部分并发（隔离dev，未部署生产）
+- PASS：`python3 -m unittest discover -s tests/unit -v` 97项全通过；其中advanced lab数值16项、40项route/UI契约、mastery证据7项。
+- PASS：Node UI shim对40实验默认值执行与控件变化重算均正常；并非完整浏览器验收。
+- PASS：`tools/visual_lab/check_advanced_parity.py`真实库对照Pandas/NumPy/Scikit-learn/OpenCV/PyTorch关键算法；`check_numpy_parity.py` NumPy基础实验对照。
+- PASS：隔离dev HTTP登录后40路由/资产200；Mastery student/teacher/detail按角色访问，服务端用仅属隔离测试库的临时PracticeAction/ReviewState验证证据和待复习状态。
+- PASS：Playwright 1.55 + Chromium 140真实浏览器9张截图，重点桌面页、PDF reader、40实验目录、Conv2d改控件后输出变化、student/teacher mastery；390px窄屏无横向滚动；本次没有pageerror/console error。截图在`reports/v05/screenshots/`，fixture为隔离dev临时测试账号和合成练习记录。
+- PASS（部分并发）：隔离全Compose中4学生同时SAML/Portal登录、spawn Notebook、访问教材/实验/练习并提交np-02、读取Contents；启动耗时5.44–9.60秒。各人工作目录独立，写入不同探针后同账号读回、跨账号访问403，探针清理，最后Hub API停止4个容器。
+- PASS（有限资源快照）：各Notebook约113.9MiB，静止后CPU0.00–0.02%；MemAvailable约57GiB、GPU仅1MiB。为瞬时观察，不是峰值或长期压力SLA。
+- NOT RUN：每个浏览器支持/手持设备、Firefox/Safari、真实课堂观察；无判题worker和Exam收卷，故四人判题/考试全链路NOT RUN。四人测试未在生产环境执行。
+- 40实验/mastery新代码与截图只在隔离dev，**未更新生产**；生产仍为前一Portal镜像与8个NumPy实验。
+
+## V0.5 AST表达式比较（尚非执行型自动判题）
+- PASS：`tests.unit.test_grading` 4项；空格/单双引号等语法布局等价、字符串内部空格不折叠、现有题库所有blank答案命中、危险调用仅AST解析不执行且无副作用。
+- 该变更仅让现有blank practice接受更合理的表达式等价写法；输出题仍精确比较。执行worker、容器隔离、队列、隐藏测试及错误中文反馈尚NOT IMPLEMENTED。
+
+## V0.5继续阶段：40实验、Mastery、浏览器截图、AST与四人部分并发（dev-only）
+- PASS：`python3 -m unittest discover -s tests/unit -v`，101项全部OK；增加Mastery service、高级实验数学、40目录/UI控制契约、AST非执行判分测试。
+- PASS：40实验路由ID与前端配置一一对应；Node轻量DOM模拟对40实验默认计算及首个控件变化重算均通过（不代替真实浏览器行为）。
+- PASS：`tools/visual_lab/check_advanced_parity.py`用离线、2GiB/2CPU容器对照Pandas、NumPy、Scikit-learn、OpenCV、PyTorch关键运算；`check_numpy_parity.py`基础算式也PASS。
+- PASS：Mastery评分7项测试；隔离Postgres dev中利用非生产合成practice events进行学生/教师页面HTTP和权限验证；学生不能进teacher route，教师可看矩阵和个人详情。
+- PASS：Playwright 1.55/Chromium 140实际浏览器冒烟与9张截图（桌面学生首页/教材/PDF/40实验/Conv2d/学生Mastery/教师Mastery，390px材料和实验）；无pageerror/console error；Conv2d控件改值后结果变；390px水平溢出0。账号/fixture只在独立开发库，截图无真实学生凭证；截图位于`reports/v05/screenshots/`。
+- PASS（部分并发）：独立Full Compose中4个学生同时Portal登录、Notebook启动、教材/实验/练习、np-02提交及Contents API；4/4通过，启动5.44–9.60秒；个人文件读写隔离、跨用户403；探针文件清理且Notebook通过Hub API停止。
+- PASS：填空AST结构等价比较，旧题bank blank答案保持命中，单双引号/布局差异被容忍、字符串内容空格不同不被折叠；恶意表达式只解析不运行。该功能在分支中，Portal未部署这一新增AST行为。
+- NOT RUN：四人判题/考试/自动收卷（worker还没实现）、Firefox/Safari/其他操作系统、production新实验/mastery部署、Playwright生产浏览器。

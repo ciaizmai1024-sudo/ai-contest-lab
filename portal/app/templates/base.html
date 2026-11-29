@@ -7,7 +7,9 @@
 </head><body>
 {% set path = request.path %}
 {% set active = 'home' %}
-{% if path.startswith('/materials') %}{% set active = 'materials' %}
+{% if path.startswith('/teacher/mastery') %}{% set active = 'teacher_mastery' %}
+{% elif path.startswith('/student/mastery') %}{% set active = 'student_mastery' %}
+{% elif path.startswith('/materials') %}{% set active = 'materials' %}
 {% elif path.startswith('/courses') %}{% set active = 'courses' %}
 {% elif path.startswith('/assignments') %}{% set active = 'assignments' %}
 {% elif path.startswith('/practice/mistakes') %}{% set active = 'mistakes' %}
@@ -27,26 +29,28 @@
 <div class="layout{% if not user %} layout-anon{% endif %}">
 {% if user %}<nav class="sidebar" aria-label="主要导航">
   <span class="nav-title">学习与作业</span>
-  <a href="/student/" class="{{ 'active' if active == 'home' }}"><span class="ico">🏠</span>学习首页</a>
-  <a href="/materials/" class="{{ 'active' if active == 'materials' }}"><span class="ico">📚</span>电子教材中心</a>
-  <a href="/courses/" class="{{ 'active' if active == 'courses' }}"><span class="ico">📗</span>训练课程</a>
-  <a href="/assignments/" class="{{ 'active' if active == 'assignments' }}"><span class="ico">📋</span>作业与模拟考试</a>
+  <a href="/student/" class="{{ 'active' if active == 'home' }}"><span class="ico">首</span>学习首页</a>
+  <a href="/materials/" class="{{ 'active' if active == 'materials' }}"><span class="ico">书</span>电子教材中心</a>
+  <a href="/courses/" class="{{ 'active' if active == 'courses' }}"><span class="ico">课</span>训练课程</a>
+  <a href="/assignments/" class="{{ 'active' if active == 'assignments' }}"><span class="ico">作</span>作业与模拟考试</a>
+  <a href="/student/mastery/" class="{{ 'active' if active == 'student_mastery' }}"><span class="ico">进</span>我的知识点进度</a>
 
   <span class="nav-title">练习与复习</span>
-  <a href="/practice/" class="{{ 'active' if active == 'practice' }}"><span class="ico">✏️</span>专项练习</a>
-  <a href="/practice/mistakes" class="{{ 'active' if active == 'mistakes' }}"><span class="ico">📕</span>我的错题</a>
-  <a href="/review/" class="{{ 'active' if active == 'review' }}"><span class="ico">🔁</span>复习队列</a>
-  <a href="/visual-lab/" class="{{ 'active' if active == 'visual' }}"><span class="ico">🧩</span>交互式图解课堂</a>
-  <span class="nav-disabled" title="尚未上线"><span class="ico">📊</span>我的成绩 · 待上线</span>
+  <a href="/practice/" class="{{ 'active' if active == 'practice' }}"><span class="ico">练</span>专项练习</a>
+  <a href="/practice/mistakes" class="{{ 'active' if active == 'mistakes' }}"><span class="ico">错</span>我的错题</a>
+  <a href="/review/" class="{{ 'active' if active == 'review' }}"><span class="ico">复</span>复习队列</a>
+  <a href="/visual-lab/" class="{{ 'active' if active == 'visual' }}"><span class="ico">图</span>交互式图解课堂</a>
+  <span class="nav-disabled" title="尚未上线"><span class="ico">绩</span>我的成绩 · 待上线</span>
 
   <span class="nav-title">实验环境</span>
-  <a href="/hub/" class="{{ 'active' if active == 'hub' }}"><span class="ico">🧪</span>进入 Notebook</a>
-  <a href="/student/connect" class="{{ 'active' if active == 'connect' }}"><span class="ico">💻</span>电脑连接（IDE）</a>
+  <a href="/hub/" class="{{ 'active' if active == 'hub' }}"><span class="ico">Lab</span>进入 Notebook</a>
+  <a href="/student/connect" class="{{ 'active' if active == 'connect' }}"><span class="ico">IDE</span>电脑连接（IDE）</a>
 
   {% if user.role in ('teacher', 'admin') %}
   <span class="nav-title">教学管理</span>
-  <a href="/teacher/" class="{{ 'active' if active == 'teacher' }}"><span class="ico">🧭</span>教师工作台</a>
-  <a href="/teacher/assignments"><span class="ico">🗂️</span>作业批改/考试管理</a>
+  <a href="/teacher/" class="{{ 'active' if active == 'teacher' }}"><span class="ico">师</span>教师工作台</a>
+  <a href="/teacher/mastery/" class="{{ 'active' if active == 'teacher_mastery' }}"><span class="ico">看</span>知识点掌握看板</a>
+  <a href="/teacher/assignments"><span class="ico">卷</span>作业批改/考试管理</a>
   {% endif %}
 </nav>{% endif %}
 <main>{% block content %}{% endblock %}</main></div>

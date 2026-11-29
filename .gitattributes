@@ -1,2 +1,3 @@
 # Treat published student教材 as opaque binaries in diff/check tooling.
 *.pdf binary
+*.png binary

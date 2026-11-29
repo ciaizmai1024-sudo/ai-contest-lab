@@ -1,29 +1,37 @@
-# V0.5 阶段性报告（本次Portal功能已部署；V0.5整体未达最终验收）
+# V0.5 阶段性报告（代码分支进展；新一批未部署生产）
 
-## 已完成并部署到生产Portal
+## 已部署生产（上一阶段，Portal子集）
 
-- 97个现有题库topic知识点ID，285/285原题关联；原题ID/答题记录不变。真实教材章节页码已关联；未推断掌握状态。
-- 学生教材中心：两本真实学生版PDF（60页、123页）及10份Notebook；登录后原生PDF阅读/下载、物理页码目录跳转、浏览器本地按用户分隔的阅读页/收藏、Notebook下载。
-- 8个NumPy浏览器本地交互实验：shape、切片、axis、reshape、NaN、筛选、argsort、CSV。
-- Portal代码镜像已更新；无数据库schema迁移，未重建Hub/nginx，不改学生工作目录；IDE Token代码未动。
-- 教师答案文件未进入Git/catalog/Portal学生下载接口；源PDF由`.gitignore`排除。
+- 学生版教材中心 `/materials/` 与首批8个NumPy实验已部署到Portal；数据库无migration。
+- 部署前DB dump/旧Portal image回滚点/生产smoke见`deployment_smoke.md`。
 
-完整部署检查与回滚命令另见 `reports/v05/deployment_smoke.md`。
+## 本轮完成但仍仅在开发分支
 
-## 部署前备份与回滚锚点
+- 互动课堂扩至40个experiment routes：NumPy/Python8、Pandas10、可视化与ML6、OpenCV8、PyTorch8。输入和计算本地浏览器完成。40/40 route与UI配置匹配；Node shim逐个运行默认参数及修改首个控件后重算。关键运算在离线现有Notebook镜像对照NumPy/Pandas/sklearn/OpenCV/PyTorch。
+- 掌握度服务和学生/教师页面首版：基于account-ID PracticeAction/ReviewState、qid去重、辅助行为分离、证据不足/到期复习状态；测试使用隔离DB fixture。教师可看模块聚合、逐学生详情和有数据证据的薄弱点，不代表教师已审核topic知识体系。
+- 题库blank practice加入AST表达式比较（AST parse only，不执行）：布局/单双引号等价；字符串内容空格不折叠。执行型安全判题worker没有实现。
+- 浏览器测试环境通过临时Playwright1.55/Chromium140在`/tmp`启动；真实页面截图9张在`screenshots/`，覆盖学生首页/教材/PDF/40实验/Conv2d/学生与教师掌握，以及390px手机。控件交互、console和溢出检查PASS。截图用隔离dev临时账号/合成fixture，无真实学生信息。
+- 四名临时学生在独立Full Compose dev中并发Portal SSO、启动Notebook、看材料/实验/练习并提交np-02、访问Contents API；个人文件读写/跨账号403检查通过，随后停止并清理测试Notebook。启动时间5.44–9.60秒。该并发未包括判题/考试，非完整负载SLA。
 
-- PostgreSQL：`data/backups/portal_pre_v05_materials_20261129_025528.dump`，115KiB，权限0600，SHA256 `7185715a9ae3c08e37c4e8ce70be55b228a2a63683a137db85a4a77108b7ba95`。`pg_restore --list`读出89行目录项；**未做实际恢复演练**。没有应用DB迁移。
-- 旧Portal镜像已保留tag `ai-contest-portal:rollback-v05-20261129_025528`，旧Image ID `sha256:963d8beca55088b44c647e7d5ad2ea878ba8b4a7bb2a79956090305c2d3bb13a`。
-- 新Portal Image ID `sha256:d3f452c48d5bc813cb18714d44d6118d35ca41ae6dbdfee292423b86e4891680`。
-- 回滚代码镜像：`sg docker -c "docker tag ai-contest-portal:rollback-v05-20261129_025528 ai-contest-portal:dev && docker compose up -d --no-deps portal"`，随后核验Portal健康和网关认证路由。无需还原数据库；如遇意外数据问题，再从上述dump按正式恢复流程演练/恢复。
+## 本轮验证证据
 
-## 部署后验证
+- PASS：`python3 -m unittest discover -s tests/unit -v`，101项。
+- PASS：25个Jinja模板解析；Portal Python编译、所有JS语法检查。
+- PASS：真实库parity两工具：NumPy基础7类与高级Pandas/NumPy/sklearn/OpenCV/PyTorch关键路径。
+- PASS：隔离dev 40条实验路由、material HTTP和mastery student/teacher/detail权限检查。
+- PASS：Playwright截图/交互测试（9 PNG），四用户Notebook启动/练习部分并发。
+- NOT RUN：浏览器Safari/Firefox/其他OS；所有40项逐项人工教学评估。
 
-- PASS：Portal容器使用新Image ID，health `healthy`；`/healthz`在本机和`https://858144.xyz/healthz`均200。
-- PASS：以管理员网页会话只读验证生产 `/materials/`、reader PDF页码、PDF下载、Notebook下载、`/visual-lab/`及8实验路由、本地CSS/JS资产均200；未更改账号/作业/课程数据（正常成功登录会按平台已有逻辑写一条`login_ok`审计记录）。匿名 `/materials/`和`/visual-lab/`均303跳登录；公网教材入口303，公网静态JS 200。
-- PASS：V0.5隔离开发Portal先行检查；`python3 -m unittest discover -s tests/unit -v` 73项；10个Notebook于`--network none`、4GiB/2CPU限制下10/10执行0 error outputs；NumPy 2.2.6 parity通过。
-- 运行容器观察：Postgres、JupyterHub healthy；Hub未重建；已有`nb-stu03`仍运行。本次部署只重建Portal。未重启Nginx（网关路由经新Portal实际请求已成功）。
+## 新一批尚未部署生产
 
-## 仍未完成/未验证
+当前生产仍运行前一镜像：只含材料中心与8个NumPy图解实验。**本轮40实验、mastery看板和AST填空判题没有生产更新**，按用户要求等剩余功能/测试稳定后再统一更新。
 
-互动实验仍8/40；没有渐进式训练、60点5级训练、代码执行判题worker、掌握看板/个性化布置、考试独立目录和自动收卷、Idle Culler豁免。教师材料CRUD、服务端/跨设备阅读进度未做；阅读进度目前只保存在本浏览器。无Playwright截图/真实浏览器视觉检查；全栈4人并发NOT RUN；V0.4 IDE旧集成套件此次未重跑。不能宣称V0.5整体完成。
+## V0.5未完成项
+
+- ≥60个审核过的知识点×五级任务×每点至少3组变式；现有题库topic并非完整能力表。
+- 独立grader worker/队列表/资源隔离/执行与隐藏测试、超时清理及错误反馈。
+- exam独立工作目录、自动保存状态、截止冻结和幂等自动收卷、Idle Culler豁免、教师监控。
+- 教师材料CRUD/封面/版本/阅读统计、mastery教师一键针对性布置及长时间学习曲线。
+- 四人判题/考试/自动收卷全链路负载；生产/跨浏览器回归。
+
+因此整体仍为PARTIAL，不能称V0.5达标。具体逐项见`acceptance_matrix.md`。

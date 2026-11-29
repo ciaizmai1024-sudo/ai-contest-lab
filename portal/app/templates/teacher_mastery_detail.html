@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}{{ student.display_name or student.username }}掌握详情{% endblock %}{% block content %}
+<section class="card"><p><a class="btn btn-ghost btn-sm" href="/teacher/mastery/">← 返回班级看板</a></p>
+<h1>{{ student.display_name or student.username }} · 知识点掌握详情</h1>
+<p class="hint">评分只来源于账号ID绑定的独立提交和间隔复习；下方展示组件，未验证的复习项不会伪装成0分或掌握。</p>
+<div class="stats"><div class="stat"><b>{{ data.supported_mastery }}</b><span>有复习证据支持掌握</span></div>
+<div class="stat"><b>{{ data.evidence_points }}/{{ data.points|length }}</b><span>有最低证据知识点</span></div>
+<div class="stat"><b>{{ data.independent_questions }}</b><span>独立题目证据数</span></div>
+<div class="stat"><b>{{ data.assisted_attempts }}</b><span>提示/答案后提交</span></div></div></section>
+{% for module in data.modules %}<section class="card"><h2>{{ module.name }}</h2>
+<div class="table-wrap"><table><thead><tr><th>知识点</th><th>建议</th><th>独立题数</th><th>正确</th><th>辅助提交</th><th>待复习</th><th>总估计</th><th>独立正确率 30%</th><th>高级题 25%</th><th>不同变式 30%</th><th>间隔复习 15%</th></tr></thead><tbody>
+{% for p in module['items'] %}<tr><td>{{ p.name }}<small class="hint"> {{ p.source_topic }}</small></td><td>{{ p.status }}</td><td>{{ p.independent_questions }}</td><td>{{ p.independent_correct }}</td><td>{{ p.assisted_attempts }}</td><td>{{ p.pending_reviews }}</td>
+<td>{% if p.score is not none %}{{ p.score }}%{% else %}证据不足{% endif %}</td>
+{% for key in ('independent_accuracy','advanced_accuracy','independent_variants','spaced_review') %}<td>{% if p.components[key] is not none %}{{ (p.components[key]*100)|round(1) }}%{% else %}<span class="hint">待验证</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div></section>{% endfor %}
+<section class="card"><h2>最近练习行为（最近30条）</h2>
+<div class="table-wrap"><table><thead><tr><th>时间（北京时间）</th><th>题号</th><th>行为</th><th>结果</th><th>独立</th></tr></thead><tbody>
+{% for a in recent %}<tr><td>{{ a.created_at|local }}</td><td>{{ a.qid }}</td><td>{{ {'submit':'提交','answer':'查看答案','hint1':'提示1','hint2':'提示2','hint3':'提示3'}.get(a.action,a.action) }}</td><td>{% if a.correct is none %}—{% elif a.correct %}正确{% else %}错误{% endif %}</td><td>{% if a.independent is none %}—{% elif a.independent %}是{% else %}否{% endif %}</td></tr>{% else %}<tr><td colspan="5" class="empty">尚无新系统练习行为。</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}

@@ -97,7 +97,9 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 部署后Portal healthy；本机和`https://858144.xyz/healthz`均200；生产管理员只读HTTP smoke通过材料/实验路由和资产，未做视觉截图。
 - 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB（开发起始快照约6GiB）；四人并发仍NOT RUN。
 - 验证：unit 73 PASS、Jinja22模板/JS语法/Python编译PASS；10份Notebook离线执行0 error outputs；NumPy2.2.6对照PASS；隔离dev HTTP与生产管理员只读HTTP均PASS。V0.4集成套件、IDE回归和四人并发本轮NOT RUN。
-- **V0.5大部分目标尚未实现**：教师材料管理/跨设备进度、余32实验、60点五级训练、隔离判题、掌握看板、考试隔离/自动收卷、Playwright截图及4人并发。详见`reports/v05/acceptance_matrix.md`。
+- 最新开发分支（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面及blank题AST比较；Playwright截图9张，4名临时学生隔离全栈并发Notebook/练习/Contents部分测试通过；全unit 101 PASS。详见`reports/v05/`。
+- 生产仍运行前次已部署Portal镜像（教材中心+NumPy前8实验）；本轮新32实验、mastery、AST改进尚未部署。
+- **V0.5仍未达标**：渐进训练60点×5级×变式、执行判题隔离worker、teacher针对性布置、考试独立目录/自动收卷/Idle Culler、四人判题/考试全链路未实现或未测。截图已对主要页执行但不是全40项/跨浏览器。详见`reports/v05/acceptance_matrix.md`。
 
 ## V0.4 界面排版与静态资源（本轮，已上线到本机部署）
 - 样式现在真的被送达浏览器：`/static/app.css` 由 Portal `StaticFiles` 挂载提供（200，9305 字节，链接带 `?v=<mtime>`）。此前该路径一直 404，等于所有页面都是无样式纯文字。

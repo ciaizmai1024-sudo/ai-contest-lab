@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}知识点掌握度看板{% endblock %}{% block content %}
+<section class="card"><h1>知识点掌握度看板</h1>
+<p>只统计当前有效学生账号绑定的新系统PracticeAction/ReviewState证据；旧username记录、阅读点击和重复刷题不推断为掌握。分数是基于现有题库topic的阶段性估计，不是竞赛成绩。</p>
+<div class="stats">
+<div class="stat"><b>{{ summary.students }}</b><span>有效学生账号</span></div>
+<div class="stat"><b>{{ summary.today_active }}</b><span>今日有练习事件</span></div>
+<div class="stat"><b>{{ summary.independent_questions }}</b><span>独立提交事件</span></div>
+<div class="stat"><b>{{ summary.pending_reviews }}</b><span>到期待复习</span></div>
+</div>
+<p class="hint">具有评分证据的知识点：{{ summary.evidence_points }} / {{ summary.total_points }}（仅计算有足够独立答题样本的点）。</p>
+</section>
+
+<section class="card"><h2>学生 × 模块证据热力图</h2>
+<p class="hint">灰色=证据不足；低于60%=红；60–84.9%=黄；85%以上=绿。点击学生查看逐知识点的评分构成。</p>
+<div class="table-wrap"><table class="mastery-heatmap"><thead><tr><th>学生</th>{% for m in modules %}<th>{{ m }}</th>{% endfor %}<th>有证据点</th><th>独立题数</th><th>辅助提交</th><th>待复习</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><a href="/teacher/mastery/{{ row.id }}">{{ row.name }}</a></td>
+{% for module in modules %}{% set found = namespace(v=none) %}{% for m in row.modules %}{% if m.name == module %}{% set found.v=m %}{% endif %}{% endfor %}
+<td>{% if found.v and found.v.score is not none %}<span class="mastery-cell {% if found.v.score < 60 %}mastery-low{% elif found.v.score < 85 %}mastery-mid{% else %}mastery-high{% endif %}">{{ found.v.score }}% <small>{{ found.v.evidence }}/{{ found.v.total }}</small></span>{% else %}<span class="mastery-cell mastery-none">证据不足</span>{% endif %}</td>{% endfor %}
+<td>{{ row.evidence_points }}/{{ row.total_points }}</td><td>{{ row.independent_questions }}</td><td>{{ row.assisted_attempts }}</td><td>{{ row.pending_reviews }}</td></tr>
+{% else %}<tr><td colspan="{{ modules|length + 5 }}" class="empty">还没有有效学生账号。</td></tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="card"><h2>全班薄弱知识点（最多10项）</h2>
+{% if weak %}<div class="table-wrap"><table><thead><tr><th>模块</th><th>知识点</th><th>有证据学生数</th><th>独立证据平均估计</th></tr></thead><tbody>
+{% for p in weak %}<tr><td>{{ p.module }}</td><td>{{ p.name }}</td><td>{{ p.students }}</td><td><span class="mastery-cell {% if p.average < 60 %}mastery-low{% elif p.average < 85 %}mastery-mid{% else %}mastery-high{% endif %}">{{ p.average }}%</span></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">目前没有满足最低证据量的知识点，不能据此判断学生薄弱。</p>{% endif %}
+</section>
+{% endblock %}

@@ -125,3 +125,15 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 
 ## 59. GPU与RAM资源已释放；四人并发仍未测
 用户通知GPU释放；`nvidia-smi`在11:03实测RTX3080只使用1MiB、无进程，宿主MemAvailable约57GiB、swap使用265MiB（基线早些时候可用约6GiB）。GPU阻塞解除，但4人端到端并发仍NOT RUN；不可直接对生产Hub进行压力测试，应先搭独立完整栈。
+
+## 60. 40个图解路由已具备，但真实教学/浏览器覆盖仍是部分验收
+隔离dev目前有40个experiment id和浏览器本地计算，Node DOM shim覆盖默认值与控件改动，关键计算对照了真实Python库。Playwright/Chromium仅对重点页面做截图和一项Conv2d控件交互，没有逐一真实操作40个实验，也未验证Firefox/Safari/多操作系统。随机森林重要性明确是原理示意，图片预测是模拟得分，Sobel课用连通区域框而非轮廓层级完整实现。生产仍是已部署前8实验版本，剩余32项未部署。
+
+## 61. 掌握看板是可解释估计，不是已审核教研标准
+`mastery`基于账号ID、独立提交、不同qid和ReviewState，分数不足样本时隐藏；7个单测及隔离dev中学生/教师HTTP权限验证通过。知识点来自题库97种topic，尚未逐项由教师审定；当前题库很多点没有3个变式，无法达成60点×5级×3种变式。无定制专项布置、7日曲线、考试评分融合。页面尚未部署生产。
+
+## 62. 生产与开发的V0.5状态不同
+生产Portal只包含先前已发布的材料中心与前8个NumPy实验；本次40实验和掌握度分支只在隔离Compose/Playwright开发环境验证，未更新生产。后续自动判题、考试收卷及逐项回归完成之前，不要把当前工作分支代码当成生产能力。
+
+## 63. 执行型判题与考试自动收卷尚未实现
+当前blank练习新增的AST功能只parse/比较表达式；没有eval/exec，也没有独立grading worker。`/teacher/mastery`布置专项练习仍缺。现有180分钟作业是学生上传快照，不具备exam独立目录、文件冻结、到期自动抓取、幂等收卷或考试Idle Culler豁免。不要把当前系统用于正式保密考试；只有这些隔离机制在full dev stack测试完成后才能继续部署。

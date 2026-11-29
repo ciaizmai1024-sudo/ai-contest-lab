@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}我的知识点掌握度{% endblock %}{% block content %}
+<section class="card"><h1>我的知识点进度</h1>
+<p>只依据本账号的新系统独立答题和间隔复习记录。阅读教材、打开Notebook、提示后答对或重复刷同一题不会直接算作掌握。</p>
+<div class="stats">
+ <div class="stat"><b>{{ data.supported_mastery }}</b><span>有复习证据支持掌握</span></div>
+ <div class="stat"><b>{{ data.evidence_points }} / {{ data.points|length }}</b><span>达到最低答题证据的知识点</span></div>
+ <div class="stat"><b>{{ data.independent_questions }}</b><span>有独立提交证据的题目</span></div>
+ <div class="stat"><b>{{ data.pending_reviews }}</b><span>到期待复习</span></div>
+</div>
+<p class="hint">分数只在至少两道不同题有独立提交后显示；到期复习尚未验证时会明确标记。分数为学习建议，不是官方竞赛成绩。</p>
+</section>
+{% for module in data.modules %}<section class="card"><h2>{{ module.name }}</h2>
+<p>{% if module.average is not none %}有证据知识点阶段性平均：<b>{{ module.average }}%</b>（{{ module.evidence_points }}/{{ module.total_points }}个知识点有足够证据）{% else %}尚无足够独立答题证据。{% endif %}</p>
+<div class="table-wrap"><table><thead><tr><th>知识点（题库topic）</th><th>进度建议</th><th>独立题数</th><th>独立正确</th><th>辅助提交</th><th>待复习</th><th>估计分</th></tr></thead><tbody>
+{% for p in module['items'] %}<tr><td>{{ p.name }}<small class="hint"> · {{ p.source_topic }}</small></td>
+<td>{% if p.status == '证据支持掌握' %}<span class="pill ok">{{ p.status }}</span>{% elif p.status in ('需要巩固','有到期复习待验证') %}<span class="pill warn">{{ p.status }}</span>{% elif p.status == '部分掌握' %}<span class="pill">{{ p.status }}</span>{% else %}<span class="pill mute">{{ p.status }}</span>{% endif %}</td>
+<td>{{ p.independent_questions }}</td><td>{{ p.independent_correct }}</td><td>{{ p.assisted_attempts }}</td><td>{{ p.pending_reviews }}</td>
+<td>{% if p.score is not none %}{{ p.score }}%{% else %}<span class="hint">证据不足</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endfor %}
+<section class="card"><h2>下一步建议</h2>
+{% if data.pending_reviews %}<p><a class="btn" href="/review/">先完成到期复习</a></p>{% else %}<p><a class="btn" href="/practice/">做不同题目积累独立证据</a> <a class="btn btn-ghost" href="/materials/">查阅教材</a></p>{% endif %}
+</section>{% endblock %}

@@ -559,12 +559,14 @@ def grade(q_row, given: str) -> bool:
         # Preserve meaningful whitespace and line boundaries in program output.
         # Normalize CRLF transport only and ignore the final line terminator, not spaces.
         normalize = lambda value: str(value or "").replace("\r\n", "\n").rstrip("\n")
-    else:
-        normalize = normalize_answer
-    got = normalize(given)
-    if not got:
-        return False
-    return got in {normalize(a) for a in accepted + [q_row.answer]}
+        got = normalize(given)
+        return bool(got) and got in {normalize(a) for a in accepted + [q_row.answer]}
+    if q_row.kind == "blank":
+        # Structural AST equality only compares expressions; student code is never executed here.
+        from .services.grading import accepted_blank
+        return accepted_blank(given, accepted + [q_row.answer])
+    got = normalize_answer(given)
+    return bool(got) and got in {normalize_answer(a) for a in accepted + [q_row.answer]}
 
 
 def _question_ctx(q_row) -> dict:
@@ -1579,3 +1581,6 @@ from .routers.visual_lab import create_router as _create_visual_lab_router
 app.include_router(_create_visual_lab_router(current_user, render))
 from .routers.material_library import create_router as _create_material_library_router
 app.include_router(_create_material_library_router(current_user, render, Path(CURRICULUM_MANIFEST).parent))
+from .routers.mastery import create_router as _create_mastery_router
+app.include_router(_create_mastery_router(current_user, render, SessionLocal,
+                                           Path(CURRICULUM_MANIFEST).parent / "knowledge/registry.json"))

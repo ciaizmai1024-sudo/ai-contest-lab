@@ -185,6 +185,22 @@ code { background: #f1f3f6; padding: 1px 5px; border-radius: 4px;
 .materials li:last-child { border-bottom: 0; }
 .materials span { word-break: break-all; }
 
+.visual-lesson-grid { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(280px, 1.2fr); gap: 16px; }
+.visual-controls, .visual-output { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: #fbfdff; }
+.visual-field { display: block; color: #405b72; font-size: 14px; margin: 10px 0; }
+.visual-field input, .visual-field select, .visual-field textarea { display: block; width: 100%; margin: 5px 0 0; }
+.visual-label { margin: 12px 0 5px; color: #516b82; font-size: 13px; font-weight: 600; }
+.visual-array { width: auto; border-collapse: separate; border-spacing: 4px; margin: 3px 0 8px; }
+.visual-array td, .visual-cell { min-width: 42px; padding: 7px 10px; text-align: center; border: 1px solid #c6dcef; border-radius: 5px; background: #eaf3fb; color: #1f4e79; font: 600 14px ui-monospace, Consolas, monospace; }
+.visual-vector { display: flex; flex-wrap: wrap; gap: 4px; }
+.visual-true { background: #e7f4e9 !important; border-color: #b6d9be !important; color: #17642f !important; }
+.visual-false { background: #fcebec !important; border-color: #f0c8cb !important; color: #a8071a !important; }
+.visual-value { display: inline-block; padding: 5px 9px; border-radius: 5px; background: #fff1d6; color: #795015; font-weight: 600; }
+.visual-memory { background: #fff5df; border-left: 4px solid #e8a735; padding: 10px 14px; border-radius: 4px; }
+.visual-code-panel { margin-top: 16px; }
+.visual-code-panel pre { min-height: 70px; }
+.visual-experiment summary { cursor: pointer; color: #205a8f; }
+
 /* ---------- 窄屏 ---------- */
 @media (max-width: 860px) {
   .layout { display: block; }
@@ -194,5 +210,6 @@ code { background: #f1f3f6; padding: 1px 5px; border-radius: 4px;
   .sidebar a, .sidebar .nav-disabled { white-space: nowrap; border-left: 0; }
   .layout main { padding: 14px; }
   .card { padding: 16px; }
+  .visual-lesson-grid { grid-template-columns: 1fr; }
   .who { margin-left: 0; }
 }

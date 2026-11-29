@@ -12,7 +12,7 @@
 | 题库覆盖报告 | PASS | `reports/v05/knowledge_coverage.md`。 |
 | 教材资源文件真实存在 | BLOCKED | 指定两本教材PDF未发现；只有样题PDF，不当教材、不推造页码。 |
 | 电子教材中心与教师管理 | NOT RUN | 未建catalog/阅读进度/页面。 |
-| 互动实验40个 | NOT RUN | 本轮尚未实现；不得以静态图片冒充。 |
+| 互动实验40个 | PARTIAL | 已实现8个浏览器本地NumPy实验并与NumPy 2.2.6对照；其余32个未实现。页面路由尚未在隔离Portal HTTP栈验证。 |
 | 渐进训练60点×5级×变式 | NOT RUN | 本轮尚未建立任务/判题内容和证据表。 |
 | 安全执行判题 | BLOCKED | 尚无隔离worker；不在Portal执行代码。 |
 | 掌握度/个性化看板 | NOT RUN | 只有V0.4 PracticeAction/ReviewState证据，未定义最终算分/页面。 |

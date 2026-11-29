@@ -12,6 +12,7 @@
 {% elif path.startswith('/practice/mistakes') %}{% set active = 'mistakes' %}
 {% elif path.startswith('/practice') %}{% set active = 'practice' %}
 {% elif path.startswith('/review') %}{% set active = 'review' %}
+{% elif path.startswith('/visual-lab') %}{% set active = 'visual' %}
 {% elif path.startswith('/student/connect') %}{% set active = 'connect' %}
 {% elif path.startswith('/hub') %}{% set active = 'hub' %}
 {% elif path.startswith('/teacher') %}{% set active = 'teacher' %}{% endif %}
@@ -33,6 +34,7 @@
   <a href="/practice/" class="{{ 'active' if active == 'practice' }}"><span class="ico">✏️</span>专项练习</a>
   <a href="/practice/mistakes" class="{{ 'active' if active == 'mistakes' }}"><span class="ico">📕</span>我的错题</a>
   <a href="/review/" class="{{ 'active' if active == 'review' }}"><span class="ico">🔁</span>复习队列</a>
+  <a href="/visual-lab/" class="{{ 'active' if active == 'visual' }}"><span class="ico">🧩</span>交互式图解课堂</a>
   <span class="nav-disabled" title="尚未上线"><span class="ico">📊</span>我的成绩 · 待上线</span>
 
   <span class="nav-title">实验环境</span>

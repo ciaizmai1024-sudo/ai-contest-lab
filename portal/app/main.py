@@ -43,7 +43,7 @@ app = FastAPI(title="AI Contest Lab 门户", docs_url=None, redoc_url=None, open
 # link in base.html carries the file's mtime so an updated design is not stuck in a stale browser
 # cache (students reload the page, they do not clear it).
 app.mount("/static", StaticFiles(directory=str(BASE / "static")), name="static")
-templates.env.globals["static_version"] = int((BASE / "static" / "app.css").stat().st_mtime)
+templates.env.globals["static_version"] = max(int(p.stat().st_mtime) for p in (BASE / "static").rglob("*") if p.is_file())
 
 
 # The portal login/password pages and the nginx auth subrequests are the only paths that may answer
@@ -1572,3 +1572,8 @@ async def internal_verify(request: Request):
                 "gpu_allowed": bool(user.gpu_allowed) if ok else False}
     finally:
         db.close()
+
+
+# V0.5 browser-local lesson routes are registered after auth/render dependencies exist.
+from .routers.visual_lab import create_router as _create_visual_lab_router
+app.include_router(_create_visual_lab_router(current_user, render))

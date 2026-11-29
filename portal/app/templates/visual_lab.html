@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}交互式图解课堂{% endblock %}{% block content %}
+<section class="card"><h1>交互式图解课堂</h1>
+<p class="hint">实验在你的浏览器本地计算，输入数据不会上传到服务器。先选一个实验，拖动参数观察变化，再读代码和解释。</p>
+{% if selected %}<p><a class="btn btn-ghost btn-sm" href="/visual-lab/">← 全部实验</a></p>{% endif %}
+<div class="course-grid">{% for e in experiments %}
+<a class="course-card" href="/visual-lab/{{ e[0] }}">
+  <span class="badge">NumPy · 实验 {{ '%02d'|format(loop.index) }}</span>
+  <h3>{{ e[1] }}</h3><p>{{ e[2] }}</p><small>浏览器本地交互 · 无需等待服务器</small>
+</a>{% endfor %}</div>
+</section>
+{% if selected %}
+<section class="card visual-experiment" data-experiment="{{ selected[0] }}">
+<h2>{{ selected[1] }}</h2><p>{{ selected[2] }}</p>
+<div class="visual-lesson-grid">
+  <div class="visual-controls"><h3>试着改变</h3><div data-controls></div></div>
+  <div class="visual-output"><h3>图解结果</h3><div data-result aria-live="polite"></div></div>
+</div>
+<div class="visual-code-panel"><h3>对应代码</h3><pre class="code"><code data-code></code></pre></div>
+<p class="visual-memory"><b>记忆一句话：</b><span data-memory></span></p>
+<details><summary>常见错误与竞赛提醒</summary><p data-tip></p></details>
+<p class="hint">这是前端演示计算。复杂CSV引号规则、超大数组和所有NumPy边界语义应在Notebook中用真实NumPy复核。</p>
+</section>
+<script src="/static/visual-lab/numpy-core.js?v={{ static_version }}"></script>
+<script src="/static/visual-lab/numpy-ui.js?v={{ static_version }}"></script>
+{% endif %}
+{% endblock %}

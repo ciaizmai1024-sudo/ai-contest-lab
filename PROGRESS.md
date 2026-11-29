@@ -153,4 +153,5 @@
 - 用户告知GPU释放；`nvidia-smi`复查仅1MiB使用。主机RAM available约6GiB。
 - 首批知识注册实现：`curriculum/knowledge/registry.json`含97个题库原topic，映射285/285原题；确定性哈希ID；题目ID/答题记录不变。无依据的先修、教材页、互动实验和样题引用保持空。
 - 新增registry只读服务、生成工具、覆盖报告和5项单测。知识覆盖仅指现有题库topic映射，不等价于教师审定能力体系/掌握度。
-- 验证：registry单测5 PASS；全部unit 59 PASS。旧集成测试/浏览器/四人并发NOT RUN。指定教材文件缺失；生产更新NOT RUN。证据及剩余阶段见`reports/v05/`。
+- 新增首批8个本地NumPy互动实验和登录后`/visual-lab/`路由；纯JS算法8项单测PASS，Notebook镜像NumPy 2.2.6 parity PASS。其余32个未做；HTTP/browser尚未验证。
+- 验证：全unit 67 PASS；20模板解析PASS；JS语法检查PASS。旧集成测试/浏览器/四人并发NOT RUN。指定教材文件缺失；生产更新NOT RUN。证据及剩余阶段见`reports/v05/`。

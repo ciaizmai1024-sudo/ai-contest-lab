@@ -359,10 +359,13 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - 测试改动（仅此一处，语义未弱化）：`test_course_materials` 定位教师练习统计行的正则原把整行标签排版（`<tr><td>…</td><td>2</td><td>1</td>`）当契约，UI 加 `class="num"` 与换行后必碎；改为按列序匹配 `<td>学生</td>\s*<td[^>]*>(\d+)</td>\s*<td[^>]*>(\d+)</td>`，仍断言数值为 2 次提交 / 1 道不同题。另一处 `<li><span>文件名` 的排版断言未放宽，改回模板紧邻写法。
 - NOT RUN：浏览器实际观感/截图（宿主无 Playwright、Chromium），窄屏断点与 emoji 图标显示效果未做像素级核对（KNOWN_ISSUES #19 同一限制）；`test_unified_env` 本轮未重跑（GPU 仍被 `Strata` 占用，KNOWN_ISSUES #45）。详见 `reports/v04/ui_and_static_assets.md`。
 
-## V0.5 起步：知识点注册表（2026-11-29）
+## V0.5 起步：知识点注册表与NumPy交互实验（2026-11-29）
 - PASS：`python3 -m unittest tests.unit.test_knowledge_registry -v`，5项；覆盖285道原题完整映射、稳定topic ID、答案/教师资源不泄露、无依据关联不编造、数据结构支持一题多知识点。
-- PASS：`python3 -m unittest discover -s tests/unit -v`，59项全OK（旧用例有既存ResourceWarning，测试结果仍OK）。
+- PASS：`python3 -m unittest tests.unit.test_visual_lab_math -v`，8项纯JS算法测试；`node --check`两份交互JS通过。
+- PASS：`python3 -m unittest discover -s tests/unit -v`，67项全OK（旧用例有既存ResourceWarning，测试结果仍OK）。
 - PASS：`python3 tools/knowledge/build_registry.py`生成97个知识topic，285/285题关联；18个课程release引用全部有效。
-- NOT RUN：旧集成测试、隔离开发栈、Playwright、GPU容器、判题、自动收卷、4人并发。
+- PASS：`python3 tools/visual_lab/check_numpy_parity.py`运行于已有Notebook镜像、`--network none`、1GiB/1CPU/64pids限制，与NumPy 2.2.6核对shape、切片、axis、reshape、NaN、筛选、argsort。
+- PASS：Jinja 20个模板解析、Portal/JS模块`py_compile`/`node --check`及`git diff --check`。
+- NOT RUN：集成HTTP路由、隔离开发栈、Playwright、GPU Notebook、判题、自动收卷、4人并发。仅本地纯算法+容器参考库，不等于浏览器验收。
 - NOT RUN：DB dump恢复演练。本阶段未改数据库、未部署/重启生产栈。
-- 其余V0.5验收均见`reports/v05/acceptance_matrix.md`，目前NOT RUN/BLOCKED；不得将首批映射当V0.5全面完成。
+- 其余V0.5验收见`reports/v05/acceptance_matrix.md`，仍PARTIAL/NOT RUN/BLOCKED；不得将首批映射或8个实验当V0.5全面完成。

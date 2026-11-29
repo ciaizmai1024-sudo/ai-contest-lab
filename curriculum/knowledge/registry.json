@@ -1,0 +1,2233 @@
+{
+  "version": 1,
+  "source_bank_version": 1,
+  "id_strategy": "module.topic_<sha256(source_topic)[:10]>; deterministic, IDs do not replace question IDs",
+  "entries": [
+    {
+      "id": "matplotlib.topic_1670c368db",
+      "name": "DataFrame 绘图",
+      "source_topic": "Matplotlib/DataFrame 绘图",
+      "module": "Matplotlib",
+      "difficulty": 2,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/DataFrame 绘图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-19"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_019e7d3ad7",
+      "name": "保存图片",
+      "source_topic": "Matplotlib/保存图片",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/保存图片。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-15"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_e8f924ee8a",
+      "name": "刻度",
+      "source_topic": "Matplotlib/刻度",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/刻度。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-16"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_e8474868b3",
+      "name": "图例",
+      "source_topic": "Matplotlib/图例",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/图例。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-18"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_08d75a13ea",
+      "name": "子图",
+      "source_topic": "Matplotlib/子图",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/子图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-13",
+        "mp-14"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "matplotlib.topic_ef73d15249",
+      "name": "折线图",
+      "source_topic": "Matplotlib/折线图",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/折线图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-07",
+        "mp-08"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "matplotlib.topic_a600deb255",
+      "name": "散点图",
+      "source_topic": "Matplotlib/散点图",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/散点图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-09"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_4b6394f406",
+      "name": "柱状图",
+      "source_topic": "Matplotlib/柱状图",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/柱状图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-01",
+        "mp-02",
+        "mp-03",
+        "mp-04"
+      ],
+      "question_count": 4
+    },
+    {
+      "id": "matplotlib.topic_6e9e4ab4a6",
+      "name": "标题",
+      "source_topic": "Matplotlib/标题",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/标题。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-05"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_4defac0198",
+      "name": "横向柱",
+      "source_topic": "Matplotlib/横向柱",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/横向柱。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-06"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_f77edcc4ad",
+      "name": "画布",
+      "source_topic": "Matplotlib/画布",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/画布。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-12"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_8c2354a7ad",
+      "name": "直方图",
+      "source_topic": "Matplotlib/直方图",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/直方图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-10",
+        "mp-11"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "matplotlib.topic_38dee2e7fd",
+      "name": "综合",
+      "source_topic": "Matplotlib/综合",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/综合。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-20"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "matplotlib.topic_90416422a1",
+      "name": "网格",
+      "source_topic": "Matplotlib/网格",
+      "module": "Matplotlib",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Matplotlib/网格。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day06-matplotlib"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "mp-17"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "numpy.topic_3f8e55b749",
+      "name": "二维索引",
+      "source_topic": "NumPy/二维索引",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/二维索引。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-12",
+        "np-13",
+        "np-14"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "numpy.topic_ac0763e665",
+      "name": "创建数组",
+      "source_topic": "NumPy/创建数组",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/创建数组。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-01",
+        "np-02",
+        "np-03",
+        "np-04",
+        "np-05"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "numpy.topic_cb09fdab2a",
+      "name": "布尔索引",
+      "source_topic": "NumPy/布尔索引",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/布尔索引。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-15",
+        "np-16",
+        "np-17"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "numpy.topic_28cb5e9649",
+      "name": "形状",
+      "source_topic": "NumPy/形状",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/形状。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-06",
+        "np-07",
+        "np-08"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "numpy.topic_5f9f3f8af5",
+      "name": "排序与聚合",
+      "source_topic": "NumPy/排序与聚合",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/排序与聚合。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-23",
+        "np-24"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "numpy.topic_fe68cb03e7",
+      "name": "索引切片",
+      "source_topic": "NumPy/索引切片",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/索引切片。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-09",
+        "np-10",
+        "np-11"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "numpy.topic_a22a86ed1f",
+      "name": "统计",
+      "source_topic": "NumPy/统计",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/统计。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-18",
+        "np-19",
+        "np-20"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "numpy.topic_5d51232b7b",
+      "name": "综合",
+      "source_topic": "NumPy/综合",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/综合。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-25"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "numpy.topic_d7190b4b6a",
+      "name": "轴方向",
+      "source_topic": "NumPy/轴方向",
+      "module": "NumPy",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：NumPy/轴方向。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day01-numpy-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "np-21",
+        "np-22"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "opencv.topic_f7b10bea20",
+      "name": "ROI",
+      "source_topic": "OpenCV/ROI",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/ROI。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day10-opencv-basics"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-13"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "opencv.topic_f1c549080e",
+      "name": "Sobel",
+      "source_topic": "OpenCV/Sobel",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/Sobel。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day11-opencv-morphology"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-33",
+        "cv-34",
+        "cv-35",
+        "cv-36",
+        "cv-37"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "opencv.topic_fbb2a14a17",
+      "name": "morphology",
+      "source_topic": "OpenCV/morphology",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/morphology。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day11-opencv-morphology"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-23",
+        "cv-24",
+        "cv-25",
+        "cv-26",
+        "cv-27",
+        "cv-28",
+        "cv-29",
+        "cv-30",
+        "cv-31",
+        "cv-32"
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "opencv.topic_ed0b80391e",
+      "name": "resize",
+      "source_topic": "OpenCV/resize",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/resize。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day10-opencv-basics"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-12",
+        "cv-16"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "opencv.topic_ffee6e94a0",
+      "name": "threshold",
+      "source_topic": "OpenCV/threshold",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/threshold。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day11-opencv-morphology"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-17",
+        "cv-18",
+        "cv-19",
+        "cv-20",
+        "cv-21",
+        "cv-22"
+      ],
+      "question_count": 6
+    },
+    {
+      "id": "opencv.topic_6c7162a231",
+      "name": "图像属性",
+      "source_topic": "OpenCV/图像属性",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/图像属性。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day10-opencv-basics"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-01",
+        "cv-02",
+        "cv-03",
+        "cv-06",
+        "cv-07"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "opencv.topic_8f2f318351",
+      "name": "图像读取",
+      "source_topic": "OpenCV/图像读取",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/图像读取。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day10-opencv-basics"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-04",
+        "cv-05",
+        "cv-08"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "opencv.topic_8519162d00",
+      "name": "模板匹配",
+      "source_topic": "OpenCV/模板匹配",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/模板匹配。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-45",
+        "cv-46",
+        "cv-47",
+        "cv-48",
+        "cv-49",
+        "cv-50"
+      ],
+      "question_count": 6
+    },
+    {
+      "id": "opencv.topic_69f2d179eb",
+      "name": "灰度",
+      "source_topic": "OpenCV/灰度",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/灰度。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day10-opencv-basics"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-10"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "opencv.topic_b947f78aab",
+      "name": "轮廓",
+      "source_topic": "OpenCV/轮廓",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/轮廓。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-38",
+        "cv-39",
+        "cv-40",
+        "cv-41",
+        "cv-42",
+        "cv-43",
+        "cv-44"
+      ],
+      "question_count": 7
+    },
+    {
+      "id": "opencv.topic_94b84b4cb5",
+      "name": "通道",
+      "source_topic": "OpenCV/通道",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/通道。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day10-opencv-basics"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-15"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "opencv.topic_c44781a342",
+      "name": "颜色空间",
+      "source_topic": "OpenCV/颜色空间",
+      "module": "OpenCV",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：OpenCV/颜色空间。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day10-opencv-basics"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "cv-09",
+        "cv-11",
+        "cv-14"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "pandas.topic_b59a0df1f8",
+      "name": "IQR",
+      "source_topic": "Pandas/IQR",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/IQR。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day04-boolean-iqr"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-44",
+        "pd-45"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_fee39a0a38",
+      "name": "apply",
+      "source_topic": "Pandas/apply",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/apply。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day05-feature-engineering"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-54"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_b5269eb693",
+      "name": "apply 行",
+      "source_topic": "Pandas/apply 行",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/apply 行。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day05-feature-engineering"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-56"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_30b4f2c6ea",
+      "name": "map",
+      "source_topic": "Pandas/map",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/map。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day05-feature-engineering"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-55"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_ca3fd0af19",
+      "name": "交叉表",
+      "source_topic": "Pandas/交叉表",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/交叉表。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-46",
+        "pd-47",
+        "pd-48",
+        "pd-49"
+      ],
+      "question_count": 4
+    },
+    {
+      "id": "pandas.topic_999ff6dc15",
+      "name": "分位数",
+      "source_topic": "Pandas/分位数",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/分位数。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day04-boolean-iqr"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-43"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_42a7486bd4",
+      "name": "分组",
+      "source_topic": "Pandas/分组",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/分组。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1",
+        "day04-boolean-iqr"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-34",
+        "pd-35",
+        "pd-36",
+        "pd-37",
+        "pd-38"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "pandas.topic_5c784dc7a6",
+      "name": "列取值",
+      "source_topic": "Pandas/列取值",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/列取值。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-06",
+        "pd-07",
+        "pd-08"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "pandas.topic_f11286a4ab",
+      "name": "列改名",
+      "source_topic": "Pandas/列改名",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/列改名。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-62"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_f2037171b8",
+      "name": "删除列",
+      "source_topic": "Pandas/删除列",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/删除列。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-28"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_af0e508820",
+      "name": "去重",
+      "source_topic": "Pandas/去重",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/去重。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-58",
+        "pd-59"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_258231c0d4",
+      "name": "字符串方法",
+      "source_topic": "Pandas/字符串方法",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/字符串方法。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day05-feature-engineering"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-57"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_17989c807d",
+      "name": "布尔统计",
+      "source_topic": "Pandas/布尔统计",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/布尔统计。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day04-boolean-iqr"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-17"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_14cb80f6e5",
+      "name": "布尔赋值",
+      "source_topic": "Pandas/布尔赋值",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/布尔赋值。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day04-boolean-iqr"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-18"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_5ce2ad351b",
+      "name": "排序",
+      "source_topic": "Pandas/排序",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/排序。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-29",
+        "pd-30",
+        "pd-31"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "pandas.topic_339987f9f2",
+      "name": "描述统计",
+      "source_topic": "Pandas/描述统计",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/描述统计。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-41",
+        "pd-42"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_1f2b35e586",
+      "name": "文本缺失",
+      "source_topic": "Pandas/文本缺失",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/文本缺失。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-24",
+        "pd-25"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_a873ed3789",
+      "name": "新列",
+      "source_topic": "Pandas/新列",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/新列。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day05-feature-engineering"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-52",
+        "pd-53"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_089b2f8d5a",
+      "name": "极值",
+      "source_topic": "Pandas/极值",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/极值。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-32",
+        "pd-33"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_8f53e76340",
+      "name": "概览",
+      "source_topic": "Pandas/概览",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/概览。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-02",
+        "pd-03",
+        "pd-04",
+        "pd-05"
+      ],
+      "question_count": 4
+    },
+    {
+      "id": "pandas.topic_80af685ea7",
+      "name": "筛选",
+      "source_topic": "Pandas/筛选",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/筛选。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day04-boolean-iqr"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-11",
+        "pd-12",
+        "pd-13",
+        "pd-14",
+        "pd-15",
+        "pd-16"
+      ],
+      "question_count": 6
+    },
+    {
+      "id": "pandas.topic_326060b337",
+      "name": "类型转换",
+      "source_topic": "Pandas/类型转换",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/类型转换。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-26",
+        "pd-27"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_b7c632810b",
+      "name": "综合",
+      "source_topic": "Pandas/综合",
+      "module": "Pandas",
+      "difficulty": 2,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/综合。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day09-module1-mock"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-67",
+        "pd-68",
+        "pd-69",
+        "pd-70",
+        "pd-71",
+        "pd-72",
+        "pd-73",
+        "pd-74",
+        "pd-75",
+        "pd-76",
+        "pd-77",
+        "pd-78",
+        "pd-79",
+        "pd-80"
+      ],
+      "question_count": 14
+    },
+    {
+      "id": "pandas.topic_e09641529d",
+      "name": "缺失值",
+      "source_topic": "Pandas/缺失值",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/缺失值。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-19",
+        "pd-20",
+        "pd-21",
+        "pd-22",
+        "pd-23"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "pandas.topic_9bd7d1ae1a",
+      "name": "缺失读取",
+      "source_topic": "Pandas/缺失读取",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/缺失读取。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-66"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_908fb133dd",
+      "name": "聚合",
+      "source_topic": "Pandas/聚合",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/聚合。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-39",
+        "pd-40"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_ca9e0196b2",
+      "name": "行选取",
+      "source_topic": "Pandas/行选取",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/行选取。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-09",
+        "pd-10"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_eda0118315",
+      "name": "计数",
+      "source_topic": "Pandas/计数",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/计数。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-60"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_10452c4928",
+      "name": "读取",
+      "source_topic": "Pandas/读取",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/读取。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day02-pandas-v1"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-01"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_8ad7493f76",
+      "name": "读取列选取",
+      "source_topic": "Pandas/读取列选取",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/读取列选取。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-65"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "pandas.topic_cb28fcc9af",
+      "name": "读取容错",
+      "source_topic": "Pandas/读取容错",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/读取容错。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-63",
+        "pd-64"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_13f7ff6c35",
+      "name": "透视表",
+      "source_topic": "Pandas/透视表",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/透视表。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-50",
+        "pd-51"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "pandas.topic_c06107d789",
+      "name": "重置索引",
+      "source_topic": "Pandas/重置索引",
+      "module": "Pandas",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：Pandas/重置索引。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day03-data-cleaning"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pd-61"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "torch.topic_ac47439a25",
+      "name": "CNN",
+      "source_topic": "PyTorch/CNN",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/CNN。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-33",
+        "pt-34",
+        "pt-35",
+        "pt-36",
+        "pt-37",
+        "pt-38",
+        "pt-39",
+        "pt-40",
+        "pt-41",
+        "pt-42",
+        "pt-43",
+        "pt-44"
+      ],
+      "question_count": 12
+    },
+    {
+      "id": "torch.topic_c67906b228",
+      "name": "DataLoader",
+      "source_topic": "PyTorch/DataLoader",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/DataLoader。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-23",
+        "pt-24",
+        "pt-25",
+        "pt-26",
+        "pt-27",
+        "pt-28",
+        "pt-29",
+        "pt-30",
+        "pt-31",
+        "pt-32"
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "torch.topic_cbb55f023c",
+      "name": "Loss",
+      "source_topic": "PyTorch/Loss",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/Loss。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day17-pytorch-training"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-45",
+        "pt-46",
+        "pt-50"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "torch.topic_cecdb9555c",
+      "name": "Optimizer",
+      "source_topic": "PyTorch/Optimizer",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/Optimizer。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day17-pytorch-training"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-47",
+        "pt-48",
+        "pt-49",
+        "pt-51",
+        "pt-52"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "torch.topic_ebf4590ba5",
+      "name": "Tensor基础",
+      "source_topic": "PyTorch/Tensor基础",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/Tensor基础。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-01",
+        "pt-02",
+        "pt-03",
+        "pt-04",
+        "pt-05",
+        "pt-06",
+        "pt-07",
+        "pt-08",
+        "pt-09",
+        "pt-10",
+        "pt-11",
+        "pt-12"
+      ],
+      "question_count": 12
+    },
+    {
+      "id": "torch.topic_322cc13ac8",
+      "name": "保存加载",
+      "source_topic": "PyTorch/保存加载",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/保存加载。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-61",
+        "pt-62",
+        "pt-63",
+        "pt-64",
+        "pt-65"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "torch.topic_523f3aac46",
+      "name": "单图预测",
+      "source_topic": "PyTorch/单图预测",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/单图预测。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day19-pytorch-predict"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-66",
+        "pt-67",
+        "pt-68",
+        "pt-69",
+        "pt-70"
+      ],
+      "question_count": 5
+    },
+    {
+      "id": "torch.topic_cf792163dd",
+      "name": "维度设备",
+      "source_topic": "PyTorch/维度设备",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/维度设备。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-13",
+        "pt-14",
+        "pt-15",
+        "pt-16",
+        "pt-17",
+        "pt-18",
+        "pt-19",
+        "pt-20",
+        "pt-21",
+        "pt-22"
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "torch.topic_5eac718bb4",
+      "name": "训练循环",
+      "source_topic": "PyTorch/训练循环",
+      "module": "PyTorch",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：PyTorch/训练循环。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day17-pytorch-training"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "pt-53",
+        "pt-54",
+        "pt-55",
+        "pt-56",
+        "pt-57",
+        "pt-58",
+        "pt-59",
+        "pt-60"
+      ],
+      "question_count": 8
+    },
+    {
+      "id": "seaborn.topic_08cb08ded0",
+      "name": "主题",
+      "source_topic": "Seaborn/主题",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/主题。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-18"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "seaborn.topic_7400d56b0d",
+      "name": "交叉表",
+      "source_topic": "Seaborn/交叉表",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/交叉表。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-15"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "seaborn.topic_3e029e0b46",
+      "name": "子图",
+      "source_topic": "Seaborn/子图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/子图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-19"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "seaborn.topic_94bbe9bef0",
+      "name": "密度图",
+      "source_topic": "Seaborn/密度图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/密度图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-10",
+        "se-11"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "seaborn.topic_53571cefe9",
+      "name": "散点图",
+      "source_topic": "Seaborn/散点图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/散点图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-12"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "seaborn.topic_08a64ff407",
+      "name": "柱状图",
+      "source_topic": "Seaborn/柱状图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/柱状图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-13",
+        "se-14"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "seaborn.topic_d47ba794f5",
+      "name": "热力图",
+      "source_topic": "Seaborn/热力图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/热力图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-16",
+        "se-17"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "seaborn.topic_98b8b527ff",
+      "name": "直方图",
+      "source_topic": "Seaborn/直方图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/直方图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-08",
+        "se-09"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "seaborn.topic_32e4ba73f5",
+      "name": "着色",
+      "source_topic": "Seaborn/着色",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/着色。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-03",
+        "se-04"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "seaborn.topic_8e0e857a18",
+      "name": "箱线图",
+      "source_topic": "Seaborn/箱线图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/箱线图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-05",
+        "se-06",
+        "se-07"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "seaborn.topic_194d7fdc3d",
+      "name": "综合",
+      "source_topic": "Seaborn/综合",
+      "module": "Seaborn",
+      "difficulty": 2,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/综合。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-20"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "seaborn.topic_57fd0124eb",
+      "name": "计数图",
+      "source_topic": "Seaborn/计数图",
+      "module": "Seaborn",
+      "difficulty": 1,
+      "priority": "supporting",
+      "prerequisites": [],
+      "description": "题库现有分类：Seaborn/计数图。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day07-seaborn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "se-01",
+        "se-02"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "sklearn.topic_b4a6dbd1c8",
+      "name": "One-Hot",
+      "source_topic": "sklearn/One-Hot",
+      "module": "Scikit-learn",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/One-Hot。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-04",
+        "sk-05",
+        "sk-06"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "sklearn.topic_8708d6ccb3",
+      "name": "划分",
+      "source_topic": "sklearn/划分",
+      "module": "Scikit-learn",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/划分。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-07",
+        "sk-08",
+        "sk-09",
+        "sk-10"
+      ],
+      "question_count": 4
+    },
+    {
+      "id": "sklearn.topic_9335046c60",
+      "name": "建模",
+      "source_topic": "sklearn/建模",
+      "module": "Scikit-learn",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/建模。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-16",
+        "sk-17"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "sklearn.topic_dbd5d5c823",
+      "name": "标准化",
+      "source_topic": "sklearn/标准化",
+      "module": "Scikit-learn",
+      "difficulty": 2,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/标准化。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-11",
+        "sk-12",
+        "sk-13",
+        "sk-14"
+      ],
+      "question_count": 4
+    },
+    {
+      "id": "sklearn.topic_8cb1082168",
+      "name": "泄漏",
+      "source_topic": "sklearn/泄漏",
+      "module": "Scikit-learn",
+      "difficulty": 2,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/泄漏。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-15"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "sklearn.topic_1b5422e22a",
+      "name": "特征与标签",
+      "source_topic": "sklearn/特征与标签",
+      "module": "Scikit-learn",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/特征与标签。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-01",
+        "sk-02",
+        "sk-03"
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "sklearn.topic_28fc030d04",
+      "name": "特征重要性",
+      "source_topic": "sklearn/特征重要性",
+      "module": "Scikit-learn",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/特征重要性。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-20"
+      ],
+      "question_count": 1
+    },
+    {
+      "id": "sklearn.topic_b8980dc20a",
+      "name": "评估",
+      "source_topic": "sklearn/评估",
+      "module": "Scikit-learn",
+      "difficulty": 1,
+      "priority": "core",
+      "prerequisites": [],
+      "description": "题库现有分类：sklearn/评估。具体教学目标尚待教师审核，不从题目标签推断未记录的能力要求。",
+      "analogy": "",
+      "sample_exam_refs": [],
+      "lesson_ids": [
+        "day08-sklearn"
+      ],
+      "material_refs": [],
+      "experiment_ids": [],
+      "question_ids": [
+        "sk-18",
+        "sk-19"
+      ],
+      "question_count": 2
+    }
+  ]
+}

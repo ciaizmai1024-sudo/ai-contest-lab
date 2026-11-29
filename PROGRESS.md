@@ -147,3 +147,10 @@
 - 已做：新增 `tools/ui_smoke.py`（登录后逐页 200 冒烟，含样式表送达检查）。
 - 测试：unit 54 PASS；集成 77 PASS（phase1/session_security/gateway_security/locale/admin_accounts/releases/practice/course_materials/course_day/ide_token）；`test_unified_env` 本轮未重跑（GPU 占用）。详见 `reports/v04/ui_and_static_assets.md`。
 - 未做：浏览器截图与窄屏实测（无 Playwright/Chromium，KNOWN_ISSUES #55）；成绩页仍是“待上线”占位；JupyterLab 本体样式不在范围内。
+
+## V0.5 起步：基线与统一知识点索引（2026-11-29）
+- Git同步后基线HEAD=`de6b9af0ac38eae1137617154281fde79e6ef986`，起始工作树clean；Compose栈只读检查，未重启生产服务。PostgreSQL压缩dump写至`/tmp/ai-contest-v05-preflight.dump`（0600，115KiB）；未做恢复演练。
+- 用户告知GPU释放；`nvidia-smi`复查仅1MiB使用。主机RAM available约6GiB。
+- 首批知识注册实现：`curriculum/knowledge/registry.json`含97个题库原topic，映射285/285原题；确定性哈希ID；题目ID/答题记录不变。无依据的先修、教材页、互动实验和样题引用保持空。
+- 新增registry只读服务、生成工具、覆盖报告和5项单测。知识覆盖仅指现有题库topic映射，不等价于教师审定能力体系/掌握度。
+- 验证：registry单测5 PASS；全部unit 59 PASS。旧集成测试/浏览器/四人并发NOT RUN。指定教材文件缺失；生产更新NOT RUN。证据及剩余阶段见`reports/v05/`。

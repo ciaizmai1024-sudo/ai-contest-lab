@@ -88,6 +88,13 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 安全语义变化：`/hub/api/`不再“有Token/Cookie即可用”，必须经Portal规则（账号启用、已改密、允许IDE、本人）；URL Token拒绝且日志遮蔽`token=`；管理员Token拒绝；Hub不可达fail-closed。
 - 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。
 
+## V0.5 开发状态（2026-11-29，本轮仅完成基线及知识点注册首版，未部署）
+- 基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986` 与 origin/master 一致；工作从干净树开始。数据库已生成0600的自定义dump到 `/tmp/ai-contest-v05-preflight.dump`，未做restore演练。
+- 新增 `curriculum/knowledge/registry.json`、题库topic覆盖工具与只读service：97个source-topic知识点ID，285/285题关联，Question ID/答题历史未变。映射不等于已审核课程能力；先修/页码/实验/样题引用都留空。
+- 单测 `test_knowledge_registry` 5 PASS；全unit 59 PASS。其它V0.4集成测试本轮NOT RUN。
+- GPU已按用户通知释放；09:11 `nvidia-smi`确认RTX3080只占1MiB。宿主RAM可用约6GiB。
+- **V0.5主要目标尚未实现**：电子教材/阅读进度、40互动实验、60知识点五级训练、隔离执行判题、掌握看板、独立考试目录/自动收卷、真实浏览器及4人并发均未完成。教材PDF缺失；生产栈未热更新。详见 `reports/v05/`。
+
 ## V0.4 界面排版与静态资源（本轮，已上线到本机部署）
 - 样式现在真的被送达浏览器：`/static/app.css` 由 Portal `StaticFiles` 挂载提供（200，9305 字节，链接带 `?v=<mtime>`）。此前该路径一直 404，等于所有页面都是无样式纯文字。
 - 学生端与教师端 19 个模板统一重排（侧栏导航分组 + 当前项高亮、表格有表头与状态 pill、按钮化的主操作、空状态、筛选条、统计块），业务文案与语义未改；Portal 仍不执行学生代码，无新增 JS 框架、无外部资源。

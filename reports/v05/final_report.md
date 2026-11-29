@@ -2,13 +2,13 @@
 
 ## 生产状态
 
-生产在先前版本已上线学生教材中心+8个NumPy实验。本轮Notebook扫描/评卷/每日进度代码仍只在隔离开发栈，**没有重建/重启生产Portal、Hub、Nginx或PostgreSQL，没有更改生产DB/学生目录**。
+生产保留先前已上线的学生教材中心+8个NumPy实验；本次按用户单独要求，仅增量部署`/practice`格式容错评分补丁。Notebook扫描/评卷/每日进度、40实验和Mastery仍只在隔离开发栈，未部署生产。详细镜像/DB备份/回滚与生产smoke见`deployment_smoke.md`。
 
 ## 已开发（开发分支）
 
 - 40个实验路由/本地计算及Playwright重点页面截图（见`visual_lab.md`和`screenshots/`）；
 - 掌握度学生/教师页面；
-- 在线专项练习的开发分支判分改为格式容错：输出题忽略空白/标点，按内容词元顺序判定；blank代码题优先AST并保留操作符/结构检查；此改动未部署生产。
+- 在线专项练习格式容错判分已单独部署：输出题忽略空白/标点，按内容词元顺序判定；blank代码题优先AST并保留操作符/结构检查。
 - Notebook rubric独立使用AST-only比较；`/practice`使用容错文本比较；
 - Notebook文件稳定扫描、代码内容哈希去重、只读personal work目录、隐私rubric AST worker、Postgres `notebook_progress_v05`/`notebook_grade_tasks_v05`、不可变0440快照、学生立即检查、教师每日进度/CSV/教师快照下载。
 - Day01支持4份Notebook（03填空9分、05错误修复5分、06独立实训10分、07限时测试6分），AST rubric v2，25个小题30分。未覆盖Day01讲解文件和其他128份课程Notebook。确切清单/百分比见`notebook_coverage.md`。
@@ -32,4 +32,4 @@
 - 考试隔离工作目录、自动保存监控、截止冻结/自动收卷/幂等重试/Idle Culler豁免及四人考试并发未实现。
 - 真实PyCharm连接、Firefox/Safari与跨操作系统视觉测试NOT RUN。
 
-因此仍为PARTIAL，不是V0.5最终验收。新代码未部署生产；部署前需覆盖更大Notebook范围、完善执行型隔离评判、做完整4人判题/考试测试和DB/schema回滚演练。
+因此仍为PARTIAL，不是V0.5最终验收。除专项练习判分补丁外，其余V0.5新代码未部署；未来部署worker/考试前需覆盖更大Notebook范围、完善执行型隔离评判、做完整4人判题/考试测试和DB/schema回滚演练。

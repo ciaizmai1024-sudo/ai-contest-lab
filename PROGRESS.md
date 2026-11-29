@@ -186,3 +186,4 @@
 - 题目注册/私有rubric不含执行逻辑；Notebook目前只按AST匹配，不运行、不校验数组实际运算/hidden tests。执行判题runtime、超时/内存kill与动态图表/模型评分尚未做。生产环境仍未部署本轮worker/日报（按要求等待剩余功能测试稳定）。
 - 测试：host `unittest discover` 110 tests，105 PASS、5 worker SQL测试因host无SQLAlchemy而SKIP；同5项在Portal依赖镜像隔离SQLite测试PASS。Playwright学生页/教师日看板/Notebook明细截图已写入`reports/v05/screenshots/`。
 - 按用户澄清，在线专项练习`main.grade`改为格式容错匹配：输出题忽略空白/标点而保留词元顺序，代码填空优先AST并保留操作符结构检查。Notebook worker独立运行。
+- 2026-11-29按用户指示部署了专项练习格式容错判分补丁。为避免连带上线未验收功能，新镜像以旧生产Portal为base，仅替换`grade()`和增加`services/grading.py`；40实验/Mastery/Notebook grader仍只在dev。部署前Postgres dump与旧镜像均已留回滚点；Portal healthy、本机/公网healthz 200、生产只读页面与实际`grade()` smoke PASS。详见`reports/v05/deployment_smoke.md`。

@@ -88,20 +88,20 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 安全语义变化：`/hub/api/`不再“有Token/Cookie即可用”，必须经Portal规则（账号启用、已改密、允许IDE、本人）；URL Token拒绝且日志遮蔽`token=`；管理员Token拒绝；Hub不可达fail-closed。
 - 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。
 
-## V0.5阶段状态（2026-11-29：生产只保留已验证材料中心/8实验；开发分支评卷扩展未部署）
-- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`；生产Portal仍运行之前`c652a21`镜像快照（Image ID `sha256:d3f452c48d5bc813cb18714d44d6118d35ca41ae6dbdfee292423b86e4891680`）。Notebook grader/日报worker代码未部署。
+## V0.5阶段状态（2026-11-29：生产已增量上线专项练习格式容错判分；其余新功能未部署）
+- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`；生产Portal当前Image ID `sha256:b8a5b5b34c05413ea14bf825b7028a161c87ea557fdb7f298484b3d05e94a205`，基于旧生产`d3f452c`仅叠加Practice评分补丁。当前容器不含Notebook grader/日报/40实验/Mastery等dev新功能；保留回滚tag见`reports/v05/deployment_smoke.md`。
 - 知识注册：97个现有题库topic稳定ID，285/285题映射，历史qid不变；真实教材章节已关联，未推断学生掌握度。
 - 学生教材目录/阅读：真实60页与123页学生PDF、页码目录和10个Notebook现已部署；入口`/materials/`，reader/file/notebook子路由。进度/收藏存当前浏览器且按用户ID隔开。教师答案PDF未提交。
 - 生产交互课堂目前有已部署的8个NumPy实验；开发分支已扩成40个实验路由/本地计算，待完整验收后再更新生产。
-- 部署安全：生产PostgreSQL预备份`data/backups/portal_pre_v05_materials_20261129_025528.dump`（0600、115KiB、SHA见`reports/v05/final_report.md`）；无DB迁移。旧Portal镜像tag `ai-contest-portal:rollback-v05-20261129_025528`。只重建Portal；Hub/nginx/数据库容器未重启，已有`nb-stu03`仍运行。
-- 部署后Portal healthy；本机和`https://858144.xyz/healthz`均200；生产管理员只读HTTP smoke通过材料/实验路由和资产，未做视觉截图。
+- 本次评分补丁部署前另做PostgreSQL备份`data/backups/portal_pre_practice_tolerant_20261129T162507Z.dump`（0600、117936字节、SHA见deployment报告）；无DB迁移。旧Portal镜像回滚tag `ai-contest-portal:rollback-practice-20261129T162507Z`；仅重建Portal，Hub/nginx/Postgres未重启，`nb-stu03`仍运行。
+- 部署后Portal healthy；本机/公网healthz均200；生产管理员只读材料/实验smoke及当前Portal `grade()`容错空格/标点/AST测试通过，未做视觉截图。
 - 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB。四名临时学生隔离全栈Notebook/练习并发片段已PASS，判题/考试负载仍NOT RUN。
 - 验证：host unit 111（106 PASS、5 SQL worker测试因宿主缺SQLAlchemy SKIP）；相同5项在Portal依赖镜像中PASS。Notebook离线10/10无error，Playwright截图13张，四人登录/Notebook/练习并发片段PASS；AST Day01 worker 9/9→改错8/9→改回9/9；执行判题与考试全链路NOT RUN。
-- 最新开发分支（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面、格式容错practice判分及Notebook AST worker；Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 111（106 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
-- 专项练习判分按格式容错文本匹配（输出题空格和标点不需字面一致）；Notebook worker仍独立使用AST-only。
-- 开发分支`/practice`按容错文本匹配：输出忽略空白/标点并保持内容顺序，代码填空优先AST结构判断；生产未更新。
+- 最新开发分支其余功能（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面及Notebook AST worker；practice容错评分补丁已单独增量部署。Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 111（106 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
+- 专项练习判分格式容错已部署生产：输出题忽略空格/标点并保持词元顺序，blank代码题用独立AST格式等价比较并保留操作符语义。
+- 开发分支`/practice`同样使用格式容错判分；生产只部署该判分补丁，开发分支其余未完成功能仍未部署。
 - Notebook grading首批Day01 4/132本（25题/30分）在隔离dev以AST-only评分；Jupyter Contents API实际保存后分数9/9→8/9→9/9，评分按knowledge_id关联Mastery实训栏但不计独立掌握。四学生同时保存并各自得到9/9（worker串行处理）。日报按北京时间mtime/评分汇总，不估算专注时间；新worker/日报页未部署生产。
-- 生产仍运行前次已部署Portal镜像（教材中心+NumPy前8实验）；本轮40实验/Mastery/Notebook评卷代码未部署。
+- 生产保留教材中心+NumPy前8实验与专项练习容错评分补丁；本轮40实验/Mastery/Notebook评卷代码仍未部署。
 - **V0.5仍未达标**：60点×5级×3变式、Notebook执行型判题（当前只AST）、PyCharm保存、教师一键专项布置、考试独立目录/自动收卷/Idle Culler、四人判题/考试全链路仍未完成；生产新worker未部署。截图未覆盖所有40操作/跨浏览器。详见`reports/v05/acceptance_matrix.md`。
 
 ## V0.4 界面排版与静态资源（本轮，已上线到本机部署）

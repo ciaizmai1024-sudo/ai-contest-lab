@@ -18,7 +18,7 @@
 | 教师答案保密 | PASS | 教师PDF被ignore且未进入student catalog、Portal接口或提交Git；prod catalog/页面只暴露allow-listed学生文件。 |
 | 互动实验40个 | PARTIAL | 隔离dev已实现/验证40路由；Node DOM shim 32项高级默认计算+控件变更重算，真实NumPy/Pandas/sklearn/OpenCV/PyTorch关键路径对照PASS。真实浏览器截图/全操作未测；生产仍为已上线前8项版本。 |
 | 渐进训练60点×5级×变式 | NOT RUN | 本轮尚未建立任务/判题内容和证据表。 |
-| 在线专项练习格式容错判分 | PARTIAL | 开发分支输出题忽略空白/标点并校验词元顺序；blank题用AST兼容布局格式且拒绝结构/操作符变更；服务单测PASS，尚未部署生产。 |
+| 在线专项练习格式容错判分 | PARTIAL | 输出题忽略空白/标点并校验词元顺序；blank题用AST兼容布局且拒绝结构/操作符变更。单测与生产grade smoke PASS，已单独增量部署；不是V0.5完整发布。 |
 | AST填空判题/Notebook worker | PARTIAL / BLOCKED | 普通Practice blank AST语义已移除；Notebook Day01有私有AST rubric/只读scanner/immutable snapshot/PG任务队列，AST-only评分dev 9/9。实际Notebook代码执行及隐藏运行测试BLOCKED/NOT RUN。 |
 | 掌握度/个性化看板 | PARTIAL | dev学生/教师/详情页与7项评分单测完成，HTTP验证数据隔离和教师403/200；未部署生产、未审核全部topic、无专项布置/学习曲线。 |
 | 考试独立目录与自动收卷 | BLOCKED | 现有作业练习模拟不满足物理隔离和截止快照冻结。 |

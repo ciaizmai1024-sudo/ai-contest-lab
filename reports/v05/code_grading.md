@@ -1,6 +1,6 @@
 # Notebook自动评卷与代码判题当前状态
 
-状态：PARTIAL。开发分支已运行独立自动扫描/AST评卷worker，Day01 4份Notebook可自动评分；完整执行型判题仍BLOCKED/NOT IMPLEMENTED。在线专项练习的格式容错文本匹配已在代码分支测试；按用户保持生产不变的要求，改动尚未部署生产。
+状态：PARTIAL。开发分支已运行独立自动扫描/AST评卷worker，Day01 4份Notebook可自动评分；完整执行型判题仍BLOCKED/NOT IMPLEMENTED。在线专项练习格式容错判分已作为最小Portal补丁单独部署；其他V0.5新功能未部署。
 
 ## 已有能力
 

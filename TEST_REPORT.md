@@ -452,3 +452,10 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：`tests.unit.test_grading`验证空白/标点可忽略、内容词元顺序和正负数字仍区分；blank代码题AST兼容布局差异并拒绝不同操作符。
 - PASS：单测验证题库 canonical blank答案均可匹配；文本匹配器仅做Unicode/正则token处理，不执行学生输入。Notebook AST评分worker独立。
 - Portal `main.grade`已改用容错文本匹配；改动仅在开发分支，生产未更新。
+
+## 2026-11-29专项练习判分生产增量部署
+- PASS：部署前PostgreSQL pg_dump custom archive 117936 bytes，0600，SHA256 `eb2a23501cf821f487044104168c0b01f9697b243258300541181bc94c1ef9bb`；`pg_restore --list` 78 TOC entries；未做恢复演练。无DB migration。
+- PASS：以既有生产Portal镜像为base构建最小增量镜像`sha256:b8a5b5b34c05413ea14bf825b7028a161c87ea557fdb7f298484b3d05e94a205`；回滚tag`ai-contest-portal:rollback-practice-20261129T162507Z`保存旧镜像`sha256:d3f452c48d5bc813cb18714d44d6118d35ca41ae6dbdfee292423b86e4891680`。
+- PASS：只重建Portal；Hub/nginx/Postgres未重启，`nb-stu03`运行中。生产Portal healthy；localhost与公网healthz 200，登录页200，匿名材料/练习受权限保护并303跳转；原生产材料/PDF/Notebook/8个实验read-only smoke PASS。
+- PASS：在更新后的Portal容器直接运行纯内存grade样例：输出题容忍空格/标点差异而不放宽内容/顺序/数值；blank代码仅允许AST格式等价并拒绝操作符变化。
+- 声明：这次不代表V0.5完整发布。40实验扩展、Mastery、Notebook grading worker/日报、执行型判题与考试仍未部署。

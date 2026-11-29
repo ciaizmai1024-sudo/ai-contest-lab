@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ student_name }}Notebook评卷{% endblock %}{% block content %}
+<section class="card"><p><a class="btn btn-ghost btn-sm" href="/teacher/daily-progress/{{ student_id }}">← 返回学生进度</a></p>
+<h1>{{ student_name }} · {{ notebook.title }}</h1><p>{{ notebook.release_title }} · {{ notebook.notebook_id }} · 评分规则v{{ notebook.rubric_version }}</p>
+{% if progress %}<p>最后保存（北京时间）{{ progress.saved_at|local if progress.saved_at else '未知' }}；代码哈希 <code>{{ progress.code_sha256[:12] }}</code></p>{% endif %}
+{% if result %}<p>最近成绩：{% if result.score is not none %}{{ result.score }}/{{ result.max_score }}{% else %}无分数{% endif %} · {{ result.status }}</p>
+<div class="table-wrap"><table><thead><tr><th>题号</th><th>状态</th><th>得分</th><th>中文反馈</th></tr></thead><tbody>{% for q in result.questions or [] %}
+<tr><td>{{ q.question_id }}</td><td>{{ q.status }}</td><td>{{ q.points }}/{{ q.max_points }}</td><td>{{ q.message }}</td></tr>
+{% else %}<tr><td colspan="4">没有题目级结果</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<p class="err">当前Day01是AST结构评卷，不执行代码，也不信任Notebook中已有输出；异常或定位不确定时转人工复核。</p></section>
+<section class="card"><h2>最近评卷快照</h2><div class="table-wrap"><table><thead><tr><th>时间（北京时间）</th><th>状态</th><th>成绩</th><th>内容哈希</th><th>快照</th></tr></thead><tbody>{% for t in tasks %}
+<tr><td>{{ t.finished_at|local if t.finished_at else t.created_at|local }}</td><td>{{ t.status }}</td><td>{% if t.score is not none %}{{ t.score }}/{{ t.max_score }}{% else %}—{% endif %}</td><td><code>{{ t.code_sha256[:12] }}</code></td><td><a href="/teacher/notebook-grades/{{ t.id }}/snapshot">下载只读快照</a></td></tr>
+{% else %}<tr><td colspan="5" class="empty">暂无评卷历史。</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -142,6 +142,58 @@ class AssignmentGrade(Base):
     graded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class NotebookProgress(Base):
+    """Latest file/evaluation state for a single released student notebook."""
+    __tablename__ = "notebook_progress_v05"
+    __table_args__ = (UniqueConstraint("user_id", "notebook_id", name="uq_nb_progress_user_notebook"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    notebook_id: Mapped[str] = mapped_column(String(96), index=True)
+    release_id: Mapped[str] = mapped_column(String(64))
+    relative_path: Mapped[str] = mapped_column(String(255))
+    file_exists: Mapped[bool] = mapped_column(Boolean, default=False)
+    file_size: Mapped[int] = mapped_column(Integer, default=0)
+    file_mtime: Mapped[float] = mapped_column(Float, default=0.0)
+    file_sha256: Mapped[str] = mapped_column(String(64), default="")
+    code_sha256: Mapped[str] = mapped_column(String(64), default="")
+    scanned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    saved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    latest_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    filled_questions: Mapped[int] = mapped_column(Integer, default=0)
+    total_questions: Mapped[int] = mapped_column(Integer, default=0)
+    latest_status: Mapped[str] = mapped_column(String(32), default="not_started")
+    latest_result_json: Mapped[str] = mapped_column(Text, default="{}")
+    force_scan: Mapped[bool] = mapped_column(Boolean, default=False)
+    requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class NotebookGradeTask(Base):
+    """Deduplicated immutable notebook evaluation jobs; worker performs only registered checks."""
+    __tablename__ = "notebook_grade_tasks_v05"
+    __table_args__ = (UniqueConstraint("user_id", "notebook_id", "release_version", "rubric_version",
+                                       "code_sha256", name="uq_nb_grade_content_version"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    notebook_id: Mapped[str] = mapped_column(String(96), index=True)
+    release_id: Mapped[str] = mapped_column(String(64))
+    release_version: Mapped[str] = mapped_column(String(32))
+    rubric_version: Mapped[int] = mapped_column(Integer)
+    relative_path: Mapped[str] = mapped_column(String(255))
+    template_sha256: Mapped[str] = mapped_column(String(64))
+    file_sha256: Mapped[str] = mapped_column(String(64))
+    code_sha256: Mapped[str] = mapped_column(String(64), index=True)
+    snapshot_path: Mapped[str] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(24), default="queued", index=True)
+    score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_score: Mapped[float] = mapped_column(Float, default=0.0)
+    result_json: Mapped[str] = mapped_column(Text, default="{}")
+    error_code: Mapped[str] = mapped_column(String(48), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
 class PracticeAttempt(Base):
     """学生每次提交的判分记录; 错题本由此计算."""
     __tablename__ = "practice_attempts"

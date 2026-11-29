@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "notebooks": [
+    {
+      "notebook_id": "day01-fill-code",
+      "release_id": "day01-numpy-v1",
+      "release_version": "1",
+      "relative_path": "03_代码填空.ipynb",
+      "template_sha256": "eee5012029025bd36d7baa743387ae8ff9c37f1099df2a69a7125d9f46e49ea5",
+      "rubric_version": 2,
+      "question_count": 9,
+      "max_score": 9,
+      "private_rubric_ref": "day01-fill-code-v1.json",
+      "questions": [
+        {
+          "question_id": "q01",
+          "cell_id": "f360162a",
+          "marker": "补全 <1>",
+          "knowledge_ids": [
+            "numpy.topic_ac0763e665"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q01"
+        },
+        {
+          "question_id": "q02",
+          "cell_id": "f360162a",
+          "marker": "补全 <2>",
+          "knowledge_ids": [
+            "numpy.topic_28cb5e9649"
+          ],
+          "points": 1,
+          "grader": "ast_statement",
+          "test_ref": "day01-fill-code/q02"
+        },
+        {
+          "question_id": "q03",
+          "cell_id": "f360162a",
+          "marker": "补全 <3>",
+          "knowledge_ids": [
+            "numpy.topic_ac0763e665"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q03"
+        },
+        {
+          "question_id": "q04",
+          "cell_id": "f360162a",
+          "marker": "补全 <4>",
+          "knowledge_ids": [
+            "numpy.topic_ac0763e665"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q04"
+        },
+        {
+          "question_id": "q05",
+          "cell_id": "f360162a",
+          "marker": "补全 <5>",
+          "knowledge_ids": [
+            "numpy.topic_3f8e55b749"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q05"
+        },
+        {
+          "question_id": "q06",
+          "cell_id": "f360162a",
+          "marker": "补全 <6>",
+          "knowledge_ids": [
+            "numpy.topic_d7190b4b6a"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q06"
+        },
+        {
+          "question_id": "q07",
+          "cell_id": "dc36e332",
+          "marker": "补全 <7>",
+          "knowledge_ids": [
+            "numpy.topic_cb09fdab2a"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q07"
+        },
+        {
+          "question_id": "q08",
+          "cell_id": "dc36e332",
+          "marker": "补全 <8>",
+          "knowledge_ids": [
+            "numpy.topic_a22a86ed1f"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q08"
+        },
+        {
+          "question_id": "q09",
+          "cell_id": "dc36e332",
+          "marker": "补全 <9>",
+          "knowledge_ids": [
+            "numpy.topic_5f9f3f8af5"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-fill-code/q09"
+        }
+      ]
+    },
+    {
+      "notebook_id": "day01-error-fix",
+      "release_id": "day01-numpy-v1",
+      "release_version": "1",
+      "relative_path": "05_错误修复.ipynb",
+      "template_sha256": "37869aa32dc9a642182678dd1eec561ea46e8a5a1dcefa2c657310eea4935b49",
+      "rubric_version": 2,
+      "question_count": 5,
+      "max_score": 5,
+      "private_rubric_ref": "day01-error-fix-v1.json",
+      "questions": [
+        {
+          "question_id": "q01",
+          "cell_id": "81579670",
+          "marker": null,
+          "knowledge_ids": [
+            "numpy.topic_fe68cb03e7"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-error-fix/q01"
+        },
+        {
+          "question_id": "q02",
+          "cell_id": "84a92631",
+          "marker": null,
+          "knowledge_ids": [
+            "numpy.topic_cb09fdab2a"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-error-fix/q02"
+        },
+        {
+          "question_id": "q03",
+          "cell_id": "5733460b",
+          "marker": null,
+          "knowledge_ids": [
+            "numpy.topic_d7190b4b6a"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-error-fix/q03"
+        },
+        {
+          "question_id": "q04",
+          "cell_id": "83e6ea7a",
+          "marker": null,
+          "knowledge_ids": [
+            "numpy.topic_a22a86ed1f"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-error-fix/q04"
+        },
+        {
+          "question_id": "q05",
+          "cell_id": "a3a96703",
+          "marker": null,
+          "knowledge_ids": [
+            "numpy.topic_5f9f3f8af5"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-error-fix/q05"
+        }
+      ]
+    },
+    {
+      "notebook_id": "day01-independent",
+      "release_id": "day01-numpy-v1",
+      "release_version": "1",
+      "relative_path": "06_独立实训.ipynb",
+      "template_sha256": "019cb2bb8e554f72f698bb93e0f6650bc5e34025bc142d9713ab06764679f196",
+      "rubric_version": 2,
+      "question_count": 5,
+      "max_score": 10,
+      "private_rubric_ref": "day01-independent-v1.json",
+      "questions": [
+        {
+          "question_id": "q01",
+          "cell_id": "9c551ac4",
+          "marker": "补全 <1>",
+          "knowledge_ids": [
+            "numpy.topic_ac0763e665"
+          ],
+          "points": 2,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-independent/q01"
+        },
+        {
+          "question_id": "q02",
+          "cell_id": "740c7248",
+          "marker": "补全 <2>",
+          "knowledge_ids": [
+            "numpy.topic_a22a86ed1f"
+          ],
+          "points": 2,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-independent/q02"
+        },
+        {
+          "question_id": "q03",
+          "cell_id": "740c7248",
+          "marker": "补全 <3>",
+          "knowledge_ids": [
+            "numpy.topic_a22a86ed1f"
+          ],
+          "points": 2,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-independent/q03"
+        },
+        {
+          "question_id": "q04",
+          "cell_id": "d755b6eb",
+          "marker": "补全 <4>",
+          "knowledge_ids": [
+            "numpy.topic_cb09fdab2a"
+          ],
+          "points": 2,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-independent/q04"
+        },
+        {
+          "question_id": "q05",
+          "cell_id": "d755b6eb",
+          "marker": "补全 <5>",
+          "knowledge_ids": [
+            "numpy.topic_5f9f3f8af5"
+          ],
+          "points": 2,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-independent/q05"
+        }
+      ]
+    },
+    {
+      "notebook_id": "day01-timed-test",
+      "release_id": "day01-numpy-v1",
+      "release_version": "1",
+      "relative_path": "07_限时测试.ipynb",
+      "template_sha256": "36081d013c1d8e66d8e30265e618b4d7020df6b715dfdfe670090bfb84e2e589",
+      "rubric_version": 2,
+      "question_count": 6,
+      "max_score": 6,
+      "private_rubric_ref": "day01-timed-test-v1.json",
+      "questions": [
+        {
+          "question_id": "q01",
+          "cell_id": "61510b28",
+          "marker": "第1题",
+          "knowledge_ids": [
+            "numpy.topic_ac0763e665"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-timed-test/q01"
+        },
+        {
+          "question_id": "q02",
+          "cell_id": "61510b28",
+          "marker": "第2题",
+          "knowledge_ids": [
+            "numpy.topic_fe68cb03e7"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-timed-test/q02"
+        },
+        {
+          "question_id": "q03",
+          "cell_id": "7d31daa7",
+          "marker": "第3题",
+          "knowledge_ids": [
+            "numpy.topic_cb09fdab2a"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-timed-test/q03"
+        },
+        {
+          "question_id": "q04",
+          "cell_id": "65653a89",
+          "marker": "第4题",
+          "knowledge_ids": [
+            "numpy.topic_d7190b4b6a"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-timed-test/q04"
+        },
+        {
+          "question_id": "q05",
+          "cell_id": "53956937",
+          "marker": "第5题",
+          "knowledge_ids": [
+            "numpy.topic_a22a86ed1f"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-timed-test/q05"
+        },
+        {
+          "question_id": "q06",
+          "cell_id": "5bbddfdd",
+          "marker": "第6题",
+          "knowledge_ids": [
+            "numpy.topic_5f9f3f8af5"
+          ],
+          "points": 1,
+          "grader": "ast_assignment_rhs",
+          "test_ref": "day01-timed-test/q06"
+        }
+      ]
+    }
+  ]
+}

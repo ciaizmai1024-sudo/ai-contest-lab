@@ -5,6 +5,7 @@ volumes:
   resource_status: {}
   course_materials: {}
   assignment_files: {}
+  grading_snapshots: {}
 
 networks:
   ai-contest-network:
@@ -50,6 +51,7 @@ services:
       RESOURCE_STATUS_FILE: /srv/portal/resource_status/latest.json
       COURSE_MATERIALS_DIR: /srv/portal/course_materials
       ASSIGNMENT_FILES_DIR: /srv/portal/assignment_files
+      GRADING_SNAPSHOT_DIR: /srv/portal/grading_snapshots
       # IDE token auth (see docs/IDE连接教程.md). HUB_API_URL is internal only; IDE_ENABLED=0 during
       # a formal mock exam closes external editor access without touching the browser experience.
       HUB_API_URL: http://jupyterhub:8000/hub/api
@@ -60,11 +62,47 @@ services:
       - resource_status:/srv/portal/resource_status:ro
       - course_materials:/srv/portal/course_materials:rw
       - assignment_files:/srv/portal/assignment_files:rw
+      - grading_snapshots:/srv/portal/grading_snapshots:ro
     networks: [ai-contest-network]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
       interval: 10s
       retries: 10
+
+  notebook_grader:
+    build:
+      context: .
+      dockerfile: docker/notebook-grader/Dockerfile
+      network: host
+    image: ai-contest-notebook-grader:${IMAGE_TAG:-dev}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      portal:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://portal:${POSTGRES_PASSWORD}@postgres:5432/portal
+      STUDENT_USERS_DIR: ${DATA_DIR}/users
+      CURRICULUM_ROOT: /srv/curriculum
+      PRIVATE_RUBRICS_DIR: /srv/private-rubrics
+      GRADING_SNAPSHOTS_DIR: /srv/grader/snapshots
+      GRADING_SCAN_INTERVAL_SECONDS: ${GRADING_SCAN_INTERVAL_SECONDS:-300}
+    volumes:
+      - ${DATA_DIR}/users:${DATA_DIR}/users:ro
+      - ./curriculum:/srv/curriculum:ro
+      - ./teacher_resources/grading:/srv/private-rubrics:ro
+      - grading_snapshots:/srv/grader/snapshots:rw
+    networks: [ai-contest-network]
+    user: "10001:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
 
   jupyterhub:
     build:

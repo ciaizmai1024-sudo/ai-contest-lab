@@ -422,3 +422,28 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS（部分并发）：独立Full Compose中4个学生同时Portal登录、Notebook启动、教材/实验/练习、np-02提交及Contents API；4/4通过，启动5.44–9.60秒；个人文件读写隔离、跨用户403；探针文件清理且Notebook通过Hub API停止。
 - PASS：填空AST结构等价比较，旧题bank blank答案保持命中，单双引号/布局差异被容忍、字符串内容空格不同不被折叠；恶意表达式只解析不运行。该功能在分支中，Portal未部署这一新增AST行为。
 - NOT RUN：四人判题/考试/自动收卷（worker还没实现）、Firefox/Safari/其他操作系统、production新实验/mastery部署、Playwright生产浏览器。
+
+## V0.5 Notebook AST worker / Daily Progress（隔离dev，不部署）
+- PASS：`tests.unit.test_notebook_grader` 5项，在Portal依赖镜像内运行：cell.id/marker定位、插入Markdown不按序错位、歧义转人工、outputs-only codehash去重、真实测试表驱动codeHash变化后重评、immutability mode0440、路径symlink拒绝、worker running任务陈旧恢复。
+- PASS：Day01私有rubric在`.gitignore`下，public metadata不含expected sources。扫描只对registry 4个文件（Day01 03/05/06/07）且个人host目录只读；job快照保存440，私有rubric仅只读挂grader worker。
+- PASS：隔离worker自动扫描和POST force-scan；临时Notebook改成全对代码后AST job评分9/9、题项9/9；Portal页面反馈不含预期表达式。对四份评分覆盖总计25题/30分，讲解Notebook不评分。
+- PASS：通过Hub SSO启动v05day01的单用户Notebook；Contents API PUT持久修改同一个Day01 Notebook代码单元、保存后点击立即评卷，worker按code hash重读，错误变体显示8/9，改回后9/9；证明用的是DockerSpawner个人home bind mount。未执行notebook代码。
+- PASS：teacher `/teacher/daily-progress/`日看板、单学生详情、单Notebook评卷详情/teacher-only快照文件下载；student读取本人结果，访问教师日报/快照403；CSV由dev路由生成。北京时间时间边界通过HTTP样本。
+- PASS：`tests.unit.test_grading`普通练习AST blank比较4项；仅parse表达式、不运行学生代码。
+- NOT RUN：PyCharm实际客户端/worker同步；其他Day02–Day19尚无rubric；真实科学库执行测试、隐藏测试执行/异常/超时/内存防护；worker持续5分钟自动周期空载验证、full worker挂起后实际重启恢复；代码执行判题本身不存在。
+
+## V0.5 Notebook评卷worker/每日看板（dev only）
+- PASS：`tests.unit.test_notebook_grader` 5项在Portal依赖镜像中运行；cell.id/marker fallback、单元格插入后不按序错位、歧义人工审核、code hash忽略outputs、保存内容改变新job、去重、不可变0440快照、symlink拒绝和15分钟stale task恢复。
+- PASS：Day01私有rubric注册4份Notebook/25题/30分；通过`check-contents`之外的隔离服务：临时个人work path放全对03代码填空Notebook，学生点击立即评卷后独立AST worker返回9/9。
+- PASS：同隔离Full Compose JupyterHub通过Contents API读取此用户持久Notebook；Contents API PUT改答案、保存后评分从9/9变8/9；再恢复源码，评分回9/9。worker没有执行Notebook。
+- PASS：学生Notebook成绩/题目feedback HTTP、教师每日进度/单学生详情、Teacher-only snapshot下载与student403；CSV/北京时区代码路径。
+- PASS：`docker compose config --quiet`；gradeworker独立Docker service，无Docker socket；students目录只读，teacher rubric目录仅worker RO挂载，grading snapshots分离卷。
+- 环境：`.venv`未存在且没有安装宿主Python依赖。Host `unittest discover`结果109项，其中104 PASS、5项SQLAlchemy worker相关SKIP；worker的5项SQL/DB集成unit在隔离Portal image中PASS。总不能把skip冒充PASS。
+- NOT RUN：生产部署/DB migration；Day02–Day19 rubric覆盖；独立执行型考试判题/隐藏测试/强制timeout或memory kill；Worker持续5分钟扫描节奏实时时钟、真机PyCharm保存；worker崩溃后真实部署级重启演练；四人同时评卷和考试收卷。
+
+## V0.5 Notebook评卷四用户隔离并发（隔离Full Compose）
+- PASS（部分链路）：4个临时学生并行Portal登录→Hub启动→各自Notebook Contents API读取/PUT保存→点击立即评卷→Day01 AST 9/9。可用时间4.68–7.98秒。
+- PASS：四个学生具有单独work bind mounts和user_id任务；测试学生各有不同目录文件内容，跨账号API403；4个私有保存/评卷snapshots落独立user_id路径；Hub API停止四容器后`docker ps`无该四个Notebook。
+- PASS：临时教师/学生HTTP页面显示今日mtime保存、评分、Notebook题目反馈和Snapshot下载；student download snapshot403，teacher authenticated download nbformat4 snapshot200。
+- 资源快照：Notebook每个124.6MiB，grader约44MiB/512MiB，Portal约72MiB，Hub约152MiB，Postgres约42MiB。测试期间外部`Strata`重新占GPU约11786MiB，host MemAvailable降至约4.3GiB；Notebook为CPU模式，未停止/操作Strata。此为测试时单次快照，非峰值/容量SLA。
+- NOT RUN：执行型判题、隐藏测试、4人Jupyter Notebook大规模模型运行、考试/收卷并发、worker双实例抢锁/长时间queue perf。当前grader串行AST-only，生产没有worker。

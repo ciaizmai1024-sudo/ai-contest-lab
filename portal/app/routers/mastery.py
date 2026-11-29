@@ -23,7 +23,10 @@ def create_router(current_user, render, session_factory, registry_path: str | Pa
                                                                 models.PracticeAction.id)))
         reviews = list(db.scalars(select(models.ReviewState).where(
             models.ReviewState.user_id == user_id)))
-        return mastery.summarize_student(reg, questions, actions, reviews, datetime.now(timezone.utc))
+        notebook_tasks = list(db.scalars(select(models.NotebookGradeTask).where(
+            models.NotebookGradeTask.user_id == user_id).order_by(models.NotebookGradeTask.created_at)))
+        return mastery.summarize_student(reg, questions, actions, reviews, datetime.now(timezone.utc),
+                                         notebook_tasks)
 
     def role_gate(user, roles):
         if user is None:

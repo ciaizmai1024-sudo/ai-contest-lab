@@ -1,6 +1,7 @@
 .git
 data
 references
+teacher_resources
 docs
 tests
 .env

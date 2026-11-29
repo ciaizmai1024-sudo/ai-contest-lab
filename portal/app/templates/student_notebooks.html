@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Notebook练习与自动评卷{% endblock %}{% block content %}
+<section class="card"><h1>Notebook练习与自动评卷</h1>
+<p>只对已登记评分规则的课程文件检查。评卷在独立worker中进行；Portal不执行Notebook代码。当前Day01有限量试点，其他Notebook会标注“暂未接入自动评分”。</p>
+<div class="stats"><div class="stat"><b>{{ rows|selectattr('progress.file_exists')|list|length }}</b><span>已发现文件</span></div>
+<div class="stat"><b>{{ rows|selectattr('task')|list|length }}</b><span>有评卷结果</span></div></div></section>
+{% for r in rows %}<section class="card">
+<div class="actions"><span class="badge">{{ r.release_title }}</span><span class="pill mute">{{ r.notebook_id }}</span></div>
+<h2>{{ r.title }}</h2><p>课程版本 {{ r.release_version }} · {% if r.gradable %}评分规则 v{{ r.rubric_version }} · 共{{ r.question_count }}题 / {{ r.max_score }}分{% else %}<span class="pill mute">暂未接入自动评分</span>{% endif %}</p>
+{% if r.gradable and r.progress and r.progress.file_exists %}<p>文件已发现 · 最后保存（北京时间）{{ r.progress.saved_at|local if r.progress.saved_at else '时间不可用' }} · 已填题数 {{ r.progress.filled_questions }}/{{ r.progress.total_questions }} · 最近代码哈希 <code>{{ r.progress.code_sha256[:12] }}</code></p>
+{% if r.progress.latest_score is not none %}<p>最近成绩：<b>{{ r.progress.latest_score }}/{{ r.progress.max_score }}</b> · 状态：{{ r.progress.latest_status }}</p>{% else %}<p>自动评卷状态：{{ r.progress.latest_status }}</p>{% endif %}
+<a class="btn btn-sm btn-ghost" href="/student/notebooks/{{ r.notebook_id }}">查看评卷详情</a>
+<form method="post" action="/student/notebooks/{{ r.notebook_id }}/request-grade" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-sm btn-ghost">立即检查/评卷</button></form>
+{% elif r.gradable %}<p class="hint">尚未在个人练习目录发现该Notebook。先从课程页面打开/下发后，在JupyterLab保存。</p>
+{% else %}<p class="hint">这份Notebook尚未配置自动评分规则；仍可在个人目录学习，成绩由教师另行检查，不会显示“未通过”。</p>{% endif %}
+<div class="actions"><a class="btn" href="{{ r.open_url }}">打开JupyterLab</a></div>
+</section>{% else %}<section class="card"><p class="empty">当前没有配置自动评卷的Notebook，请联系教师。</p></section>{% endfor %}
+{% endblock %}

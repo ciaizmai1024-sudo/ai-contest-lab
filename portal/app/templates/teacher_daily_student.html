@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ student.display_name or student.username }}每日进度{% endblock %}{% block content %}
+<section class="card"><p><a class="btn btn-ghost btn-sm" href="/teacher/daily-progress/?day={{ day }}">← 返回每日看板</a></p>
+<h1>{{ student.display_name or student.username }} · {{ day }}</h1>
+<p class="hint">系统仅根据Notebook文件保存/评卷记录推算活动；不把容器开机时间视为学习时长，不做屏幕或键盘监控。</p>
+<h2>已登记Notebook</h2><div class="table-wrap"><table><thead><tr><th>Notebook</th><th>课程</th><th>状态</th><th>最近保存（北京时间）</th><th>成绩</th><th>题目结果</th></tr></thead><tbody>
+{% for p in row.progress %}<tr><td>{{ p.notebook_id }}</td><td>{{ p.release_id }}</td><td>{{ p.latest_status }}</td>
+<td>{{ p.saved_at|local if p.saved_at else '—' }}</td><td>{% if p.latest_score is not none %}{{ p.latest_score }}/{{ p.max_score }}{% else %}—{% endif %}</td>
+<td><a href="/teacher/daily-progress/{{ student.id }}/notebooks/{{ p.notebook_id }}">查看题目结果</a></td></tr>{% else %}<tr><td colspan="6" class="empty">当前没有自动评卷登记的Notebook进度。</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="card"><h2>评卷历史</h2><div class="table-wrap"><table><thead><tr><th>Notebook</th><th>完成时间（北京时间）</th><th>状态</th><th>分数</th><th>代码哈希</th></tr></thead><tbody>
+{% for t in tasks %}<tr><td>{{ t.notebook_id }}</td><td>{{ t.finished_at|local if t.finished_at else '正在排队' }}</td><td>{{ t.status }}</td>
+<td>{% if t.score is not none %}{{ t.score }}/{{ t.max_score }}{% else %}—{% endif %}</td><td><code>{{ t.code_sha256[:12] }}</code></td></tr>
+{% else %}<tr><td colspan="5" class="empty">所选日期暂无评卷任务。</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

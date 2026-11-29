@@ -15,3 +15,6 @@
 ## 仍未验证
 
 自动判题worker及模拟考试自动收卷尚未实现，故四人判题/考试链路NOT RUN；没有覆盖Hub/Portal重启、断网恢复、磁盘满、交卷临界竞态或长时间峰值。生产上未进行任何并发压力测试。不能据此声明任务书完整四人全链路验收通过。
+
+## Notebook评卷worker新增的4用户并发片段（见grading_concurrency.md）
+隔离Full Compose中4个临时学生同步登录/启动Notebook、打开材料/40实验/练习，并通过Jupyter Contents API PUT保存Day01 Notebook，再触发AST worker评分；4/4得到9/9，启动4.68–7.98秒。各自文件/数据库活动隔离、跨用户403，临时Notebook经Hub API停止。worker串行AST-only，不是执行型判题。测试时Strata占GPU 11786MiB/约4.3GiB MemAvailable，没有操作该外部项目。详见`reports/v05/grading_concurrency.md`。

@@ -1584,3 +1584,6 @@ app.include_router(_create_material_library_router(current_user, render, Path(CU
 from .routers.mastery import create_router as _create_mastery_router
 app.include_router(_create_mastery_router(current_user, render, SessionLocal,
                                            Path(CURRICULUM_MANIFEST).parent / "knowledge/registry.json"))
+from .routers.notebook_progress import create_router as _create_notebook_progress_router
+app.include_router(_create_notebook_progress_router(current_user, render, SessionLocal, check_csrf,
+                                                     Path(CURRICULUM_MANIFEST).parent))

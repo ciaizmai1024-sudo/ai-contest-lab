@@ -7,7 +7,9 @@
 </head><body>
 {% set path = request.path %}
 {% set active = 'home' %}
-{% if path.startswith('/teacher/mastery') %}{% set active = 'teacher_mastery' %}
+{% if path.startswith('/teacher/daily-progress') %}{% set active = 'daily_progress' %}
+{% elif path.startswith('/student/notebooks') %}{% set active = 'notebooks' %}
+{% elif path.startswith('/teacher/mastery') %}{% set active = 'teacher_mastery' %}
 {% elif path.startswith('/student/mastery') %}{% set active = 'student_mastery' %}
 {% elif path.startswith('/materials') %}{% set active = 'materials' %}
 {% elif path.startswith('/courses') %}{% set active = 'courses' %}
@@ -34,6 +36,7 @@
   <a href="/courses/" class="{{ 'active' if active == 'courses' }}"><span class="ico">课</span>训练课程</a>
   <a href="/assignments/" class="{{ 'active' if active == 'assignments' }}"><span class="ico">作</span>作业与模拟考试</a>
   <a href="/student/mastery/" class="{{ 'active' if active == 'student_mastery' }}"><span class="ico">进</span>我的知识点进度</a>
+  <a href="/student/notebooks/" class="{{ 'active' if active == 'notebooks' }}"><span class="ico">阅</span>Notebook评卷</a>
 
   <span class="nav-title">练习与复习</span>
   <a href="/practice/" class="{{ 'active' if active == 'practice' }}"><span class="ico">练</span>专项练习</a>
@@ -50,6 +53,7 @@
   <span class="nav-title">教学管理</span>
   <a href="/teacher/" class="{{ 'active' if active == 'teacher' }}"><span class="ico">师</span>教师工作台</a>
   <a href="/teacher/mastery/" class="{{ 'active' if active == 'teacher_mastery' }}"><span class="ico">看</span>知识点掌握看板</a>
+  <a href="/teacher/daily-progress/" class="{{ 'active' if active == 'daily_progress' }}"><span class="ico">日</span>每日学习进度</a>
   <a href="/teacher/assignments"><span class="ico">卷</span>作业批改/考试管理</a>
   {% endif %}
 </nav>{% endif %}

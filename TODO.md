@@ -119,10 +119,21 @@
 - [ ] 完成所有实验的真实浏览器鼠标操作/兼容性检查与任务书要求的动画/Canvas细节（当前截图仅覆盖重点页面，未逐一真实操作40项）。
 - [ ] 至少60个核心点各5级训练与3组确定性变式；当前0个。
 - [x] 简单blank Practice新增AST表达式等价比较（只parse，不eval/exec）；4项测试，空格/引号差异与字符串内空格验证。
-- [ ] 隔离自动执行worker/排队表/资源限额/时间终止/隐藏测试隔离/中文反馈；Portal不得执行代码或挂Docker socket。
+- [x] 独立Notebook文件扫描/AST评卷worker、Day01四份rubric、PostgreSQL去重队列/快照、学生评卷页/教师日报与快照下载已在隔离dev实测（Portal不执行代码/无Docker socket）。
+- [ ] Notebook实际代码执行与隐藏动态测试的独立沙箱worker、超时/资源限制/中文runtime反馈仍未实现；当前4/132 Notebook仅AST评分。
 - [x] 基于账号ID独立证据的掌握度估计服务、学生进度页、教师矩阵/详情页（隔离dev HTTP与Playwright测试，尚未部署）。
 - [ ] 教师审核topic定义/样题映射、学情曲线、教师一键针对性布置；看板需纳入最终生产更新。
+- [x] Notebook每日学习进度看板首版（北京时间保存/评卷/得分、详情和CSV）开发HTTP验证完成，尚未生产部署；不伪造学习时长。
 - [ ] 独立考试工作目录、自动保存状态、幂等到期收卷、Idle Culler保活及教师监控；当前练习模拟不满足。
 - [x] Portal子集已在独立Postgres+Portal开发栈验证后增量更新生产（Hub/nginx不重建、DB无迁移）；备份/旧镜像回滚点见`reports/v05/deployment_smoke.md`。
 - [x] 独立Full Compose dev栈、Playwright Chromium截图已完成首轮，文件在`reports/v05/screenshots/`。
 - [ ] 四人并发尚未覆盖判题/考试/自动收卷；当前部分链路已测。完整验收和其余功能稳定后再更新生产。
+
+## V0.5 Notebook自动评卷/每日进度阶段
+- [x] Day01 03/05/06/07：25题、30分AST-only私有rubric，template SHA、stable cell.id/marker、知识点/分值；其余Day01讲解不评分。
+- [x] 独立scanner worker：allowlist、只读Home目录、stable file、code hash dedupe、PG queue、不可变快照、force_scan、stale task retry；worker无docker.sock、无学生代码执行。
+- [x] 学生`/student/notebooks/`与详情/立即请求；教师`/teacher/daily-progress/`/详情/CSV、教师快照下载。隔离dev实测Hub Contents API save→9/9→8/9→9/9。
+- [ ] 扩展剩余128份课程Notebook的rubric，标明不支持项；覆盖Day02–Day19及综合样题。
+- [ ] 执行型grader-runner、hidden dynamic tests、时限/CPU/RAM/PID/output边界、类型/图形/torch判题。当前AST只比表达式结构，不能声称业务结果正确。
+- [ ] PyCharm客户端真实保存、worker长周期每5分钟实测、服务重启后PG任务恢复/临时快照校验、4学生同时队列积压与错误处理。
+- [ ] 完整学生/教师Notebook页面生产发布等待其余功能端到端稳定及DB迁移/回滚评审；生产当前不包含worker与daily-progress。

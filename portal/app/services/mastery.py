@@ -1,6 +1,7 @@
 """Transparent mastery estimates built only from account-ID-bound independent evidence."""
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 from datetime import datetime, timezone
 
@@ -10,7 +11,7 @@ MIN_DISTINCT_EVIDENCE = 2
 
 
 def calculate_point(entry: dict, question_by_id: dict, actions: list, reviews: list,
-                    now: datetime | None = None) -> dict:
+                    now: datetime | None = None, notebook_tasks: list | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     qids = set(entry.get("question_ids", []))
     first = {}
@@ -27,6 +28,25 @@ def calculate_point(entry: dict, question_by_id: dict, actions: list, reviews: l
     reviewed_qids = {r.qid for r in reviews if r.qid in qids and
                      r.state in ("review_passed", "mastered")}
     pending = sum(1 for r in reviews if r.qid in qids and r.state != "mastered" and r.due_at <= now)
+    # Notebook grades are displayed as a separate practicum signal. They are NOT independent
+    # mastery evidence because the system cannot know whether a learner consulted references.
+    per_notebook={};last_notebook=None
+    for task in notebook_tasks or []:
+        try:payload=json.loads(task.result_json or "{}")
+        except (TypeError,json.JSONDecodeError):continue
+        qrows=[q for q in payload.get("questions",[]) if entry["id"] in q.get("knowledge_ids",[])
+               and q.get("status") not in ("manual_review","missing_cell")]
+        if not qrows:continue
+        maximum=sum(float(q.get("max_points",0)) for q in qrows)
+        if maximum<=0:continue
+        pct=100*sum(float(q.get("points",0)) for q in qrows)/maximum
+        if task.notebook_id not in per_notebook or pct>per_notebook[task.notebook_id]:
+            per_notebook[task.notebook_id]=pct
+        if last_notebook is None or (task.finished_at or task.created_at)>(last_notebook[0]):
+            last_notebook=(task.finished_at or task.created_at,pct)
+    notebook_practice={"notebooks":len(per_notebook),
+        "best_percent":round(sum(per_notebook.values())/len(per_notebook),1) if per_notebook else None,
+        "last_percent":round(last_notebook[1],1) if last_notebook else None}
 
     components: dict[str, float | None] = {
         "independent_accuracy": len(correct) / len(attempts) if attempts else None,
@@ -59,13 +79,14 @@ def calculate_point(entry: dict, question_by_id: dict, actions: list, reviews: l
         "hints_or_answers": sum(1 for a in actions if a.qid in qids and
             a.action in ("hint1", "hint2", "hint3", "answer")),
         "pending_reviews": pending, "components": components,
+        "notebook_practice": notebook_practice,
     }
 
 
 def summarize_student(registry: dict, questions: list, actions: list, reviews: list,
-                      now: datetime | None = None) -> dict:
+                      now: datetime | None = None, notebook_tasks: list | None = None) -> dict:
     question_by_id = {q.qid: q for q in questions}
-    points = [calculate_point(e, question_by_id, actions, reviews, now)
+    points = [calculate_point(e, question_by_id, actions, reviews, now, notebook_tasks)
               for e in registry.get("entries", [])]
     by_module = defaultdict(list)
     for point in points:

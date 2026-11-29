@@ -176,3 +176,12 @@
 - 仍未实现：60知识点×五级独立变式训练、隔离判题worker、正式隔离考试工作区/自动收卷/Idle Culler豁免、四人判题与考试并发。后续只有这些测试稳定后才考虑再次更新Portal/Hub。
 - 新增AST-only填空等价判题并集成旧`grade`（仅blank题，output仍空格敏感；不执行代码）；`tests.unit.test_grading` 4 PASS，验证原题285 blank答案维持命中和含恶意表达式不执行。尚无排队/执行判题worker。
 - 本阶段完成后再次全跑：unit 101 PASS；40实验node shim 40/40控件重算；真实库parity PASS；Dev HTTP/Playwright/四人部分全栈分别PASS。blank AST comparator 4项PASS。当前工作树开发代码尚未部署，生产仍是旧8实验Portal；训练/执行判题/自动考试未实现。
+
+## V0.5 Notebook自动评卷/每日进度（Day01 AST试点，隔离dev）
+- 课程清点22个published releases/132个Notebook文件；Day01讲解文件不评分。建立公开元数据`curriculum/grading/notebooks.json`（不含答案）与本地Git忽略的`teacher_resources/grading/*-v1.json`隐藏AST期望定义。目前Day01 03/05/06/07共25题/30分，覆盖4/132=3.03%。
+- 新增`notebook_progress_v05`、`notebook_grade_tasks_v05` additive SQLAlchemy models；Portal不读用户Home文件、不运行Notebook、不挂docker.sock。新独立`notebook_grader`容器只读绑定个人`DATA_DIR/users`与`curriculum`，仅只读私有rubric；rootfs只读、非root、1CPU/512MiB/128pids、no-new-privileges、无Docker socket；独立grading_snapshots卷。
+- Worker每5分钟扫描allow-listed注册文件、按账户ID/Notebook记录file SHA和代码hash、等待1秒稳定、符号链接/穿越拒绝；outputs/metadata变化不重复判分，同代码hash与rubric version幂等；学生立即请求通过force_scan标记加速。Worker每次只claim一个PG队列任务，stale running可恢复。
+- AST-only Day01分题和学生/教师页面：学生`/student/notebooks/`及详情/立即扫描；教师`/teacher/daily-progress/`、单生/单Notebook详情、评卷快照教师下载和CSV。日报UTC存储/北京时间日界线；mtime仅文件活动，不估计学生专注时长。
+- 隔离dev用户`v05day01`真实测试：填好的Day01 code-fill POST立即评卷9/9；通过JupyterHub启动同一用户Notebook，Contents API PUT修改源代码→worker读取相同bind-mounted文件→得分8/9，再改回→9/9；保存的输出不算证据。教师日报展示mtime/评分，快照下载teacher only，学生访问403。
+- 题目注册/私有rubric不含执行逻辑；Notebook目前只按AST匹配，不运行、不校验数组实际运算/hidden tests。执行判题runtime、超时/内存kill与动态图表/模型评分尚未做。生产环境仍未部署本轮worker/日报（按要求等待剩余功能测试稳定）。
+- 测试：host `unittest discover` 109 tests，104 PASS、5 worker SQL测试因host无SQLAlchemy而SKIP；同5项在Portal依赖镜像隔离SQLite测试PASS。Playwright学生页/教师日看板/Notebook明细截图已写入`reports/v05/screenshots/`。

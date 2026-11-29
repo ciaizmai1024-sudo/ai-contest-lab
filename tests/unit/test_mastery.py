@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import datetime,timezone,timedelta
 from types import SimpleNamespace as NS
@@ -54,6 +55,17 @@ class MasteryTests(unittest.TestCase):
   self.assertEqual(p['status'],'证据支持掌握')
   self.assertEqual(p['components']['independent_variants'],1)
   self.assertEqual(p['components']['spaced_review'],1)
+
+ def test_notebook_score_is_linked_but_not_counted_as_independent_mastery(self):
+  task=NS(notebook_id='day01-fill-code',result_json=json.dumps({'questions':[
+   {'knowledge_ids':['topic-x'],'status':'accepted','points':2,'max_points':2}]}),finished_at=NOW,created_at=NOW)
+  qmap={q.qid:q for q in QUESTIONS}
+  none=calculate_point(ENTRY,qmap,[],[],NOW,[task])
+  self.assertIsNone(none['score']);self.assertEqual(none['notebook_practice']['best_percent'],100)
+  actions=[action(1,'q1',True),action(2,'q2',False)]
+  base=calculate_point(ENTRY,qmap,actions,[],NOW)
+  with_nb=calculate_point(ENTRY,qmap,actions,[],NOW,[task])
+  self.assertEqual(base['score'],with_nb['score'])
 
  def test_summary_does_not_invent_points_for_legacy_attempts(self):
   registry={'entries':[ENTRY]}

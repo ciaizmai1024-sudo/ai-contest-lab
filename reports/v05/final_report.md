@@ -1,37 +1,34 @@
-# V0.5 阶段性报告（代码分支进展；新一批未部署生产）
+# V0.5 阶段进展（Notebook评卷/每日看板，尚未最终验收）
 
-## 已部署生产（上一阶段，Portal子集）
+## 生产状态
 
-- 学生版教材中心 `/materials/` 与首批8个NumPy实验已部署到Portal；数据库无migration。
-- 部署前DB dump/旧Portal image回滚点/生产smoke见`deployment_smoke.md`。
+生产在先前版本已上线学生教材中心+8个NumPy实验。本轮Notebook扫描/评卷/每日进度代码仍只在隔离开发栈，**没有重建/重启生产Portal、Hub、Nginx或PostgreSQL，没有更改生产DB/学生目录**。
 
-## 本轮完成但仍仅在开发分支
+## 已开发（开发分支）
 
-- 互动课堂扩至40个experiment routes：NumPy/Python8、Pandas10、可视化与ML6、OpenCV8、PyTorch8。输入和计算本地浏览器完成。40/40 route与UI配置匹配；Node shim逐个运行默认参数及修改首个控件后重算。关键运算在离线现有Notebook镜像对照NumPy/Pandas/sklearn/OpenCV/PyTorch。
-- 掌握度服务和学生/教师页面首版：基于account-ID PracticeAction/ReviewState、qid去重、辅助行为分离、证据不足/到期复习状态；测试使用隔离DB fixture。教师可看模块聚合、逐学生详情和有数据证据的薄弱点，不代表教师已审核topic知识体系。
-- 题库blank practice加入AST表达式比较（AST parse only，不执行）：布局/单双引号等价；字符串内容空格不折叠。执行型安全判题worker没有实现。
-- 浏览器测试环境通过临时Playwright1.55/Chromium140在`/tmp`启动；真实页面截图9张在`screenshots/`，覆盖学生首页/教材/PDF/40实验/Conv2d/学生与教师掌握，以及390px手机。控件交互、console和溢出检查PASS。截图用隔离dev临时账号/合成fixture，无真实学生信息。
-- 四名临时学生在独立Full Compose dev中并发Portal SSO、启动Notebook、看材料/实验/练习并提交np-02、访问Contents API；个人文件读写/跨账号403检查通过，随后停止并清理测试Notebook。启动时间5.44–9.60秒。该并发未包括判题/考试，非完整负载SLA。
+- 40个实验路由/本地计算及Playwright重点页面截图（见`visual_lab.md`和`screenshots/`）；
+- 掌握度学生/教师页面；
+- blank练习AST-only比较；
+- Notebook文件稳定扫描、代码内容哈希去重、只读personal work目录、隐私rubric AST worker、Postgres `notebook_progress_v05`/`notebook_grade_tasks_v05`、不可变0440快照、学生立即检查、教师每日进度/CSV/教师快照下载。
+- Day01支持4份Notebook（03填空9分、05错误修复5分、06独立实训10分、07限时测试6分），AST rubric v2，25个小题30分。未覆盖Day01讲解文件和其他128份课程Notebook。确切清单/百分比见`notebook_coverage.md`。
+- AST grader只对照代码结构、不执行代码、不读saved outputs；不是任务书要求的执行型判题，不可把类型语义正确/Notebook实际运行成功当成已验证。
 
-## 本轮验证证据
+## 验证结果
 
-- PASS：`python3 -m unittest discover -s tests/unit -v`，101项。
-- PASS：25个Jinja模板解析；Portal Python编译、所有JS语法检查。
-- PASS：真实库parity两工具：NumPy基础7类与高级Pandas/NumPy/sklearn/OpenCV/PyTorch关键路径。
-- PASS：隔离dev 40条实验路由、material HTTP和mastery student/teacher/detail权限检查。
-- PASS：Playwright截图/交互测试（9 PNG），四用户Notebook启动/练习部分并发。
-- NOT RUN：浏览器Safari/Firefox/其他OS；所有40项逐项人工教学评估。
+- PASS：当前host unit 109项，其中104 PASS、5项SQLAlchemy worker测试因宿主没有SQLAlchemy而SKIP；另在Portal依赖镜像运行`tests.unit.test_notebook_grader` 5项PASS。
+- PASS：40实验算法Node/真实库parity；25个Jinja模板解析、Python/JS语法。
+- PASS：Playwright/Chromium隔离dev真实页面截图13张（材料/PDF/40实验/Mastery/Notebook学生评卷/教师每日进度），390px检查、Conv2d交互；无pageerror/console error。
+- PASS：独立Postgres/Portal/Notebook-grader dev中真实Day01 03文件检测→请求评卷→9/9；JupyterHub Contents API通过同一student work path读取，HTTP PUT改错/改回使成绩8/9→9/9，说明扫描的是持久化目录内容；没有执行Notebook cells。
+- PASS：新评分题带知识point IDs，Mastery独立分之外显示Notebook实训参考分；不把普通Notebook练习直接认定为独立掌握。隔离dev fixture/Playwright看到相应分项。
+- PASS：teacher daily progress显示同一临时学生的mtime保存/评卷记录和成绩；student route读本人；教师可下载只读快照，student请求快照403。
+- PASS：四人全Compose隔离并发的部分链路：登录、Hub启动、页面、在线题、contents隔离文件读写。没有grade-worker的四人高并发任务测试。
 
-## 新一批尚未部署生产
+## 剩余目标
 
-当前生产仍运行前一镜像：只含材料中心与8个NumPy图解实验。**本轮40实验、mastery看板和AST填空判题没有生产更新**，按用户要求等剩余功能/测试稳定后再统一更新。
+- 评分registry覆盖4/132=3.03%；Day02–Day19/综合样题尚无rubric。隐藏运行测试/执行判题runner、实际科学库结果测试、错误语义分类均未完成。
+- 学生每日监控目前统计Notebook文件mtime/评卷，不推断专注时长；练习、教材、互动实验、考试活动尚未融合；教师专项布置/七日曲线未做。
+- Progressive training 60点×5级×每点3套变式未实现。
+- 考试隔离工作目录、自动保存监控、截止冻结/自动收卷/幂等重试/Idle Culler豁免及四人考试并发未实现。
+- 真实PyCharm连接、Firefox/Safari与跨操作系统视觉测试NOT RUN。
 
-## V0.5未完成项
-
-- ≥60个审核过的知识点×五级任务×每点至少3组变式；现有题库topic并非完整能力表。
-- 独立grader worker/队列表/资源隔离/执行与隐藏测试、超时清理及错误反馈。
-- exam独立工作目录、自动保存状态、截止冻结和幂等自动收卷、Idle Culler豁免、教师监控。
-- 教师材料CRUD/封面/版本/阅读统计、mastery教师一键针对性布置及长时间学习曲线。
-- 四人判题/考试/自动收卷全链路负载；生产/跨浏览器回归。
-
-因此整体仍为PARTIAL，不能称V0.5达标。具体逐项见`acceptance_matrix.md`。
+因此仍为PARTIAL，不是V0.5最终验收。新代码未部署生产；部署前需覆盖更大Notebook范围、完善执行型隔离评判、做完整4人判题/考试测试和DB/schema回滚演练。

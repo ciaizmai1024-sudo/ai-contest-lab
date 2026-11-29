@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ notebook.title }}评卷详情{% endblock %}{% block content %}
+<section class="card"><p><a class="btn btn-ghost btn-sm" href="/student/notebooks/">← 返回Notebook列表</a>
+<a class="btn btn-sm" href="{{ notebook.open_url }}">打开JupyterLab继续练习</a></p>
+<h1>{{ notebook.title }}</h1><p>{{ notebook.release_title }} · v{{ notebook.release_version }} · rubric v{{ notebook.rubric_version }}</p>
+{% if progress and progress.file_exists %}<p>最近保存（北京时间）：{{ progress.saved_at|local if progress.saved_at else '未知' }} · 文件大小 {{ progress.file_size }} bytes · 已填题数 {{ progress.filled_questions }}/{{ progress.total_questions }}</p>{% else %}<p class="hint">尚未发现此练习文件；请先打开Notebook并保存。</p>{% endif %}
+<form method="post" action="/student/notebooks/{{ notebook.notebook_id }}/request-grade"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">请求立即检查</button></form>
+{% if result %}<p><b>当前评分：</b>{% if result.score is not none %}{{ result.score }} / {{ result.max_score }}{% else %}等待评卷{% endif %} · {{ result.status or progress.latest_status }}</p><p class="hint">{{ result.message }}</p>
+<div class="table-wrap"><table><thead><tr><th>题目</th><th>状态</th><th>得分</th><th>反馈</th></tr></thead><tbody>
+{% for q in result.questions or [] %}<tr><td>{{ q.question_id }}</td><td>{{ q.status }}</td><td>{{ q.points }}/{{ q.max_points }}</td><td>{{ q.message }}</td></tr>{% else %}<tr><td colspan="4" class="empty">没有题目级结果。</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+<p class="err">当前Day01评分验证的是代码AST结构，不运行学生代码；不是执行型自动判题。不能依据保存的Notebook输出认定正确。</p>
+</section>
+<section class="card"><h2>历史评卷</h2>
+<div class="table-wrap"><table><thead><tr><th>提交时间（北京时间）</th><th>代码哈希</th><th>状态</th><th>成绩</th></tr></thead><tbody>
+{% for t in tasks %}<tr><td>{{ t.finished_at|local if t.finished_at else t.created_at|local }}</td><td><code>{{ t.code_sha256[:12] }}</code></td><td>{{ t.status }}</td><td>{% if t.score is not none %}{{ t.score }}/{{ t.max_score }}{% else %}待评卷{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="empty">暂无历史评卷。</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}

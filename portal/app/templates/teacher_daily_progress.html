@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}教师每日学习进度{% endblock %}{% block content %}
+<section class="card"><h1>教师每日学习进度</h1>
+<p>日期按北京时间统计。学习时间不从Notebook服务器运行时长推算；目前只记录工作目录Notebook保存时间和评卷活动。</p>
+<form method="get" action="/teacher/daily-progress/" class="filters">
+<label>日期（北京时间）<input type="date" name="day" value="{{ day }}"></label><button>查看</button>
+<a class="btn btn-ghost" href="/teacher/daily-progress.csv?day={{ day }}">导出CSV</a></form>
+<div class="stats"><div class="stat"><b>{{ summary.students }}</b><span>有效学生</span></div><div class="stat"><b>{{ summary.active }}</b><span>当日有保存/评卷活动</span></div>
+<div class="stat"><b>{{ summary.graded }}</b><span>当日评卷任务</span></div><div class="stat"><b>{{ summary.passed }}</b><span>通过Notebook</span></div>
+<div class="stat"><b>{{ summary.pending }}</b><span>待评卷Notebook</span></div></div>
+</section>
+<section class="card"><h2>{{ day }}（北京时间）学生明细</h2>
+<div class="table-wrap"><table><thead><tr><th>学生</th><th>今日保存Notebook</th><th>今日评卷</th><th>通过/未通过</th><th>首次成绩</th><th>最近成绩</th><th>最高分</th><th>待评卷</th><th>最近有效活动（北京时间）</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/teacher/daily-progress/{{ r.id }}?day={{ day }}">{{ r.name }}</a></td>
+<td>{{ r.saved_today }}</td><td>{{ r.graded_today }}</td><td>{{ r.passed_today }}/{{ r.failed_today }}</td>
+<td>{{ r.first_score if r.first_score is not none else '—' }}</td><td>{{ r.latest_score if r.latest_score is not none else '—' }}</td><td>{{ r.best_score if r.best_score is not none else '—' }}</td><td>{{ r.pending_jobs }}</td>
+<td>{{ r.last_activity|local if r.last_activity else '暂无' }}</td></tr>
+{% else %}<tr><td colspan="9" class="empty">没有有效学生账号。</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="hint">“保存Notebook”依赖文件mtime，不能证明学生持续专注；“评分”仅覆盖catalog/rubric已登记的Notebook。未配置评卷规则的课程不会被误报为已完成。</p>
+</section>{% endblock %}

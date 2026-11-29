@@ -4,8 +4,8 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const base=process.env.PORTAL_URL||'';
 const host=new URL(base||'http://invalid').hostname,port=new URL(base||'http://invalid').port;
-if(new URL(base||'http://invalid').protocol!=='http:'||!['127.0.0.1','localhost'].includes(host)||port!=='18080')
-  throw new Error('REFUSED: browser test is restricted to the isolated dev Portal at localhost:18080');
+if(new URL(base||'http://invalid').protocol!=='http:'||!['127.0.0.1','localhost'].includes(host)||!['18080','18085'].includes(port))
+  throw new Error('REFUSED: browser test is restricted to isolated localhost dev Portal ports 18080/18085');
 const out=path.resolve(process.env.SCREENSHOT_DIR||'reports/v05/screenshots');fs.mkdirSync(out,{recursive:true});
 function secret(env){const p=process.env[env];if(!p)throw new Error(`missing ${env}`);return fs.readFileSync(p,'utf8').trim();}
 async function login(page,user,password){

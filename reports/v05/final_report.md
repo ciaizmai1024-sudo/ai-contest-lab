@@ -8,8 +8,8 @@
 
 - 40个实验路由/本地计算及Playwright重点页面截图（见`visual_lab.md`和`screenshots/`）；
 - 掌握度学生/教师页面；
-- 在线专项练习的开发分支判分改为accepted文本严格匹配，空格/标点差异判错（仅兼容CRLF/LF传输）；此改动未部署生产。
-- blank练习AST-only比较（用于Notebook rubric，不用于严格`/practice`）；
+- 在线专项练习的开发分支判分改为格式容错：输出题忽略空白/标点，按内容词元顺序判定；blank代码题优先AST并保留操作符/结构检查；此改动未部署生产。
+- Notebook rubric独立使用AST-only比较；`/practice`使用容错文本比较；
 - Notebook文件稳定扫描、代码内容哈希去重、只读personal work目录、隐私rubric AST worker、Postgres `notebook_progress_v05`/`notebook_grade_tasks_v05`、不可变0440快照、学生立即检查、教师每日进度/CSV/教师快照下载。
 - Day01支持4份Notebook（03填空9分、05错误修复5分、06独立实训10分、07限时测试6分），AST rubric v2，25个小题30分。未覆盖Day01讲解文件和其他128份课程Notebook。确切清单/百分比见`notebook_coverage.md`。
 - AST grader只对照代码结构、不执行代码、不读saved outputs；不是任务书要求的执行型判题，不可把类型语义正确/Notebook实际运行成功当成已验证。

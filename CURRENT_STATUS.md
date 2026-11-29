@@ -97,9 +97,9 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 部署后Portal healthy；本机和`https://858144.xyz/healthz`均200；生产管理员只读HTTP smoke通过材料/实验路由和资产，未做视觉截图。
 - 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB。四名临时学生隔离全栈Notebook/练习并发片段已PASS，判题/考试负载仍NOT RUN。
 - 验证：host unit 111（106 PASS、5 SQL worker测试因宿主缺SQLAlchemy SKIP）；相同5项在Portal依赖镜像中PASS。Notebook离线10/10无error，Playwright截图13张，四人登录/Notebook/练习并发片段PASS；AST Day01 worker 9/9→改错8/9→改回9/9；执行判题与考试全链路NOT RUN。
-- 最新开发分支（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面、strict practice判分及Notebook AST worker；Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 111（106 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
-- 专项练习判分已改为标点/空格严格一致（只统一CRLF/LF传输格式）；Notebook worker仍独立使用AST-only，二者不混淆。
-- 开发分支`/practice`判分严格匹配accepted文本，标点/空格不同即错（仅CRLF/LF传输规范化）；新规则未部署生产。
+- 最新开发分支（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面、格式容错practice判分及Notebook AST worker；Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 111（106 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
+- 专项练习判分按格式容错文本匹配（输出题空格和标点不需字面一致）；Notebook worker仍独立使用AST-only。
+- 开发分支`/practice`按容错文本匹配：输出忽略空白/标点并保持内容顺序，代码填空优先AST结构判断；生产未更新。
 - Notebook grading首批Day01 4/132本（25题/30分）在隔离dev以AST-only评分；Jupyter Contents API实际保存后分数9/9→8/9→9/9，评分按knowledge_id关联Mastery实训栏但不计独立掌握。四学生同时保存并各自得到9/9（worker串行处理）。日报按北京时间mtime/评分汇总，不估算专注时间；新worker/日报页未部署生产。
 - 生产仍运行前次已部署Portal镜像（教材中心+NumPy前8实验）；本轮40实验/Mastery/Notebook评卷代码未部署。
 - **V0.5仍未达标**：60点×5级×3变式、Notebook执行型判题（当前只AST）、PyCharm保存、教师一键专项布置、考试独立目录/自动收卷/Idle Culler、四人判题/考试全链路仍未完成；生产新worker未部署。截图未覆盖所有40操作/跨浏览器。详见`reports/v05/acceptance_matrix.md`。

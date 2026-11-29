@@ -543,18 +543,16 @@ def _load_bank() -> None:
 
 
 def grade(q_row, given: str) -> bool:
-    """Strict byte-visible answer comparison for the online practice bank.
-
-    A browser may transport Windows newlines as CRLF, so canonicalize only line-ending encoding.
-    Never strip leading/trailing whitespace, collapse spaces, normalize punctuation, or AST-match:
-    punctuation and whitespace in a practice answer are part of the required answer.
-    """
+    """Formatting-tolerant, non-executing comparison for the online practice bank."""
     try:
         accepted = json.loads(q_row.accepted or "[]")
     except Exception:  # noqa: BLE001
         accepted = []
-    from .services.grading import exact_answer_match
-    return exact_answer_match(given, accepted + [q_row.answer])
+    from .services.grading import accepted_blank, practice_answer_matches
+    choices = accepted + [q_row.answer]
+    if q_row.kind == "blank":
+        return accepted_blank(given, choices)
+    return practice_answer_matches(given, choices)
 
 
 def _question_ctx(q_row) -> dict:

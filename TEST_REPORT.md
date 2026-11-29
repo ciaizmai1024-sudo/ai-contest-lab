@@ -448,7 +448,7 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - 资源快照：Notebook每个124.6MiB，grader约44MiB/512MiB，Portal约72MiB，Hub约152MiB，Postgres约42MiB。测试期间外部`Strata`重新占GPU约11786MiB，host MemAvailable降至约4.3GiB；Notebook为CPU模式，未停止/操作Strata。此为测试时单次快照，非峰值/容量SLA。
 - NOT RUN：执行型判题、隐藏测试、4人Jupyter Notebook大规模模型运行、考试/收卷并发、worker双实例抢锁/长时间queue perf。当前grader串行AST-only，生产没有worker。
 
-## 专项练习判分严格空格/标点（用户要求）
-- PASS：`tests.unit.test_grading`验证空格、前后空白、逗号/全角逗号差异会被判错；CRLF/LF只作为HTTP换行传输兼容处理。
-- PASS：Portal镜像中直接调用实际`main.grade`验证：blank `arange` exact匹配而前后空格不匹配；output `[1, 2, 3]` exact匹配，`[1,2,3]`判错。
-- 普通在线专项练习不再用AST等价匹配；Notebook AST评分worker与Practice评分机制分离。
+## 专项练习格式容错文本判分（用户澄清）
+- PASS：`tests.unit.test_grading`验证空白/标点可忽略、内容词元顺序和正负数字仍区分；blank代码题AST兼容布局差异并拒绝不同操作符。
+- PASS：单测验证题库 canonical blank答案均可匹配；文本匹配器仅做Unicode/正则token处理，不执行学生输入。Notebook AST评分worker独立。
+- Portal `main.grade`已改用容错文本匹配；改动仅在开发分支，生产未更新。

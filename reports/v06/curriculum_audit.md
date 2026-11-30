@@ -1,15 +1,15 @@
-# V0.6 已发布课程内容审计（首轮）
+# V0.6已发布课程内容审计（Day00增量发布前基线）
 
-**状态：PARTIAL**。按已发布清单对全部 132 份 Notebook 做了结构与内容索引；针对 Day01、Day16、Python 前置与样题/教材做了定向人工核对。报告把机器统计、明确发现和仍需教师逐项审核分开；统计不能代替教学审校。审计脚本：`tools/courses/audit_curriculum.py`，逐本结果：`python3 tools/courses/audit_curriculum.py --json`。
+**状态：PARTIAL**。这份基线在Day00试运行发布前，对当时manifest全部132份Notebook做了结构与内容索引；针对Day01、Day16、Python前置与样题/教材做定向人工核对。报告把机器统计、明确发现和仍需教师逐项审核分开；统计不能代替教学审校。基线逐本JSON为`curriculum_audit_inventory.json`；可复跑`python3 tools/courses/audit_curriculum.py --json`。
 
-**生产保护：**没有改 `curriculum/manifest.json`、`curriculum/releases/`、现有学生文件或生产挂载资源；没有更新生产环境。V0.6新内容放在 `staging/v06/`，未发布。
+**后续变化：**按用户明确指示，Day00 A/B/C V3未评分试运行预览已单独增量加入生产manifest（UNVERIFIED）；早期V2已撤回但保留文件/潜在学生副本。当前manifest为23个published release/135个Notebook（JSON中另有unpublished V2记录）；Day00新增3份，历史Day01–Day19和样题release不变。最新盘点在`curriculum_audit_inventory_after_day00.json`。生产不含V0.6 grader、LearningEvent、工作台或其他未完成页面。
 
-## 清点范围与来源
+## 基线清点范围与来源
 
-- `curriculum/manifest.json`：22 个已发布 release、132 个 Notebook 清单项；19 个日课程 release（Day01–Day19，缺 Day00/20）及 3 个样题 release；清单文件均存在，未发现符号链接或清单路径逃逸。
-- 实际解析了 132 份 nbformat 4 JSON：379 个 Markdown cell、512 个 code cell，共 891 个；样题也纳入总数。Day01–Day19 的生成器/模板参照 `tools/courses/daykit.py`、`tools/courses/nbkit.py`、`tools/courses/day*.py`、`tools/courses/run_gates.py`；历史质量门结果另见 `reports/courses/`，不是本轮重新执行的证明。
-- 学生组、职工组竞赛PDF文本与现有逐项分析：`references/学生组样题.pdf`、`references/职工组样题.pdf`、`docs/raw/*.txt`、`docs/sample_analysis_*.md`、`reports/sample_coverage.md`。电子教材只读学生版 `curriculum/materials/public/*.pdf` 和 10 份配套 Notebook；没有读取教师答案PDF。
-- 计数不包括额外的 10 份电子教材配套 Notebook；它们是教材附件，不在 132 个 manifest 课程项中。
+- 预发布基线`curriculum/manifest.json`：22个published release、132个Notebook；19个日课程release（Day01–Day19，缺Day00/20）及3个样题release；清单文件均存在，未发现符号链接或清单路径逃逸。
+- 基线实际解析132份nbformat 4 JSON：379个Markdown cell、512个code cell，共891个；Day00发布后当前清单对应135 Notebook。Day01–Day19生成器/模板参照`tools/courses/daykit.py`、`tools/courses/nbkit.py`、`tools/courses/day*.py`、`tools/courses/run_gates.py`；历史质量门结果另见`reports/courses/`，本轮没有重跑19天全部gate。
+- 学生组、职工组竞赛PDF文本与现有分析：`references/学生组样题.pdf`、`references/职工组样题.pdf`、`docs/raw/*.txt`、`docs/sample_analysis_*.md`、`reports/sample_coverage.md`。电子教材只读学生版`curriculum/materials/public/*.pdf`与10份配套Notebook；没有读取教师答案PDF。
+- 附加10份电子教材Notebook不在课程manifest分母中。
 
 ## 全课程实质内容统计
 
@@ -33,7 +33,7 @@ manifest共147次知识标签引用、125个不同标签；现有问库topic reg
 
 - 在未绑定稳定能力ID的旧课中，能核验的“知识点ID→练习题/Notebook cell”关系为 **0条**（Day01四份评分Notebook的25道题有单独knowledge_ids，是有限例外，不代表132本全面覆盖）。
 - 因此不把一个Day级填空总数平均摊到manifest标签，伪造“每个知识点X题”。上表按每日release报告实际讲解cell和每类练习代码空位；这是当前能证明的粒度。
-- Day00 staging pilot的31个能力ID有稳定cell引用，但题目ID、每点实际题目数、跨点独立变式覆盖仍未配齐；审核状态pending。
+- Day00 V3 staging pilot的32个能力ID有稳定cell引用，但题目ID、每点实际题目数、跨点独立变式覆盖仍未配齐；审核状态pending。
 
 ## 每日内容密度与练习形式
 
@@ -110,8 +110,8 @@ manifest共147次知识标签引用、125个不同标签；现有问库topic reg
 
 ## 本轮后续顺序
 
-1. Day00 A/B/C三阶段Python基础放入`staging/v06/`，用C对照和真实运行例子；未完成前不假设一年级学生能独立写Day16类。
+1. Day00 A/B/C三阶段Python基础已作为未评分UNVERIFIED试运行版增量发布；32个ID仍待教师审核，未假设一年级学生已可独立写Day16类。
 2. Day01升级版补齐上列API/切片/CSV讲解与无骨架实训，采用新release ID，原Day01文件不覆盖；Day16引用改指向已发布课程ID或Day20 V2完成后再引用。
-3. 逐日以版本化incremental release扩展学习目标、topic/function-level ID、题型/测试/变式与隐藏评分规则；每一阶段分别执行生成/质量门/真实Notebook镜像校验。
+3. 逐日以版本化incremental release扩展学习目标、topic/function-level ID、题型/测试/变式与隐藏评分规则；每一阶段分别执行生成/质量门/真实Notebook镜像校验。Day00根manifest项质量状态为UNVERIFIED，不是正式验收。
 4. LearningEvent和教师统计必须按真实发生时间追加；先做保存/评卷事件schema及历史事件不伪造策略，再完成全manifest扫描。
 5. 执行型grader必须单独有资源限制/隔离设计；本轮并未实现或运行学生任意代码。

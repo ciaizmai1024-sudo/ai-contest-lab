@@ -2,6 +2,80 @@
   "version": 1,
   "releases": [
     {
+      "release_id": "day00-python-foundations-v2",
+      "module": "module1",
+      "day": 0,
+      "title": "Python基础三阶段（试运行预览）",
+      "description": "V2预览已由V3替换；旧学生文件保留，不再向新登录学生下发。",
+      "version": "2",
+      "destination": "模块零Python基础/Day00_V2",
+      "knowledge_points": [
+        "Python基础-A数据与容器",
+        "Python基础-B流程与函数",
+        "Python基础-C文件与对象"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "01_A_变量与数据.ipynb",
+        "02_B_流程与函数.ipynb",
+        "03_C_文件与对象.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 180,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "e5793170e5b83db2514eafabac93f9fbc2f8e3b7aa759112248078c90d4514eb",
+        "files": 5
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "教师明确授权的Day00无自动评分试运行预览；A/B/C在无网络限额Notebook镜像执行通过，但逐点教研审校和正式质量门未完成"
+        }
+      ],
+      "published": false
+    },
+    {
+      "release_id": "day00-python-foundations-v3",
+      "module": "module1",
+      "day": 0,
+      "title": "Python基础三阶段（试运行预览）",
+      "description": "Day00 A/B/C基础预览；无自动评分，不计成绩或掌握度；评分与内容审核质量门UNVERIFIED。新文件使用独立输出路径，不覆盖用户已有数据。",
+      "version": "3",
+      "destination": "模块零Python基础/Day00_V3",
+      "knowledge_points": [
+        "Python基础-A数据与容器",
+        "Python基础-B流程与函数",
+        "Python基础-C文件与对象"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "01_A_变量与数据.ipynb",
+        "02_B_流程与函数.ipynb",
+        "03_C_文件与对象.ipynb"
+      ],
+      "datasets": [
+        "data/day00_demo_scores.csv"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "4343d295c64b1beb1481f0896374b60b283fd736c9a3314cf9a5e9dd5bb4cd8b",
+        "files": 6
+      },
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "教师明确授权的Day00无自动评分试运行预览；A/B/C在无网络限额Notebook镜像执行通过，V3使用只读CSV样本与独占创建输出；逐点教研审校和正式质量门仍未完成"
+        }
+      ],
+      "published": true
+    },
+    {
       "release_id": "sample-student-m1-v1",
       "module": "module1",
       "day": 0,

@@ -16,6 +16,7 @@ class Day00V06DraftTests(unittest.TestCase):
             release=stage/'curriculum/releases'/RELEASE_ID
             self.assertTrue((release/'00_今日学习路线.md').is_file())
             self.assertTrue((release/'12_今日知识点总结.md').is_file())
+            self.assertTrue((release/'data/day00_demo_scores.csv').is_file())
             doc=json.loads(manifest_path.read_text(encoding='utf-8'))
             entry=doc['releases'][0]
             self.assertFalse(entry['published'])
@@ -26,6 +27,7 @@ class Day00V06DraftTests(unittest.TestCase):
             ids={p['id'] for p in points}
             self.assertGreaterEqual(len(points),30)
             self.assertEqual(entry['knowledge_points'],['Python基础-A数据与容器','Python基础-B流程与函数','Python基础-C文件与对象'])
+            self.assertEqual(entry['datasets'],['data/day00_demo_scores.csv'])
             for point in points:
                 self.assertEqual(point['teacher_review_status'],'pending')
                 self.assertTrue(point['course_refs'],point['id'])
@@ -49,8 +51,9 @@ class Day00V06DraftTests(unittest.TestCase):
                 phase_text[nb['metadata']['ai_contest']['phase']] = '\\n'.join(c.get('source','') for c in nb['cells'])
             for token in ['字符串','list','tuple','dict','int','print']:self.assertIn(token,phase_text['A'])
             for token in ['if','range','[::-1]','lambda','return']:self.assertIn(token,phase_text['B'])
-            for token in ['DictReader','FileNotFoundError','ValueError','class Student','self','__init__','super()']:
+            for token in ['DictReader','csv.writer','FileExistsError',"open('x'",'FileNotFoundError','ValueError','class Student','self','__init__','super()']:
                 self.assertIn(token,phase_text['C'])
+            self.assertNotIn('write_text',phase_text['C'])
             self.assertEqual(phases,['A','B','C'])
 
     def test_rebuild_is_deterministic_and_preserves_existing_course_ids(self):
@@ -61,7 +64,7 @@ class Day00V06DraftTests(unittest.TestCase):
             _,_manifest=build_stage(stage)
             self.assertEqual(hashes,[p.read_bytes() for p in first])
             mapping=json.loads((stage/'legacy_course_id_map.json').read_text(encoding='utf-8'))
-            self.assertIsNone(mapping['old_day00_release_id'])
+            self.assertEqual(mapping['old_day00_release_id'],'day00-python-foundations-v2')
             self.assertIsNone(mapping['existing_day01_day19']['day01-numpy-v1']['v06_replacement_id'])
 
 

@@ -461,14 +461,36 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - 声明：这次不代表V0.5完整发布。40实验扩展、Mastery、Notebook grading worker/日报、执行型判题与考试仍未部署。
 
 ## Notebook覆盖盘点工具
-- PASS：`python3 tools/notebook_grading/coverage_inventory.py` 显示132条已发布Notebook、4条AST注册、128未注册、0缺失、0登记哈希不符；执行型评分0条。
+- PASS：Day00发布前`python3 tools/notebook_grading/coverage_inventory.py`显示132条、4条AST注册、128未注册；当前Day00发布后135条、4条AST注册、131未注册、0缺失、0登记哈希不符；执行型评分0条。
 - PASS：`python3 -m unittest tests.unit.test_notebook_coverage_inventory -v` 3项（覆盖模板哈希变化、未登记、路径/多余注册及symlink边界拒绝）。未运行学生代码。
-- PASS：当前host完整`unittest discover` 119项，114 PASS、5因宿主缺SQLAlchemy而SKIP；5项worker SQL tests在Portal依赖镜像单独通过。
+- PASS：当前host完整`unittest discover` 120项，115 PASS、5因宿主缺SQLAlchemy而SKIP；5项worker SQL tests在Portal依赖镜像单独通过。
 
-## V0.6首轮：课程结构审计与Day00未发布草稿
+## V0.6首轮：课程结构审计与Day00预览发布
 - PASS：`python3 tools/courses/audit_curriculum.py`解析22 published releases/132 Notebook entries（19 daily+3 sample），缺失0；125个manifest词条、147引用；评分登记4、execution verified 0。JSON逐本证据为`reports/v06/curriculum_audit_inventory.json`。
 - PASS：`tests.unit.test_curriculum_audit` 3项覆盖角色/内容计量、重复/穿越路径和符号链接拒绝；`tests.unit.test_day00_v06` 2项覆盖三阶段、空白独立编程cell、published=false、ID保持/重建确定性及staged manifest checksum。
 - PASS：Day00 A/B/C各在`ai-contest-notebook:stable`、network none、1CPU/1GiB运行干净Notebook：15/17/17 cells，均0 error output；代码只在容器临时工作目录运行，staging只读挂载。
 - PASS：`tools/courses/day*.py` 20个生成器使用`compile()`做语法解析；没有执行生成器或改写旧课程。
-- PASS：最新host完整unit 119项，114 PASS、5因host缺SQLAlchemy而SKIP；Playwright/4人V0.6/PyCharm本轮NOT RUN。没有执行学生任意代码或执行型评卷。
-- 生产保持不变：新Notebook/manifest仅在`staging/v06`，生产compose、root `curriculum/manifest.json`、当前release文件和容器都未改动。
+- PASS：最新host完整unit 120项，115 PASS、5因host缺SQLAlchemy而SKIP；Playwright/4人V0.6/PyCharm本轮NOT RUN。没有执行学生任意代码或执行型评卷。
+- Day00随后按用户明确要求以UNVERIFIED无评分预览发布；最初staging仅作为草稿，生产详细变更见下文。
+
+## 2026-11-30 Day00 V2早期试运行发布（随后由V3替代并撤回）
+- Authorization: 用户明确要求部署。该记录是早期V2 preview，随后因保护生成CSV不覆盖行为而撤回，当前状态请看下方V3记录。范围仅Day00，无自动评分；不是完整V0.6发布。
+- Backup: `data/backups/curriculum_manifest_pre_day00_v06_20261130T083641Z.json`，mode0600，SHA256 `5907d13fa209ceda6ff2f4a4944fbab54e6db9732c71c5382f5af30396d8823f`。不改数据库，无schema迁移，无DB restore必要。
+- PASS：发布器质量状态明确为`UNVERIFIED`，`tools/publish_course.py --check`通过23个release；当前生产manifest 135 Notebook（Day00新增3）。Day00无grader注册，不计成绩/Mastery。
+- PASS：生产Portal管理员只读课程列表/详情显示Day00试运行预览且原课程仍在；本机/公网healthz 200，Portal仍使用原image `sha256:b8a5b5b34c05413ea14bf825b7028a161c87ea557fdb7f298484b3d05e94a205`。
+- PASS：在独立临时目录用实际Hub Seeder测试5个文件只seed一次，第二次运行不覆盖人为修改。未登录真实学生账户、未批量写入任何学生Home；已有学生下次登录时走已有add-only流程。
+- 修复：发布器临时文件复用曾把`curriculum/manifest.json`留为0600，Portal UID无法读取；部署后将公开课程manifest恢复为0644，并在`shared/course_manifest.save()`添加权限回归。生产Portal立即能从bind mount读到Day00，无需重启。
+- 没有重建Portal/Hub/nginx/Postgres，也没有停止任何Notebook。Day00 3本在隔离镜像单本执行0 error；本次发布质量门仍标UNVERIFIED，因为没有逐点教师审核、隐藏评测或完整发布gate。
+- NOT RUN：真实学生登录后的seed、Playwright浏览器、四学生并发/PyCharm、自动评分/成绩迁移。本报告不代表V0.6全量验收。
+- 回滚方式：`python3 tools/publish_course.py day00-python-foundations-v2 --retract`（撤回清单，保留release/学生副本）；manifest备份恢复办法见`docs/V06部署与回滚.md`。
+
+## 2026-11-30 Day00 V3试运行生产状态（V2已撤回）
+- PASS：V2早期预览因`Path.write_text`会重写同名示例CSV而撤回为`published=false`，保留release文件/可能存在的学生副本，不覆盖或删除。V3改用随release下发的只读CSV输入和`open('x')`独占输出。当前活动release为`day00-python-foundations-v3`，destination `模块零Python基础/Day00_V3`。
+- PASS：V3含3本Notebook、路线/总结及合成只读CSV数据共6个文件；使用`Path.open('x')`创建独立输出，文件已存在时不覆盖。质量状态`UNVERIFIED`，没有评分/成绩/Mastery。
+- PASS：V3发布前manifest备份`data/backups/curriculum_manifest_pre_day00_v3_20261130T090603Z.json`，0600，SHA256 `c5bc18e9194f75b68e5b4e37aee7b5daedbd4b33f4f48ac2efec3f608d5eb1ad`；Day00前备份`data/backups/curriculum_manifest_pre_day00_v06_20261130T083641Z.json`（0600，SHA256 `5907d13fa209ceda6ff2f4a4944fbab54e6db9732c71c5382f5af30396d8823f`）。无数据库迁移。
+- PASS：V3 A/B/C在隔离Notebook镜像均0 errors；C阶段在相同临时工作目录用干净内核连续运行两次，`open('x')`输出CSV的SHA未变化。
+- PASS：当前manifest共24条（23 published），published entries为135份Notebook；V2为false、V3 true、二者校验和都匹配。`tools/publish_course.py --check` PASS。
+- PASS：生产管理员只读课程目录/Day00 V3详情可见新preview和旧课；Portal未换image，local/public healthz200。Seeder临时目录测试V3 6文件只seed一次且不覆盖已有修改；未批量操作真实用户Home。
+- PASS：发现publisher可重用0600临时文件导致manifest不可读后，修复生产manifest为0644，并给`course_manifest.save()`增加0644回归；Portal非root账号实际读manifest成功。
+- NOT RUN：真实学生触发Seeder/是否存在旧V2副本、Playwright、4人并发/PyCharm/自动评分。Hub/nginx/Postgres/Portal均未重启；不代表V0.6完整发布。
+- 回滚当前V3：`python3 tools/publish_course.py day00-python-foundations-v3 --retract`。回到V3部署前可恢复备份`curriculum_manifest_pre_day00_v3_20261130T090603Z.json`；完全回退到Day00前用`curriculum_manifest_pre_day00_v06_20261130T083641Z.json`。撤回不删除root releases或学生目录副本，禁止递归删除用户数据。

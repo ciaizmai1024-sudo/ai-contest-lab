@@ -2,13 +2,13 @@
   "version": 1,
   "releases": [
     {
-      "release_id": "day00-python-foundations-v2",
+      "release_id": "day00-python-foundations-v3",
       "module": "module1",
       "day": 0,
       "title": "Python基础三阶段（试运行预览）",
       "description": "零基础前置A/B/C，可分段独立学习；本试运行无自动评分，不计入成绩或掌握度。",
-      "version": "2",
-      "destination": "模块零Python基础/Day00_V2",
+      "version": "3",
+      "destination": "模块零Python基础/Day00_V3",
       "knowledge_points": [
         "Python基础-A数据与容器",
         "Python基础-B流程与函数",
@@ -20,13 +20,15 @@
         "02_B_流程与函数.ipynb",
         "03_C_文件与对象.ipynb"
       ],
-      "datasets": [],
+      "datasets": [
+        "data/day00_demo_scores.csv"
+      ],
       "estimated_minutes": 180,
       "difficulty": "入门",
       "checksum": {
         "algorithm": "sha256-tree-v1",
-        "value": "e5793170e5b83db2514eafabac93f9fbc2f8e3b7aa759112248078c90d4514eb",
-        "files": 5
+        "value": "4343d295c64b1beb1481f0896374b60b283fd736c9a3314cf9a5e9dd5bb4cd8b",
+        "files": 6
       },
       "quality_gates": [
         {

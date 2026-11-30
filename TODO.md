@@ -141,10 +141,11 @@
 
 - [x] 增加可重跑的发布Notebook/评分注册覆盖清点工具，区分AST登记与执行型评分，不将未配置Notebook标为已覆盖。
 
-## V0.6按阶段推进（当前PARTIAL，生产保持不变）
+## V0.6按阶段推进（当前PARTIAL；仅Day00 UNVERIFIED预览已发布）
 - [x] 基线安全同步，审核全部manifest列出的132份Notebook结构/空位/代码/API候选；输出逐本审计JSON与课程质量报告。
 - [x] 新增只读结构审计器单测；Day01 genfromtxt/NaN/reverse-slice行为在隔离Notebook镜像中抽测；记录Day16->Day20断链。
-- [x] Day00 A/B/C独立学习草稿、路线/总结与旧ID保持映射，置于`staging/v06`而非生产绑定`curriculum`；三份Notebook隔离真实执行0 errors。
+- [x] Day00 A/B/C、路线/总结、32个pending能力ID、旧ID映射；教师授权后以UNVERIFIED无评分preview增量发布。旧Day01–Day19不覆盖，三份Notebook隔离执行0 errors。
+- [ ] Day00逐点教师审核/少量C基础学生试读/正式评分规则和通过条件；preview不记分，完成评审后决定是否升为正式release。
 - [ ] 教师逐知识点审定其余课程讲解/函数参数/API prerequisite/实操正确性；逐个知识点做能复现的文教材/样题映射。
 - [ ] 完成Day00真实初学者/少量C学生审核、人工独立题评分标准、课程正式版本/质量门、四学生学习与保存测试；未授权不发布。
 - [ ] 管理员处理KNOWN_ISSUES #64：审查公开跟踪课程生成器中的填空参考内容是否需要私有化/历史清理；未授权前不rewrite公开Git历史。

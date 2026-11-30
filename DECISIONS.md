@@ -97,4 +97,10 @@ Token可读取自己的身份/服务器列表，可`POST/DELETE /hub/api/users/<
 `/practice`不要求空格/标点/换行与答案字面完全一致：比较时统一Unicode兼容字符，输出题忽略空白和标点，只要求词元/数字顺序一致；不做错别字/编辑距离猜测。blank代码题优先AST结构相等，避免有效Python代码仅因格式差异判错；若双方均可解析但操作符/结构不同则判错，AST失败时再走容错文本比较。所有处理只tokenize/parse，绝不执行学生输入。Notebook rubric仍由独立AST-only worker评分。
 
 ## D46 V0.6课程草稿与生产挂载隔离
-V0.6要求生产不变，而`curriculum/`是生产Portal/Hub的bind mount。因此尚未审定的课程Notebook/manifest不得写入根`curriculum/releases`或根`curriculum/manifest.json`；V0.6草稿集中放在顶层`staging/v06/`，并使用`published=false`的独立staging manifest。生成器/验收完成且教师明确授权发布后，才做新的版本化release/manifest增量；绝不覆盖旧Day01–19 release或修改学生现有Notebook。内容阶段测试可以把staging目录只读挂到一次性隔离Notebook容器。
+V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mount，普通草稿只放在顶层`staging/v06/`和独立`published=false` staging manifest。不得覆盖旧Day01–19 release或直接改学生Notebook。只有教师明确授权时才做单独版本化manifest增量；正式课程仍须先完成教师审核与质量门，内容测试从staging只读挂到隔离Notebook容器。
+
+## D47 Day00只允许UNVERIFIED无评分预览发布
+2026-11-30用户明确要求部署后，允许把Day00 A/B/C作为有限预览追加到生产manifest；仅当清单明确标记quality gate `UNVERIFIED`、文案声明无自动成绩/掌握度、旧release不覆盖、教师review仍pending时执行。此预览不是V0.6或正式课程验收，不能隐式授权其他V0.6功能/数据库/worker部署。Seeder采用既有add-only策略，发布会在学生下次登录时复制新文件；回滚撤回manifest但不删除任何学生目录已有副本。
+
+## D48 Day00预览使用独立V3修正示例文件覆盖风险
+早期Day00 V2演示曾用`Path.write_text`重写同名样例CSV；为避免学生修改样例文件后重跑被覆盖，V2已从manifest撤回但release/潜在个人副本保留。当前V3改用随release下发的示例CSV只读导入，并用`Path.open('x')`独占创建输出，文件存在则保留。V3放在独立`Day00_V3`目的路径，不覆盖V2/旧课程；下发过程仍add-only。禁止批量清理V2学生副本。

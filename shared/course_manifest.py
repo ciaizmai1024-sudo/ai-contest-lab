@@ -92,6 +92,9 @@ def save(path: str, releases: list) -> None:
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
+    # The manifest is read by non-root Portal users through a read-only curriculum bind mount.
+    # Reuse of a pre-existing restrictive .tmp inode must not make the published catalog unreadable.
+    os.chmod(tmp, 0o644)
     os.replace(tmp, path)
 
 

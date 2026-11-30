@@ -17,3 +17,6 @@ coverage `4/132 = 3.03%`已登记AST判分；其余128份暂未配置。可运�
 每条definition包含notebook_id/release_id/version/relative_path/template SHA/rubric version/question ID/cell id+marker/knowledge_id/points/grader/test ref。公开metadata无expected答案；答案源码在本地忽略的`teacher_resources/grading/`内，worker只读挂载。
 
 本阶段仅AST表达式/statement结构判分，不运行Cell、不信任旧outputs，也不检查生成图/运行时变量实际语义；执行型评分覆盖率当前为0/132。支持率不是课程完成率或掌握率。
+
+## 2026-11-30 V0.6 Day00试运行后更新
+Day00 V3增加3份未评分Python基础Notebook，目前manifest为23个published release/135条Notebook。评分registry仍只有旧Day01四份AST规则（4/135，2.96%）；Day00无grader，执行型评分仍0。V2早期预览已撤回；无真实学生Home批量回填。详见`reports/v06/deployment_smoke.md`。

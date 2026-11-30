@@ -1,16 +1,16 @@
 # V0.6 知识点覆盖基线
 
-**状态：PARTIAL。** 这份报告是ID设计与教材页码起点，不是“60个教师审核能力点已完成”。根manifest有125个不同文字标签（147次引用），旧问库topic registry有97个topic；两者均不是已审核函数/关键参数能力点清单。Day00草案在`staging/v06/curriculum/knowledge/registry.json`试建31个细粒度ID并绑定稳定cell ID；所有ID均为`teacher_review_status=pending`，不计正式能力点覆盖。
+**状态：PARTIAL。** 这份报告是ID设计与教材页码起点，不是“60个教师审核能力点已完成”。根manifest有125个不同文字标签（147次引用），旧问库topic registry有97个topic；两者均不是已审核函数/关键参数能力点清单。Day00 V3 staging registry试建32个细粒度ID并绑定稳定cell ID；所有ID均为`teacher_review_status=pending`，不计正式能力点覆盖。该registry未部署为Portal的正式master registry。
 
 ## Day00草案知识范围
 
-`staging/v06/curriculum/releases/day00-python-foundations-v2`分A/B/C三个Notebook，尚未发布；31个试点ID只存在stage registry，不在正式master registry：
+`staging/v06/curriculum/releases/day00-python-foundations-v3`分A/B/C三个Notebook；课程预览已发布但无评分；32个试点ID只存在stage registry，不在正式master registry：
 
 - A：变量、基本类型、字符串/转换、print、list/tuple/dict。
 - B：if、for/range、索引切片、def/return/default argument、lambda、列表推导式。
 - C：模块导入、Path、CSV、异常、类/对象/self/__init__/继承/super。
 
-Stage registry共31个试点ID（A8/B10/C13），含前置ID、课程文件/稳定cell ID、可核实教材页候选与教师审核状态；31/31已有Notebook cell evidence、正式审核数0。题目/竞赛步骤/隐藏grader链接仍未完成。
+Stage registry共32个试点ID（A8/B10/C14），含前置ID、课程文件/稳定cell ID、可核实教材页候选与教师审核状态；32/32已有Notebook cell evidence、正式审核数0。题目/竞赛步骤/隐藏grader链接仍未完成。
 
 ## 函数/参数级候选ID（待教师确认）
 

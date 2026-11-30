@@ -1,10 +1,10 @@
 # V0.6 每日学习工作台基线
 
-状态：**NOT RUN（新工作台未开发）**；当前只有Day00 A/B/C未发布草稿，不能声称学生个性化工作台已上线。
+状态：**NOT RUN（新工作台未开发）**；Day00 A/B/C有限试运行已发布，但只是一份课程release，不包含学生个性化工作台。
 
 ## 现有可用证据
 
-- 现有学生首页以课程、作业、练习等现有功能为主；Day00尚无根manifest条目，开发草稿不出现在Portal或Hub。
+- 现有学生首页以课程、作业、练习等现有功能为主；Day00试运行在课程目录可见，下一次Hub登录按既有add-only Seeder复制新文件；没有今日个性化路线或任务完成数据。
 - 已有学生Mastery服务/页面能显示有限的PracticeAction、ReviewState及少量Notebook评分参考；这不是今日任务计划，也没有覆盖所有每日课程知识点。
 - 当前Notebook评分为4个Day01登记项；学生成绩页面只反映已登记的AST任务，未配置Notebook不能推算正确率/完成度。
 - `/student/notebooks/`和教师每日进度首版只覆盖注册评分Notebook及文件mtime/评分信息，不提供课程计划、昨日遗留、多来源学习事件、知识点总进度或当日独立测验成绩。
@@ -22,4 +22,4 @@
 | 继续上次位置 | PARTIAL | 材料阅读位置在本地浏览器；Notebook cell/答题学习位置未统一保存 |
 | 教师分别布置路线 | NOT RUN | 需teacher assignment与学习事件权限/审计测试 |
 
-生产环境保持不变；当前不部署该草案或新的Portal页面。
+本次仅增加Day00课程manifest/release；没有部署新的Portal工作台、学习事件或评卷代码。

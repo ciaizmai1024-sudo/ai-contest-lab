@@ -4,16 +4,16 @@
 
 ## 当前真实覆盖
 
-- Published manifest：22 releases/132 Notebook entries，19 daily releases+3 sample releases。
-- `curriculum/grading/notebooks.json`：4份Day01 AST rubric（25小题、30分）；模板SHA登记。
-- AST rule coverage：4/132条manifest Notebook有登记（3.03%）；其余128条未登记。此比例只是manifest registry比例，不是适合自动评分题目的最终分母。
+- Day00发布前基线：22 releases/132 Notebook entries（19 daily+3 sample）。Day00 A/B/C试运行后：23 releases/135 entries。
+- `curriculum/grading/notebooks.json`仍仅有4份Day01 AST rubric（25小题、30分）；Day00 3份Notebook无grader。
+- 当前registry coverage：4/135（2.96%）；131条未登记。执行型评分仍0。比例只是manifest registry比例，不是适合自动评分题目的最终分母。
 - 执行型判题：**0**。当前worker parse/compare AST，不执行学生Notebook，不检查NumPy/Pandas/OpenCV/PyTorch真实输出或隐藏变式。
-- `tools/notebook_grading/coverage_inventory.py`可以独立核manifest/模板hash；新增`tools/courses/audit_curriculum.py`对全部132本做只读结构/内容索引。
-- `Day00`三本V0.6草稿未进生产manifest、无评分注册；空白编程题只供自学/人工评阅，不产生自动分数。
+- `tools/notebook_grading/coverage_inventory.py`可以独立核manifest/模板hash；新增`tools/courses/audit_curriculum.py`；发布前基线审计132本，当前含Day00试运行的manifest共135本。
+- `Day00`三本A/B/C以有限试运行预览加入生产manifest，quality gate标记UNVERIFIED；无评分注册，空白编程题不产生自动分数/成绩/Mastery事件。
 
 ## 分类目标与现状
 
-分类目标：讲解型、AST型、执行型、混合型、人工审核型。现有注册仅标记少量AST题，不足以完成所有132本的教学/评分分类。讲解Notebook不应按0分或任务完成数计。
+分类目标：讲解型、AST型、执行型、混合型、人工审核型。现有注册仅标记少量AST题，不足以完成当前135本的教学/评分分类。讲解Notebook不应按0分或任务完成数计。
 
 执行型worker尚未设计。本轮没有运行`eval/exec`、没有隐藏数据测试、没有timeout/RAM/PID/output强制终止测试，也没有声称死循环可被终止。正确保存输出不能代替重新执行/参考答案测试。Portal不执行学生代码。
 

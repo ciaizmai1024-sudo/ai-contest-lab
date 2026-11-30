@@ -140,3 +140,6 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 
 ## 64. 公开课程生成器源码含填空参考内容（V0.6审计发现，需管理员处理）
 审计检查到Git跟踪的20个`tools/courses/day*.py`生成脚本均含`⟦⦇⦃`教师填空标记及相应完整表达式；这些源码在公开仓库可见。`.gitignore`忽略`teacher_resources/`不能保护已经写进公开生成器的内容。当前V0.6没有新增隐藏评分答案；后续正式隐藏答案/隐藏测试不得放进Git跟踪的生成器或学生镜像。需要管理员决定是否私有仓库/迁移私有rubric/历史清理；未获授权前不改写公开Git历史，也不在此 issue 文本泄露具体答案。
+
+## 65. 已撤回的Day00 V2试运行可能残留在少数学生目录
+Day00 V2短暂发布过，V3现已替换并撤回V2 manifest；本轮没有对真实学生Home做批量seed/清理，但不能排除发布窗口内学生登录获得V2。V2演示cell会重写自己的`data/day00_demo_scores.csv`示例文件；若学生已在V2目录修改过该同名文件，先备份/改名再重跑V2。Seeder add-only不会覆盖课程Notebook本体。当前课程目录仅列V3：V3把CSV随release下发只读为输入，并用`open('x')`创建新输出、已存在时不覆盖。禁止为“清理V2”递归删除用户目录。

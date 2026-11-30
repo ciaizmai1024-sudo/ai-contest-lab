@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
-RELEASE_ID='day00-python-foundations-v2'
+RELEASE_ID='day00-python-foundations-v3'
 
 STAGE_A=[
 ('md',"""# Day00-A｜变量、类型、字符串与容器
@@ -247,23 +247,32 @@ print('Path类型:', type(Path('.')).__name__)"""),
 
 相对路径从当前工作目录开始；`Path.cwd()`无参数，返回当前目录的Path对象；`Path('data') / 'scores.csv'`用平台安全方式拼路径。`Path.exists()`返回bool；`mkdir(parents=True, exist_ok=True)`创建目录，`parents`默认False，`exist_ok`默认False；这里开启后可重复运行。
 
-`Path.write_text(data, encoding='utf-8')`把文字写到文件、返回写入字符数；默认会覆盖同名文件，因此只对本练习新建的`day00_demo_scores.csv`使用。`Path.read_text(encoding='utf-8')`读取全部文字并返回str，路径不存在时抛`FileNotFoundError`。
+`Path.read_text(encoding='utf-8')`读取全部文字并返回str，路径不存在时抛`FileNotFoundError`。文件写入时要小心覆盖：`Path.open('x', encoding='utf-8', newline='')`只在目标不存在时新建；若已存在会抛`FileExistsError`，适合保护学生已有文件。读取用`mode='r'`；`with`结束后文件自动关闭。
 
-CSV（逗号分隔文本）可以用`csv.DictReader(file, delimiter=',')`逐行读取为dict。`fieldnames=None`默认使用首行作为列名；`delimiter=','`指定分隔符；返回的是逐行迭代器，每个字段值通常是str，不会自动转数字。`Path.open('r', encoding='utf-8', newline='')`返回文件对象；用`with`确保关闭文件。`newline=''`是csv模块推荐方式；UTF-8用于本项目中文数据。
+CSV（逗号分隔文本）用`csv.DictReader(file, delimiter=',')`逐行读成dict；`fieldnames=None`默认用首行作为列名，每个字段初始为str。`csv.writer(file, delimiter=',')`返回writer，`writer.writerow(row)`写入一行，默认逗号分隔。文件用`newline=''`是csv模块推荐方式；UTF-8用于本项目中文。
 
-以下代码创建的是个人目录下的合成小文件，不联网、不覆盖课程文件；然后逐行读出姓名和原始成绩文本。"""),
+随课程下发的`data/day00_demo_scores.csv`是只读示例输入，Notebook只读取不重写。另一个写入例子使用独立文件名和`mode='x'`；重复运行会提示文件已存在并保留内容。"""),
 ('code',"""import csv
 from pathlib import Path
 
 data_dir = Path('data')
-data_dir.mkdir(parents=True, exist_ok=True)
 csv_path = data_dir / 'day00_demo_scores.csv'
-csv_path.write_text('name,score\\n小林,85\\n小周,92\\n', encoding='utf-8')
+assert csv_path.exists(), '请从课程目录运行，确认data/day00_demo_scores.csv已下发'
 
 with csv_path.open('r', encoding='utf-8', newline='') as file:
     for row in csv.DictReader(file, delimiter=','):
         print(row, type(row['score']).__name__)  # CSV字段读入后是str"""),
-('md',"""**参数与返回值**：`DictReader(f, fieldnames=None, restkey=None, restval=None, dialect='excel', ... )`；本例省略`fieldnames`，所以首行作为字段名；传入`delimiter=','`表示逗号分隔。迭代产生dict。`Path.open`返回文本文件对象。
+('code',"""output_path = data_dir / 'day00_student_output.csv'
+try:
+    # mode='x' 只创建新文件；若同名文件已存在，绝不会覆盖。
+    with output_path.open('x', encoding='utf-8', newline='') as file:
+        writer = csv.writer(file, delimiter=',')
+        writer.writerow(['name', 'score'])
+        writer.writerow(['小林', 85])
+    print('创建新示例:', output_path.name)
+except FileExistsError:
+    print('输出文件已存在，保留原内容:', output_path.name)"""),
+('md',"""**参数与返回值**：`DictReader(f, fieldnames=None, restkey=None, restval=None, dialect='excel', ... )`；本例省略`fieldnames`，所以首行作为字段名；传入`delimiter=','`表示逗号分隔。迭代产生dict。`Path.open`返回文本文件对象。`writer.writerow(row)`写一行，返回写入字符数。
 
 **典型错误**：路径不存在会`FileNotFoundError`；忘记编码可能乱码；把字符串成绩直接和整数相加会`TypeError`。先检查当前目录，再按实际问题修复。"""),
 ('code',"""from pathlib import Path
@@ -274,8 +283,8 @@ try:
 except FileNotFoundError as err:
     print(type(err).__name__, '请检查文件名和当前目录')
 
-# 修复：使用上一节创建的csv_path，并确认它存在。
-print(csv_path.exists(), csv_path.name)"""),
+# 修复：检查随课程下发的输入文件，并用Path读取纯文本。
+print(csv_path.exists(), csv_path.name, csv_path.read_text(encoding='utf-8').splitlines()[0])"""),
 ('md',"""## 3. 异常处理：只处理预计会发生的错误
 
 `try`包住可能失败的语句；`except ValueError`只处理数值转换失败；`finally`无论是否异常都会执行，常用于清理（文件用`with`更省心）。异常对象提供错误信息，但不应吞掉所有错误。
@@ -366,8 +375,9 @@ KNOWLEDGE_POINTS=[
  {'id':'python.module.import_alias','phase':'C','anchor':'## 1. import','title':'模块导入与别名','prerequisites':['python.variable.assignment'],'material_pages':[]},
  {'id':'python.path.cwd_relative','phase':'C','anchor':'## 2. Path与CSV文件','title':'工作目录与相对路径','prerequisites':['python.module.import_alias'],'material_pages':['ai_competition_quickstart_60p.pdf:p10-11','python_ai_competition_practice_student_123p.pdf:p20-23']},
  {'id':'python.path.exists_mkdir','phase':'C','anchor':'## 2. Path与CSV文件','title':'Path检查与创建目录','prerequisites':['python.path.cwd_relative'],'material_pages':['python_ai_competition_practice_student_123p.pdf:p20-23']},
- {'id':'python.path.read_write_text','phase':'C','anchor':'## 2. Path与CSV文件','title':'Path读写文本','prerequisites':['python.path.cwd_relative'],'material_pages':['python_ai_competition_practice_student_123p.pdf:p20-23']},
- {'id':'python.csv.DictReader','phase':'C','anchor':'## 2. Path与CSV文件','title':'CSV字段读取','prerequisites':['python.path.read_write_text','python.dict.key_lookup'],'material_pages':['ai_competition_quickstart_60p.pdf:p10-11','python_ai_competition_practice_student_123p.pdf:p20-23']},
+ {'id':'python.path.open_mode','phase':'C','anchor':'## 2. Path与CSV文件','title':'Path读写/独占创建模式','prerequisites':['python.path.cwd_relative'],'material_pages':['python_ai_competition_practice_student_123p.pdf:p20-23']},
+ {'id':'python.csv.writerow','phase':'C','anchor':'## 2. Path与CSV文件','title':'CSV逐行写入与不覆盖','prerequisites':['python.path.open_mode','python.csv.DictReader'],'material_pages':['ai_competition_quickstart_60p.pdf:p10-11']},
+ {'id':'python.csv.DictReader','phase':'C','anchor':'## 2. Path与CSV文件','title':'CSV字段读取','prerequisites':['python.path.open_mode','python.dict.key_lookup'],'material_pages':['ai_competition_quickstart_60p.pdf:p10-11','python_ai_competition_practice_student_123p.pdf:p20-23']},
  {'id':'python.csv.text_conversion','phase':'C','anchor':'## 3. 异常处理','title':'CSV字符串转数值','prerequisites':['python.csv.DictReader','python.type.convert'],'material_pages':['python_ai_competition_quickstart_60p.pdf:p10-11']},
  {'id':'python.exception.try_except','phase':'C','anchor':'## 3. 异常处理','title':'捕获指定异常','prerequisites':['python.type.convert'],'material_pages':[]},
  {'id':'python.exception.finally','phase':'C','anchor':'## 3. 异常处理','title':'finally清理路径','prerequisites':['python.exception.try_except'],'material_pages':[]},
@@ -425,7 +435,7 @@ ROUTE_MD="""# Day00 今日学习路线（V0.6试运行预览）
 
 每段先阅读生活化解释和C/Python对照，再运行示例、修改输入、做即时理解题，最后完成无程序骨架的空白编程任务。保存Notebook后自行检查任务条件；本草稿尚无自动评分rubric，因此不会生成伪成绩或掌握度。
 
-旧版关系：Day00是新增前置课程，没有旧Day00成绩迁移。Day01–Day19原release ID和学生文件保持不动；本试运行release为新ID，不覆盖既有课程文件。
+版本关系：Day00 V3是当前试运行预览；早期V2预览如已下发到学生目录应保留，不覆盖、不删除。Day01–Day19原release ID和学生文件保持不动；V3写入独立`Day00_V3`路径。
 """
 SUMMARY_MD="""# Day00 Python基础知识点总结（V0.6试运行）
 
@@ -460,6 +470,9 @@ def build_stage(stage_root: Path) -> tuple[list[Path],Path]:
     written=build(release)
     (release/'00_今日学习路线.md').write_text(ROUTE_MD,encoding='utf-8')
     (release/'12_今日知识点总结.md').write_text(SUMMARY_MD,encoding='utf-8')
+    data_dir=release/'data'
+    data_dir.mkdir(parents=True,exist_ok=True)
+    (data_dir/'day00_demo_scores.csv').write_text('name,score\\n小林,85\\n小周,92\\n小吴,八十\\n',encoding='utf-8')
     # Build a small ability-level registry pilot and bind each point to stable cell IDs.
     registry=[]
     for point in KNOWLEDGE_POINTS:
@@ -480,10 +493,10 @@ def build_stage(stage_root: Path) -> tuple[list[Path],Path]:
     sys.path.insert(0,str(ROOT/'shared'))
     import course_manifest
     entry={'release_id':RELEASE_ID,'module':'module1','day':0,'title':'Python基础三阶段（试运行预览）',
-           'description':'零基础前置A/B/C，可分段独立学习；本试运行无自动评分，不计入成绩或掌握度。','version':'2',
-           'destination':'模块零Python基础/Day00_V2','knowledge_points':['Python基础-A数据与容器','Python基础-B流程与函数','Python基础-C文件与对象'],
+           'description':'零基础前置A/B/C，可分段独立学习；本试运行无自动评分，不计入成绩或掌握度。','version':'3',
+           'destination':'模块零Python基础/Day00_V3','knowledge_points':['Python基础-A数据与容器','Python基础-B流程与函数','Python基础-C文件与对象'],
            'prerequisites':[],'notebooks':[p.name for p in written],
-           'datasets':[],'estimated_minutes':180,'difficulty':'入门',
+           'datasets':['data/day00_demo_scores.csv'],'estimated_minutes':180,'difficulty':'入门',
            'checksum':course_manifest.tree_checksum(str(release)),
            'quality_gates':[{'result':'NOT RUN','reason':'draft; await teacher review and gated execution'}],
            'published':False}
@@ -497,13 +510,13 @@ def build_stage(stage_root: Path) -> tuple[list[Path],Path]:
       'day14-pytorch-tensor','day15-pytorch-dataset','day16-pytorch-cnn','day17-pytorch-training',
       'day18-pytorch-save-eval','day19-pytorch-predict']
     mapping={'status':'preview-release; existing published releases are not replaced',
-             'new_release_id':RELEASE_ID,'old_day00_release_id':None,
+             'new_release_id':RELEASE_ID,'old_day00_release_id':'day00-python-foundations-v2',
              'existing_day01_day19':{rid:{'legacy_release_id':rid,'v06_replacement_id':None,
                  'status':'unchanged; no V2 replacement has been built'} for rid in old_release_ids}}
     map_path=stage_root/'legacy_course_id_map.json'
     map_path.write_text(json.dumps(mapping,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     readme=stage_root/'README.md'
-    readme.write_text('# V0.6 staging\n\n此处是未发布草稿，位于生产容器curriculum bind mount之外。根manifest/releases未变更。\n',encoding='utf-8')
+    readme.write_text('# V0.6 staging\n\n此目录保存Day00未发布草稿副本（staging manifest仍published=false），位于生产curriculum bind mount之外。生产另有教师授权的UNVERIFIED Day00无评分preview release；修改此staging副本不会自动更新生产。其余V0.6功能仍未部署。\n',encoding='utf-8')
     return written,manifest_path
 
 
@@ -519,7 +532,7 @@ def main() -> None:
     for path in written:print(path.name)
     print('route: 00_今日学习路线.md; summary: 12_今日知识点总结.md')
     print(f'staging manifest: {manifest_path.relative_to(ROOT)} (published=false)')
-    print('No production curriculum manifest, existing release, or student Notebook was modified.')
+    print('This command only rebuilds the staging tree; its manifest remains published=false and it does not mutate production.')
 
 
 if __name__=='__main__':

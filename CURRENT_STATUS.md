@@ -89,7 +89,7 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 未验证：真实VS Code/PyCharm客户端NOT RUN；`ADMIN_TOKEN`端到端NOT RUN；`IDE_ENABLED=0`只有手工验证。证据与矩阵见`reports/v04/ide_token.md`，教程见`docs/IDE连接教程.md`。
 
 ## V0.5阶段状态（2026-11-29：生产已增量上线专项练习格式容错判分；其余新功能未部署）
-- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`；生产Portal当前Image ID `sha256:b8a5b5b34c05413ea14bf825b7028a161c87ea557fdb7f298484b3d05e94a205`，基于旧生产`d3f452c`仅叠加Practice评分补丁。当前容器不含Notebook grader/日报/40实验/Mastery等dev新功能；保留回滚tag见`reports/v05/deployment_smoke.md`。
+- 起始基线HEAD `de6b9af0ac38eae1137617154281fde79e6ef986`；生产Portal当前Image ID `sha256:b8a5b5b34c05413ea14bf825b7028a161c87ea557fdb7f298484b3d05e94a205`，基于旧生产`d3f452c`叠加Practice评分补丁。2026-11-30另增量发布Day00无评分UNVERIFIED课程preview（manifest23/135），未重建Portal。当前容器不含Notebook grader/日报/40实验/Mastery等dev新功能；回滚见`reports/v05/deployment_smoke.md`和`reports/v06/deployment_smoke.md`。
 - 知识注册：97个现有题库topic稳定ID，285/285题映射，历史qid不变；真实教材章节已关联，未推断学生掌握度。
 - 学生教材目录/阅读：真实60页与123页学生PDF、页码目录和10个Notebook现已部署；入口`/materials/`，reader/file/notebook子路由。进度/收藏存当前浏览器且按用户ID隔开。教师答案PDF未提交。
 - 生产交互课堂目前有已部署的8个NumPy实验；开发分支已扩成40个实验路由/本地计算，待完整验收后再更新生产。
@@ -109,10 +109,10 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 学生端与教师端 19 个模板统一重排（侧栏导航分组 + 当前项高亮、表格有表头与状态 pill、按钮化的主操作、空状态、筛选条、统计块），业务文案与语义未改；Portal 仍不执行学生代码，无新增 JS 框架、无外部资源。
 - 验证：unit 54、集成 77 全 PASS；`tools/ui_smoke.py` 逐页 200。浏览器截图/窄屏 NOT RUN（KNOWN_ISSUES #55）；`test_unified_env` 未重跑（#45）。
 
-## V0.6首轮（2026-11-29，开发中，生产未改）
+## V0.6首轮（2026-11-30，Day00有限试运行已部署，其余功能仍开发中）
 - 启动前按要求确认工作树干净、`git fetch`、`git pull --ff-only`；基线`711b38506feda4fa90f881392c40d58bf638e626`。
 - 新增只读课程审计器，逐本解析manifest全部132份Notebook：22 releases（19天课+3样题）、0缺失；输出`reports/v06/curriculum_audit.md`与逐本JSON。审计结论为PARTIAL：结构统计齐全，教师逐知识点审校/隐藏答案语义复核仍继续。
-- Day00 A/B/C三阶段课程draft放在`staging/v06/`，该目录不属于生产curriculum bind mount；附路线、总结、未发布stage manifest、旧ID保持映射及31个pending审核的细粒度能力ID/稳定cell链接。旧Day01–Day19/student files未改。
-- 测试：host完整unit 119（114 PASS、5 SQLAlchemy worker测试host缺依赖SKIP）；课程审计+Day00生成器5项PASS；三份Day00 Notebook在无网络、1CPU/1GiB Notebook镜像顺序执行，各0 error output。Playwright/四人运行/自动评分未测；Day00当前无grader。
+- Day00 A/B/C在教师明确要求后以UNVERIFIED无评分试运行发布到`curriculum/releases/day00-python-foundations-v3`；生产manifest现23个published release/135个Notebook（另保留published=false的V2记录）。V2已撤回，root release/任何潜在学生副本不删除；V3 source/32个pending审核能力ID在`staging/v06/`，新登录add-only发放。本轮没有批量触碰真实学生Home。
+- 测试：host完整unit 120（115 PASS、5 SQLAlchemy worker测试host缺依赖SKIP）；审计+Day00生成器5项、manifest权限回归1项PASS；三份Day00 Notebook在无网络、1CPU/1GiB镜像执行均0 error。生产课程列表/详情HTTP与临时目录Seeder幂等、不覆盖测试PASS；Playwright/四人运行/自动评分未测，Day00无grader。
 - 实际课程缺口：Day01实训用`genfromtxt/delimiter/skip_header/nan_to_num/[::-1]`，课程讲解未教，教材有对应页但未接路线；Day16引用manifest不存在的Day20；19份“独立实训”仍有代码骨架和填空，真正无骨架独立编程为0。细节见`reports/v06/`。
-- 未完成：≥60教师审核函数/参数级知识点、Day01–19 V2增量发布、执行型判题worker、追加式全学习事件、教师完整每日计划/历史/曲线、复习变式、四学生V0.6评分/自动收卷。审计发现公开旧课程生成器包含填空参考内容（KNOWN_ISSUES #64），待管理员决策历史清理；本轮未扩散新隐藏答案。没有生产发布。
+- 未完成：≥60教师审核函数/参数级知识点、Day01–20 V2增量发布、执行型判题worker、追加式全学习事件、教师完整每日计划/历史/曲线、复习变式、四学生V0.6评分/自动收卷。Day00只作UNVERIFIED无评分预览，32 IDs逐点审核仍pending。审计发现公开旧生成器含填空参考内容（KNOWN_ISSUES #64），待管理员决策历史清理；没有向V0.6新生成器加入隐藏答案。

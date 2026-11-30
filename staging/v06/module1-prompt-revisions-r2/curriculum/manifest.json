@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "releases": [
+    {
+      "release_id": "day02-pandas-v1-v2",
+      "module": "module1",
+      "day": 2,
+      "title": "Pandas读取与表格探索V2",
+      "description": "未发布V2题干澄清预览；旧release保留。",
+      "version": "2",
+      "destination": "模块一专项训练V2/Day02_Pandas_V2",
+      "knowledge_points": [
+        "Series",
+        "DataFrame",
+        "read_csv",
+        "shape",
+        "head",
+        "info",
+        "describe",
+        "取列取行"
+      ],
+      "prerequisites": [
+        "day01-numpy-v1"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_代码填空.ipynb",
+        "05_错误修复.ipynb",
+        "06_独立实训.ipynb",
+        "07_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day02_students.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "e86ff525aaadd73e304665b739e7741136e9b36d3647fbc68549ed120120a516",
+        "files": 10
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; prompt clarity edits only"
+        }
+      ],
+      "published": false
+    },
+    {
+      "release_id": "day03-data-cleaning-v2",
+      "module": "module1",
+      "day": 3,
+      "title": "Pandas缺失值与重复清洗V2",
+      "description": "未发布V2题干澄清预览；旧release保留。",
+      "version": "2",
+      "destination": "模块一专项训练V2/Day03_数据清洗_V2",
+      "knowledge_points": [
+        "缺失值",
+        "空字符串",
+        "to_numeric",
+        "dropna",
+        "fillna",
+        "drop_duplicates",
+        "astype"
+      ],
+      "prerequisites": [
+        "day02-pandas-v1"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day03_scores.csv",
+        "data/day03_telco.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "993db9b2bbec2eae4aad15caf7acdaf76240c0b6bb07008cde0e6d3d66a0e0eb",
+        "files": 13
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; prompt clarity edits only"
+        }
+      ],
+      "published": false
+    },
+    {
+      "release_id": "day04-boolean-iqr-v2",
+      "module": "module1",
+      "day": 4,
+      "title": "布尔筛选与IQR边界V2",
+      "description": "未发布V2题干澄清预览；旧release保留。",
+      "version": "2",
+      "destination": "模块一专项训练V2/Day04_布尔与IQR_V2",
+      "knowledge_points": [
+        "布尔索引",
+        "quantile",
+        "IQR",
+        "异常值",
+        "sort_values"
+      ],
+      "prerequisites": [
+        "day03-data-cleaning"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day04_money.csv",
+        "data/day04_telco_subset.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "ccf21c7d1ac7649902625ddce89dc9bf9ae33937efe00d0c474a53ef2a9238be",
+        "files": 13
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; prompt clarity edits only"
+        }
+      ],
+      "published": false
+    },
+    {
+      "release_id": "day06-matplotlib-v2",
+      "module": "module1",
+      "day": 6,
+      "title": "Matplotlib图表基础V2",
+      "description": "未发布V2题干澄清预览；旧release保留。",
+      "version": "2",
+      "destination": "模块一专项训练V2/Day06_Matplotlib_V2",
+      "knowledge_points": [
+        "bar",
+        "hist",
+        "plot",
+        "subplots",
+        "savefig",
+        "图例"
+      ],
+      "prerequisites": [
+        "day05-feature-engineering"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day06_sales.csv",
+        "data/day06_scores.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "ce579110d5a3e1490d2903410b740fc6bd139611b503d05d9b5dfd3e732b70e3",
+        "files": 13
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; prompt clarity edits only"
+        }
+      ],
+      "published": false
+    },
+    {
+      "release_id": "day07-seaborn-v2",
+      "module": "module1",
+      "day": 7,
+      "title": "Seaborn类别统计图V2",
+      "description": "未发布V2题干澄清预览；旧release保留。",
+      "version": "2",
+      "destination": "模块一专项训练V2/Day07_Seaborn_V2",
+      "knowledge_points": [
+        "countplot",
+        "hue",
+        "boxplot",
+        "histplot",
+        "crosstab",
+        "heatmap"
+      ],
+      "prerequisites": [
+        "day06-matplotlib"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day07_scores.csv",
+        "data/day07_telco.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "eaa666116b97e22cbdf370a4512ec50eb9ef2112ce28a31092c3859de8189a5f",
+        "files": 13
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; prompt clarity edits only"
+        }
+      ],
+      "published": false
+    },
+    {
+      "release_id": "day08-sklearn-v2",
+      "module": "module1",
+      "day": 8,
+      "title": "机器学习预处理与随机森林V2",
+      "description": "未发布V2题干澄清预览；旧release保留。",
+      "version": "2",
+      "destination": "模块一专项训练V2/Day08_Sklearn_V2",
+      "knowledge_points": [
+        "get_dummies",
+        "train_test_split",
+        "StandardScaler",
+        "RandomForest",
+        "feature_importances_"
+      ],
+      "prerequisites": [
+        "day07-seaborn"
+      ],
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day08_customers.csv"
+      ],
+      "estimated_minutes": 260,
+      "difficulty": "进阶",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "fa6c78348970792e592c170c50a07e388d45119fd910496947da3d977bb52702",
+        "files": 12
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; prompt clarity edits only"
+        }
+      ],
+      "published": false
+    }
+  ]
+}

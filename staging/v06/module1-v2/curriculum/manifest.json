@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "releases": [
+    {
+      "release_id": "day09-module1-mock-v2",
+      "module": "module1",
+      "day": 9,
+      "title": "模块一综合流程V2（未发布草稿）",
+      "description": "V2 staging；改进提示和数据泄漏流程，独立编程无骨架。",
+      "version": "2",
+      "destination": "模块一专项训练V2/Day09_综合流程",
+      "knowledge_points": [
+        "完整流程",
+        "IQR",
+        "apply",
+        "crosstab",
+        "RandomForest",
+        "feature_importances_"
+      ],
+      "prerequisites": [
+        "day01-numpy-v1",
+        "day02-pandas-v1",
+        "day03-data-cleaning",
+        "day04-boolean-iqr",
+        "day05-feature-engineering",
+        "day08-sklearn"
+      ],
+      "notebooks": [
+        "01_前置知识复习.ipynb",
+        "02_知识点详细讲解.ipynb",
+        "03_代码阅读与输出预测.ipynb",
+        "04_函数名专项填空.ipynb",
+        "05_参数专项填空.ipynb",
+        "06_完整代码补全.ipynb",
+        "07_错误诊断与修复.ipynb",
+        "08_引导式实训.ipynb",
+        "09_独立编程.ipynb",
+        "10_竞赛限时测试.ipynb"
+      ],
+      "datasets": [
+        "data/day09_customers.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "综合",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "4478ac80df3f7e51c018209657d1968290e26b9b1313c420626491c84fd38593",
+        "files": 15
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; no answer grader/teacher review"
+        }
+      ],
+      "published": false
+    }
+  ]
+}

@@ -516,7 +516,18 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 ## 模块一题目表述修订试点
 - PASS：模块一published manifest 63份Notebook逐本结构解析；`tests.unit.test_module1_clarity`两项通过，覆盖staging不覆盖、代码行不变和边界文字。
 - PASS：离线Notebook镜像Pandas实际验证金额199/200/201分类为小额/大额/大额。
-- PASS：host完整unit 124项，119 PASS、5 SKIP（宿主缺SQLAlchemy）。
+- PASS：host完整unit 130项，125 PASS、5 SKIP（宿主缺SQLAlchemy）。
 - NOT RUN：全部模块一逐题人工审校/参考答案执行/真实学生试读与正式发布。生产目录及学生现有文件未修改。
 - PASS：Day05 staging讲解Notebook在离线Notebook镜像（1CPU、1GiB）执行18 cell、0 error outputs；扩展测试对5份练习Notebook验证原可执行代码行不变。完整63本教学审校、练习参考答案运行和生产部署 NOT RUN。
-- PASS：Day01 staging讲解Notebook在无网络、1CPU/1GiB镜像干净内核执行27 cell、0 error output；3项模块一单测PASS。host完整unit 124项，119 PASS、5 SKIP（宿主缺SQLAlchemy）。未执行Day01练习参考答案或对其他Notebook逐题完成审校。
+- PASS：Day01 staging讲解Notebook在无网络、1CPU/1GiB镜像干净内核执行27 cell、0 error output；3项模块一单测PASS。未执行Day01练习参考答案或对其他Notebook逐题完成审校。
+- PASS：`tests.unit.test_module1_prompt_patches_v06` 2项验证Day02–Day04、Day06–Day08 V2提示副本的可执行代码token不变；6个讲解Notebook离线执行0 error outputs；内容仅在staging、未发布。
+- PASS：当前host完整unit 130项，125 PASS、5 SKIP（宿主缺SQLAlchemy）。
+
+## 模块一63本题干审计续做（开发staging，生产未动）
+- PASS：`tools/courses/audit_module1_questions_v06.py`针对63本输出331处code blank的题干/cell ID清单；当前115处启发式flags，其中76处同代码行未识别提示文本（包括官方样题PDF另有题意的16处，不能直接认定为缺陷）。Day09旧`03/04/05/07/08`独立明确有59处裸编号提示。
+- PASS：Day09 V2 10个标准编号Notebook仅在`staging/v06/module1-v2`，manifest `published=false`；修复X标签泄漏和Scaler数据泄漏，补全题干，新增无骨架独立任务。原Day09 root release未改。
+- PASS：Day09 V2前置/讲解/阅读/独立4本干净内核0 errors；用不入库参考填法填满限时测试19个空位后运行，所有断言通过、0 error output。
+- PASS：Day02–04/Day06–08的6个staging V2版本prompt patch保持可执行Python token不变；六份讲解及Day01–Day09整合包的九份知识点讲解Notebook均在离线镜像执行0 errors（Day09详细讲解32 cells）。
+- PASS：`staging/v06/module1-autonomy-v2/`包含Day01–Day09九个V2 release和无代码骨架独立任务；9份空白独立Notebook离线执行0 errors。仅验证空白Notebook能运行，不等于题目解法正确、质量门通过或人工评分。
+- PASS：`tests.unit.test_module1_independent_v06` 2项验证九release均published=false、空白代码区、校验和和staging来源未变。
+- PASS：最新host完整unit 132项，127 PASS、5因宿主缺SQLAlchemy而SKIP。逐题教研审核、全部独立题参考解/错误变式、教师rubric、学生试读NOT RUN；V2未发布生产。

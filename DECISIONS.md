@@ -107,3 +107,6 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D49 JupyterHub浏览器链接：用户服务器在`/user/`，`/hub/`只作控制面
 浏览器个人Notebook服务器路径是`/user/<username>/...`，不是`/hub/user/<username>/...`。Hub本身的`/hub/`用于控制面API/Token。生成课程、学生工作目录、IDE说明及Notebook评卷链接应统一调用`portal.app.services.notebook_urls`或等效helper；回归测试禁止生成`/hub/user/`。2026-11-30按用户报告以最小Portal overlay修复生产，未重建Hub/Nginx。
+
+## D50 模块一V2暂以九课整合草稿迭代，不发布、不评分
+在63本题目逐题审核未完成前，Day01–Day09所有新增/改写内容只进入`staging/v06/module1-autonomy-v2/`独立release set（9 entries均`published=false`）。各课新增无代码骨架独立编程任务，Day02–Day08另有渐进API讲解；现阶段隔离执行只验证教学示例与空白Notebook无错误，不验证未提供的参考答案或学习者解法。教师评分rubric/题目边界/参考答案验证和学生试读未完成；root旧release、生产manifest与学生Home保持不动。课程发布必须逐题审核、完成质量门并获得明确授权，不由staging smoke隐式授权。

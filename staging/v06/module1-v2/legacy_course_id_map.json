@@ -1,0 +1,20 @@
+{
+  "old_release_id": "day09-module1-mock",
+  "new_release_id": "day09-module1-mock-v2",
+  "old_to_new_files": {
+    "01_知识点讲解.ipynb": "02_知识点详细讲解.ipynb",
+    "03_函数名填空.ipynb": "04_函数名专项填空.ipynb",
+    "04_参数填空.ipynb": "05_参数专项填空.ipynb",
+    "05_完整代码补全.ipynb": "06_完整代码补全.ipynb",
+    "06_错误修复.ipynb": "07_错误诊断与修复.ipynb",
+    "07_独立实训.ipynb": "08_引导式实训.ipynb",
+    "08_限时测试.ipynb": "10_竞赛限时测试.ipynb"
+  },
+  "new_files": [
+    "01_前置知识复习.ipynb",
+    "03_代码阅读与输出预测.ipynb",
+    "09_独立编程.ipynb",
+    "10_竞赛限时测试.ipynb"
+  ],
+  "unscored_dynamic_review": "11_错题强化动态生成尚未实现；不提供静态文件冒充动态回顾。"
+}

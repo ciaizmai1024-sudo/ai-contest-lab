@@ -1,0 +1,34 @@
+{
+  "mapping": {
+    "day02-pandas-v1": {
+      "old_release_id": "day02-pandas-v1",
+      "v06_release_id": "day02-pandas-v1-v2",
+      "status": "staged unpublished; old copy preserved"
+    },
+    "day03-data-cleaning": {
+      "old_release_id": "day03-data-cleaning",
+      "v06_release_id": "day03-data-cleaning-v2",
+      "status": "staged unpublished; old copy preserved"
+    },
+    "day04-boolean-iqr": {
+      "old_release_id": "day04-boolean-iqr",
+      "v06_release_id": "day04-boolean-iqr-v2",
+      "status": "staged unpublished; old copy preserved"
+    },
+    "day06-matplotlib": {
+      "old_release_id": "day06-matplotlib",
+      "v06_release_id": "day06-matplotlib-v2",
+      "status": "staged unpublished; old copy preserved"
+    },
+    "day07-seaborn": {
+      "old_release_id": "day07-seaborn",
+      "v06_release_id": "day07-seaborn-v2",
+      "status": "staged unpublished; old copy preserved"
+    },
+    "day08-sklearn": {
+      "old_release_id": "day08-sklearn",
+      "v06_release_id": "day08-sklearn-v2",
+      "status": "staged unpublished; old copy preserved"
+    }
+  }
+}

@@ -198,12 +198,18 @@
 - Day00发布前审计发现19份“独立实训”全都有程序骨架/填空、真独立编程题0；Day01核心API课程中未教、Day16引用缺失Day20；评分注册4/132 AST、执行型0。当前Day00 preview后manifest135本、评分4/135；不把标签数等同能力点。
 - 新增Day00 A/B/C路线/总结/manifest ID map；V3 staging registry有32个函数/参数级试点ID并链接稳定cell，审核状态全pending。三份Notebook在无网络、1CPU/1GiB镜像执行0 error outputs，无评分rubric。
 - 用户授权后发布Day00无评分V3 preview，`quality_gates=UNVERIFIED`；早期V2撤回为published=false并保留release/学生副本。root manifest当前24条记录（23 published）/135 Notebook。备份/回滚与生产HTTP/Seeder smoke见`reports/v06/deployment_smoke.md`；无DB迁移、未重启Portal/Hub/nginx/Postgres、未批量改学生Home。
-- 本轮host unit 121（116 PASS、5 SQLAlchemy相关SKIP）；审计、Day00生成器、manifest权限与user-URL回归测试通过。后续仍需教师review/正式quality gates及P0 Day01、LearningEvent、执行隔离grader；不能宣称V0.6完成。
+- 本轮host unit 130（125 PASS、5 SQLAlchemy相关SKIP）；审计、Day00生成器、manifest权限与user-URL回归测试通过。后续仍需教师review/正式quality gates及P0 Day01、LearningEvent、执行隔离grader；不能宣称V0.6完成。
 - 2026-11-30修复生产Portal“实验环境”链接404：`/hub/user/`改为正确的`/user/`，旧生产镜像最小overlay；公开Health/课程页/IDE说明与user-server日志验证通过，受影响学生本人重试NOT RUN。详见`reports/v06/deployment_smoke.md`。
 
 ## 模块一题意清晰度修订（开发中）
 - 只读解析当前模块一63份published Notebook，生成 `reports/v06/module1_notebook_inventory.json`；结构清点不等于逐题教研审核。
 - Day05函数名/参数/完整代码补全三个Notebook的部分提示在 `staging/v06/module1-clarity/day05-feature-engineering-v2/` 进行增量修订，明确金额200阈值及边界，增加不同数据的apply/lambda讲解；未更改原有代码或生产课程。
-- 新增3项测试PASS；host unit 124项（119 PASS、5 SKIP），Notebook镜像实际验证199/200/201分类边界PASS。模块一其余题目逐题审核、参考答案执行、正式发布仍未完成。
+- 新增3项测试PASS；host unit 130项（125 PASS、5 SKIP），Notebook镜像实际验证199/200/201分类边界PASS。模块一其余题目逐题审核、参考答案执行、正式发布仍未完成。
 - 继续修订Day05 staging：补充groupby/value_counts讲解与即时理解题；明确引导实训的合同映射和区间边界、限时测试的金额分类与渠道映射，并把误称独立的实训标为引导式。练习代码保持不变；讲解Notebook离线镜像18 cell/0 errors。63本的逐题审核和系统重写仍未完成。
 - 继续补充Day01独立staging讲解：CSV读取/表头与分隔符、缺失值与axis、nan_to_num哨兵值限制、负步长切片，均有可运行例子和即时思考；保留旧单元与练习文件。离线Notebook镜像执行27 cell、0 error；模块一其余题目逐题审校仍未完成。
+- 最新继续：Day09 V2 staging将旧课59个裸编号补为可执行任务说明，独立实训改标引导式并另加无骨架综合编程；修正ChurnFlag标签泄漏与StandardScaler先fit全数据的泄漏。V2前置/讲解/代码阅读/独立任务4本clean-kernel PASS；临时填齐限时题19个空位，模型准确率断言通过。root旧Day09未改、V2 manifest published=false。
+- 同一轮继续对Day02–Day04、Day06–Day08提示/前置说明补充，生成6个未发布版本化副本；测试保证原可执行代码token不变。模块一63本的逐题系统重写仍未完成。
+- 最新续做：整合V2草稿`staging/v06/module1-autonomy-v2/`，Day01–Day09每课新增无代码骨架`09_独立编程.ipynb`；Day02–Day08知识点讲解追加参数/默认值/返回类型、逐步示例、错误与即时检查，Day03讲解处理“82分”等带单位数据。旧Day01–Day09 release未改。
+- 隔离Notebook镜像：Day01–Day08的讲解Notebook各0 error outputs，Day09详细讲解32 cell/0 errors；9份空白独立任务Notebook均运行0 errors（只验证空白Notebook，不是题目参考解正确性）。Day03清洗示例含可用数值断言。模块一V2九个release全部published=false、rubric/人工评分标准NOT RUN。
+- 逐题审计脚本按同一注释适用于连续多个空位改进：当前63本共331个code blank，115处启发式flags、76处同代码行未识别提示（含官方PDF另有题意的样题空位）；不是已确认缺陷清单。
+- 最新host unit完整运行132项，127 PASS、5因宿主缺SQLAlchemy而SKIP；`git diff --check`通过，生产`curriculum/`无本轮修改。63本逐题人工审核/所有独立任务参考解/学生试读/正式质量门仍NOT RUN，未发布。

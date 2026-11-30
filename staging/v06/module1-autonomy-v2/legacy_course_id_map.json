@@ -1,0 +1,41 @@
+{
+  "status": "staging-only; old releases remain active",
+  "mapping": {
+    "day01-numpy-v1": {
+      "new_release_id": "day01-numpy-v1-v2",
+      "status": "staging-only, published=false"
+    },
+    "day02-pandas-v1": {
+      "new_release_id": "day02-pandas-v1-v2",
+      "status": "staging-only, published=false"
+    },
+    "day03-data-cleaning": {
+      "new_release_id": "day03-data-cleaning-v2",
+      "status": "staging-only, published=false"
+    },
+    "day04-boolean-iqr": {
+      "new_release_id": "day04-boolean-iqr-v2",
+      "status": "staging-only, published=false"
+    },
+    "day05-feature-engineering": {
+      "new_release_id": "day05-feature-engineering-v2",
+      "status": "staging-only, published=false"
+    },
+    "day06-matplotlib": {
+      "new_release_id": "day06-matplotlib-v2",
+      "status": "staging-only, published=false"
+    },
+    "day07-seaborn": {
+      "new_release_id": "day07-seaborn-v2",
+      "status": "staging-only, published=false"
+    },
+    "day08-sklearn": {
+      "new_release_id": "day08-sklearn-v2",
+      "status": "staging-only, published=false"
+    },
+    "day09-module1-mock": {
+      "new_release_id": "day09-module1-mock-v2",
+      "status": "staging-only, published=false"
+    }
+  }
+}

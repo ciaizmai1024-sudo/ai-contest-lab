@@ -1,0 +1,17 @@
+{
+  "status": "staging-only; production curriculum contains only the Day00 UNVERIFIED preview, no Day01–Day09 V2 entries",
+  "module1_v2_staged_bundle": "staging/v06/module1-autonomy-v2/curriculum/manifest.json",
+  "courses": {
+    "day01-numpy-v1": {"v06_release_id": "day01-numpy-v1-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day01-numpy-v1-v2", "status": "lesson/API supplement + unscaffolded independent task; NOT RUN quality gates"},
+    "day02-pandas-v1": {"v06_release_id": "day02-pandas-v1-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day02-pandas-v1-v2", "status": "prompt/lesson supplement + independent task; NOT RUN quality gates"},
+    "day03-data-cleaning": {"v06_release_id": "day03-data-cleaning-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day03-data-cleaning-v2", "status": "prompt supplement + independent task; NOT RUN quality gates"},
+    "day04-boolean-iqr": {"v06_release_id": "day04-boolean-iqr-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day04-boolean-iqr-v2", "status": "prompt supplement + independent task; NOT RUN quality gates"},
+    "day05-feature-engineering": {"v06_release_id": "day05-feature-engineering-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day05-feature-engineering-v2", "status": "prompt supplement + independent task; NOT RUN quality gates"},
+    "day06-matplotlib": {"v06_release_id": "day06-matplotlib-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day06-matplotlib-v2", "status": "parameter explanations + independent task; NOT RUN quality gates"},
+    "day07-seaborn": {"v06_release_id": "day07-seaborn-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day07-seaborn-v2", "status": "parameter explanations + independent task; NOT RUN quality gates"},
+    "day08-sklearn": {"v06_release_id": "day08-sklearn-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day08-sklearn-v2", "status": "parameter explanations + independent task; NOT RUN quality gates"},
+    "day09-module1-mock": {"v06_release_id": "day09-module1-mock-v2", "path": "staging/v06/module1-autonomy-v2/curriculum/releases/day09-module1-mock-v2", "status": "structure pilot, leakage fix, prompts + independent task; NOT RUN quality gates"}
+  },
+  "legacy_preserved": ["day00-python-foundations-v3", "sample-student-m1-v1", "day01-numpy-v1", "day02-pandas-v1", "day03-data-cleaning", "day04-boolean-iqr", "day05-feature-engineering", "day06-matplotlib", "day07-seaborn", "day08-sklearn", "day09-module1-mock"],
+  "out_of_module1_scope": ["day10-opencv-basics", "day11-opencv-morphology", "day12-opencv-contours-template", "day13-opencv-card-digits", "day14-pytorch-tensor", "day15-pytorch-dataset", "day16-pytorch-cnn", "day17-pytorch-training", "day18-pytorch-save-eval", "day19-pytorch-predict"]
+}

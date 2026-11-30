@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block content %}
-<section class="card"><h2>竞赛训练工作台</h2>
+<section class="card"><h2>竞赛训练工作台 <span class="pill mute">v0.7</span></h2>
 <p>欢迎，<b>{{ user.display_name or user.username }}</b>。距离比赛还有不到一个月，请按课程顺序训练。</p>
 {% if resource_alert %}<p class="err"><b>实验环境资源提示：</b>{{ resource_alert }}</p>{% endif %}
 

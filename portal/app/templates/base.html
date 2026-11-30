@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}AI Contest Lab{% endblock %} - 人工智能职业技能竞赛实训平台</title>
+<title>{% block title %}AI Contest Lab{% endblock %} - 人工智能职业技能竞赛实训平台 v0.7</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EAI%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/app.css?v={{ static_version }}">
 </head><body>
@@ -22,7 +22,7 @@
 {% elif path.startswith('/hub') %}{% set active = 'hub' %}
 {% elif path.startswith('/teacher') %}{% set active = 'teacher' %}{% endif %}
 <header class="top"><span class="brand">人工智能职业技能竞赛实训平台
-<small>AI Contest Lab · 2026 江苏省AI技能竞赛备赛</small></span>
+<small>AI Contest Lab v0.7 · 2026 江苏省AI技能竞赛备赛</small></span>
 {% if user %}<span class="who">{{ user.display_name or user.username }}
 <span class="role-tag">{{ {'student':'学生','teacher':'教师','admin':'管理员'}[user.role] }}</span></span>
 <a href="/password">修改密码</a>

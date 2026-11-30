@@ -25,7 +25,7 @@ class Day00V06DraftTests(unittest.TestCase):
             points=registry['knowledge_points']
             ids={p['id'] for p in points}
             self.assertGreaterEqual(len(points),30)
-            self.assertEqual(set(entry['knowledge_points']),ids)
+            self.assertEqual(entry['knowledge_points'],['Python基础-A数据与容器','Python基础-B流程与函数','Python基础-C文件与对象'])
             for point in points:
                 self.assertEqual(point['teacher_review_status'],'pending')
                 self.assertTrue(point['course_refs'],point['id'])

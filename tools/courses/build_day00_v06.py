@@ -395,7 +395,7 @@ def _notebook(filename: str, phase: str, title: str, cells: list[tuple[str,str]]
                       **({'execution_count':None,'outputs':[]} if kind!='md' else {})})
     return {'cells':built,'metadata':{
         'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
-        'ai_contest':{'release':RELEASE_ID,'version':'v06-draft','day':0,'phase':phase,'title':title}},
+        'ai_contest':{'release':RELEASE_ID,'version':'v06-preview','day':0,'phase':phase,'title':title}},
         'nbformat':4,'nbformat_minor':5}
 
 
@@ -415,9 +415,9 @@ def build(target: Path) -> list[Path]:
     return written
 
 
-ROUTE_MD="""# Day00 今日学习路线（V0.6草稿，尚未发布）
+ROUTE_MD="""# Day00 今日学习路线（V0.6试运行预览）
 
-这是给没有系统Python基础的一年级中职学生的三段式自学路径，可分三次完成；每段约45–80分钟。每段均可单独打开，但推荐A→B→C。
+这是给没有系统Python基础的一年级中职学生的三段式自学路径，可分三次完成；每段约45–80分钟。每段均可单独打开，但推荐A→B→C。本次按教师授权作为**试运行预览**发布；内容教研审核、自动评分和掌握度记分尚未完成。
 
 1. **A 数据、变量与容器**：变量/类型、字符串与转换、print、list/tuple/dict。完成条件：独立编写成绩容器与类型转换小程序。
 2. **B 流程、切片与函数**：if/for/range、索引/切片、def/return、lambda/列表推导。完成条件：独立写及格人数函数并测试边界。
@@ -425,9 +425,9 @@ ROUTE_MD="""# Day00 今日学习路线（V0.6草稿，尚未发布）
 
 每段先阅读生活化解释和C/Python对照，再运行示例、修改输入、做即时理解题，最后完成无程序骨架的空白编程任务。保存Notebook后自行检查任务条件；本草稿尚无自动评分rubric，因此不会生成伪成绩或掌握度。
 
-旧版关系：Day00是新增前置课程，没有旧Day00成绩迁移。Day01–Day19原release ID和学生文件保持不动；本草稿不修改根manifest，教师审定、题目/知识点映射与发布流程完成后再做正式增量发布。
+旧版关系：Day00是新增前置课程，没有旧Day00成绩迁移。Day01–Day19原release ID和学生文件保持不动；本试运行release为新ID，不覆盖既有课程文件。
 """
-SUMMARY_MD="""# Day00 Python基础知识点总结（V0.6草稿）
+SUMMARY_MD="""# Day00 Python基础知识点总结（V0.6试运行）
 
 ## A：数据
 - 变量无需预先声明类型；`type(x)`检查类型。
@@ -479,9 +479,9 @@ def build_stage(stage_root: Path) -> tuple[list[Path],Path]:
     import sys
     sys.path.insert(0,str(ROOT/'shared'))
     import course_manifest
-    entry={'release_id':RELEASE_ID,'module':'module1','day':0,'title':'Python基础三阶段（V0.6草稿）',
-           'description':'零基础前置A/B/C，可分段独立学习；当前为未发布草稿。','version':'2',
-           'destination':'模块零Python基础/Day00_V2','knowledge_points':[p['id'] for p in KNOWLEDGE_POINTS],
+    entry={'release_id':RELEASE_ID,'module':'module1','day':0,'title':'Python基础三阶段（试运行预览）',
+           'description':'零基础前置A/B/C，可分段独立学习；本试运行无自动评分，不计入成绩或掌握度。','version':'2',
+           'destination':'模块零Python基础/Day00_V2','knowledge_points':['Python基础-A数据与容器','Python基础-B流程与函数','Python基础-C文件与对象'],
            'prerequisites':[],'notebooks':[p.name for p in written],
            'datasets':[],'estimated_minutes':180,'difficulty':'入门',
            'checksum':course_manifest.tree_checksum(str(release)),
@@ -496,7 +496,7 @@ def build_stage(stage_root: Path) -> tuple[list[Path],Path]:
       'day10-opencv-basics','day11-opencv-morphology','day12-opencv-contours-template','day13-opencv-card-digits',
       'day14-pytorch-tensor','day15-pytorch-dataset','day16-pytorch-cnn','day17-pytorch-training',
       'day18-pytorch-save-eval','day19-pytorch-predict']
-    mapping={'status':'draft-only; existing published releases are not replaced',
+    mapping={'status':'preview-release; existing published releases are not replaced',
              'new_release_id':RELEASE_ID,'old_day00_release_id':None,
              'existing_day01_day19':{rid:{'legacy_release_id':rid,'v06_replacement_id':None,
                  'status':'unchanged; no V2 replacement has been built'} for rid in old_release_ids}}

@@ -1,5 +1,5 @@
 {
-  "status": "draft-only; existing published releases are not replaced",
+  "status": "preview-release; existing published releases are not replaced",
   "new_release_id": "day00-python-foundations-v2",
   "old_day00_release_id": null,
   "existing_day01_day19": {

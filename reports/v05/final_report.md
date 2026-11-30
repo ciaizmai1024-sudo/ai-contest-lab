@@ -16,7 +16,7 @@
 
 ## 验证结果
 
-- PASS：当前host unit 111项，其中106 PASS、5项SQLAlchemy worker测试因宿主没有SQLAlchemy而SKIP；另在Portal依赖镜像运行`tests.unit.test_notebook_grader` 5项PASS。
+- PASS：当前host unit 114项，其中109 PASS、5项SQLAlchemy worker测试因宿主没有SQLAlchemy而SKIP；另在Portal依赖镜像运行`tests.unit.test_notebook_grader` 5项PASS。
 - PASS：40实验算法Node/真实库parity；25个Jinja模板解析、Python/JS语法。
 - PASS：Playwright/Chromium隔离dev真实页面截图13张（材料/PDF/40实验/Mastery/Notebook学生评卷/教师每日进度），390px检查、Conv2d交互；无pageerror/console error。
 - PASS：独立Postgres/Portal/Notebook-grader dev中真实Day01 03文件检测→请求评卷→9/9；JupyterHub Contents API通过同一student work path读取，HTTP PUT改错/改回使成绩8/9→9/9，说明扫描的是持久化目录内容；没有执行Notebook cells。

@@ -96,8 +96,8 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 本次评分补丁部署前另做PostgreSQL备份`data/backups/portal_pre_practice_tolerant_20261129T162507Z.dump`（0600、117936字节、SHA见deployment报告）；无DB迁移。旧Portal镜像回滚tag `ai-contest-portal:rollback-practice-20261129T162507Z`；仅重建Portal，Hub/nginx/Postgres未重启，`nb-stu03`仍运行。
 - 部署后Portal healthy；本机/公网healthz均200；生产管理员只读材料/实验smoke及当前Portal `grade()`容错空格/标点/AST测试通过，未做视觉截图。
 - 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB。四名临时学生隔离全栈Notebook/练习并发片段已PASS，判题/考试负载仍NOT RUN。
-- 验证：host unit 111（106 PASS、5 SQL worker测试因宿主缺SQLAlchemy SKIP）；相同5项在Portal依赖镜像中PASS。Notebook离线10/10无error，Playwright截图13张，四人登录/Notebook/练习并发片段PASS；AST Day01 worker 9/9→改错8/9→改回9/9；执行判题与考试全链路NOT RUN。
-- 最新开发分支其余功能（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面及Notebook AST worker；practice容错评分补丁已单独增量部署。Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 111（106 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
+- 验证：host unit 114（109 PASS、5 SQL worker测试因宿主缺SQLAlchemy SKIP）；相同5项在Portal依赖镜像中PASS。Notebook离线10/10无error，Playwright截图13张，四人登录/Notebook/练习并发片段PASS；AST Day01 worker 9/9→改错8/9→改回9/9；执行判题与考试全链路NOT RUN。
+- 最新开发分支其余功能（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面及Notebook AST worker；practice容错评分补丁已单独增量部署。Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 114（109 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
 - 专项练习判分格式容错已部署生产：输出题忽略空格/标点并保持词元顺序，blank代码题用独立AST格式等价比较并保留操作符语义。
 - 开发分支`/practice`同样使用格式容错判分；生产只部署该判分补丁，开发分支其余未完成功能仍未部署。
 - Notebook grading首批Day01 4/132本（25题/30分）在隔离dev以AST-only评分；Jupyter Contents API实际保存后分数9/9→8/9→9/9，评分按knowledge_id关联Mastery实训栏但不计独立掌握。四学生同时保存并各自得到9/9（worker串行处理）。日报按北京时间mtime/评分汇总，不估算专注时间；新worker/日报页未部署生产。

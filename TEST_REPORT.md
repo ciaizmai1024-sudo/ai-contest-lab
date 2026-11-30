@@ -451,7 +451,7 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 ## 专项练习格式容错文本判分（用户澄清）
 - PASS：`tests.unit.test_grading`验证空白/标点可忽略、内容词元顺序和正负数字仍区分；blank代码题AST兼容布局差异并拒绝不同操作符。
 - PASS：单测验证题库 canonical blank答案均可匹配；文本匹配器仅做Unicode/正则token处理，不执行学生输入。Notebook AST评分worker独立。
-- Portal `main.grade`已改用容错文本匹配；改动仅在开发分支，生产未更新。
+- Portal `main.grade`已改用容错文本匹配；随后作为最小镜像补丁部署生产，生产grade smoke PASS（见紧随其后的部署记录）。
 
 ## 2026-11-29专项练习判分生产增量部署
 - PASS：部署前PostgreSQL pg_dump custom archive 117936 bytes，0600，SHA256 `eb2a23501cf821f487044104168c0b01f9697b243258300541181bc94c1ef9bb`；`pg_restore --list` 78 TOC entries；未做恢复演练。无DB migration。
@@ -459,3 +459,8 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：只重建Portal；Hub/nginx/Postgres未重启，`nb-stu03`运行中。生产Portal healthy；localhost与公网healthz 200，登录页200，匿名材料/练习受权限保护并303跳转；原生产材料/PDF/Notebook/8个实验read-only smoke PASS。
 - PASS：在更新后的Portal容器直接运行纯内存grade样例：输出题容忍空格/标点差异而不放宽内容/顺序/数值；blank代码仅允许AST格式等价并拒绝操作符变化。
 - 声明：这次不代表V0.5完整发布。40实验扩展、Mastery、Notebook grading worker/日报、执行型判题与考试仍未部署。
+
+## Notebook覆盖盘点工具
+- PASS：`python3 tools/notebook_grading/coverage_inventory.py` 显示132条已发布Notebook、4条AST注册、128未注册、0缺失、0登记哈希不符；执行型评分0条。
+- PASS：`python3 -m unittest tests.unit.test_notebook_coverage_inventory -v` 3项（覆盖模板哈希变化、未登记、路径/多余注册及symlink边界拒绝）。未运行学生代码。
+- PASS：当前host完整`unittest discover` 114项，109 PASS、5因宿主缺SQLAlchemy而SKIP；5项worker SQL tests在Portal依赖镜像单独通过。

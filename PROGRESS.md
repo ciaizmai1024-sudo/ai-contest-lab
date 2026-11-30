@@ -187,3 +187,7 @@
 - 测试：host `unittest discover` 110 tests，105 PASS、5 worker SQL测试因host无SQLAlchemy而SKIP；同5项在Portal依赖镜像隔离SQLite测试PASS。Playwright学生页/教师日看板/Notebook明细截图已写入`reports/v05/screenshots/`。
 - 按用户澄清，在线专项练习`main.grade`改为格式容错匹配：输出题忽略空白/标点而保留词元顺序，代码填空优先AST并保留操作符结构检查。Notebook worker独立运行。
 - 2026-11-29按用户指示部署了专项练习格式容错判分补丁。为避免连带上线未验收功能，新镜像以旧生产Portal为base，仅替换`grade()`和增加`services/grading.py`；40实验/Mastery/Notebook grader仍只在dev。部署前Postgres dump与旧镜像均已留回滚点；Portal healthy、本机/公网healthz 200、生产只读页面与实际`grade()` smoke PASS。详见`reports/v05/deployment_smoke.md`。
+
+## Notebook执行评分后续：覆盖盘点工具
+- 新增 `tools/notebook_grading/coverage_inventory.py`，只读核对发布清单、评分注册和模板哈希；支持逐本JSON，不执行Notebook，也不推断阅读资料可评分。现有132条、4条AST登记、128未登记、0缺失、0登记SHA不符；执行型评分仍未实现。
+- `tests.unit.test_notebook_coverage_inventory` 3项PASS；生产未更新。最新host完整unit为114项（109 PASS、5 SQLAlchemy相关SKIP），worker SQL测试另在Portal镜像通过。

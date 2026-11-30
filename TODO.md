@@ -138,3 +138,5 @@
 - [ ] 执行型grader-runner、hidden dynamic tests、时限/CPU/RAM/PID/output边界、类型/图形/torch判题。当前AST只比表达式结构，不能声称业务结果正确。
 - [ ] PyCharm客户端真实保存、worker长周期每5分钟实测、服务重启后PG任务恢复/临时快照校验、4学生同时队列积压与错误处理。
 - [ ] 完整学生/教师Notebook页面生产发布等待其余功能端到端稳定及DB迁移/回滚评审；生产当前不包含worker与daily-progress。
+
+- [x] 增加可重跑的发布Notebook/评分注册覆盖清点工具，区分AST登记与执行型评分，不将未配置Notebook标为已覆盖。

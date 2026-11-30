@@ -463,14 +463,14 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 ## Notebook覆盖盘点工具
 - PASS：Day00发布前`python3 tools/notebook_grading/coverage_inventory.py`显示132条、4条AST注册、128未注册；当前Day00发布后135条、4条AST注册、131未注册、0缺失、0登记哈希不符；执行型评分0条。
 - PASS：`python3 -m unittest tests.unit.test_notebook_coverage_inventory -v` 3项（覆盖模板哈希变化、未登记、路径/多余注册及symlink边界拒绝）。未运行学生代码。
-- PASS：当前host完整`unittest discover` 120项，115 PASS、5因宿主缺SQLAlchemy而SKIP；5项worker SQL tests在Portal依赖镜像单独通过。
+- PASS：当前host完整`unittest discover` 121项，116 PASS、5因宿主缺SQLAlchemy而SKIP；5项worker SQL tests在Portal依赖镜像单独通过。
 
 ## V0.6首轮：课程结构审计与Day00预览发布
 - PASS：`python3 tools/courses/audit_curriculum.py`解析22 published releases/132 Notebook entries（19 daily+3 sample），缺失0；125个manifest词条、147引用；评分登记4、execution verified 0。JSON逐本证据为`reports/v06/curriculum_audit_inventory.json`。
 - PASS：`tests.unit.test_curriculum_audit` 3项覆盖角色/内容计量、重复/穿越路径和符号链接拒绝；`tests.unit.test_day00_v06` 2项覆盖三阶段、空白独立编程cell、published=false、ID保持/重建确定性及staged manifest checksum。
 - PASS：Day00 A/B/C各在`ai-contest-notebook:stable`、network none、1CPU/1GiB运行干净Notebook：15/17/17 cells，均0 error output；代码只在容器临时工作目录运行，staging只读挂载。
 - PASS：`tools/courses/day*.py` 20个生成器使用`compile()`做语法解析；没有执行生成器或改写旧课程。
-- PASS：最新host完整unit 120项，115 PASS、5因host缺SQLAlchemy而SKIP；Playwright/4人V0.6/PyCharm本轮NOT RUN。没有执行学生任意代码或执行型评卷。
+- PASS：最新host完整unit 121项，116 PASS、5因host缺SQLAlchemy而SKIP；Playwright/4人V0.6/PyCharm本轮NOT RUN。没有执行学生任意代码或执行型评卷。
 - Day00随后按用户明确要求以UNVERIFIED无评分预览发布；最初staging仅作为草稿，生产详细变更见下文。
 
 ## 2026-11-30 Day00 V2早期试运行发布（随后由V3替代并撤回）
@@ -494,3 +494,21 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：发现publisher可重用0600临时文件导致manifest不可读后，修复生产manifest为0644，并给`course_manifest.save()`增加0644回归；Portal非root账号实际读manifest成功。
 - NOT RUN：真实学生触发Seeder/是否存在旧V2副本、Playwright、4人并发/PyCharm/自动评分。Hub/nginx/Postgres/Portal均未重启；不代表V0.6完整发布。
 - 回滚当前V3：`python3 tools/publish_course.py day00-python-foundations-v3 --retract`。回到V3部署前可恢复备份`curriculum_manifest_pre_day00_v3_20261130T090603Z.json`；完全回退到Day00前用`curriculum_manifest_pre_day00_v06_20261130T083641Z.json`。撤回不删除root releases或学生目录副本，禁止递归删除用户数据。
+
+## 登录后进入实验环境404修复（2026-11-30）
+- FAIL根因确认：Nginx访问日志记录`/student/connect` referrer下浏览器请求`/hub/user/<user>/lab/tree/`并404；该`/hub/`前缀只用于JupyterHub控制面，单用户server路由是`/user/<user>/...`。
+- PASS：Portal中student connect、student home、course detail及Notebook-progress URL生成改为`/user/`；`tests.unit.test_notebook_urls`验证标准路径与编码；IDE auth unit 20项PASS。
+- PASS：生产采用基于当前V3 preview Portal image的最小overlay，仅改旧production `main.py`链接；Portal healthy，本机/公网healthz 200，course/student-connect read-only smoke验证link为`/user/admin/lab/tree/`且不含`/hub/user/`。
+- PASS：更新后Nginx观测到Jupyter `/user/<user>/api/contents`等200及WebSocket101；近期未出现`/hub/user/`错误路由。
+- NOT RUN：未代表学生启动新Notebook或让报告问题学生重新登录验证，避免消耗/操作其真实工作目录；用户刷新后应可重试。没有DB migration；Hub/nginx/Postgres未重建。
+- 热修镜像Image ID `sha256:57a89948e83eba53c7e9efc8824fb3d10b121091a56e9bcfb512bd8d4a28182e`；旧Portal rollback tag `ai-contest-portal:rollback-user-url-20261130T095352Z`。
+- 最新host完整unit 121项，116 PASS、5因host缺SQLAlchemy而SKIP；Playwright截图NOT RUN。
+
+## 2026-11-30 登录后进入实验环境404热修
+- PASS：根据Nginx access log定位错链：Portal生成`/hub/user/<user>/lab/tree/`返回404；Hub browser user-server应为`/user/<user>/lab/tree/`，`/hub/`仅用于控制面。
+- PASS：Portal当前镜像基于生产版做最小URL前缀修复；根代码同时统一student home/connect/course-detail/Notebook进度链接。`tests.unit.test_notebook_urls`测试username/path URL编码；IDE auth单测20 PASS。
+- PASS：生产管理员read-only `/student/connect` link与`/courses/`页面smoke；真实生产Nginx后续观测`/user/.../api/contents`返回200及WebSocket101，未再看到近期`/hub/user`。
+- PASS：Portal healthy，本地/公网healthz 200；Hub/nginx/Postgres未重启；无DB迁移。
+- NOT RUN：没有以报告问题的学生身份重新进入或启动其Notebook（避免操作真实学生目录）；Playwright截图/完整V0.4集成套件未重跑。请学生刷新后再试；若仍报错请提供浏览器地址栏路径和时间。
+- image `sha256:57a89948e83eba53c7e9efc8824fb3d10b121091a56e9bcfb512bd8d4a28182e`; rollback tag `ai-contest-portal:rollback-user-url-20261130T095352Z`。
+- 最新host完整unit 121项（116 PASS、5因缺宿主SQLAlchemy而SKIP）。

@@ -190,7 +190,7 @@
 
 ## Notebook执行评分后续：覆盖盘点工具
 - 新增 `tools/notebook_grading/coverage_inventory.py`，只读核对发布清单、评分注册和模板哈希；支持逐本JSON，不执行Notebook，也不推断阅读资料可评分。Day00发布前基线132条；现有manifest新增Day00 3本后为135条、4条AST登记、131未登记、0缺失/哈希错误；执行型评分仍未实现。
-- `tests.unit.test_notebook_coverage_inventory` 3项PASS；最新host完整unit为120项（115 PASS、5 SQLAlchemy相关SKIP），worker SQL测试另在Portal镜像通过。
+- `tests.unit.test_notebook_coverage_inventory` 3项PASS；最新host完整unit为121项（116 PASS、5 SQLAlchemy相关SKIP），worker SQL测试另在Portal镜像通过。
 
 ## V0.6首轮：内容审计与Day00 A/B/C有限试运行（PARTIAL）
 - 按要求确认基线、fetch、ff-only pull；基线`711b38506feda4fa90f881392c40d58bf638e626`，无本地未提交修改。
@@ -198,4 +198,5 @@
 - Day00发布前审计发现19份“独立实训”全都有程序骨架/填空、真独立编程题0；Day01核心API课程中未教、Day16引用缺失Day20；评分注册4/132 AST、执行型0。当前Day00 preview后manifest135本、评分4/135；不把标签数等同能力点。
 - 新增Day00 A/B/C路线/总结/manifest ID map；V3 staging registry有32个函数/参数级试点ID并链接稳定cell，审核状态全pending。三份Notebook在无网络、1CPU/1GiB镜像执行0 error outputs，无评分rubric。
 - 用户授权后发布Day00无评分V3 preview，`quality_gates=UNVERIFIED`；早期V2撤回为published=false并保留release/学生副本。root manifest当前24条记录（23 published）/135 Notebook。备份/回滚与生产HTTP/Seeder smoke见`reports/v06/deployment_smoke.md`；无DB迁移、未重启Portal/Hub/nginx/Postgres、未批量改学生Home。
-- 本轮host unit 120（115 PASS、5 SQLAlchemy相关SKIP）；审计、Day00生成器、manifest权限测试6 PASS。后续仍需教师review/正式quality gates及P0 Day01、LearningEvent、执行隔离grader；不能宣称V0.6完成。
+- 本轮host unit 121（116 PASS、5 SQLAlchemy相关SKIP）；审计、Day00生成器、manifest权限与user-URL回归测试通过。后续仍需教师review/正式quality gates及P0 Day01、LearningEvent、执行隔离grader；不能宣称V0.6完成。
+- 2026-11-30修复生产Portal“实验环境”链接404：`/hub/user/`改为正确的`/user/`，旧生产镜像最小overlay；公开Health/课程页/IDE说明与user-server日志验证通过，受影响学生本人重试NOT RUN。详见`reports/v06/deployment_smoke.md`。

@@ -6,7 +6,6 @@ import json
 import re
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path, PurePosixPath
-from urllib.parse import quote
 import os
 from zoneinfo import ZoneInfo
 
@@ -16,6 +15,7 @@ from sqlalchemy import select
 
 from .. import models
 from ..services.notebook_snapshots import resolve_snapshot
+from ..services.notebook_urls import user_lab_file_template
 
 LOCAL=ZoneInfo("Asia/Shanghai")
 NOTEBOOK_ID=re.compile(r"^[a-z0-9][a-z0-9-]{1,95}$")
@@ -46,7 +46,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
             if not release or p.is_absolute() or ".." in p.parts or p.suffix!=".ipynb":continue
             row={k:v for k,v in raw.items() if k!="private_rubric_ref"}
             row["title"]=Path(raw["relative_path"]).stem;row["release_title"]=release.get("title",raw["release_id"])
-            row["open_url"]="/hub/user/{username}/lab/tree/"+quote(release["destination"]+"/"+raw["relative_path"],safe="/")
+            row["open_url"]=user_lab_file_template(release["destination"]+"/"+raw["relative_path"])
             rows.append(row)
         return rows
 
@@ -74,7 +74,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
                          "question_count":0,"max_score":None,"rubric_version":None,"gradable":False}
                 row["title"]=Path(path).stem;row["release_title"]=release.get("title",rid)
                 row["release_destination"]=destination
-                row["open_url"]="/hub/user/{username}/lab/tree/"+quote(destination+"/"+path,safe="/")
+                row["open_url"]=user_lab_file_template(destination+"/"+path)
                 rows.append(row)
         return rows
 

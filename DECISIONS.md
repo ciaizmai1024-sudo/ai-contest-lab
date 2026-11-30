@@ -104,3 +104,6 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D48 Day00预览使用独立V3修正示例文件覆盖风险
 早期Day00 V2演示曾用`Path.write_text`重写同名样例CSV；为避免学生修改样例文件后重跑被覆盖，V2已从manifest撤回但release/潜在个人副本保留。当前V3改用随release下发的示例CSV只读导入，并用`Path.open('x')`独占创建输出，文件存在则保留。V3放在独立`Day00_V3`目的路径，不覆盖V2/旧课程；下发过程仍add-only。禁止批量清理V2学生副本。
+
+## D49 JupyterHub浏览器链接：用户服务器在`/user/`，`/hub/`只作控制面
+浏览器个人Notebook服务器路径是`/user/<username>/...`，不是`/hub/user/<username>/...`。Hub本身的`/hub/`用于控制面API/Token。生成课程、学生工作目录、IDE说明及Notebook评卷链接应统一调用`portal.app.services.notebook_urls`或等效helper；回归测试禁止生成`/hub/user/`。2026-11-30按用户报告以最小Portal overlay修复生产，未重建Hub/Nginx。

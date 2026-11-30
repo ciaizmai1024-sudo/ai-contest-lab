@@ -23,6 +23,7 @@ from .db import Base, SessionLocal, engine
 from .rate_limit import limiter
 from .security import (ROLES, generate_password, hash_password, valid_username,
                        validate_new_password, verify_password)
+from .services.notebook_urls import user_lab_file, user_lab_root
 
 BASE = Path(__file__).parent
 CURRICULUM_MANIFEST = os.environ.get("CURRICULUM_MANIFEST", "")
@@ -353,7 +354,6 @@ def course_detail(release_id: str, request: Request, user=Depends(current_user))
     course = next((c for c in load_courses() if c.get("release_id") == release_id), None)
     if course is None:
         raise HTTPException(status_code=404)
-    from urllib.parse import quote
     notebooks = []
     for name in course.get("notebooks", []):
         # Manifest can contain nested assets, but only list relative .ipynb paths.
@@ -361,7 +361,7 @@ def course_detail(release_id: str, request: Request, user=Depends(current_user))
                 or "\\" in name or any(p in ("", ".", "..") for p in name.split("/"))):
             continue
         path = course["destination"] + "/" + name
-        notebooks.append({"name": name, "url": f"/hub/user/{quote(user.username, safe='')}/lab/tree/{quote(path, safe='/')}"})
+        notebooks.append({"name": name, "url": user_lab_file(user.username,path)})
     from .services import course_materials
     root = os.environ.get("COURSE_MATERIALS_DIR", "")
     materials = course_materials.list_for(root, release_id, user.role in ("teacher", "admin")) if root else []
@@ -468,7 +468,7 @@ def student_home(request: Request, user=Depends(current_user)):
                   resource_alert=_student_resource_alert(),
                   module2_courses=published_training(user, "module2"),
                   module3_courses=published_training(user, "module3"),
-                  sample_courses=samples, lab_root=f"/hub/user/{user.username}/lab/tree/")
+                  sample_courses=samples, lab_root=user_lab_root(user.username))
 
 
 @app.get("/student/connect", response_class=HTMLResponse)
@@ -490,7 +490,7 @@ def student_connect(request: Request, user=Depends(current_user)):
             state = "stopped"
     return render(request, "student_connect.html", user=user, ide_enabled=IDE_ENABLED,
                   server_base=f"{scheme}://{host}/user/{user.username}/", running_url=running_url,
-                  state=state, lab_link=f"/hub/user/{user.username}/lab/tree/",
+                  state=state, lab_link=user_lab_root(user.username),
                   token_page="/hub/token", last_activity=hub_self.get("last_activity", "")
                   if hub_self else "")
 

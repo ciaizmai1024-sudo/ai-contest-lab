@@ -113,6 +113,7 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 启动前按要求确认工作树干净、`git fetch`、`git pull --ff-only`；基线`711b38506feda4fa90f881392c40d58bf638e626`。
 - 新增只读课程审计器，逐本解析manifest全部132份Notebook：22 releases（19天课+3样题）、0缺失；输出`reports/v06/curriculum_audit.md`与逐本JSON。审计结论为PARTIAL：结构统计齐全，教师逐知识点审校/隐藏答案语义复核仍继续。
 - Day00 A/B/C在教师明确要求后以UNVERIFIED无评分试运行发布到`curriculum/releases/day00-python-foundations-v3`；生产manifest现23个published release/135个Notebook（另保留published=false的V2记录）。V2已撤回，root release/任何潜在学生副本不删除；V3 source/32个pending审核能力ID在`staging/v06/`，新登录add-only发放。本轮没有批量触碰真实学生Home。
-- 测试：host完整unit 120（115 PASS、5 SQLAlchemy worker测试host缺依赖SKIP）；审计+Day00生成器5项、manifest权限回归1项PASS；三份Day00 Notebook在无网络、1CPU/1GiB镜像执行均0 error。生产课程列表/详情HTTP与临时目录Seeder幂等、不覆盖测试PASS；Playwright/四人运行/自动评分未测，Day00无grader。
+- 测试：host完整unit 121（116 PASS、5 SQLAlchemy worker测试host缺依赖SKIP）；审计+Day00生成器5项、manifest权限回归1项PASS；三份Day00 Notebook在无网络、1CPU/1GiB镜像执行均0 error。生产课程列表/详情HTTP与临时目录Seeder幂等、不覆盖测试PASS；Playwright/四人运行/自动评分未测，Day00无grader。
 - 实际课程缺口：Day01实训用`genfromtxt/delimiter/skip_header/nan_to_num/[::-1]`，课程讲解未教，教材有对应页但未接路线；Day16引用manifest不存在的Day20；19份“独立实训”仍有代码骨架和填空，真正无骨架独立编程为0。细节见`reports/v06/`。
 - 未完成：≥60教师审核函数/参数级知识点、Day01–20 V2增量发布、执行型判题worker、追加式全学习事件、教师完整每日计划/历史/曲线、复习变式、四学生V0.6评分/自动收卷。Day00只作UNVERIFIED无评分预览，32 IDs逐点审核仍pending。审计发现公开旧生成器含填空参考内容（KNOWN_ISSUES #64），待管理员决策历史清理；没有向V0.6新生成器加入隐藏答案。
+- 2026-11-30学生点击“实验环境”404已定位并修复：链接此前错误带`/hub/user/`，改为JupyterHub正确的`/user/` user-server路由。仅最小Portal overlay更新，Hub/nginx/Postgres不变；当前Portal image `sha256:57a89948e83eba53c7e9efc8824fb3d10b121091a56e9bcfb512bd8d4a28182e` healthy。生产course/student-connect HTTP smoke及`/user/`API200/WebSocket101观察通过；未代表报告问题学生启动Notebook。

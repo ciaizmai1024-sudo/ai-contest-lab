@@ -143,3 +143,6 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 
 ## 65. 已撤回的Day00 V2试运行可能残留在少数学生目录
 Day00 V2短暂发布过，V3现已替换并撤回V2 manifest；本轮没有对真实学生Home做批量seed/清理，但不能排除发布窗口内学生登录获得V2。V2演示cell会重写自己的`data/day00_demo_scores.csv`示例文件；若学生已在V2目录修改过该同名文件，先备份/改名再重跑V2。Seeder add-only不会覆盖课程Notebook本体。当前课程目录仅列V3：V3把CSV随release下发只读为输入，并用`open('x')`创建新输出、已存在时不覆盖。禁止为“清理V2”递归删除用户目录。
+
+## 66. 学生“实验环境”链接错误使用`/hub/user/`（2026-11-30已修复）
+生产Portal的student home/connect与课程Notebook链接误把JupyterHub控制面前缀`/hub/`拼到个人server URL，Nginx收到`/hub/user/<username>/lab/...`后返回404。正确单用户server入口为根级`/user/<username>/lab/...`。本次以最小Portal image overlay修复所有旧生产页面，并同步修复开发分支`notebook_progress` URL helper。部署后生产管理员只读HTTP smoke和Nginx `/user/...` API200/WebSocket101证据通过；报告问题的学生本人尚未重新点击验证（NOT RUN）。细节/回滚tag见`reports/v06/deployment_smoke.md`。

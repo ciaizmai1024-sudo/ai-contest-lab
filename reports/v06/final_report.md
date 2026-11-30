@@ -3,7 +3,7 @@
 ## 基线/安全
 
 - 用户给定基线`711b38506feda4fa90f881392c40d58bf638e626`。执行`git status`、`git fetch origin`、`git pull --ff-only origin master`；分支干净且已是最新，没有reset或覆盖本地工作。
-- Day00 A/B/C在教师明确要求后作为有限试运行发布；不等于V0.6全量上线。当前V3 release共6个文件（3 Notebook/路线/总结/CSV），root manifest 23个published releases/135 Notebook entries，quality UNVERIFIED、自动评分关闭。V2早期版本已撤回但保留root release/可能的个人副本；没有重建容器、改数据库或批量写学生目录。
+- Day00 A/B/C在教师明确要求后作为有限试运行发布；不等于V0.6全量上线。当前V3 release共6个文件（3 Notebook/路线/总结/CSV），root manifest 23个published releases/135 Notebook entries，quality UNVERIFIED、自动评分关闭。V2早期版本已撤回但保留root release/可能的个人副本；Day00发布无DB迁移/用户目录批量写。随后针对404只重建Portal做URL热修，Hub/nginx/Postgres未重启。
 
 ## 实际完成
 
@@ -16,7 +16,7 @@
 
 - 课程审计单测3项PASS；Day00生成器单测2项PASS；course manifest权限单测1项PASS。
 - Day00三本Notebook使用`ai-contest-notebook:stable`、无网络、1 CPU/1GiB隔离执行：A/B/C各0 error output。
-- 最新host完整unit运行120项，115 PASS、5项因host无SQLAlchemy而SKIP；5项worker SQL tests另在Portal镜像测试中PASS。生产`/courses/`目录/详情只读Smoke显示V3且保留旧课程；临时目录Seeder测试6个文件只复制一次，重跑不覆盖学生修改。`tools/publish_course --check` 23 published releases PASS，生产Portal/public healthz 200。执行型评卷0。
+- 最新host完整unit运行121项，116 PASS、5项因host无SQLAlchemy而SKIP；5项worker SQL tests另在Portal镜像测试中PASS。生产`/courses/`及Day00详情只读Smoke PASS；临时目录Seeder测试6文件只复制一次且不覆盖修改。404热修后student-connect指向`/user/`，Nginx `/user` API200/WebSocket101观察通过；`tools/publish_course --check` 23 published releases PASS，healthz本机/公网200。执行型评卷0。
 - Playwright真实浏览器、4学生真实JupyterHub并发、PyCharm保存：本轮NOT RUN。没有批量写真实学生Home；下次学生登录时Seeder才会add-only复制V3。V2如曾被学生获取则保留，不删除。
 
 ## 尚未完成/不宣称达标

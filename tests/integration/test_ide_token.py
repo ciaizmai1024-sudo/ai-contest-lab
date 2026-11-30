@@ -179,12 +179,10 @@ class IdeTokenAccess(unittest.TestCase):
             delete_user(name)
 
     def wait_server(self, browser, timeout=240):
-        """Start the notebook the way a student does (one click on 实验环境) and wait until the
-        Jupyter API answers. The /hub/ entry is what hands the browser the single-user cookie;
-        the browser re-requests it while the spawn-pending page polls, so we do the same."""
+        """Start the notebook through the browser user-server proxy and wait for its API."""
         deadline = time.time() + timeout
         while time.time() < deadline:
-            browser.request(f'/hub/user/{browser.username}/lab')
+            browser.request(f'/user/{browser.username}/lab')
             code, _ = browser.request(f'/user/{browser.username}/api/status')
             if code == 200:
                 return True
@@ -378,7 +376,7 @@ class IdeTokenAccess(unittest.TestCase):
         code, body = anonymous.request('/hub/api/user', headers=student.headers(token))
         self.assertEqual(code, 403, body[:200])
         self.assertIn(b'PASSWORD_GATE', body)
-        code, location = student.location('/hub/user/%s/lab' % self.a)
+        code, location = student.location('/user/%s/lab' % self.a)
         self.assertEqual(code, 302)
         self.assertTrue(location.startswith('/'), location)   # sent to the portal, not into the lab
         self.assertEqual(student.request('/student/')[0], 200)  # portal still usable

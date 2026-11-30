@@ -37,3 +37,31 @@ python3 tools/publish_course.py --check
 精确回到V3发布前可恢复`curriculum_manifest_pre_day00_v3_20261130T090603Z.json`，此时V2会重新成为published；彻底撤回Day00需恢复`curriculum_manifest_pre_day00_v06_20261130T083641Z.json`。恢复目标必须mode0644。撤回/恢复manifest不会删除任何release文件或学生目录中的已seed副本；禁止递归删除用户数据。
 
 V0.6工作台、LearningEvent、执行型评分、安全grader、Mastery/教师看板、Day01–Day20升级均未发布。
+## 2026-11-30 登录后进入实验环境404热修
+
+### 根因与改动
+
+- 生产Nginx日志显示学生从`/student/connect`点击“实验环境”时收到`GET /hub/user/<user>/lab/tree/` 404。JupyterHub的控制面在`/hub/`，但个人Notebook server反代的浏览器路径是根级`/user/<user>/...`；错误链接把两者前缀混淆了。
+- 修正Portal生成的“我的工作目录”、“IDE教程打开实验环境”及课程Notebook打开链接为`/user/...`；V0.6 notebook-progress路由也统一使用同一helper。
+- 生产使用最小overlay镜像，只替换旧生产镜像里的Portal `main.py`链接前缀，不带入开发分支其他V0.6代码；Nginx/HUB配置不变。
+
+### 发布及回滚
+
+- 旧镜像回滚tag：`ai-contest-portal:rollback-user-url-20261130T095352Z`，Image ID `sha256:b8a5b5b34c05413ea14bf825b7028a161c87ea557fdb7f298484b3d05e94a205`。
+- 新镜像Image ID：`sha256:57a89948e83eba53c7e9efc8824fb3d10b121091a56e9bcfb512bd8d4a28182e`。
+- 仅重建Portal；没有DB migration，Hub/nginx/Postgres和现有Notebook容器不由本次操作重建/停止。
+
+回滚Portal（保留课程manifest/学生数据）：
+
+```bash
+cd /home/wubin/github/ai-contest-lab
+sg docker -c "docker tag ai-contest-portal:rollback-user-url-20261130T095352Z ai-contest-portal:dev && docker compose up -d --no-deps --no-build portal"
+```
+
+### 验收
+
+- PASS：生产Portal容器`healthy`，本机/公网`/healthz` 200。
+- PASS：Portal image里的用户服务器URL生成单测/镜像检查只生成`/user/…`；生产管理员只读`/student/connect`页面URL及课程目录 smoke通过，不启动新Notebook。
+- PASS：修复后Nginx日志观察到规范`/user/<user>/api/...`请求有200，WebSocket请求有101；最近日志未再出现错误`/hub/user/...`路由。
+- PASS：host完整unit 121项，116 PASS、5因host缺SQLAlchemy而SKIP；新增user URL helper测试1项PASS。既有IDE auth单测20项单独PASS。
+- NOT RUN：为避免另行占用真实学生资源，没有代表受影响学生登录并实际点击启动新Notebook；Firefox/Safari截图未做。用户可刷新Portal后重试“实验环境”。

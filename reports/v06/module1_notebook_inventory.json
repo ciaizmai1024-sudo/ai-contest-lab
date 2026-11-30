@@ -1,0 +1,573 @@
+{
+  "scope": "published module1, structural audit only",
+  "notebooks": 63,
+  "rows": [
+    {
+      "release_id": "day00-python-foundations-v3",
+      "notebook": "01_A_变量与数据.ipynb",
+      "markdown_cells": 8,
+      "code_cells": 7,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day00-python-foundations-v3",
+      "notebook": "02_B_流程与函数.ipynb",
+      "markdown_cells": 9,
+      "code_cells": 8,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day00-python-foundations-v3",
+      "notebook": "03_C_文件与对象.ipynb",
+      "markdown_cells": 9,
+      "code_cells": 9,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "sample-student-m1-v1",
+      "notebook": "模块一_电信客户流失分析_学生版.ipynb",
+      "markdown_cells": 21,
+      "code_cells": 20,
+      "code_blank_markers": 53,
+      "numbered_prompt_lines": 37,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day01-numpy-v1",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 10,
+      "code_cells": 8,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day01-numpy-v1",
+      "notebook": "03_代码填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 2,
+      "code_blank_markers": 9,
+      "numbered_prompt_lines": 9,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day01-numpy-v1",
+      "notebook": "05_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day01-numpy-v1",
+      "notebook": "06_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day01-numpy-v1",
+      "notebook": "07_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 5,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day02-pandas-v1",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 7,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day02-pandas-v1",
+      "notebook": "03_代码填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 10,
+      "numbered_prompt_lines": 10,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day02-pandas-v1",
+      "notebook": "05_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day02-pandas-v1",
+      "notebook": "06_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day02-pandas-v1",
+      "notebook": "07_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 5,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day03-data-cleaning",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 8,
+      "code_cells": 6,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day03-data-cleaning",
+      "notebook": "03_函数名填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day03-data-cleaning",
+      "notebook": "04_参数填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day03-data-cleaning",
+      "notebook": "05_完整代码补全.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day03-data-cleaning",
+      "notebook": "06_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day03-data-cleaning",
+      "notebook": "07_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day03-data-cleaning",
+      "notebook": "08_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 7,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "notebook": "03_函数名填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "notebook": "04_参数填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "notebook": "05_完整代码补全.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "notebook": "06_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "notebook": "07_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day04-boolean-iqr",
+      "notebook": "08_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 8,
+      "code_cells": 6,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "notebook": "03_函数名填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "notebook": "04_参数填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "notebook": "05_完整代码补全.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "notebook": "06_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "notebook": "07_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day05-feature-engineering",
+      "notebook": "08_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 8,
+      "code_cells": 7,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "notebook": "03_函数名填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "notebook": "04_参数填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "notebook": "05_完整代码补全.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "notebook": "06_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "notebook": "07_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day06-matplotlib",
+      "notebook": "08_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 2,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 7,
+      "code_cells": 6,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "notebook": "03_函数名填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "notebook": "04_参数填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 9,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "notebook": "05_完整代码补全.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 5,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "notebook": "06_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "notebook": "07_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day07-seaborn",
+      "notebook": "08_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 8,
+      "code_cells": 7,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "notebook": "03_函数名填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 7,
+      "numbered_prompt_lines": 7,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "notebook": "04_参数填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 7,
+      "numbered_prompt_lines": 4,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "notebook": "05_完整代码补全.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 5,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "notebook": "06_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "notebook": "07_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 8,
+      "numbered_prompt_lines": 6,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day08-sklearn",
+      "notebook": "08_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 3,
+      "code_blank_markers": 6,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "notebook": "01_知识点讲解.ipynb",
+      "markdown_cells": 15,
+      "code_cells": 17,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "notebook": "03_函数名填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 4,
+      "code_blank_markers": 9,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "notebook": "04_参数填空.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 5,
+      "code_blank_markers": 10,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "notebook": "05_完整代码补全.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 5,
+      "code_blank_markers": 9,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "notebook": "06_错误修复.ipynb",
+      "markdown_cells": 6,
+      "code_cells": 5,
+      "code_blank_markers": 0,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "notebook": "07_独立实训.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 6,
+      "code_blank_markers": 14,
+      "numbered_prompt_lines": 0,
+      "manual_review_required": true
+    },
+    {
+      "release_id": "day09-module1-mock",
+      "notebook": "08_限时测试.ipynb",
+      "markdown_cells": 1,
+      "code_cells": 7,
+      "code_blank_markers": 17,
+      "numbered_prompt_lines": 16,
+      "manual_review_required": true
+    }
+  ]
+}

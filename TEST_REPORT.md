@@ -512,3 +512,11 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - NOT RUN：没有以报告问题的学生身份重新进入或启动其Notebook（避免操作真实学生目录）；Playwright截图/完整V0.4集成套件未重跑。请学生刷新后再试；若仍报错请提供浏览器地址栏路径和时间。
 - image `sha256:57a89948e83eba53c7e9efc8824fb3d10b121091a56e9bcfb512bd8d4a28182e`; rollback tag `ai-contest-portal:rollback-user-url-20261130T095352Z`。
 - 最新host完整unit 121项（116 PASS、5因缺宿主SQLAlchemy而SKIP）。
+
+## 模块一题目表述修订试点
+- PASS：模块一published manifest 63份Notebook逐本结构解析；`tests.unit.test_module1_clarity`两项通过，覆盖staging不覆盖、代码行不变和边界文字。
+- PASS：离线Notebook镜像Pandas实际验证金额199/200/201分类为小额/大额/大额。
+- PASS：host完整unit 124项，119 PASS、5 SKIP（宿主缺SQLAlchemy）。
+- NOT RUN：全部模块一逐题人工审校/参考答案执行/真实学生试读与正式发布。生产目录及学生现有文件未修改。
+- PASS：Day05 staging讲解Notebook在离线Notebook镜像（1CPU、1GiB）执行18 cell、0 error outputs；扩展测试对5份练习Notebook验证原可执行代码行不变。完整63本教学审校、练习参考答案运行和生产部署 NOT RUN。
+- PASS：Day01 staging讲解Notebook在无网络、1CPU/1GiB镜像干净内核执行27 cell、0 error output；3项模块一单测PASS。host完整unit 124项，119 PASS、5 SKIP（宿主缺SQLAlchemy）。未执行Day01练习参考答案或对其他Notebook逐题完成审校。

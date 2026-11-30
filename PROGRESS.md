@@ -200,3 +200,10 @@
 - 用户授权后发布Day00无评分V3 preview，`quality_gates=UNVERIFIED`；早期V2撤回为published=false并保留release/学生副本。root manifest当前24条记录（23 published）/135 Notebook。备份/回滚与生产HTTP/Seeder smoke见`reports/v06/deployment_smoke.md`；无DB迁移、未重启Portal/Hub/nginx/Postgres、未批量改学生Home。
 - 本轮host unit 121（116 PASS、5 SQLAlchemy相关SKIP）；审计、Day00生成器、manifest权限与user-URL回归测试通过。后续仍需教师review/正式quality gates及P0 Day01、LearningEvent、执行隔离grader；不能宣称V0.6完成。
 - 2026-11-30修复生产Portal“实验环境”链接404：`/hub/user/`改为正确的`/user/`，旧生产镜像最小overlay；公开Health/课程页/IDE说明与user-server日志验证通过，受影响学生本人重试NOT RUN。详见`reports/v06/deployment_smoke.md`。
+
+## 模块一题意清晰度修订（开发中）
+- 只读解析当前模块一63份published Notebook，生成 `reports/v06/module1_notebook_inventory.json`；结构清点不等于逐题教研审核。
+- Day05函数名/参数/完整代码补全三个Notebook的部分提示在 `staging/v06/module1-clarity/day05-feature-engineering-v2/` 进行增量修订，明确金额200阈值及边界，增加不同数据的apply/lambda讲解；未更改原有代码或生产课程。
+- 新增3项测试PASS；host unit 124项（119 PASS、5 SKIP），Notebook镜像实际验证199/200/201分类边界PASS。模块一其余题目逐题审核、参考答案执行、正式发布仍未完成。
+- 继续修订Day05 staging：补充groupby/value_counts讲解与即时理解题；明确引导实训的合同映射和区间边界、限时测试的金额分类与渠道映射，并把误称独立的实训标为引导式。练习代码保持不变；讲解Notebook离线镜像18 cell/0 errors。63本的逐题审核和系统重写仍未完成。
+- 继续补充Day01独立staging讲解：CSV读取/表头与分隔符、缺失值与axis、nan_to_num哨兵值限制、负步长切片，均有可运行例子和即时思考；保留旧单元与练习文件。离线Notebook镜像执行27 cell、0 error；模块一其余题目逐题审校仍未完成。

@@ -140,3 +140,16 @@
 - [ ] 完整学生/教师Notebook页面生产发布等待其余功能端到端稳定及DB迁移/回滚评审；生产当前不包含worker与daily-progress。
 
 - [x] 增加可重跑的发布Notebook/评分注册覆盖清点工具，区分AST登记与执行型评分，不将未配置Notebook标为已覆盖。
+
+## V0.6按阶段推进（当前PARTIAL，生产保持不变）
+- [x] 基线安全同步，审核全部manifest列出的132份Notebook结构/空位/代码/API候选；输出逐本审计JSON与课程质量报告。
+- [x] 新增只读结构审计器单测；Day01 genfromtxt/NaN/reverse-slice行为在隔离Notebook镜像中抽测；记录Day16->Day20断链。
+- [x] Day00 A/B/C独立学习草稿、路线/总结与旧ID保持映射，置于`staging/v06`而非生产绑定`curriculum`；三份Notebook隔离真实执行0 errors。
+- [ ] 教师逐知识点审定其余课程讲解/函数参数/API prerequisite/实操正确性；逐个知识点做能复现的文教材/样题映射。
+- [ ] 完成Day00真实初学者/少量C学生审核、人工独立题评分标准、课程正式版本/质量门、四学生学习与保存测试；未授权不发布。
+- [ ] 管理员处理KNOWN_ISSUES #64：审查公开跟踪课程生成器中的填空参考内容是否需要私有化/历史清理；未授权前不rewrite公开Git历史。
+- [ ] 建立≥60教师审定function/parameter能力ID及真实先修关系；不把97旧topic或125manifest标签当作完成。
+- [ ] Day01 V2（新增release，不覆盖旧件）深度教学、API前置、独立编程、变式及可执行评分；Day16断链由正式Day20课程或改版引用解决。
+- [ ] 追加式LearningEvent、全manifest活动采集、教师每日统计正确性/7日30日趋势；没有历史证据不回填。
+- [ ] 独立执行型grader/隐藏变式/资源强制限制；四学生真实Jupyter保存并发评分、PyCharm和考试链路。
+- [ ] Day02–Day20分阶段V2内容，真实测试答案和变式；完成全部v06报告后再评审生产发布。

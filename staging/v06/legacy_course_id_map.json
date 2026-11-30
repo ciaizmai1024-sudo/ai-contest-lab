@@ -1,0 +1,102 @@
+{
+  "status": "draft-only; existing published releases are not replaced",
+  "new_release_id": "day00-python-foundations-v2",
+  "old_day00_release_id": null,
+  "existing_day01_day19": {
+    "day01-numpy-v1": {
+      "legacy_release_id": "day01-numpy-v1",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day02-pandas-v1": {
+      "legacy_release_id": "day02-pandas-v1",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day03-data-cleaning": {
+      "legacy_release_id": "day03-data-cleaning",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day04-boolean-iqr": {
+      "legacy_release_id": "day04-boolean-iqr",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day05-feature-engineering": {
+      "legacy_release_id": "day05-feature-engineering",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day06-matplotlib": {
+      "legacy_release_id": "day06-matplotlib",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day07-seaborn": {
+      "legacy_release_id": "day07-seaborn",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day08-sklearn": {
+      "legacy_release_id": "day08-sklearn",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day09-module1-mock": {
+      "legacy_release_id": "day09-module1-mock",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day10-opencv-basics": {
+      "legacy_release_id": "day10-opencv-basics",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day11-opencv-morphology": {
+      "legacy_release_id": "day11-opencv-morphology",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day12-opencv-contours-template": {
+      "legacy_release_id": "day12-opencv-contours-template",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day13-opencv-card-digits": {
+      "legacy_release_id": "day13-opencv-card-digits",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day14-pytorch-tensor": {
+      "legacy_release_id": "day14-pytorch-tensor",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day15-pytorch-dataset": {
+      "legacy_release_id": "day15-pytorch-dataset",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day16-pytorch-cnn": {
+      "legacy_release_id": "day16-pytorch-cnn",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day17-pytorch-training": {
+      "legacy_release_id": "day17-pytorch-training",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day18-pytorch-save-eval": {
+      "legacy_release_id": "day18-pytorch-save-eval",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    },
+    "day19-pytorch-predict": {
+      "legacy_release_id": "day19-pytorch-predict",
+      "v06_replacement_id": null,
+      "status": "unchanged; no V2 replacement has been built"
+    }
+  }
+}

@@ -1,0 +1,947 @@
+{
+  "version": 1,
+  "knowledge_points": [
+    {
+      "id": "python.variable.assignment",
+      "phase": "A",
+      "anchor": "## 1. 变量与基本类型",
+      "title": "变量绑定与赋值",
+      "prerequisites": [],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p4-18"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "b469357f"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "09d4437f"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "5429fc2a"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "68a316bb"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.type.int_float_str_bool",
+      "phase": "A",
+      "anchor": "## 1. 变量与基本类型",
+      "title": "区分基础数据类型",
+      "prerequisites": [
+        "python.variable.assignment"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p4-18"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "b469357f"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "09d4437f"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "5429fc2a"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "68a316bb"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.string.f_string",
+      "phase": "A",
+      "anchor": "## 2. 字符串与类型转换",
+      "title": "字符串与f-string",
+      "prerequisites": [
+        "python.type.int_float_str_bool"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p4-18"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "35715b5e"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "3aa953b2"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.type.convert",
+      "phase": "A",
+      "anchor": "## 2. 字符串与类型转换",
+      "title": "int/float/str类型转换",
+      "prerequisites": [
+        "python.type.int_float_str_bool"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p4-18"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "35715b5e"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "3aa953b2"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.print.sep_end",
+      "phase": "A",
+      "anchor": "## 1. 变量与基本类型",
+      "title": "print参数sep/end",
+      "prerequisites": [
+        "python.variable.assignment"
+      ],
+      "material_pages": [
+        "ai_competition_quickstart_60p.pdf:p3-5"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "b469357f"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "09d4437f"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "5429fc2a"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "68a316bb"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.list.mutation_index",
+      "phase": "A",
+      "anchor": "## 3. 列表、元组、字典",
+      "title": "列表索引与修改",
+      "prerequisites": [
+        "python.type.int_float_str_bool"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p4-18"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "b85584fc"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "41372f6c"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "c830e03b"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "997d2706"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.tuple.immutable",
+      "phase": "A",
+      "anchor": "## 3. 列表、元组、字典",
+      "title": "元组固定配置与不可变性",
+      "prerequisites": [
+        "python.type.int_float_str_bool"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p4-18"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "b85584fc"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "41372f6c"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "c830e03b"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "997d2706"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.dict.key_lookup",
+      "phase": "A",
+      "anchor": "## 3. 列表、元组、字典",
+      "title": "字典键值查找",
+      "prerequisites": [
+        "python.string.f_string"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p4-18"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "b85584fc"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "41372f6c"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "c830e03b"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "01_A_变量与数据.ipynb",
+          "cell_id": "997d2706"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.branch.if_elif_else",
+      "phase": "B",
+      "anchor": "## 1. if",
+      "title": "条件分支",
+      "prerequisites": [
+        "python.type.int_float_str_bool"
+      ],
+      "material_pages": [
+        "ai_competition_quickstart_60p.pdf:p3-5"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "89139b2d"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "b0eee5e4"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.loop.for_iterable",
+      "phase": "B",
+      "anchor": "## 2. for与range",
+      "title": "for遍历序列",
+      "prerequisites": [
+        "python.list.mutation_index"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p12-14"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "2238d141"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "a6de23ac"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.loop.range_bounds",
+      "phase": "B",
+      "anchor": "## 2. for与range",
+      "title": "range起止与步长",
+      "prerequisites": [
+        "python.loop.for_iterable"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p12-14"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "2238d141"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "a6de23ac"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.sequence.index_zero",
+      "phase": "B",
+      "anchor": "## 3. 索引与切片",
+      "title": "零起始索引",
+      "prerequisites": [
+        "python.list.mutation_index"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p6"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "88cb1b57"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "2e2ec577"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.slice.bounds_step",
+      "phase": "B",
+      "anchor": "## 3. 索引与切片",
+      "title": "切片左闭右开与步长",
+      "prerequisites": [
+        "python.sequence.index_zero"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p6"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "88cb1b57"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "2e2ec577"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.slice.negative_step",
+      "phase": "B",
+      "anchor": "## 3. 索引与切片",
+      "title": "负步长反向遍历",
+      "prerequisites": [
+        "python.slice.bounds_step"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p6",
+        "ai_competition_quickstart_60p.pdf:p9"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "88cb1b57"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "2e2ec577"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.function.def_return",
+      "phase": "B",
+      "anchor": "## 4. def",
+      "title": "函数参数与return",
+      "prerequisites": [
+        "python.variable.assignment"
+      ],
+      "material_pages": [
+        "ai_competition_quickstart_60p.pdf:p5"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "7487a579"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "4636c3bf"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "f01c4c37"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "970cc580"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.function.default_argument",
+      "phase": "B",
+      "anchor": "## 4. def",
+      "title": "默认参数",
+      "prerequisites": [
+        "python.function.def_return"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "7487a579"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "4636c3bf"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "f01c4c37"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "970cc580"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.lambda.expression",
+      "phase": "B",
+      "anchor": "## 5. lambda",
+      "title": "单表达式lambda",
+      "prerequisites": [
+        "python.function.def_return"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p8-9"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "77e8f89c"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "ca508e84"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.list.comprehension",
+      "phase": "B",
+      "anchor": "## 5. lambda",
+      "title": "列表推导式",
+      "prerequisites": [
+        "python.loop.for_iterable"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p8-9"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "77e8f89c"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "02_B_流程与函数.ipynb",
+          "cell_id": "ca508e84"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.module.import_alias",
+      "phase": "C",
+      "anchor": "## 1. import",
+      "title": "模块导入与别名",
+      "prerequisites": [
+        "python.variable.assignment"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "7c92a9ee"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "e63e1839"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.path.cwd_relative",
+      "phase": "C",
+      "anchor": "## 2. Path与CSV文件",
+      "title": "工作目录与相对路径",
+      "prerequisites": [
+        "python.module.import_alias"
+      ],
+      "material_pages": [
+        "ai_competition_quickstart_60p.pdf:p10-11",
+        "python_ai_competition_practice_student_123p.pdf:p20-23"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "46e8748e"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "270504e0"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "aad09d60"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "5e5730da"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.path.exists_mkdir",
+      "phase": "C",
+      "anchor": "## 2. Path与CSV文件",
+      "title": "Path检查与创建目录",
+      "prerequisites": [
+        "python.path.cwd_relative"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p20-23"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "46e8748e"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "270504e0"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "aad09d60"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "5e5730da"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.path.read_write_text",
+      "phase": "C",
+      "anchor": "## 2. Path与CSV文件",
+      "title": "Path读写文本",
+      "prerequisites": [
+        "python.path.cwd_relative"
+      ],
+      "material_pages": [
+        "python_ai_competition_practice_student_123p.pdf:p20-23"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "46e8748e"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "270504e0"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "aad09d60"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "5e5730da"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.csv.DictReader",
+      "phase": "C",
+      "anchor": "## 2. Path与CSV文件",
+      "title": "CSV字段读取",
+      "prerequisites": [
+        "python.path.read_write_text",
+        "python.dict.key_lookup"
+      ],
+      "material_pages": [
+        "ai_competition_quickstart_60p.pdf:p10-11",
+        "python_ai_competition_practice_student_123p.pdf:p20-23"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "46e8748e"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "270504e0"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "aad09d60"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "5e5730da"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.csv.text_conversion",
+      "phase": "C",
+      "anchor": "## 3. 异常处理",
+      "title": "CSV字符串转数值",
+      "prerequisites": [
+        "python.csv.DictReader",
+        "python.type.convert"
+      ],
+      "material_pages": [
+        "python_ai_competition_quickstart_60p.pdf:p10-11"
+      ],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "305a5919"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "7069082e"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.exception.try_except",
+      "phase": "C",
+      "anchor": "## 3. 异常处理",
+      "title": "捕获指定异常",
+      "prerequisites": [
+        "python.type.convert"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "305a5919"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "7069082e"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.exception.finally",
+      "phase": "C",
+      "anchor": "## 3. 异常处理",
+      "title": "finally清理路径",
+      "prerequisites": [
+        "python.exception.try_except"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "305a5919"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "7069082e"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.class.instance",
+      "phase": "C",
+      "anchor": "## 4. 类、对象",
+      "title": "类与实例",
+      "prerequisites": [
+        "python.function.def_return"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "8be38bc1"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "93363017"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.object.self",
+      "phase": "C",
+      "anchor": "## 4. 类、对象",
+      "title": "self指向当前实例",
+      "prerequisites": [
+        "python.class.instance"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "8be38bc1"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "93363017"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.object.init",
+      "phase": "C",
+      "anchor": "## 4. 类、对象",
+      "title": "__init__初始化",
+      "prerequisites": [
+        "python.object.self"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "8be38bc1"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "93363017"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.oop.inheritance",
+      "phase": "C",
+      "anchor": "## 5. 继承",
+      "title": "子类继承父类",
+      "prerequisites": [
+        "python.object.init"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "17d71432"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "7383660d"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    },
+    {
+      "id": "python.oop.super",
+      "phase": "C",
+      "anchor": "## 5. 继承",
+      "title": "super复用父类实现",
+      "prerequisites": [
+        "python.oop.inheritance"
+      ],
+      "material_pages": [],
+      "teacher_review_status": "pending",
+      "course_refs": [
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "17d71432"
+        },
+        {
+          "release_id": "day00-python-foundations-v2",
+          "notebook": "03_C_文件与对象.ipynb",
+          "cell_id": "7383660d"
+        }
+      ],
+      "contest_refs": [],
+      "grader_status": "not_configured"
+    }
+  ]
+}

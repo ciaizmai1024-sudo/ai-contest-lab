@@ -96,8 +96,8 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 本次评分补丁部署前另做PostgreSQL备份`data/backups/portal_pre_practice_tolerant_20261129T162507Z.dump`（0600、117936字节、SHA见deployment报告）；无DB迁移。旧Portal镜像回滚tag `ai-contest-portal:rollback-practice-20261129T162507Z`；仅重建Portal，Hub/nginx/Postgres未重启，`nb-stu03`仍运行。
 - 部署后Portal healthy；本机/公网healthz均200；生产管理员只读材料/实验smoke及当前Portal `grade()`容错空格/标点/AST测试通过，未做视觉截图。
 - 11:03主机复测：RTX3080仅1MiB占用，无GPU进程；MemAvailable约57GiB。四名临时学生隔离全栈Notebook/练习并发片段已PASS，判题/考试负载仍NOT RUN。
-- 验证：host unit 114（109 PASS、5 SQL worker测试因宿主缺SQLAlchemy SKIP）；相同5项在Portal依赖镜像中PASS。Notebook离线10/10无error，Playwright截图13张，四人登录/Notebook/练习并发片段PASS；AST Day01 worker 9/9→改错8/9→改回9/9；执行判题与考试全链路NOT RUN。
-- 最新开发分支其余功能（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面及Notebook AST worker；practice容错评分补丁已单独增量部署。Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 114（109 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
+- 验证：host unit 119（114 PASS、5 SQL worker测试因宿主缺SQLAlchemy SKIP）；相同5项在Portal依赖镜像中PASS。Notebook离线10/10无error，Playwright截图13张，四人登录/Notebook/练习并发片段PASS；AST Day01 worker 9/9→改错8/9→改回9/9；执行判题与考试全链路NOT RUN。
+- 最新开发分支其余功能（尚未部署）：40个图解实验路由/本地计算、mastery学生/教师页面及Notebook AST worker；practice容错评分补丁已单独增量部署。Playwright Chromium截图13张，四人隔离全栈Notebook/练习/Contents和Jupyter存档链路部分通过；host unit 119（114 PASS、5 SQL worker项SKIP），镜像worker测试5 PASS。详见`reports/v05/`。
 - 专项练习判分格式容错已部署生产：输出题忽略空格/标点并保持词元顺序，blank代码题用独立AST格式等价比较并保留操作符语义。
 - 开发分支`/practice`同样使用格式容错判分；生产只部署该判分补丁，开发分支其余未完成功能仍未部署。
 - Notebook grading首批Day01 4/132本（25题/30分）在隔离dev以AST-only评分；Jupyter Contents API实际保存后分数9/9→8/9→9/9，评分按knowledge_id关联Mastery实训栏但不计独立掌握。四学生同时保存并各自得到9/9（worker串行处理）。日报按北京时间mtime/评分汇总，不估算专注时间；新worker/日报页未部署生产。
@@ -108,3 +108,11 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - 样式现在真的被送达浏览器：`/static/app.css` 由 Portal `StaticFiles` 挂载提供（200，9305 字节，链接带 `?v=<mtime>`）。此前该路径一直 404，等于所有页面都是无样式纯文字。
 - 学生端与教师端 19 个模板统一重排（侧栏导航分组 + 当前项高亮、表格有表头与状态 pill、按钮化的主操作、空状态、筛选条、统计块），业务文案与语义未改；Portal 仍不执行学生代码，无新增 JS 框架、无外部资源。
 - 验证：unit 54、集成 77 全 PASS；`tools/ui_smoke.py` 逐页 200。浏览器截图/窄屏 NOT RUN（KNOWN_ISSUES #55）；`test_unified_env` 未重跑（#45）。
+
+## V0.6首轮（2026-11-29，开发中，生产未改）
+- 启动前按要求确认工作树干净、`git fetch`、`git pull --ff-only`；基线`711b38506feda4fa90f881392c40d58bf638e626`。
+- 新增只读课程审计器，逐本解析manifest全部132份Notebook：22 releases（19天课+3样题）、0缺失；输出`reports/v06/curriculum_audit.md`与逐本JSON。审计结论为PARTIAL：结构统计齐全，教师逐知识点审校/隐藏答案语义复核仍继续。
+- Day00 A/B/C三阶段课程draft放在`staging/v06/`，该目录不属于生产curriculum bind mount；附路线、总结、未发布stage manifest、旧ID保持映射及31个pending审核的细粒度能力ID/稳定cell链接。旧Day01–Day19/student files未改。
+- 测试：host完整unit 119（114 PASS、5 SQLAlchemy worker测试host缺依赖SKIP）；课程审计+Day00生成器5项PASS；三份Day00 Notebook在无网络、1CPU/1GiB Notebook镜像顺序执行，各0 error output。Playwright/四人运行/自动评分未测；Day00当前无grader。
+- 实际课程缺口：Day01实训用`genfromtxt/delimiter/skip_header/nan_to_num/[::-1]`，课程讲解未教，教材有对应页但未接路线；Day16引用manifest不存在的Day20；19份“独立实训”仍有代码骨架和填空，真正无骨架独立编程为0。细节见`reports/v06/`。
+- 未完成：≥60教师审核函数/参数级知识点、Day01–19 V2增量发布、执行型判题worker、追加式全学习事件、教师完整每日计划/历史/曲线、复习变式、四学生V0.6评分/自动收卷。审计发现公开旧课程生成器包含填空参考内容（KNOWN_ISSUES #64），待管理员决策历史清理；本轮未扩散新隐藏答案。没有生产发布。

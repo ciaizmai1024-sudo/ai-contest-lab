@@ -191,3 +191,10 @@
 ## Notebook执行评分后续：覆盖盘点工具
 - 新增 `tools/notebook_grading/coverage_inventory.py`，只读核对发布清单、评分注册和模板哈希；支持逐本JSON，不执行Notebook，也不推断阅读资料可评分。现有132条、4条AST登记、128未登记、0缺失、0登记SHA不符；执行型评分仍未实现。
 - `tests.unit.test_notebook_coverage_inventory` 3项PASS；生产未更新。最新host完整unit为114项（109 PASS、5 SQLAlchemy相关SKIP），worker SQL测试另在Portal镜像通过。
+
+## V0.6首轮：内容审计与Day00草稿（PARTIAL，生产未更新）
+- 按要求确认基线、fetch、ff-only pull；基线`711b38506feda4fa90f881392c40d58bf638e626`，无本地未提交修改。
+- 新增`tools/courses/audit_curriculum.py`和测试，逐本解析全部132份manifest Notebook（22 releases、19天课、3样题），零缺失；审计报告`reports/v06/curriculum_audit.md`及逐本JSON。
+- 审计发现19份“独立实训”全都有程序骨架/填空、真独立编程题0；Day01核心API课程中未教、Day16引用缺失Day20；评分注册4/132 AST、执行型0。参见审计报告，不把标签数等同能力点。
+- 新增Day00 A/B/C版本草案与路线/总结/manifest ID map，放在生产挂载目录外`staging/v06/`；stage registry有31个函数/参数级试点ID并链接稳定cell，审核状态全pending。三份Notebook用`ai-contest-notebook:stable`无网络、1CPU/1GiB实际执行，0 error outputs；无个人数据或答案rubric。
+- 本轮host unit 119（114 PASS、5 SQLAlchemy相关SKIP）；审计与Day00生成器测试5 PASS。生产保持不变。后续依P0补Day01 V2/学习事件/评卷隔离，不宣称V0.6完成。

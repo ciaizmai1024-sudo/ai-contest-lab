@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "releases": [
+    {
+      "release_id": "day00-python-foundations-v2",
+      "module": "module1",
+      "day": 0,
+      "title": "Python基础三阶段（V0.6草稿）",
+      "description": "零基础前置A/B/C，可分段独立学习；当前为未发布草稿。",
+      "version": "2",
+      "destination": "模块零Python基础/Day00_V2",
+      "knowledge_points": [
+        "python.variable.assignment",
+        "python.type.int_float_str_bool",
+        "python.string.f_string",
+        "python.type.convert",
+        "python.print.sep_end",
+        "python.list.mutation_index",
+        "python.tuple.immutable",
+        "python.dict.key_lookup",
+        "python.branch.if_elif_else",
+        "python.loop.for_iterable",
+        "python.loop.range_bounds",
+        "python.sequence.index_zero",
+        "python.slice.bounds_step",
+        "python.slice.negative_step",
+        "python.function.def_return",
+        "python.function.default_argument",
+        "python.lambda.expression",
+        "python.list.comprehension",
+        "python.module.import_alias",
+        "python.path.cwd_relative",
+        "python.path.exists_mkdir",
+        "python.path.read_write_text",
+        "python.csv.DictReader",
+        "python.csv.text_conversion",
+        "python.exception.try_except",
+        "python.exception.finally",
+        "python.class.instance",
+        "python.object.self",
+        "python.object.init",
+        "python.oop.inheritance",
+        "python.oop.super"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "01_A_变量与数据.ipynb",
+        "02_B_流程与函数.ipynb",
+        "03_C_文件与对象.ipynb"
+      ],
+      "datasets": [],
+      "estimated_minutes": 180,
+      "difficulty": "入门",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "4d310419f575ed2f5acaf3712535f86093e1c246248866d1c313329b1606b190",
+        "files": 5
+      },
+      "quality_gates": [
+        {
+          "result": "NOT RUN",
+          "reason": "draft; await teacher review and gated execution"
+        }
+      ],
+      "published": false
+    }
+  ]
+}

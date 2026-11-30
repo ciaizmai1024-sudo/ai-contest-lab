@@ -463,4 +463,12 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 ## Notebook覆盖盘点工具
 - PASS：`python3 tools/notebook_grading/coverage_inventory.py` 显示132条已发布Notebook、4条AST注册、128未注册、0缺失、0登记哈希不符；执行型评分0条。
 - PASS：`python3 -m unittest tests.unit.test_notebook_coverage_inventory -v` 3项（覆盖模板哈希变化、未登记、路径/多余注册及symlink边界拒绝）。未运行学生代码。
-- PASS：当前host完整`unittest discover` 114项，109 PASS、5因宿主缺SQLAlchemy而SKIP；5项worker SQL tests在Portal依赖镜像单独通过。
+- PASS：当前host完整`unittest discover` 119项，114 PASS、5因宿主缺SQLAlchemy而SKIP；5项worker SQL tests在Portal依赖镜像单独通过。
+
+## V0.6首轮：课程结构审计与Day00未发布草稿
+- PASS：`python3 tools/courses/audit_curriculum.py`解析22 published releases/132 Notebook entries（19 daily+3 sample），缺失0；125个manifest词条、147引用；评分登记4、execution verified 0。JSON逐本证据为`reports/v06/curriculum_audit_inventory.json`。
+- PASS：`tests.unit.test_curriculum_audit` 3项覆盖角色/内容计量、重复/穿越路径和符号链接拒绝；`tests.unit.test_day00_v06` 2项覆盖三阶段、空白独立编程cell、published=false、ID保持/重建确定性及staged manifest checksum。
+- PASS：Day00 A/B/C各在`ai-contest-notebook:stable`、network none、1CPU/1GiB运行干净Notebook：15/17/17 cells，均0 error output；代码只在容器临时工作目录运行，staging只读挂载。
+- PASS：`tools/courses/day*.py` 20个生成器使用`compile()`做语法解析；没有执行生成器或改写旧课程。
+- PASS：最新host完整unit 119项，114 PASS、5因host缺SQLAlchemy而SKIP；Playwright/4人V0.6/PyCharm本轮NOT RUN。没有执行学生任意代码或执行型评卷。
+- 生产保持不变：新Notebook/manifest仅在`staging/v06`，生产compose、root `curriculum/manifest.json`、当前release文件和容器都未改动。

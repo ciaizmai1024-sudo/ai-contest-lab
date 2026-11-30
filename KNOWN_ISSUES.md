@@ -137,3 +137,6 @@ Module3 lessons and `sample-student-m2-v1` generate their own small images. Modu
 
 ## 63. 执行型判题与考试自动收卷尚未实现
 当前有独立notebook_grader扫描/AST rubric worker和PG job queue，但只覆盖Day01四本Notebook；AST只比较代码结构，没有eval/exec或真实执行型隐藏测试。`/teacher/mastery`一键针对性布置仍缺。现有180分钟作业是学生上传快照，不具备exam独立目录、文件冻结、到期自动抓取、幂等收卷或考试Idle Culler豁免。不要把当前系统用于正式保密考试；只有这些隔离机制在full dev stack测试完成后才能继续部署。
+
+## 64. 公开课程生成器源码含填空参考内容（V0.6审计发现，需管理员处理）
+审计检查到Git跟踪的20个`tools/courses/day*.py`生成脚本均含`⟦⦇⦃`教师填空标记及相应完整表达式；这些源码在公开仓库可见。`.gitignore`忽略`teacher_resources/`不能保护已经写进公开生成器的内容。当前V0.6没有新增隐藏评分答案；后续正式隐藏答案/隐藏测试不得放进Git跟踪的生成器或学生镜像。需要管理员决定是否私有仓库/迁移私有rubric/历史清理；未获授权前不改写公开Git历史，也不在此 issue 文本泄露具体答案。

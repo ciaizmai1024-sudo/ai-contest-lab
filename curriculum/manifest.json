@@ -273,7 +273,7 @@
           "reason": "User authorized worker-track publication; synthetic teaching notebook executes, but official per-blank teacher review/reference-answer/grader verification remains UNVERIFIED."
         }
       ],
-      "published": true,
+      "published": false,
       "checksum": {
         "algorithm": "sha256-tree-v1",
         "value": "ae1395be7460bf5a66b9b6fec2e24a0078aed738aee047ba957283e8af02042f",
@@ -281,6 +281,46 @@
       },
       "approval_note": "开发候选，未授权生产发布；职工组账号/下发过滤需随Portal+Hub代码一起部署。",
       "datasets": []
+    },
+    {
+      "module": "module1",
+      "day": 1,
+      "groups": [
+        "worker"
+      ],
+      "knowledge_points": [
+        "NLTK",
+        "文本清理",
+        "词干与词形还原",
+        "N-gram",
+        "Matplotlib"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 180,
+      "difficulty": "入门",
+      "datasets": [],
+      "release_id": "worker-module1-text-preprocess-v2-inline",
+      "version": "2",
+      "title": "职工组模块一：通信文本预处理 V2 inline",
+      "description": "修复Notebook Matplotlib绘图输出：交互Kernel显式inline并plt.show；保留v1 release和学生文件。",
+      "destination": "职工组训练/模块一_文本预处理_V2_inline",
+      "notebooks": [
+        "01_职工组模块一训练.ipynb"
+      ],
+      "published": true,
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "User requested chart display repair; inline backend and explicit plt.show validated with one PNG image/png and zero execution errors. Actual worker-account JupyterLab browser verification remains NOT RUN."
+        }
+      ],
+      "approval_note": "Add-only worker course rendering fix; old v1 release and personal files are retained.",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "627b2a3b22e6e12a25eeef48b4df4b0cc366b8484f54048f9fea383d739eae8e",
+        "files": 1
+      }
     },
     {
       "release_id": "day02-pandas-v1",

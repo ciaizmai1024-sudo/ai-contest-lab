@@ -127,4 +127,7 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 职工组选手是学习者账号（role=`worker`），与教师role分离。Portal目录及Hub Seeder均按manifest `groups`标签过滤，未标worker的旧release不自动下发给职工账号；不同组直接访问对方课程/练习应拒绝。新建职工组课程保持published=false，直到教师确认PDF逐点映射、课程和评分验收，且用户明确授权Portal+Hub联合部署。官方PDF没有task*.tar时，课程必须说明合成数据/参数推断，不得冒称官方训练资源。
 
 ## D56 用户授权发布职工组课程，质量门维持UNVERIFIED
-2026-12-01用户明确要求补齐模块三并发布职工组课程。Portal/Hub role-aware过滤与3个独立worker release已按授权部署/发布，manifest 41 published。旧学生release与学生目录保留，Seeder add-only且按role隔离。人工执行验证不等于参考解评分/真实Hub并发或浏览器验收；三项课程质量门仍UNVERIFIED。
+2026-12-01用户明确要求补齐模块三并发布职工组课程。Portal/Hub role-aware过滤与worker release已按授权部署/发布，manifest维持41 published。旧学生release与学生目录保留，Seeder add-only且按role隔离。人工执行验证不等于参考解评分/真实Hub并发或浏览器验收；worker课程质量门仍UNVERIFIED。
+
+## D57 职工组Matplotlib修复必须新release inline+显式show
+在工作Notebook导入`matplotlib.pyplot`之前启用IPython inline（测试可用`AI_CONTEST_HEADLESS_TEST=1`跳过），并显式调用`plt.show()`；用image/png MIME测试验证Kernel确实输出。对已交付worker Notebook保持add-only：建立新release/destination，撤下旧版课程链接但不改写/删除v1或个人文件；Seeder只向worker账号投递V2。

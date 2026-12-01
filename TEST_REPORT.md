@@ -566,9 +566,11 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - NOT RUN：生产部署、本次报告学生账号实际验证；旧学生文件未修改。
 
 ## 职工组选手账号与课程 v0.7.3
-- PASS：host unit 158项，153 PASS、5因宿主缺SQLAlchemy而SKIP；worker角色/course access与Seeder分组隔离测试。
+- PASS：host unit 159项，154 PASS、5因宿主缺SQLAlchemy而SKIP；worker角色/course access、Seeder分组隔离及Matplotlib inline回归。
 - PASS：候选Portal+临时PostgreSQL HTTP smoke创建职工组选手账号；课程按角色隔离，跨组课程和题目访问404。
 - PASS：职工组模块一/二/三完整讲解Notebook隔离镜像执行10/9/12 cells，0 error outputs；模块三PNG MIME 6张。临时副本填齐8个PDF空位后输出虚构卡号`1234 5678 9012 3456`。
+- PASS：模块一inline V2执行0 errors并输出1个有效`image/png` MIME；显式inline设置位于pyplot导入之前，调用`plt.show()`。
+- PASS：职工组课程页指向新release，旧V1课程链接404、新V2详情200；当前worker账号Seeder add-only收到V2/M2/M3 release。
 - PASS：`tools/publish_course.py --check` 41 published releases。
-- PASS：生产Portal v0.7.3/Hub healthy，公网首页v0.7.3、`healthz` 200。仅Portal/JupyterHub更新，Postgres/Nginx未重启、无DB迁移；nb-stu01/02/03容器ID保持一致。
-- NOT RUN：实际职工账号Hub服务器启动/下发、四人并发、生产浏览器图片节点；未创建真实职工账号。教师逐空审核/grader仍未完成；三个release quality gate保持UNVERIFIED。
+- PASS：生产Portal v0.7.3/Hub healthy，公网首页v0.7.3、`healthz` 200。当前启用worker账号已被role-scoped Seeder add-only补发3门worker课程；无覆盖/删除。nb-stu01/02/03容器ID保持一致。
+- NOT RUN：真实worker账号的浏览器图片节点、四人并发。教师逐空审核/grader仍未完成；worker releases质量门保持UNVERIFIED。

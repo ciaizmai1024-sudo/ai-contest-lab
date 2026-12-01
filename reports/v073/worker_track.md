@@ -8,7 +8,7 @@
 
 - 新账号角色`worker`（页面显示“职工组选手”）；教师可创建/管理学生组和职工组选手，管理员可管理所有角色。职工账号沿用Portal登录、Hub SSO、独立用户目录及首次改密机制，不修改users表结构。
 - worker主页及课程目录按manifest `groups: ["worker"]`过滤；学生账号看不到职工组release，职工账号看不到仅学生组release；直接访问对方课程/题目返回404。Hub Seeder按Portal auth_state role筛选发布课，避免职工账号收到学生组课程；现有 add-only 语义保留。
-- 新增三个独立course release目录：模块一通信文本预处理、模块二垃圾短信分类、模块三银行卡检测。模块一/二是基于PDF要求的教学笔记与合成数据；模块三是学生组相同考点样题的职工组独立副本，并增补八考点完整讲解Notebook。三门课程已add-only发布，quality gate均为`UNVERIFIED`。
+- 职工组课程已发布：模块一Matplotlib故障后新增独立inline V2（v1撤出目录但保留release/个人文件）、模块二短信分类、模块三银行卡检测。模块一/二是基于PDF要求的教学笔记与合成数据；模块三是学生组相同考点样题的职工组独立副本，并含八考点完整讲解。quality gate均为`UNVERIFIED`。
 - Portal v0.7.3及Hub role-aware Seeder已部署；manifest当前41个published release。Portal/Hub healthy，学生组旧release和个人目录保留。职工组账号需教师/管理员在账号管理页创建。
 
 ## 验证
@@ -17,7 +17,8 @@
 - PASS：账户/课程过滤单测；Seeder group-scope安全测试。host unit 158项，153 PASS、5因宿主缺SQLAlchemy而SKIP。
 - PASS：候选Portal + 临时PostgreSQL HTTP冒烟：教师创建worker账号、worker主页/课程展示、学生/职工课程与题目交叉访问404。
 - PASS：manifest检查41个published releases；production HTTP健康/首页v0.7.3通过；student/worker课程跨组HTTP访问404；运行中的nb-stu01/02/03未重启。
-- NOT RUN：真实职工账号Hub登录/服务器启动与课程下发、四人并发、职工组逐空教师审核、grader及实际浏览器图表节点。当前未创建真实职工账号。留空样题本本身不作为clean-kernel通过项。
+- PASS：当前1个启用worker账号通过role-scoped Seeder收到3个当前worker课程（add-only）；不重启Portal/Hub/用户Notebook。
+- NOT RUN：实际JupyterLab浏览器图片节点、四人并发、职工组逐空教师审核、grader。留空样题本本身不作为clean-kernel通过项。
 
 ## 后续
 

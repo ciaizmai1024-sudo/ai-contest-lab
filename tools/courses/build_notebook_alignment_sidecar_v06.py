@@ -5,7 +5,8 @@ from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 MATRIX=ROOT/'reports/v06/official_notebook_tier_matrix.json'
-OUT=ROOT/'curriculum/question_bank/notebook_alignment_v0.7.1.json'
+VERSION='v0.7.2'
+OUT=ROOT/'curriculum/question_bank'/f'notebook_alignment_{VERSION}.json'
 PRIORITY={'必考':0,'高频':1,'必要基础':2,'变式强化':3,'扩展':4,'待审核':5}
 
 def build():
@@ -22,8 +23,8 @@ def build():
   points=sorted({p for c in cells for p in c['official_point_ids']})
   rows[f"{n['release_id']}/{n['notebook']}"]={'release_id':n['release_id'],'notebook':n['notebook'],
       'group_scope':n['official_group_scope'],'primary_rating':primary,'rating_counts':dict(count),
-      'official_point_ids':points,'cells':cells,'approval_status':'USER_APPROVED_FOR_V0.7.1'}
- out={'version':1,'release':'v0.7.1','approval_status':'user-approved in conversation',
+      'official_point_ids':points,'cells':cells,'approval_status':'USER_APPROVED_FOR_V0.7.2'}
+ out={'version':1,'release':VERSION,'approval_status':'user-approved in conversation',
       'rating_definitions':matrix['rating_definitions'],'notebook_count':len(rows),'notebooks':rows}
  OUT.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('wrote notebook sidecar',len(rows),'notebooks',sum(len(r['cells']) for r in rows.values()),'cells')

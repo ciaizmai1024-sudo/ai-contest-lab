@@ -12,7 +12,7 @@ def load_alignment(path: str|None=None) -> dict:
     configured=path or os.environ.get('OFFICIAL_ALIGNMENT_FILE','')
     if not configured:
         bank=os.environ.get('QUESTION_BANK_FILE','')
-        configured=str(Path(bank).with_name('official_alignment_v0.7.1.json')) if bank else ''
+        configured=str(Path(bank).with_name('official_alignment_v0.7.2.json')) if bank else ''
     if not configured:
         return {}
     try:
@@ -34,7 +34,7 @@ def load_notebook_alignment(path: str|None=None) -> dict:
     configured=path
     if not configured:
         manifest=os.environ.get('CURRICULUM_MANIFEST','')
-        configured=str(Path(manifest).parent/'question_bank'/'notebook_alignment_v0.7.1.json') if manifest else ''
+        configured=str(Path(manifest).parent/'question_bank'/'notebook_alignment_v0.7.2.json') if manifest else ''
     if not configured:return {}
     try:
         data=json.loads(Path(configured).read_text(encoding='utf-8'))
@@ -48,11 +48,11 @@ def load_module1_points(path: str|None=None) -> list[dict]:
     configured=path
     if not configured:
         manifest=os.environ.get('CURRICULUM_MANIFEST','')
-        configured=str(Path(manifest).parent/'question_bank'/'official_points_v0.7.1.json') if manifest else ''
+        configured=str(Path(manifest).parent/'question_bank'/'official_points_v0.7.2.json') if manifest else ''
     if not configured:return []
     try:
         data=json.loads(Path(configured).read_text(encoding='utf-8'))
-        if data.get('release')!='v0.7.1' or not isinstance(data.get('records'),list):return []
+        if data.get('release')!='v0.7.2' or not isinstance(data.get('records'),list):return []
         return data['records']
     except (OSError,ValueError,TypeError):
         return []

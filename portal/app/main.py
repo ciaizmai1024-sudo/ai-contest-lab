@@ -588,7 +588,7 @@ def _apply_practice_alignment_filters(stmt, Q, A, user, alignment, group, tier, 
 
 @app.get("/practice/", response_class=HTMLResponse)
 def practice_list(request: Request, day: int = 0, topic: str = "", level: str = "",
-                  tier: str = "mandatory", group: str = "student", unmastered: bool = False,
+                  tier: str = "foundation", group: str = "student", unmastered: bool = False,
                   mistakes: bool = False, page: int = 1, user=Depends(current_user)):
     if user is None:return RedirectResponse("/", status_code=303)
     if group not in {'student','worker'}:group='student'
@@ -600,9 +600,12 @@ def practice_list(request: Request, day: int = 0, topic: str = "", level: str = 
         if topic:stmt=stmt.where(Q.topic==topic)
         if level:stmt=stmt.where(Q.level==level)
         if alignment:stmt=_apply_practice_alignment_filters(stmt,Q,A,user,alignment,group,tier,unmastered,mistakes)
-        filtered_total=db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
+        matched=list(db.scalars(stmt))
+        order_map={qid:meta.get('training_order',10**12) for qid,meta in alignment.items()}
+        matched.sort(key=lambda q:(order_map.get(q.qid,10**12),q.qid))
+        filtered_total=len(matched)
         page_size=25;pages=max(1,(filtered_total+page_size-1)//page_size);page=max(1,min(page,pages))
-        questions=list(db.scalars(stmt.order_by(Q.qid).offset((page-1)*page_size).limit(page_size)))
+        questions=matched[(page-1)*page_size:page*page_size]
         ids=[q.qid for q in questions]
         status=db.execute(select(A.qid,func.max(case((A.correct.is_(True),1),else_=0)).label('best'))
                           .where(A.user_id==user.id,A.action=='submit',A.qid.in_(ids)).group_by(A.qid))
@@ -642,21 +645,27 @@ def practice_official_points(request: Request, user=Depends(current_user)):
 
 
 @app.get("/practice/next", response_class=HTMLResponse)
-def practice_next(request: Request, day: int = 0, topic: str = "", tier: str='mandatory', group: str='student',
+def practice_next(request: Request, day: int = 0, topic: str = "", tier: str='foundation', group: str='student',
                   unmastered: bool=False, mistakes: bool=False, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
     with SessionLocal() as db:
         tried = select(models.PracticeAction.qid).where(
             models.PracticeAction.user_id == user.id, models.PracticeAction.action == "submit")
-        stmt = select(models.Question).where(models.Question.qid.not_in(tried)).order_by(models.Question.qid)
+        stmt = select(models.Question).where(models.Question.qid.not_in(tried))
         if day:
             stmt = stmt.where(models.Question.day == day)
         if topic:stmt=stmt.where(models.Question.topic==topic)
         alignment=load_alignment()
         if group not in {'student','worker'}:group='student'
         if alignment:stmt=_apply_practice_alignment_filters(stmt,models.Question,models.PracticeAction,user,alignment,group,tier,unmastered,mistakes)
-        q = db.scalar(stmt.limit(1))
+        candidates=list(db.scalars(stmt))
+        if alignment:
+            order={qid:meta.get('training_order',10**12) for qid,meta in alignment.items()}
+            candidates.sort(key=lambda item:(order.get(item.qid,10**12),item.qid))
+        else:
+            candidates.sort(key=lambda item:item.qid)
+        q=candidates[0] if candidates else None
         if q:
             return RedirectResponse(f"/practice/{q.qid}", status_code=303)
     return RedirectResponse("/practice/")

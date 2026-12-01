@@ -223,3 +223,4 @@
 - 随后按授权只发布首页版本标识v0.7：Portal模板浏览器title/品牌/工作台标题更新。Portal image `sha256:ea759ffcdd89398f969629ce147f49a1357b460682bdb61967210c46ccbfddd4` healthy；本机/公网首页版本标识Smoke PASS。仅Portal重建，JupyterHub/Nginx/Postgres/运行中学生Notebook未重启；无DB迁移、学生目录/课程manifest未改。回滚tag `ai-contest-portal:rollback-home-title-v07-20261130T160000Z`。
 - 随后按用户明确要求把4个运行中的Compose服务(Postgres→Portal→JupyterHub→Nginx)逐个重启；重启前无运行中的nb-*学生容器。四服务恢复、Postgres/Portal/Hub healthy，Nginx healthz 200；公网首页重启后仍显示v0.7。无卷/用户数据清理。
 - 应“Notebook全部对应/按必考、高频、基础、扩展评级”要求，学生组Module1 53个官方空位一对一链接样题Notebook cell/source line；当前manifest全部220本Notebook、1,642个cell和285题有评级/point-ref矩阵。用户审核批准后，Portal v0.7.1已发布练习/课程详情评级筛选及官方53点直达页；Manifest 38 published releases/220 notebooks，含15个add-only v2 release。职工组专属题库仍为空，参考解/自动评分/变式全量覆盖未验收。
+- V0.7.2：专项练习列表和“下一题”按Module1 Day01–09 → Module3 Day10–13 → Module2 Day14–19排列，日内保留bank.json作者顺序；默认筛选学生组“必要基础”。隔离Portal/Postgres HTTP集成确认首题np-01和筛选/分页/next一致；Portal v0.7.2 healthy，公网主页/healthz PASS。

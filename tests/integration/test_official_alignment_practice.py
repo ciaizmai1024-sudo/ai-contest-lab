@@ -16,15 +16,19 @@ class BrowserSession:
         with self.opener.open(req,timeout=20) as r:return r.status,r.read().decode('utf-8','replace')
     def login(self):
         _,page=self.get('/')
-        assert 'AI Contest Lab v0.7.1' in page
+        assert 'AI Contest Lab v0.7.2' in page
         token=re.search(r'name="csrf" value="([^"]+)"',page).group(1)
         self.post('/login',{'username':USER,'password':PASSWORD,'csrf':token,'next':'/'})
 
 def run():
     s=BrowserSession();s.login()
     status,page=s.get('/practice/')
-    assert status==200 and '必考（含高频）' in page and '官方53个编号' in page
+    assert status==200 and '必要基础（默认）' in page and '官方53个编号' in page
     assert '评级/官方点' in page
+    first_qid=re.search(r'href="/practice/([a-z]+-\d+)"',page).group(1)
+    assert first_qid=='np-01'
+    status,next_page=s.get('/practice/next')
+    assert status==200 and 'np-01 ·' in next_page
     filtered=int(re.search(r'当前筛选 <b>(\d+)</b> 题',page).group(1))
     assert page.count('<tr>')-1==min(25,filtered)
     status,page2=s.get('/practice/?page=2')

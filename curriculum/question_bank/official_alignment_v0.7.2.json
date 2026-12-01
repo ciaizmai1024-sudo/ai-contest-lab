@@ -1,0 +1,4479 @@
+{
+  "version": 1,
+  "release": "v0.7.2",
+  "approval_status": "user-approved in conversation",
+  "rating_labels": [
+    "必考",
+    "高频",
+    "必要基础",
+    "变式强化",
+    "扩展",
+    "待审核"
+  ],
+  "default_group": "student",
+  "worker_question_ids": [],
+  "worker_status": "worker-specific question mapping not yet present; keep student ratings separate",
+  "counts": {
+    "questions": 285,
+    "student": 285,
+    "worker": 0
+  },
+  "questions": {
+    "np-01": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1000,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-02": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1001,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-03": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1002,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-04": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1003,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-05": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 1004,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy API not directly named in the student sample; kept optional per v0.7.1 scope",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-06": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 1005,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-07": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 1006,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-08": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 1007,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-09": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1008,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-10": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1009,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-11": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1010,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-12": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 1011,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-13": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 1012,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-14": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 1013,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-15": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1014,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-16": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1015,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-17": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1016,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-18": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1017,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-19": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1018,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-20": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1019,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-21": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 1020,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy API not directly named in the student sample; kept optional per v0.7.1 scope",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-22": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 1021,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy API not directly named in the student sample; kept optional per v0.7.1 scope",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-23": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1022,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-24": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 1023,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S13"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "argsort is directly required for Module1 feature-importance top-ten ordering; this NumPy example is a foundation variant",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "np-25": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 1024,
+      "course_day": 1,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-01": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 2000,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B01",
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-02": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 2001,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-03": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 2002,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B03"
+      ],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-04": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 2003,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-05": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2004,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-06": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2005,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-07": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2006,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-08": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2007,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-09": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2008,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-10": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2009,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-11": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4000,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-12": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 4001,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-13": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4002,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-14": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4003,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-15": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4004,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-16": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4005,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-17": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4006,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-18": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4007,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-19": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 3000,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S02-B01"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-20": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 3001,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S02-B01"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-21": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 3002,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S03-B03"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-22": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3003,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-23": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3004,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-24": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 3005,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S02-B01",
+        "STU-M1-S03-B01"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-25": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 3006,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S02-B01",
+        "STU-M1-S03-B02"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-26": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 3007,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S03-B01",
+        "STU-M1-S03-B02"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-27": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 3008,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S03-B02"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-28": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3009,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-29": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2010,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-30": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2011,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-31": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2012,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-32": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 2013,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-33": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2014,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-34": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 2015,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-35": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 2016,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-36": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 2017,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-37": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 2018,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-38": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 4008,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-39": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2019,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-40": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 2020,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-41": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2021,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-42": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 2022,
+      "course_day": 2,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-43": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 4009,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S04-B02"
+      ],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "IQR boundaries/filtering are directly required in student Module1 step4; this question is a variation",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-44": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 4010,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S04-B02",
+        "STU-M1-S04-B03"
+      ],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "IQR boundaries/filtering are directly required in student Module1 step4; this question is a variation",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-45": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 4011,
+      "course_day": 4,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S04-B02",
+        "STU-M1-S04-B03"
+      ],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "IQR boundaries/filtering are directly required in student Module1 step4; this question is a variation",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-46": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 7000,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-47": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 7001,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-48": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7002,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.5"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-49": {
+      "rating": "必考",
+      "group": "student",
+      "training_order": 7003,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.5"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-50": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 7004,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-51": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 7005,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-52": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 5000,
+      "course_day": 5,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "creating derived columns is a prerequisite; the question is not the official AvgCharges/ServiceCount/IsLongTerm formula",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-53": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 5001,
+      "course_day": 5,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "creating derived columns is a prerequisite; the question is not the official AvgCharges/ServiceCount/IsLongTerm formula",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-54": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 5002,
+      "course_day": 5,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "apply/lambda/map skill variation supporting official ServiceCount, IsLongTerm, or Churn mapping",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-55": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 5003,
+      "course_day": 5,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "apply/lambda/map skill variation supporting official ServiceCount, IsLongTerm, or Churn mapping",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-56": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 5004,
+      "course_day": 5,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "apply/lambda/map skill variation supporting official ServiceCount, IsLongTerm, or Churn mapping",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-57": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 5005,
+      "course_day": 5,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S03-B01"
+      ],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "string normalization is not directly required by student Module1 step5 feature tasks",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-58": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3010,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-59": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3011,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-60": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3012,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-61": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3013,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-62": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 3014,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-63": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 3015,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B01"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-64": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 3016,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B01"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-65": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 3017,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B01"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-66": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 3018,
+      "course_day": 3,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B01",
+        "STU-M1-S02-B01"
+      ],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-67": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9000,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-68": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9001,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-69": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9002,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-70": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9003,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-71": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9004,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-72": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9005,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-73": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9006,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-74": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9007,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-75": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 9008,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S03-B03"
+      ],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-76": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9009,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-77": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9010,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-78": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9011,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-79": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9012,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pd-80": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 9013,
+      "course_day": 9,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-01": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6000,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-02": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6001,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-03": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6002,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6003,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-05": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6004,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-06": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6005,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1",
+        "STU-M1-S13"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches student Module1 step13 API family; exact value/feature task still needs review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-07": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 6006,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-08": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 6007,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-09": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 6008,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-10": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6009,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.2"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6010,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.2"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-12": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 6011,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-13": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 6012,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-14": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 6013,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-15": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6014,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-16": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6015,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-17": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 6016,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-18": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 6017,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-19": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 6018,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "mp-20": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 6019,
+      "course_day": 6,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-01": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7006,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-02": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7007,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-03": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7008,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7009,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-05": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7010,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-06": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7011,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-07": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7012,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-08": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 7013,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-09": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 7014,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-10": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7015,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.6"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7016,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.6"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-12": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 7017,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-13": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 7018,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-14": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 7019,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-15": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 7020,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-16": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 7021,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-17": {
+      "rating": "待审核",
+      "group": "student",
+      "training_order": 7022,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-18": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 7023,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-19": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 7024,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.3",
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "se-20": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 7025,
+      "course_day": 7,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S06.3",
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-01": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 8000,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-02": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8001,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-03": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 8002,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8003,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S08"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-05": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8004,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S08"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-06": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8005,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S08"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-07": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8006,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-08": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8007,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-09": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8008,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-10": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8009,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8010,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-12": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8011,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-13": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8012,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-14": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8013,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-15": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8014,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-16": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8015,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-17": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8016,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-18": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8017,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-19": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8018,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "sk-20": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 8019,
+      "course_day": 8,
+      "course_module_rank": 0,
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12",
+        "STU-M1-S13"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches student Module1 step13 API family; exact value/feature task still needs review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-01": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 110000,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-02": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 110001,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-03": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 110002,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 110003,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-05": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 110004,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-06": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 110005,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-07": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 110006,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-08": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 110007,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-09": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 110008,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-10": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 110009,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 110010,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-12": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 110011,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-03"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request resize(60,100)"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-13": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 110012,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-14": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 110013,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-15": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 110014,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-16": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 110015,
+      "course_day": 10,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-03"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request resize(60,100)"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-17": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111000,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-18": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111001,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-19": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111002,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-20": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111003,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-21": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111004,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-22": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111005,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-23": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 111006,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-24": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 111007,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-25": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111008,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-26": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111009,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-06"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-27": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 111010,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-28": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 111011,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-29": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111012,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-04"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-30": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111013,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-31": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111014,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-32": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 111015,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-33": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111016,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-34": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111017,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-35": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111018,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-36": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 111019,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-37": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 111020,
+      "course_day": 11,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-38": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112000,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-39": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112001,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-40": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112002,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-41": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112003,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-02",
+        "STU-M3-07"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours",
+        "student M3 and worker M3 both request drawing all contours"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-42": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112004,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-43": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112005,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-44": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112006,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-45": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112007,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-46": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112008,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-47": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 112009,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-48": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 112010,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-49": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112011,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "cv-50": {
+      "rating": "高频",
+      "group": "student",
+      "training_order": 112012,
+      "course_day": 12,
+      "course_module_rank": 1,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-01": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214000,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-02": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214001,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-03": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214002,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214003,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-05": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214004,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-06": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214005,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-07": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214006,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-08": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214007,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-09": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214008,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-10": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214009,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214010,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-12": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214011,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-13": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214012,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-14": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214013,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-15": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214014,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-16": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214015,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-17": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214016,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-18": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214017,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-19": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214018,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-20": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214019,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-21": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 214020,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-22": {
+      "rating": "必要基础",
+      "group": "student",
+      "training_order": 214021,
+      "course_day": 14,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-23": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 215000,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-24": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 215001,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-25": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 215002,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S06"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-26": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 215003,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-27": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 215004,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-28": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 215005,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-29": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 215006,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-30": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 215007,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-31": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 215008,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-32": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 215009,
+      "course_day": 15,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S05"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-33": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216000,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-34": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216001,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-35": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216002,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-36": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216003,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-37": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216004,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-38": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216005,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-39": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 216006,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-40": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216007,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-41": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216008,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-42": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216009,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-43": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216010,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-44": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 216011,
+      "course_day": 16,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-45": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 217000,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-46": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 217001,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-47": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217002,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S08"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-48": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217003,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-49": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217004,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-50": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217005,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-51": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217006,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-52": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217007,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-53": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217008,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07",
+        "STU-M2-S08"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-54": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217009,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02",
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-55": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217010,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-56": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217011,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-57": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217012,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-58": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 217013,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-59": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217014,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S08"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-60": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 217015,
+      "course_day": 17,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-61": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 218000,
+      "course_day": 18,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S11"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-62": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 218001,
+      "course_day": 18,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S11"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-63": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 218002,
+      "course_day": 18,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S11"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-64": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 218003,
+      "course_day": 18,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-65": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 218004,
+      "course_day": 18,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-66": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 219000,
+      "course_day": 19,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-67": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 219001,
+      "course_day": 19,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-68": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 219002,
+      "course_day": 19,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-69": {
+      "rating": "扩展",
+      "group": "student",
+      "training_order": 219003,
+      "course_day": 19,
+      "course_module_rank": 2,
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    },
+    "pt-70": {
+      "rating": "变式强化",
+      "group": "student",
+      "training_order": 219004,
+      "course_day": 19,
+      "course_module_rank": 2,
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.2 release; training-order sequence normalized to course order"
+    }
+  }
+}

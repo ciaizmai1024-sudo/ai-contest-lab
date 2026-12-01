@@ -553,3 +553,9 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：官方评级侧车不含答案/代码，285个qid都可载入；worker专属列表为空时显式提示不计入学生组。
 - PASS：`tools/publish_course.py --check`确认38个published release、220份Notebook和全部校验和；v0.7.1新增15个release为新ID/新destination，均quality gate `UNVERIFIED`，旧release/学生Home不覆盖。
 - 生产Portal v0.7.1健康、公网首页标识v0.7.1；仅Portal restart刷新侧车/manifest。reference-answer equivalence、grader、职工组单独题库和四学生并发NOT RUN。
+
+## V0.7.2专项练习课程顺序
+- PASS：bank题目排序键按Module1 Day01–09 → Module3 Day10–13 → Module2 Day14–19，同日保持`bank.json`原始顺序；`/practice/next`复用同一训练序列。默认筛选已改为学生组“必要基础”，可切必考/高频/变式/扩展及未掌握/错题。
+- PASS：临时Portal+PostgreSQL HTTP integration验证默认第一题np-01、分页顺序、下一题一致、分组/评级筛选和官方Notebook跳转。
+- PASS：最新host unit 149项，144 PASS、5因宿主缺SQLAlchemy而SKIP；`tools/publish_course --check` 38 releases/220 Notebook。
+- PASS：生产Portal image `sha256:1135a4e9e564267e4e05787dcf736294853e4e01390cf1b5c6e3d50341a7a8bb` healthy；公网首页v0.7.2、healthz HTTP 200。仅Portal服务重建，无数据库迁移、Hub/Nginx/Postgres/学生Notebook重启。

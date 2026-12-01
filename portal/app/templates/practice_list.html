@@ -12,9 +12,9 @@
 <form method="get" class="filters">
   <label>组别<select name="group"><option value="student" {% if group == 'student' %}selected{% endif %}>学生组</option><option value="worker" {% if group == 'worker' %}selected{% endif %}>职工组</option></select></label>
   <label>考点评级<select name="tier">
+    <option value="foundation" {% if tier == 'foundation' %}selected{% endif %}>必要基础（默认）</option>
     <option value="mandatory" {% if tier == 'mandatory' %}selected{% endif %}>必考（含高频）</option>
     <option value="high" {% if tier == 'high' %}selected{% endif %}>高频</option>
-    <option value="foundation" {% if tier == 'foundation' %}selected{% endif %}>必要基础</option>
     <option value="variant" {% if tier == 'variant' %}selected{% endif %}>变式强化</option>
     <option value="extension" {% if tier == 'extension' %}selected{% endif %}>扩展</option>
     <option value="review" {% if tier == 'review' %}selected{% endif %}>待审核</option>

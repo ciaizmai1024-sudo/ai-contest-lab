@@ -42,6 +42,9 @@ def run():
     status,points=s.get('/practice/official')
     assert status==200 and points.count('打开对应Notebook单元')==53
     assert '步骤1 &lt;1&gt;' in points and '#id=' in points
+    status,course=s.get('/courses/day01-numpy-v1-v2-core')
+    assert status==200 and '核心与选学拓展' in course and '单元评级' in course
+    assert '必要基础' in course or '必考' in course
     print('PASS portal official-rating filters, group separation and 53 sample-point cell links')
 
 if __name__=='__main__':run()

@@ -14,8 +14,13 @@
 <section><h2>课程材料（Notebook）</h2>
 <p class="hint">点击“打开 Notebook”会进入实验环境对应文件。课程文件首次登录 Hub 时下发；
 若容器已在运行，请重新登录后再看。</p>
-<ul class="materials">{% for n in notebooks %}<li><span>{{ n.name }}</span>
-  <a class="btn btn-sm" href="{{ n.url }}">打开 Notebook</a></li>
+<ul class="materials">{% for n in notebooks %}<li><span>{{ n.name }}
+  {% if n.alignment %}{% for tier,count in n.alignment.rating_counts.items() %}<span class="pill {% if tier in ('必考','高频') %}warn{% else %}mute{% endif %}">{{ tier }} {{ count }}</span>{% endfor %}
+    {% for point in n.alignment.official_point_ids %}<span class="tag">{{ point }}</span>{% endfor %}{% endif %}</span>
+  <a class="btn btn-sm" href="{{ n.url }}">打开 Notebook</a>
+  {% if n.alignment and n.alignment.cells %}<details><summary>单元评级（{{ n.alignment.cells|length }} cells）</summary><ul class="tight">
+    {% for c in n.alignment.cells %}<li><code>{{ c.cell_id or '无cell id' }}</code> · {{ c.rating }}{% if c.official_point_ids %} · {{ c.official_point_ids|join(', ') }}{% endif %}</li>{% endfor %}
+  </ul></details>{% endif %}</li>
 {% else %}<li><span class="empty">暂无已发布 Notebook。</span></li>{% endfor %}</ul>
 <p class="hint">实验环境若尚未启动，会先显示中文启动提示页；不要在多个标签页重复点启动。</p></section>
 

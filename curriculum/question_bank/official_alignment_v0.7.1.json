@@ -27,7 +27,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -39,7 +39,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -51,7 +51,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -63,55 +63,61 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-05": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy API not directly named in the student sample; kept optional per v0.7.1 scope",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-06": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-07": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-08": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -123,7 +129,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -135,7 +141,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -147,43 +153,49 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-12": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-13": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-14": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -195,7 +207,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -207,7 +219,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -219,7 +231,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -231,7 +243,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -243,7 +255,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -255,31 +267,31 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-21": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy API not directly named in the student sample; kept optional per v0.7.1 scope",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "np-22": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy API not directly named in the student sample; kept optional per v0.7.1 scope",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -291,7 +303,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -305,7 +317,7 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "argsort is directly required for Module1 feature-importance top-ten ordering; this NumPy example is a foundation variant",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -317,53 +329,60 @@
         "day01-numpy-v1",
         "day01-numpy-v1-v2-core"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-01": {
       "rating": "高频",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B01",
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
       "frequency_evidence": [
         "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
       ],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-02": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-03": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B03"
+      ],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-04": {
-      "rating": "必要基础",
+      "rating": "待审核",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses APIs directly named in student Module1 step1/6.2 with alternate sample data",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -445,9 +464,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-12": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day04-boolean-iqr"
       ],
@@ -522,35 +543,41 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-19": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S02-B01"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-20": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S02-B01"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-21": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S03-B03"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -577,46 +604,57 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-24": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S02-B01",
+        "STU-M1-S03-B01"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-25": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S02-B01",
+        "STU-M1-S03-B02"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-26": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S03-B01",
+        "STU-M1-S03-B02"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-27": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S03-B02"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -665,13 +703,13 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-32": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -687,46 +725,46 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-34": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-35": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-36": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-37": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -753,13 +791,13 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-40": {
-      "rating": "必要基础",
+      "rating": "扩展",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day02-pandas-v1"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "complex grouping/aggregation is not a direct Module1 student-PDF requirement",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -786,35 +824,43 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-43": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S04-B02"
+      ],
       "related_release_ids": [
         "day04-boolean-iqr"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "IQR boundaries/filtering are directly required in student Module1 step4; this question is a variation",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-44": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S04-B02",
+        "STU-M1-S04-B03"
+      ],
       "related_release_ids": [
         "day04-boolean-iqr"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "IQR boundaries/filtering are directly required in student Module1 step4; this question is a variation",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-45": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S04-B02",
+        "STU-M1-S04-B03"
+      ],
       "related_release_ids": [
         "day04-boolean-iqr"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "IQR boundaries/filtering are directly required in student Module1 step4; this question is a variation",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -889,68 +935,70 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-52": {
-      "rating": "扩展",
+      "rating": "必要基础",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day05-feature-engineering"
       ],
-      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "evidence": "creating derived columns is a prerequisite; the question is not the official AvgCharges/ServiceCount/IsLongTerm formula",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-53": {
-      "rating": "扩展",
+      "rating": "必要基础",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day05-feature-engineering"
       ],
-      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "evidence": "creating derived columns is a prerequisite; the question is not the official AvgCharges/ServiceCount/IsLongTerm formula",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-54": {
-      "rating": "必要基础",
+      "rating": "待审核",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day05-feature-engineering"
       ],
-      "evidence": "supports official Module1 step5 API; not itself one of the three official feature formulas unless exact official fields appear",
+      "evidence": "apply/lambda/map skill variation supporting official ServiceCount, IsLongTerm, or Churn mapping",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-55": {
-      "rating": "必要基础",
+      "rating": "待审核",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day05-feature-engineering"
       ],
-      "evidence": "supports official Module1 step5 API; not itself one of the three official feature formulas unless exact official fields appear",
+      "evidence": "apply/lambda/map skill variation supporting official ServiceCount, IsLongTerm, or Churn mapping",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-56": {
-      "rating": "必要基础",
+      "rating": "待审核",
       "group": "student",
       "official_point_ids": [],
       "related_release_ids": [
         "day05-feature-engineering"
       ],
-      "evidence": "supports official Module1 step5 API; not itself one of the three official feature formulas unless exact official fields appear",
+      "evidence": "apply/lambda/map skill variation supporting official ServiceCount, IsLongTerm, or Churn mapping",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-57": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S03-B01"
+      ],
       "related_release_ids": [
         "day05-feature-engineering"
       ],
-      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "evidence": "string normalization is not directly required by student Module1 step5 feature tasks",
       "frequency_evidence": [],
       "mapping_status": "user-approved for v0.7.1 release"
     },
@@ -1012,7 +1060,9 @@
     "pd-63": {
       "rating": "高频",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B01"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
@@ -1025,7 +1075,9 @@
     "pd-64": {
       "rating": "高频",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B01"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
@@ -1038,7 +1090,9 @@
     "pd-65": {
       "rating": "高频",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B01"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
@@ -1051,11 +1105,14 @@
     "pd-66": {
       "rating": "高频",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B01",
+        "STU-M1-S02-B01"
+      ],
       "related_release_ids": [
         "day03-data-cleaning"
       ],
-      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "evidence": "uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters",
       "frequency_evidence": [
         "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
       ],
@@ -1150,9 +1207,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pd-75": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S03-B03"
+      ],
       "related_release_ids": [
         "day09-module1-mock"
       ],
@@ -1731,9 +1790,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "sk-02": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day08-sklearn"
       ],
@@ -1823,6 +1884,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M1-S09",
         "STU-M1-S12"
       ],
@@ -1989,9 +2051,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-01": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day10-opencv-basics"
       ],
@@ -2022,9 +2086,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-04": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day10-opencv-basics"
       ],
@@ -2055,9 +2121,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-07": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day10-opencv-basics"
       ],
@@ -2066,9 +2134,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-08": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day10-opencv-basics"
       ],
@@ -2099,9 +2169,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-11": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day10-opencv-basics"
       ],
@@ -2113,6 +2185,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-03"
       ],
       "related_release_ids": [
@@ -2125,9 +2198,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-13": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day10-opencv-basics"
       ],
@@ -2136,9 +2211,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-14": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day10-opencv-basics"
       ],
@@ -2161,6 +2238,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-03"
       ],
       "related_release_ids": [
@@ -2236,6 +2314,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-01"
       ],
       "related_release_ids": [
@@ -2313,9 +2392,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "cv-27": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day11-opencv-morphology"
       ],
@@ -2338,6 +2419,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-04"
       ],
       "related_release_ids": [
@@ -2365,7 +2447,9 @@
     "cv-31": {
       "rating": "高频",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day11-opencv-morphology"
       ],
@@ -2435,6 +2519,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-05"
       ],
       "related_release_ids": [
@@ -2491,6 +2576,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-02"
       ],
       "related_release_ids": [
@@ -2506,6 +2592,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-02",
         "STU-M3-07"
       ],
@@ -2583,6 +2670,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-08"
       ],
       "related_release_ids": [
@@ -2635,6 +2723,7 @@
       "rating": "高频",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M3-08"
       ],
       "related_release_ids": [
@@ -2647,9 +2736,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-01": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2658,9 +2749,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-02": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2680,9 +2773,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-04": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2691,9 +2786,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-05": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2738,6 +2835,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -2759,9 +2857,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-11": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2770,9 +2870,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-12": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2803,9 +2905,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-15": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2814,9 +2918,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-16": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2858,9 +2964,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-20": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2869,9 +2977,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-21": {
-      "rating": "必要基础",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day14-pytorch-tensor"
       ],
@@ -2902,9 +3012,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-24": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day15-pytorch-dataset"
       ],
@@ -2926,9 +3038,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-26": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day15-pytorch-dataset"
       ],
@@ -2937,9 +3051,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-27": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day15-pytorch-dataset"
       ],
@@ -2981,9 +3097,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-31": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day15-pytorch-dataset"
       ],
@@ -3021,6 +3139,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3034,6 +3153,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3044,9 +3164,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-36": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day16-pytorch-cnn"
       ],
@@ -3071,6 +3193,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3095,6 +3218,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3108,6 +3232,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3121,6 +3246,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3134,6 +3260,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3264,6 +3391,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07",
         "STU-M2-S08"
       ],
@@ -3278,6 +3406,7 @@
       "rating": "变式强化",
       "group": "student",
       "official_point_ids": [
+        "STU-M1-S01-B02",
         "STU-M2-S07"
       ],
       "related_release_ids": [
@@ -3444,9 +3573,11 @@
       "mapping_status": "user-approved for v0.7.1 release"
     },
     "pt-67": {
-      "rating": "扩展",
+      "rating": "变式强化",
       "group": "student",
-      "official_point_ids": [],
+      "official_point_ids": [
+        "STU-M1-S01-B02"
+      ],
       "related_release_ids": [
         "day19-pytorch-predict"
       ],

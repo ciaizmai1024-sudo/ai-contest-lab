@@ -1,6 +1,6 @@
 import unittest
 from pathlib import Path
-from portal.app.services.official_alignment import load_alignment,load_module1_points
+from portal.app.services.official_alignment import load_alignment,load_module1_points,load_notebook_alignment
 ROOT=Path(__file__).resolve().parents[2]
 
 class OfficialAlignmentServiceTests(unittest.TestCase):
@@ -11,6 +11,11 @@ class OfficialAlignmentServiceTests(unittest.TestCase):
         self.assertTrue(all('answer' not in item and 'code' not in item for item in mapping.values()))
         self.assertIn(mapping['pd-49']['rating'],{'必考','高频','必要基础','变式强化','扩展','待审核'})
         self.assertEqual(mapping['pd-49']['group'],'student')
+
+    def test_notebook_sidecar_ratings_cover_all_published_notebooks_and_cells(self):
+        mapping=load_notebook_alignment(str(ROOT/'curriculum/question_bank/notebook_alignment_v0.7.1.json'))
+        self.assertEqual(len(mapping),220)
+        self.assertTrue(all(row['cells'] and row['primary_rating'] for row in mapping.values()))
 
     def test_all_53_module1_points_have_notebook_and_cell_links(self):
         points=load_module1_points(str(ROOT/'curriculum/question_bank/official_points_v0.7.1.json'))

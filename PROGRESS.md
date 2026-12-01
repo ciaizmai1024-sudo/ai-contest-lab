@@ -219,7 +219,7 @@
 - Day19 generator与V2 staging按PDF步骤13–14修正：两个形参`image_path, model`，返回类别索引；输出logit不再称confidence。教师端8本隔离执行0 errors；原release未改。
 - Matplotlib backend审计发现当前published学生Notebook65处Agg。创建11个未发布V2 overlay覆盖全部65处；生成层`nbkit`为交互运行选择inline，`MPLBACKEND=Agg AI_CONTEST_HEADLESS_TEST=1`保留后台测试。实际Matplotlib/Seaborn/OpenCV PNG MIME均出现，Playwright在一次性本地JupyterLab打开并显示3图，浏览器截图在`reports/v06/screenshots/`。生产旧Notebook未改。
 - Day09新增官方步骤顺序复刻与无泄漏工程实践两模式；复刻仅演示PDF顺序并标示泄漏风险。Day01拆分NumPy核心与CSV/linspace/NaN选学；Day05增加40道A/B/C草稿题（4道A直接要求、36道必要基础/变式）；Day06/07增加18道PDF图表直接考点空白练习。两套均未提供答案键、未接题库/grader。
-- 本轮host全量unit 148项（143 PASS、5 SQLAlchemy缺失SKIP）；新专项测试PASS。真实Hub、四学生并发及Day06/07完整题库对齐仍NOT RUN；无生产课程manifest改动/课程部署。
+- 本轮host全量unit 149项（144 PASS、5 SQLAlchemy缺失SKIP）；新专项测试PASS。真实Hub、四学生并发及Day06/07完整题库对齐仍NOT RUN；无生产课程manifest改动/课程部署。
 - 随后按授权只发布首页版本标识v0.7：Portal模板浏览器title/品牌/工作台标题更新。Portal image `sha256:ea759ffcdd89398f969629ce147f49a1357b460682bdb61967210c46ccbfddd4` healthy；本机/公网首页版本标识Smoke PASS。仅Portal重建，JupyterHub/Nginx/Postgres/运行中学生Notebook未重启；无DB迁移、学生目录/课程manifest未改。回滚tag `ai-contest-portal:rollback-home-title-v07-20261130T160000Z`。
 - 随后按用户明确要求把4个运行中的Compose服务(Postgres→Portal→JupyterHub→Nginx)逐个重启；重启前无运行中的nb-*学生容器。四服务恢复、Postgres/Portal/Hub healthy，Nginx healthz 200；公网首页重启后仍显示v0.7。无卷/用户数据清理。
-- 应“Notebook全部对应/按必考、高频、基础、扩展评级”要求，学生组Module1 53个官方空位一对一链接样题Notebook cell/source line；当前manifest全部220本Notebook和285题有评级/point-ref矩阵。用户审核批准后，Portal v0.7.1已发布题库筛选及官方53点直达页；Manifest 38 published releases/220 notebooks，含15个add-only v2 release。职工组专属题库仍为空，参考解/自动评分/变式全量覆盖未验收。
+- 应“Notebook全部对应/按必考、高频、基础、扩展评级”要求，学生组Module1 53个官方空位一对一链接样题Notebook cell/source line；当前manifest全部220本Notebook、1,642个cell和285题有评级/point-ref矩阵。用户审核批准后，Portal v0.7.1已发布练习/课程详情评级筛选及官方53点直达页；Manifest 38 published releases/220 notebooks，含15个add-only v2 release。职工组专属题库仍为空，参考解/自动评分/变式全量覆盖未验收。

@@ -24,7 +24,7 @@ from .rate_limit import limiter
 from .security import (ROLES, generate_password, hash_password, valid_username,
                        validate_new_password, verify_password)
 from .services.notebook_urls import user_lab_file, user_lab_root
-from .services.official_alignment import load_alignment, load_module1_points, question_alignment
+from .services.official_alignment import load_alignment, load_module1_points, load_notebook_alignment, question_alignment
 
 BASE = Path(__file__).parent
 CURRICULUM_MANIFEST = os.environ.get("CURRICULUM_MANIFEST", "")
@@ -362,7 +362,8 @@ def course_detail(release_id: str, request: Request, user=Depends(current_user))
                 or "\\" in name or any(p in ("", ".", "..") for p in name.split("/"))):
             continue
         path = course["destination"] + "/" + name
-        notebooks.append({"name": name, "url": user_lab_file(user.username,path)})
+        alignment=load_notebook_alignment().get(f"{release_id}/{name}",{})
+        notebooks.append({"name": name, "url": user_lab_file(user.username,path),"alignment":alignment})
     from .services import course_materials
     root = os.environ.get("COURSE_MATERIALS_DIR", "")
     materials = course_materials.list_for(root, release_id, user.role in ("teacher", "admin")) if root else []

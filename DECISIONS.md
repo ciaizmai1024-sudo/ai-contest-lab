@@ -119,3 +119,6 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D53 v0.7首页标题只发布Portal镜像，保留Compose默认tag与回滚
 首页版本标识发布时只重建Portal；不触碰curriculum bind mount、数据库、Hub/Nginx/Postgres或学生Home。为不改宿主`.env`，候选镜像`ai-contest-portal:v0.7`retag为Compose当前默认`ai-contest-portal:dev`后仅更新Portal服务；保留部署前镜像rollback tag。生产标题、健康检查与公网HTTP确认后结束发布。
+
+## D54 v0.7.1官方对齐经用户审核后允许add-only发布，质量门仍不冒充PASS
+用户明确确认评级审核通过并要求直接发布。将对齐侧车/Portal评级筛选及15个V2 release以独立ID和destination增量发布（manifest 38 published/220 notebooks）；旧release不覆盖，Seeder只在后续正常登录时add-only下发。人工审核授权不等于自动评分/参考解等价性/四人并发PASS，新release的quality gate保持UNVERIFIED；职工组专属题库缺失在UI明确提示，不计入学生组。回滚使用发布前manifest备份并保留所有释放文件和个人目录。

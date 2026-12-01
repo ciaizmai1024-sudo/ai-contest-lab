@@ -540,16 +540,16 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：Day09 staging新增“官方13步原顺序复刻”（明确演示scaler先fit全量会泄漏）与“无泄漏工程流程”两个模式；二者隔离执行0 errors。原正确工程实践V2仍保留。
 - PASS：Day05学生组PDF第3页步骤5.1–5.3生成40道A/B/C分层无代码骨架训练提示；Day06/07按官方PDF增加18道A类图表参数空白练习。两套均仅staging，答案键、网页ID和自动评分NOT RUN。
 - NOT RUN：Day06/07题目接入portal、全部53点与职工组完整注册、等价/错误答案、四学生并发、生产Hub图表显示。生产`curriculum/`未改，无部署。
-- 最新host unit 144项，139 PASS、5因host缺SQLAlchemy而SKIP；新增官方对齐与首页版本测试均PASS；`git diff --check`PASS。
+- 最新host unit 149项，144 PASS、5因host缺SQLAlchemy而SKIP；新增官方对齐与首页版本测试均PASS；`git diff --check`PASS。
 
 ## V0.7首页标题生产发布
-- PASS：模板Jinja语法/版本断言通过；host完整unit 144项，139 PASS、5 SKIP。
+- PASS：模板Jinja语法/版本断言通过；host完整unit 149项，144 PASS、5 SKIP。
 - PASS：只重建Portal镜像`ai-contest-portal:v0.7`，按Compose现有`IMAGE_TAG=dev`约定retag部署；Portal healthy，本机healthz及公网首页HTTP成功，返回HTML包含`AI Contest Lab v0.7`。
 - PASS：仅Portal容器重建；Hub、Nginx、Postgres和运行中的Notebook容器均未重启；无DB迁移、课程manifest/学生文件未改。回滚tag和命令见`reports/v07/homepage_version_deploy.md`。
 
 ## v0.7.1官方考点评级与课程增量发布
-- PASS：完整host unit 148项，143 PASS、5因宿主缺SQLAlchemy而SKIP；官方tier matrix测试覆盖220本manifest Notebook、285题库题，并确认学生组53个官方Module1空位与原样题Notebook cell/source line一对一。
-- PASS：临时Portal + 临时PostgreSQL HTTP smoke验证评级筛选、student/worker组隔离、未掌握/错题筛选和53个官方编号cell直达链接；测试库与账号为一次性容器，不接触生产用户记录。
+- PASS：完整host unit 149项，144 PASS、5因宿主缺SQLAlchemy而SKIP；官方tier matrix测试覆盖220本manifest Notebook、285题库题，并确认学生组53个官方Module1空位与原样题Notebook cell/source line一对一。
+- PASS：临时Portal + 临时PostgreSQL HTTP smoke验证学生必考默认筛选、五类评级、student/worker组隔离、未掌握/错题筛选、53个官方编号cell直达，以及课程详情Notebook/逐cell等级；测试库与账号为一次性容器。
 - PASS：官方评级侧车不含答案/代码，285个qid都可载入；worker专属列表为空时显式提示不计入学生组。
 - PASS：`tools/publish_course.py --check`确认38个published release、220份Notebook和全部校验和；v0.7.1新增15个release为新ID/新destination，均quality gate `UNVERIFIED`，旧release/学生Home不覆盖。
 - 生产Portal v0.7.1健康、公网首页标识v0.7.1；仅Portal restart刷新侧车/manifest。reference-answer equivalence、grader、职工组单独题库和四学生并发NOT RUN。

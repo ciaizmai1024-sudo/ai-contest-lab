@@ -34,4 +34,4 @@ V2讲解及教师端函数名/参数/补全/错误修复/独立练习/限时答�
 
 Day01核心/选学拆分、Day05 40题草稿、Day06/07 18题草稿、Day09双流程、Day19接口修订和11个backend overlay已随v0.7.1以独立release发布。Day09的pct_change/rolling/cumsum/clip/to_datetime相关在线题按用户批准标为扩展，不进入默认必考筛选。Portal已用rating sidecar提供题级过滤和学生组Module1 53个编号/Notebook cell直达页；职工组专属题库为空并明确提示。新练习均无grader，质量门标UNVERIFIED。
 
-本轮测试：host unit 146项（141 PASS、5因缺SQLAlchemy而SKIP）；本地JupyterLab 4.6.6 + Playwright三种图像均显示PASS；生成Notebook的Agg-free inline模式与Agg headless模式均做抽样执行。随后用户审核批准并发布v0.7.1：官方评级UI、53个Module1样题cell链接及15个add-only V2 release；`tools/publish_course --check` 38 published release/220 Notebook PASS。新练习无自动评分，质量门UNVERIFIED。仍未完成：职工组独有训练注册、Day09三套综合变式、OpenCV/PyTorch全参数映射、等价/错误答案验证、四人并发和生产学生端交互。旧release及学生既有文件未覆盖。
+本轮测试：host unit 149项（144 PASS、5因缺SQLAlchemy而SKIP）；本地JupyterLab 4.6.6 + Playwright三种图像均显示PASS；生成Notebook的Agg-free inline模式与Agg headless模式均做抽样执行。随后用户审核批准并发布v0.7.1：官方评级UI、53个Module1样题cell链接及15个add-only V2 release；`tools/publish_course --check` 38 published release/220 Notebook PASS。新练习无自动评分，质量门UNVERIFIED。仍未完成：职工组独有训练注册、Day09三套综合变式、OpenCV/PyTorch全参数映射、等价/错误答案验证、四人并发和生产学生端交互。旧release及学生既有文件未覆盖。

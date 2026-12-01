@@ -8,7 +8,7 @@ class OfficialTierMatrixTests(unittest.TestCase):
         matrix=json.loads((ROOT/'reports/v06/official_notebook_tier_matrix.json').read_text(encoding='utf-8'))
         self.assertEqual(matrix['notebook_count'],220)
         self.assertEqual(matrix['bank_question_count'],285)
-        allowed={'必考','高频','必要基础','扩展','待审核'}
+        allowed={'必考','高频','必要基础','变式强化','扩展','待审核'}
         self.assertTrue(all(c['tier_candidate'] in allowed for n in matrix['notebooks'] for c in n['cells']))
         self.assertTrue(all(q['tier_candidate'] in allowed for q in matrix['question_bank']))
         self.assertTrue(all(n['review_status'].startswith('USER_APPROVED_FOR_V0.7.1') for n in matrix['notebooks']))

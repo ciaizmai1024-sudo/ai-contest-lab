@@ -59,6 +59,11 @@ def cell_source(c):
 
 def candidate_points(day,code,qid=''):
     rules=[
+      ('read_csv',['STU-M1-S01-B01']),('shape',['STU-M1-S01-B02']),('head(',['STU-M1-S01-B03']),('info(',['STU-M1-S01-B04']),
+      ('isnull',['STU-M1-S02-B01']),('isna',['STU-M1-S02-B01']),('str.count',['STU-M1-S02-B03']),('replace',['STU-M1-S03-B01']),
+      ('to_numeric',['STU-M1-S03-B02']),('dropna',['STU-M1-S03-B03']),
+      ('quantile(.25)',['STU-M1-S04-B02']),('quantile(0.25)',['STU-M1-S04-B02']),('quantile(.75)',['STU-M1-S04-B03']),
+      ('quantile(0.75)',['STU-M1-S04-B03']),('TotalCharges',['STU-M1-S05.1-B01']),
       ('AvgCharges',['STU-M1-S05.1']),('ServiceCount',['STU-M1-S05.2']),('IsLongTerm',['STU-M1-S05.3']),
       ('churn_counts',['STU-M1-S06.1']),('plt.bar',['STU-M1-S06.1']),('xlabel',['STU-M1-S06.1']),('ylabel',['STU-M1-S06.1']),
       ('.hist(',['STU-M1-S06.2']),('tight_layout',['STU-M1-S06.2']),('countplot',['STU-M1-S06.3']),
@@ -75,6 +80,8 @@ def candidate_points(day,code,qid=''):
       ('drawContours',['STU-M3-07']),('matchTemplate',['STU-M3-08']),
     ]
     found=[]
+    if any(x in code for x in ['ServiceCount','service_cols']) and 'apply' in code and 'axis=1' in code:
+        found.append('STU-M1-S05.2')
     for token,ids in rules:
         if token in code:
             found.extend(ids)
@@ -82,11 +89,15 @@ def candidate_points(day,code,qid=''):
 
 
 def propose_tier(release_id,filename,cell,src,day):
- if release_id in {'sample-student-m1-v1','sample-student-m1-v1-v2-inline'} and cell.get('cell_type')=='code' and '____' in src:return '必考','exact official sample blank; see 53-point map',candidate_points(day,src)
+ sample_m1={'sample-student-m1-v1','sample-student-m1-v1-v2-inline'}
+ sample_m3={'sample-student-m3-v1','sample-student-m3-v1-v2-inline'}
+ if release_id in sample_m1 and cell.get('cell_type')=='code' and '____' in src:return '必考','exact official student M1 sample blank; see 53-point map',candidate_points(day,src)
+ if release_id in sample_m3 and cell.get('cell_type')=='code' and '____' in src:return '必考','exact official student M3 sample blank; PDF direct task',candidate_points(day,src)
+ if release_id=='sample-student-m2-v1' and cell.get('cell_type')=='code':return '必考','official student M2 full-program sample content',candidate_points(day,src)
  points=candidate_points(day,src)
  tokens=[x for x in FREQUENCY_EVIDENCE if x in src]
  if tokens:return '高频','; '.join(FREQUENCY_EVIDENCE[x] for x in tokens),points
- if points:return '必考','API/parameter candidate matches direct PDF task; exact prompt match needs teacher review',points
+ if points:return '变式强化','API family matches a direct point but this cell uses a different task/data variant',points
  if release_id in DIRECT_BY_RELEASE:
   return '必要基础','course is linked to a direct sample task; this cell is not individually verified as an official blank',[]
  if cell.get('cell_type')=='code' and not src.strip():return '待审核','empty answer cell; map by containing prompt before assigning a tier',[]
@@ -107,7 +118,7 @@ def build():
    nb=json.loads(path.read_text(encoding='utf-8'));cells=[]
    for i,c in enumerate(nb.get('cells',[])):
     src=cell_source(c);tier,why,point_hits=propose_tier(rel['release_id'],filename,c,src,rel.get('day'))
-    if rel['release_id']=='sample-student-m1-v1' and c.get('id') in point_by_cell:
+    if rel['release_id'] in {'sample-student-m1-v1','sample-student-m1-v1-v2-inline'} and c.get('id') in point_by_cell:
         point_hits=point_by_cell[c['id']];tier='必考';why='exactly linked by official 53-blank source-cell crosswalk'
     cells.append({'cell_id':c.get('id'),'cell_index':i,'cell_type':c.get('cell_type'),
       'blank_count':src.count('____'),'tier_candidate':tier,'official_point_candidates':point_hits,
@@ -124,8 +135,26 @@ def build():
    tier='扩展';reason='explicitly outside the official student Module1 task-book requirements'
   elif any(k in code for k in ['barh','yticks','feature_importances_']) and q.get('day') in (6,8,9):
    tier='必考';reason='matches student Module1 step13 API family; exact value/feature task still needs review'
-  elif q.get('day')==5 and any(k in code for k in ['apply','lambda','map']):
-   tier='必要基础';reason='supports official Module1 step5 API; not itself one of the three official feature formulas unless exact official fields appear'
+  elif q.get('day')==1 and any(k in code for k in ['linspace','genfromtxt','nan_to_num','nanmean','axis=']):
+   tier='扩展';reason='NumPy API not directly named in the student sample; kept optional per v0.7.1 scope'
+  elif q.get('day')==1 and 'argsort' in code:
+   tier='变式强化';reason='argsort is directly required for Module1 feature-importance top-ten ordering; this NumPy example is a foundation variant'
+  elif q.get('day')==1:
+   tier='必要基础';reason='NumPy array/index/slice/boolean foundations are useful prerequisites but are not direct Module1 PDF blanks'
+  elif q.get('day')==2 and any(k in code for k in ['groupby','agg(','nlargest','pivot_table']):
+   tier='扩展';reason='complex grouping/aggregation is not a direct Module1 student-PDF requirement'
+  elif q.get('day')==2 and any(k in code for k in ['read_csv','shape','head(','info(','columns']):
+   tier='变式强化';reason='uses APIs directly named in student Module1 step1/6.2 with alternate sample data'
+  elif q.get('day')==3 and any(k in code for k in ['isnull','isna','str.count','replace','to_numeric','dropna','drop(columns']):
+   tier='变式强化';reason='uses cleanup APIs directly named in student Module1 steps2-3 with alternate data/parameters'
+  elif q.get('day')==4 and any(k in code for k in ['quantile','iqr','IQR','lower','upper']):
+   tier='变式强化';reason='IQR boundaries/filtering are directly required in student Module1 step4; this question is a variation'
+  elif q.get('day')==5 and q['id'] in {'pd-54','pd-55','pd-56'}:
+   tier='变式强化';reason='apply/lambda/map skill variation supporting official ServiceCount, IsLongTerm, or Churn mapping'
+  elif q.get('day')==5 and q['id']=='pd-57':
+   tier='扩展';reason='string normalization is not directly required by student Module1 step5 feature tasks'
+  elif q.get('day')==5:
+   tier='必要基础';reason='creating derived columns is a prerequisite; the question is not the official AvgCharges/ServiceCount/IsLongTerm formula'
   elif q.get('day')==6 and any(k in code for k in ['plt.bar','xlabel','ylabel']):
    tier='必考';reason='matches official Module1 step6.1 chart API; exact labels/data still need review'
   elif q.get('day')==7 and any(k in code for k in ['countplot','boxplot','kdeplot','crosstab','heatmap']):
@@ -151,6 +180,7 @@ def build():
    '高频':'same API/parameter explicitly appears in at least two distinct official tasks/source groups; evidence is included',
    '必要基础':'needed to perform a direct task but not itself an official numbered requirement',
    '扩展':'not found in official PDF task requirements; does not count toward exam completion',
+   '变式强化':'same official API/skill practiced with changed data/values; not the exact official prompt',
    '待审核':'insufficient evidence to assign confidently'},
    'high_frequency_evidence':FREQUENCY_EVIDENCE,'published_release_count':sum(bool(r.get('published')) for r in manifest['releases']),
    'notebook_count':len(notebooks),'bank_question_count':len(questions),'notebooks':notebooks,'question_bank':questions}

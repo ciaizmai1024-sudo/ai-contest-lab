@@ -30,6 +30,20 @@ def question_alignment(qid: str, path: str|None=None) -> dict:
     return item
 
 @lru_cache(maxsize=2)
+def load_notebook_alignment(path: str|None=None) -> dict:
+    configured=path
+    if not configured:
+        manifest=os.environ.get('CURRICULUM_MANIFEST','')
+        configured=str(Path(manifest).parent/'question_bank'/'notebook_alignment_v0.7.1.json') if manifest else ''
+    if not configured:return {}
+    try:
+        data=json.loads(Path(configured).read_text(encoding='utf-8'))
+        if data.get('version')!=1 or not isinstance(data.get('notebooks'),dict):return {}
+        return data['notebooks']
+    except (OSError,ValueError,TypeError):
+        return {}
+
+@lru_cache(maxsize=2)
 def load_module1_points(path: str|None=None) -> list[dict]:
     configured=path
     if not configured:

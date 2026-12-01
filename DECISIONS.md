@@ -143,3 +143,9 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D61 Notebook线程池必须受控，处理Jupyter空白页不强杀服务器
 Notebook进程受每容器PIDs限制512。stu03因多个Python/BLAS线程耗尽出现`RuntimeError: can't start new thread`，造成Contents API 500/空白页面。为保护未保存内核状态，不直接重启/杀死用户服务器；可对单个故障容器做临时有界PIDs提升并验证API恢复，长期通过Hub spawn给BLAS/OpenMP数值线程池设为1，保持新容器PIDs限制512。用户保存后再自行重启，使配置生效。
+
+## D62 Portal logout停止本人server的初版尝试（被D63取代）
+v0.7.7尝试由Portal服务端转发浏览器Hub cookie/XSRF调用Hub API。JupyterHub cookie可能限制在`/hub/`路径，不保证随Portal `/logout`请求发送；该方式不作为可靠停服保证，相关版本记录见`reports/v077/logout_stop_server.md`。
+
+## D63 Portal logout通过窄权限Hub内部stop-self路由
+v0.7.8由Portal向Hub内部`/hub/internal/portal-stop-server`发POST，带Portal/Hub共享`INTERNAL_TOKEN`和仅从签名Portal session取出的username。Hub handler校验internal token、用户名，且只停止该用户默认server；不提供通用Hub API代理、不用admin token。portal logout等待有限时间、失败仍清Portal会话；UI提示先保存，工作目录不删除。需持续保留真实Hub账号端到端验收未完成的标记。

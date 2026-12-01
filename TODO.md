@@ -187,3 +187,5 @@
 - [ ] stu03刷新确认页面恢复；保存后自行重启Notebook，以确认新线程限制在该用户server生效。
 - [x] stu03空白页定位为pids/thread耗尽；stu03现有server临时增至768 PIDs以恢复API，v0.7.6 Hub将新Notebook的BLAS/OpenMP线程池限制为1。
 - [ ] stu03保存工作后自行重启Notebook，使新线程限制生效；确认JupyterLab页面不再空白。
+- [x] v0.7.8 Portal logout通过Hub内部stop-self endpoint停止当前账号Notebook，退出前提示保存；不删除个人文件。
+- [ ] 实际用户切换账号确认logout停止旧server且新账号spawn成功（生产Hub认证stop E2E未运行）。

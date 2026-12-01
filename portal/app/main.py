@@ -246,6 +246,11 @@ def logout(request: Request, csrf: str = Form("")):
     except PermissionError:
         return RedirectResponse("/", status_code=303)
     name = request.session.get("username", "")
+    if name and INTERNAL_TOKEN:
+        from .services.hub_logout import stop_own_server
+        stopped, reason = stop_own_server(HUB_API_URL, INTERNAL_TOKEN, name)
+        if not stopped:
+            logging.getLogger("portal.logout").warning("Hub server stop unavailable (%s)", reason)
     request.session.clear()
     resp = RedirectResponse("/", status_code=303)
     # Hub cookies are host-wide; without a live portal session nginx denies /hub/ and /user/, but

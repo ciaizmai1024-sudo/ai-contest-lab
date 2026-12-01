@@ -12,9 +12,12 @@ from dockerspawner import DockerSpawner
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services.gpu_slots import GpuSlots  # noqa: E402
 from services.kernel_limits import limit_notebook_threads  # noqa: E402
+from services.portal_logout import PortalStopServerHandler  # noqa: E402
 from services.resource_monitor import ResourceMonitor, ResourceProbeError  # noqa: E402
 
 c = get_config()  # noqa: F821
+# Narrow internal Portal operation: stop only the server named by the Portal's authenticated user.
+c.JupyterHub.extra_handlers = [(r"/internal/portal-stop-server", PortalStopServerHandler)]
 
 DATA_DIR = os.environ["DATA_DIR"]          # same absolute path inside hub and on host
 HUB_STATE = os.path.join(DATA_DIR, "hub")

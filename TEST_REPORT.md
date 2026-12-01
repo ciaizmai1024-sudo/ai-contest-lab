@@ -600,3 +600,13 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：Hub新spawn环境注入OPENBLAS/OMP/MKL/NUMEXPR/BLIS/NUMBA线程上限1；unit 163项，158 PASS、5 SQLAlchemy缺失SKIP。
 - PASS：Portal/Hub v0.7.6 healthy，stu03容器ID保持不变；未停止server、未改学生文件。
 - NOT RUN：真实浏览器UI及stu03保存后重启到单线程配置的端到端验收。当前stu03容器仍为临时768 PIDs限制，重启后Hub配置回到512并启用线程池限额。
+
+## V0.7.7 Portal logout初版（被v0.7.8替代）
+- PASS：helper单测和fake Hub request shape验证。
+- LIMIT：JupyterHub登录cookie可能限定在`/hub/`路径，Portal `/logout`不一定收到；该版本方案不保证停server，后由v0.7.8内部stop-self路由替代。
+
+## V0.7.8 退出时停止当前账号Notebook
+- PASS：Portal+临时PostgreSQL+fake Hub smoke验证logout调用`/hub/internal/portal-stop-server`，只发送当前Portal session账号和共享内部token；不传目标账号表单、不使用admin API token。
+- PASS：Hub v0.7.8配置/handler可导入；生产stop-self路由无token403，携有效internal token对不存在的探针用户返回204，未停止任何实际server。
+- PASS：unit 166项，161 PASS、5 host SQLAlchemy相关SKIP；Portal/Hub healthy、公网版本/healthz PASS。仅Portal+Hub服务更新，无DB迁移，现有nb容器未主动停止。
+- NOT RUN：对真实Hub用户执行logout并确认server停止、账号切换端到端；未对stu03或其他现有Notebook调用stop。

@@ -16,7 +16,7 @@ class BrowserSession:
         with self.opener.open(req,timeout=20) as r:return r.status,r.read().decode('utf-8','replace')
     def login(self):
         _,page=self.get('/')
-        assert 'AI Contest Lab v0.7.6' in page
+        assert 'AI Contest Lab v0.7.8' in page
         token=re.search(r'name="csrf" value="([^"]+)"',page).group(1)
         self.post('/login',{'username':USER,'password':PASSWORD,'csrf':token,'next':'/'})
 

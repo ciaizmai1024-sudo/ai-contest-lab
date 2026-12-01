@@ -12,7 +12,7 @@
 ## 防复发
 
 - Portal/Hub v0.7.6已部署。Hub为**新spawn**的Notebook容器注入`OPENBLAS_NUM_THREADS`、`OMP_NUM_THREADS`、`MKL_NUM_THREADS`、`NUMEXPR_NUM_THREADS`、`BLIS_NUM_THREADS`、`NUMBA_NUM_THREADS`等=1；默认安全PIDs限额仍512。
-- 当前stu03旧容器不会自动继承新环境变量；用户保存工作后，在合适时间通过「Stop My Server」再启动个人Notebook，才会回到512限制并使用单线程池。现有容器临时768上限不重启会继续有效。
+- 当前stu03旧容器不会自动继承新环境变量；用户保存工作后，可通过「Stop My Server」或Portal退出（v0.7.8会请求Hub停止本人server）再启动个人Notebook，才会回到512限制并使用单线程池。现有容器临时768上限不重启会继续有效。
 
 ## 验证
 

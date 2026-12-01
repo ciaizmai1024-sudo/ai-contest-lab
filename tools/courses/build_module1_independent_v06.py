@@ -65,7 +65,7 @@ def build(stage_root=STAGE):
     if stage_root.exists():raise FileExistsError(f'refusing to overwrite stage tree: {stage_root}')
     curriculum=stage_root/'curriculum';releases=curriculum/'releases'
     old_manifest=json.loads((ROOT/'curriculum/manifest.json').read_text(encoding='utf-8'))
-    old={r['release_id']:r for r in old_manifest['releases'] if r.get('published')}
+    old={r['release_id']:r for r in old_manifest['releases']}
     entries=[];mapping={}
     try:
         for old_id,source in COURSE_SOURCES.items():

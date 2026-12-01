@@ -574,3 +574,10 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：`tools/publish_course.py --check` 41 published releases。
 - PASS：生产Portal v0.7.3/Hub healthy，公网首页v0.7.3、`healthz` 200。当前启用worker账号已被role-scoped Seeder add-only补发3门worker课程；无覆盖/删除。nb-stu01/02/03容器ID保持一致。
 - NOT RUN：真实worker账号的浏览器图片节点、四人并发。教师逐空审核/grader仍未完成；worker releases质量门保持UNVERIFIED。
+
+## V0.7.4 Module1 V2 inline替代显示
+- PASS：学生组旧sample M1、Day06–09及原official visualization V2从当前课程目录撤下，匹配V2 inline保持published；原release文件和已有个人副本保留。职工组V1亦保留但V2 inline为当前链接。
+- PASS：新增`module1-official-visualization-v2-inline`清洁内核40 cells/0 errors，PNG image MIME输出；候选Portal/Postgres验证V2链接和53个官方点指向inline样题。
+- PASS：Unit 160项，155 PASS、5因host缺SQLAlchemy SKIP；manifest check 36 published。
+- PASS：Portal v0.7.4 healthy、公网版本/healthz；7个活跃学生账号add-only补发6个inline releases，27新文件交付、15项up-to-date；没有覆盖/删除文件。仅Portal重建，Hub和运行中Notebook未重启。
+- NOT RUN：真实学生浏览器逐账号图像显示与四人并发；quality gates保持UNVERIFIED。

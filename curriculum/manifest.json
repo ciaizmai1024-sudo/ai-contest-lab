@@ -97,7 +97,7 @@
         "WA_Fn-UseC_-Telco-Customer-Churn.csv"
       ],
       "estimated_minutes": 180,
-      "difficulty": "进阶",
+      "difficulty": "入门",
       "checksum": {
         "algorithm": "sha256-tree-v1",
         "value": "23866f6063bb5d5755c25acacbe0bb00c243237ac519ce4b1a3e4b2758b08569",
@@ -110,7 +110,7 @@
           "reason": "质量门 6/6 已通过, 证据 reports/sprint1/m1_quality_gate.txt"
         }
       ],
-      "published": true
+      "published": false
     },
     {
       "module": "module1",
@@ -607,7 +607,7 @@
         "data/day06_scores.csv"
       ],
       "estimated_minutes": 240,
-      "difficulty": "进阶",
+      "difficulty": "入门",
       "checksum": {
         "algorithm": "sha256-tree-v1",
         "value": "111f6928db59c3f3b6cdd05e20716f946c5a0dff37821204f17aabe6f9fbd480",
@@ -626,7 +626,7 @@
           "teacher_answers_validated": true
         }
       ],
-      "published": true
+      "published": false
     },
     {
       "module": "module1",
@@ -691,7 +691,7 @@
         "day05-feature-engineering"
       ],
       "estimated_minutes": 240,
-      "difficulty": "进阶",
+      "difficulty": "入门",
       "release_id": "module1-official-visualization-v2",
       "version": "2",
       "title": "学生组官方Matplotlib/Seaborn任务V2",
@@ -706,7 +706,7 @@
         "value": "4c59cef1491a9302746bde40e09f395ae47dfc126e0bdbb2a759fe827ffb6801",
         "files": 2
       },
-      "published": true,
+      "published": false,
       "quality_gates": [
         {
           "result": "UNVERIFIED",
@@ -714,6 +714,49 @@
         }
       ],
       "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
+      "module": "module1",
+      "day": 6,
+      "knowledge_points": [
+        "bar",
+        "hist",
+        "plot",
+        "subplots",
+        "savefig",
+        "图例"
+      ],
+      "prerequisites": [
+        "day05-feature-engineering"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "datasets": [],
+      "release_id": "module1-official-visualization-v2-inline",
+      "title": "学生组官方Matplotlib/Seaborn任务V2 inline",
+      "description": "学生组官方图表考点练习的inline显示版；旧release和个人文件保留。",
+      "version": "2-inline",
+      "destination": "官方样题专项训练V2/学生组/Day06-Day07_inline",
+      "notebooks": [
+        "01_官方图表考点专项.ipynb"
+      ],
+      "groups": [
+        "student"
+      ],
+      "published": true,
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "User requested V2 inline to supersede old Module1 versions; inline kernel and PNG MIME verified. Blank official tasks have no answer key/grader and real student browser confirmation is NOT RUN."
+        }
+      ],
+      "approval_note": "Add-only inline rendering overlay; original release/home files retained.",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "ee1a6ad88b4c3be6a851d3841e97d3a48408738e1e2648fa8588d269020f432f",
+        "files": 2
+      }
     },
     {
       "release_id": "day07-seaborn",
@@ -748,13 +791,13 @@
         "data/day07_telco.csv"
       ],
       "estimated_minutes": 240,
-      "difficulty": "进阶",
+      "difficulty": "入门",
       "checksum": {
         "algorithm": "sha256-tree-v1",
         "value": "6cb442d448882379b00ded2158728991a27393b559e022c9f2f9ffc00617a46d",
         "files": 10
       },
-      "published": true,
+      "published": false,
       "quality_gates": [
         {
           "result": "PASS",
@@ -848,13 +891,13 @@
         "data/day08_customers.csv"
       ],
       "estimated_minutes": 260,
-      "difficulty": "进阶",
+      "difficulty": "入门",
       "checksum": {
         "algorithm": "sha256-tree-v1",
         "value": "1340f958ff4e3d4c956430c338f20dda691490b6fee614c2adcfe60f1cd74b5c",
         "files": 9
       },
-      "published": true,
+      "published": false,
       "quality_gates": [
         {
           "result": "PASS",
@@ -947,13 +990,13 @@
         "data/day09_customers.csv"
       ],
       "estimated_minutes": 300,
-      "difficulty": "综合",
+      "difficulty": "入门",
       "checksum": {
         "algorithm": "sha256-tree-v1",
         "value": "acbbfaaa56781811034138851d8cf702229f06acc3bc481a311182e041e7851d",
         "files": 9
       },
-      "published": true,
+      "published": false,
       "quality_gates": [
         {
           "result": "PASS",

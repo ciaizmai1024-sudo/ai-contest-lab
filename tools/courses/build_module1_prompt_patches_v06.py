@@ -223,7 +223,7 @@ def build_all(stage_root=STAGE):
     existing=[rid for rid in COURSES if (releases_root/(rid+'-v2')).exists()]
     if existing:raise FileExistsError(f'refusing to overwrite staged releases: {existing}')
     root_manifest=json.loads((ROOT/'curriculum/manifest.json').read_text(encoding='utf-8'))
-    old_entries={r['release_id']:r for r in root_manifest['releases'] if r.get('published')}
+    old_entries={r['release_id']:r for r in root_manifest['releases']}
     staged=[]
     try:
         for rid,config in COURSES.items():

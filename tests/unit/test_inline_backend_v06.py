@@ -25,7 +25,7 @@ class InlineBackendOverlayTests(unittest.TestCase):
     def test_old_releases_remain_and_v2_destinations_are_additive(self):
         root=json.loads((ROOT/'curriculum/manifest.json').read_text(encoding='utf-8'))
         entries={e['release_id']:e for e in root['releases']}
-        self.assertTrue(entries['day06-matplotlib']['published'])
+        self.assertFalse(entries['day06-matplotlib']['published'])
         self.assertTrue(entries['day06-matplotlib-v2-inline']['published'])
         self.assertNotEqual(entries['day06-matplotlib']['destination'],entries['day06-matplotlib-v2-inline']['destination'])
         self.assertTrue(entries['day19-pytorch-predict-v2']['published'])

@@ -177,5 +177,5 @@
 - [ ] Day05/Day06/Day07 40/18题参考答案、等价/错误答案验证及网页Bank逐题接入；当前无答案键/无自动评分。
 - [ ] 四学生并发与真实JupyterHub浏览器图表验收；正式课程质量门/明确授权之前不部署。
 - [x] Day06图表显示入口修复随v0.7.3 Portal部署（主页优先inline V2、旧版迁移提示），未覆盖现有学生Notebook。
-- [x] 职工组模块一图表课发布独立inline V2；为当前职工账号add-only补发，未覆盖V1/个人文件。MIME PNG与Notebook执行通过。
+- [x] 职工组模块一图表课发布独立inline V2；学生组/职工组模块一V2 inline已成为课程目录当前版本，旧release保留但撤下显示；Seeder add-only补发，不覆盖个人文件。
 - [ ] 由职工组选手确认其JupyterLab浏览器里图像节点实际显示；浏览器现场验证仍NOT RUN。

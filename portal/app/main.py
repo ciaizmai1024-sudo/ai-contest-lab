@@ -655,7 +655,7 @@ def practice_official_points(request: Request, user=Depends(current_user)):
     if manifest and points:
         try:
             releases={r['release_id']:r for r in json.loads(manifest.read_text(encoding='utf-8')).get('releases',[])}
-            release=releases.get('sample-student-m1-v1',{})
+            release=releases.get('sample-student-m1-v1-v2-inline',{})
             for point in points:
                 path=f"{release.get('destination','')}/{Path(point.get('notebook','')).name}"
                 point['notebook_url']=user_lab_file(user.username,path)+f"#id={point.get('cell_id','')}"

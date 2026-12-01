@@ -39,7 +39,7 @@ class Module1PromptPatchTests(unittest.TestCase):
                     source=ROOT/'curriculum/releases'/old_id/old_file
                     revised=stage/'curriculum/releases'/entry['release_id']/old_file
                     self.assertEqual(code_tokens(source),code_tokens(revised),f'{old_id}/{old_file}')
-                self.assertEqual(old_by_id[old_id]['published'],True)
+                self.assertEqual(old_by_id[old_id]['published'], old_id not in {'day06-matplotlib','day07-seaborn','day08-sklearn'})
 
     def test_day08_preambles_and_manifest_are_versioned_staging_only(self):
         with tempfile.TemporaryDirectory() as tmp:

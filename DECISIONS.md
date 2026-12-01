@@ -131,3 +131,6 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D57 职工组Matplotlib修复必须新release inline+显式show
 在工作Notebook导入`matplotlib.pyplot`之前启用IPython inline（测试可用`AI_CONTEST_HEADLESS_TEST=1`跳过），并显式调用`plt.show()`；用image/png MIME测试验证Kernel确实输出。对已交付worker Notebook保持add-only：建立新release/destination，撤下旧版课程链接但不改写/删除v1或个人文件；Seeder只向worker账号投递V2。
+
+## D58 Module1旧版本以目录撤下而非物理覆盖
+用户授权学生组/职工组Module1 V2 inline替代旧课程目录。将匹配V1/非inline考点目录标为`published=false`，发布或保留V2 inline在新destination；现有个人Home文件、答题记录、旧release与回滚文件一律保留。对学生组当前活跃账号只用Seeder按组add-only补发，不覆盖现有文件。官方53点cell链接同步指向inline样题副本。

@@ -581,3 +581,10 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：Unit 160项，155 PASS、5因host缺SQLAlchemy SKIP；manifest check 36 published。
 - PASS：Portal v0.7.4 healthy、公网版本/healthz；7个活跃学生账号add-only补发6个inline releases，27新文件交付、15项up-to-date；没有覆盖/删除文件。仅Portal重建，Hub和运行中Notebook未重启。
 - NOT RUN：真实学生浏览器逐账号图像显示与四人并发；quality gates保持UNVERIFIED。
+
+## V0.7.5 Jupyter Notebook 404修复
+- PASS：Notebook URL helper现在构造`/hub/spawn?next=<user-server-file>`，保留中文文件路径及官方cell fragment；单测覆盖root/file/template与fragment。
+- PASS：候选Portal+临时PostgreSQL HTTP验证student和worker课程详情均返回spawn URL，`next`准确指向对应组的实际课程目的路径。
+- PASS：宿主unit 161项，156 PASS、5因host缺SQLAlchemy SKIP；manifest 36 published releases。
+- PASS：生产Portal v0.7.5 healthy、公网首页和healthz 200；仅Portal重建，无Hub/DB/Nginx/Notebook重启。worker V2文件已存在且UID1000可读。
+- NOT RUN：用真实worker浏览器确认Hub spawn成功并打开Notebook；检查时无该worker对应的运行server。

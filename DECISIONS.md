@@ -134,3 +134,6 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D58 Module1旧版本以目录撤下而非物理覆盖
 用户授权学生组/职工组Module1 V2 inline替代旧课程目录。将匹配V1/非inline考点目录标为`published=false`，发布或保留V2 inline在新destination；现有个人Home文件、答题记录、旧release与回滚文件一律保留。对学生组当前活跃账号只用Seeder按组add-only补发，不覆盖现有文件。官方53点cell链接同步指向inline样题副本。
+
+## D59 Notebook链接经Hub spawn保证server停止时可打开文件
+课程/进度Notebook链接使用`/hub/spawn?next=<same-host /user/...>`；JupyterHub的SpawnHandler已运行时直接跳转，server停止时先spawn再跳转。只修正链接，不由Portal访问或操作学生目录；`/user/`用于实际文件服务，`/hub/`仍为控制面。

@@ -658,7 +658,7 @@ def practice_official_points(request: Request, user=Depends(current_user)):
             release=releases.get('sample-student-m1-v1-v2-inline',{})
             for point in points:
                 path=f"{release.get('destination','')}/{Path(point.get('notebook','')).name}"
-                point['notebook_url']=user_lab_file(user.username,path)+f"#id={point.get('cell_id','')}"
+                point['notebook_url']=user_lab_file(user.username,path,fragment=f"id={point.get('cell_id','')}")
         except Exception:
             for point in points:point['notebook_url']=''
     return render(request,'practice_official_points.html',user=user,points=points,point_count=len(points))

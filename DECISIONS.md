@@ -140,3 +140,6 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D60 断言检查当前figure必须早于show；release修复采用V3 add-only
 涉及`plt.gca()`/图文件的断言必须在`plt.show()`前执行；如果断言依赖之后才计算的数据，保持逻辑依赖并把show移到所有断言之后。已发布release不可改写：Day06/Day09发布V3 inline、将V2撤出当前目录，历史release/个人副本保留；Seeder只补充新目的路径，不覆盖旧文件。静态扫描仅对当前published Module1 release执行，不改写staging/历史副本。
+
+## D61 Notebook线程池必须受控，处理Jupyter空白页不强杀服务器
+Notebook进程受每容器PIDs限制512。stu03因多个Python/BLAS线程耗尽出现`RuntimeError: can't start new thread`，造成Contents API 500/空白页面。为保护未保存内核状态，不直接重启/杀死用户服务器；可对单个故障容器做临时有界PIDs提升并验证API恢复，长期通过Hub spawn给BLAS/OpenMP数值线程池设为1，保持新容器PIDs限制512。用户保存后再自行重启，使配置生效。

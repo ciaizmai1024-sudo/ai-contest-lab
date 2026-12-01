@@ -594,3 +594,9 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：Day06 V3 full course quality gates全通过；Day09 V3无泄漏讲解0 errors/10 PNG，临时填齐限时题0 errors。
 - PASS：host unit 162项，157 PASS、5 SKIP；manifest 36 published；7活跃学生账号2个V3 course release Seeder状态共14项up-to-date，不覆盖旧文件。
 - NOT RUN：真实学生浏览器图像节点检查；已运行Notebook容器未重启。报告`reports/v076/plt_show_assert_order.md`。
+
+## stu03 JupyterLab空白页 / v0.7.6 Notebook线程限额
+- PASS：日志根因确认`RuntimeError: can't start new thread`导致`/api/contents` 500，容器pids.current=513、原pids_limit=512；临时调到768后不重启容器，API status/contents均200，`/lab`返回HTML。
+- PASS：Hub新spawn环境注入OPENBLAS/OMP/MKL/NUMEXPR/BLIS/NUMBA线程上限1；unit 163项，158 PASS、5 SQLAlchemy缺失SKIP。
+- PASS：Portal/Hub v0.7.6 healthy，stu03容器ID保持不变；未停止server、未改学生文件。
+- NOT RUN：真实浏览器UI及stu03保存后重启到单线程配置的端到端验收。当前stu03容器仍为临时768 PIDs限制，重启后Hub配置回到512并启用线程池限额。

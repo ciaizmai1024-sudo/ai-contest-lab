@@ -11,6 +11,7 @@ from dockerspawner import DockerSpawner
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services.gpu_slots import GpuSlots  # noqa: E402
+from services.kernel_limits import limit_notebook_threads  # noqa: E402
 from services.resource_monitor import ResourceMonitor, ResourceProbeError  # noqa: E402
 
 c = get_config()  # noqa: F821
@@ -175,7 +176,7 @@ async def _choose_device(spawner):
                 mode = "gpu"
     if reason:
         mode = "cpu-fallback"
-    env = {**(spawner.environment or {}), "AI_CONTEST_GPU_MODE": mode}
+    env = limit_notebook_threads({**(spawner.environment or {}), "AI_CONTEST_GPU_MODE": mode})
     if reason:
         env["AI_CONTEST_RESOURCE_NOTICE"] = reason
     if snapshot["memory_warning"]:

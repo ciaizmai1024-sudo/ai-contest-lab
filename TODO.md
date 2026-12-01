@@ -183,3 +183,7 @@
 - [ ] 真实学生浏览器逐账号确认图片显示；历史V1/V2个人副本仍保留，打开历史副本仍按旧代码行为。
 - [x] Notebook课程链接404修复：Portal v0.7.5通过`/hub/spawn?next=`启动server后打开文件。
 - [ ] 真实职工浏览器完成Hub spawn→V2 Notebook文件打开端到端验证。
+- [x] stu03空白Notebook线程耗尽有临时缓解和v0.7.6新spawn线程池限制；未强制重启用户server。
+- [ ] stu03刷新确认页面恢复；保存后自行重启Notebook，以确认新线程限制在该用户server生效。
+- [x] stu03空白页定位为pids/thread耗尽；stu03现有server临时增至768 PIDs以恢复API，v0.7.6 Hub将新Notebook的BLAS/OpenMP线程池限制为1。
+- [ ] stu03保存工作后自行重启Notebook，使新线程限制生效；确认JupyterLab页面不再空白。

@@ -1,0 +1,21 @@
+﻿id,category,text
+101,technical_report,The router firmware update improves wireless stability and roaming performance.
+102,technical_report,Packet loss increased when the base station reached peak traffic load.
+103,technical_report,The diagnostic log contains repeated authentication timeout events.
+104,technical_report,The network monitoring service detected abnormal latency on the uplink.
+105,technical_report,The new release fixes a memory leak in the session management module.
+106,technical_report,Signal strength decreased near the underground parking area.
+107,technical_report,The database index reduced query response time by thirty percent.
+108,technical_report,The API returned an invalid token after the authentication service restarted.
+109,technical_report,The monitoring dashboard displays CPU usage and packet throughput.
+110,technical_report,A configuration mismatch caused the gateway to reject client requests.
+111,technical_report,The test environment uses a fixed random seed for reproducibility.
+112,technical_report,The log parser removes timestamps before extracting error keywords.
+113,technical_report,The model achieved higher recall after balancing the training samples.
+114,technical_report,The service restarted automatically after the health check failed.
+115,technical_report,The image pipeline converts RGB input into grayscale before thresholding.
+116,technical_report,The classifier separates normal messages from suspected spam messages.
+117,technical_report,The application stores processed records in a UTF eight CSV file.
+118,technical_report,The validation report includes precision recall and F one score.
+119,technical_report,The server returned a timeout when the request queue became full.
+120,technical_report,The backup process completed successfully at midnight.

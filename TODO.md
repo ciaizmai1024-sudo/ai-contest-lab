@@ -189,3 +189,4 @@
 - [ ] stu03保存工作后自行重启Notebook，使新线程限制生效；确认JupyterLab页面不再空白。
 - [x] v0.7.8 Portal logout通过Hub内部stop-self endpoint停止当前账号Notebook，退出前提示保存；不删除个人文件。
 - [ ] 实际用户切换账号确认logout停止旧server且新账号spawn成功（生产Hub认证stop E2E未运行）。
+- [x] 职工组ZIP三模块Notebook已做JupyterHub相对路径适配并作为3个worker课程bundle发布；答案速查/预存outputs留在学生目录之外。

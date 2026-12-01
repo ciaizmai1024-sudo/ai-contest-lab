@@ -610,3 +610,9 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：Hub v0.7.8配置/handler可导入；生产stop-self路由无token403，携有效internal token对不存在的探针用户返回204，未停止任何实际server。
 - PASS：unit 166项，161 PASS、5 host SQLAlchemy相关SKIP；Portal/Hub healthy、公网版本/healthz PASS。仅Portal+Hub服务更新，无DB迁移，现有nb容器未主动停止。
 - NOT RUN：对真实Hub用户执行logout并确认server停止、账号切换端到端；未对stu03或其他现有Notebook调用stop。
+
+## V0.7.9 职工组ZIP训练包导入
+- PASS：任务1/2/3 Notebook适配JupyterHub相对路径、运行输出清理、inline图表；隔离Notebook镜像分别19/24/20 cells、0 error outputs，PNG MIME 1/1/9张。
+- PASS：Portal worker course list集成smoke；当前worker账号Seeder对3个新bundle均up-to-date，旧工作文件未覆盖/删除。
+- PASS：`tools/publish_course.py --check` 36 published；host unit 168项，163 PASS、5 host缺SQLAlchemy SKIP。
+- NOT RUN：实际worker浏览器逐本运行、grader/参考答案等价性审定及并发。答案速查未随学生课程发布。

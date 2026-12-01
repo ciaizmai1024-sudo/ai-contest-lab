@@ -40,7 +40,7 @@ def scan(release_id):
             rel = os.path.relpath(os.path.join(dirpath, f), root)
             if f.endswith(".ipynb"):
                 notebooks.append(rel)
-            elif f.endswith((".csv", ".png", ".jpg", ".jpeg", ".txt", ".json", ".pth", ".pt")):
+            elif f.endswith((".csv", ".tsv", ".png", ".jpg", ".jpeg", ".txt", ".json", ".pth", ".pt", ".pdf", ".docx")):
                 datasets.append(rel)
     return root, notebooks, datasets
 

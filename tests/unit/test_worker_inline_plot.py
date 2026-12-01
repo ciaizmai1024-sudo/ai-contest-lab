@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RID = "worker-module1-text-preprocess-v2-inline"
+RID = "worker-module1-taskbook-bundle-v3-inline"
 
 
 class WorkerInlinePlotTests(unittest.TestCase):
@@ -13,9 +13,9 @@ class WorkerInlinePlotTests(unittest.TestCase):
         self.assertFalse(entries["worker-module1-text-preprocess-v1"]["published"])
         self.assertTrue(entries[RID]["published"])
         self.assertIn("worker", entries[RID]["groups"])
-        notebook_path = ROOT / "curriculum/releases" / RID / entries[RID]["notebooks"][0]
-        notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
-        chart = next("".join(c["source"]) for c in notebook["cells"]
+        notebook_paths = [ROOT / "curriculum/releases" / RID / name for name in entries[RID]["notebooks"]]
+        notebooks = [json.loads(path.read_text(encoding="utf-8")) for path in notebook_paths]
+        chart = next("".join(c["source"]) for notebook in notebooks for c in notebook["cells"]
                      if c["cell_type"] == "code" and "plt.subplots(2, 2" in "".join(c["source"]))
         self.assertLess(chart.index('run_line_magic("matplotlib", "inline")'), chart.index("import matplotlib.pyplot as plt"))
         self.assertIn("plt.show()", chart)

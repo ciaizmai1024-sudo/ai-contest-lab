@@ -149,3 +149,6 @@ v0.7.7尝试由Portal服务端转发浏览器Hub cookie/XSRF调用Hub API。Jupy
 
 ## D63 Portal logout通过窄权限Hub内部stop-self路由
 v0.7.8由Portal向Hub内部`/hub/internal/portal-stop-server`发POST，带Portal/Hub共享`INTERNAL_TOKEN`和仅从签名Portal session取出的username。Hub handler校验internal token、用户名，且只停止该用户默认server；不提供通用Hub API代理、不用admin token。portal logout等待有限时间、失败仍清Portal会话；UI提示先保存，工作目录不删除。需持续保留真实Hub账号端到端验收未完成的标记。
+
+## D64 职工组ZIP按组增量导入，答案表与运行输出不随包发布
+用户提供的ZIP可作为职工组选手训练课程来源；只迁移Notebook、任务数据、任务书PDF及辅助指南，并将宿主绝对路径改为学生工作目录相对路径。预存outputs不下发，包含逐空答案的速查表保留在gitignored teacher_resources，不复制进学生Home。三模块使用独立release/destination、`groups=['worker']`、Seeder add-only；旧release/个人文件不覆盖。官方task*.tar缺失时须继续标注这是重建训练包，grader/答案验收不得冒称PASS。

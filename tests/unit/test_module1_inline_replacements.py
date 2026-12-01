@@ -19,8 +19,10 @@ class Module1InlineReplacementTests(unittest.TestCase):
     def test_inline_releases_replace_course_catalog_entries_not_user_files(self):
         entries = json.loads((ROOT / 'curriculum/manifest.json').read_text(encoding='utf-8'))['releases']
         by_id = {entry['release_id']: entry for entry in entries}
-        pairs = STUDENT_PAIRS + [('worker-module1-text-preprocess-v1',
-                                  'worker-module1-text-preprocess-v2-inline')]
+        pairs = STUDENT_PAIRS + [
+            ('worker-module1-text-preprocess-v1', 'worker-module1-taskbook-bundle-v3-inline'),
+            ('worker-module1-text-preprocess-v2-inline', 'worker-module1-taskbook-bundle-v3-inline'),
+        ]
         for old_id, current_id in pairs:
             with self.subTest(old=old_id, current=current_id):
                 self.assertFalse(by_id[old_id]['published'])

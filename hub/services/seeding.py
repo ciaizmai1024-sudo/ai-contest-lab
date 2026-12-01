@@ -128,8 +128,8 @@ class Seeder:
         return None, path
 
     # ---------------- delivery ----------------
-    def seed_user(self, username, *, releases=None, reclaim=None):
-        """Deliver every missing file for one student. Returns a report dict."""
+    def seed_user(self, username, *, releases=None, reclaim=None, course_group="student"):
+        """Add-only delivery scoped to the learner's taskbook group."""
         if not USERNAME_RE.match(username):
             return {"username": username, "status": "rejected", "reason": "bad username"}
         if not os.path.isdir(self.users_root):
@@ -144,6 +144,10 @@ class Seeder:
         try:
             with _dir_ctx(user_dir) as ufd:      # O_NOFOLLOW: a symlinked home is refused
                 entries = releases if releases is not None else self.releases()
+                if course_group == "worker":
+                    entries = [e for e in entries if "worker" in e.get("groups", [])]
+                elif course_group == "student":
+                    entries = [e for e in entries if "worker" not in e.get("groups", [])]
                 self._welcome(ufd)
                 for entry in entries:
                     report["releases"].append(self._seed_one(ufd, entry, reclaim))
@@ -262,8 +266,8 @@ def default_seeder():
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    usage = ("usage: python -m services.seeding backfill <users_dir>\n"
-             "       python -m services.seeding user <users_dir> <username>\n"
+    usage = ("usage: python -m services.seeding backfill <users_dir> [student|worker]\n"
+             "       python -m services.seeding user <users_dir> <username> [student|worker]\n"
              "       python -m services.seeding reclaim <users_dir> <username> <release_id>...")
     args = sys.argv[1:]
     if len(args) < 2 or args[0] not in ("backfill", "user", "reclaim"):
@@ -271,12 +275,18 @@ if __name__ == "__main__":
     users_root = args[1]
     seeder = seeder_for(users_root)
     if args[0] == "user":
-        print(json.dumps(seeder.seed_user(args[2]), ensure_ascii=False, indent=2))
+        group = args[3] if len(args) > 3 else "student"
+        if group not in ("student", "worker"):
+            raise SystemExit(usage)
+        print(json.dumps(seeder.seed_user(args[2], course_group=group), ensure_ascii=False, indent=2))
     elif args[0] == "reclaim":
         print(json.dumps(seeder.reclaim(args[2], args[3:]), ensure_ascii=False, indent=2))
     else:
+        group = args[2] if len(args) > 2 else "student"
+        if group not in ("student", "worker"):
+            raise SystemExit(usage)
         for name in sorted(os.listdir(users_root)):
             if USERNAME_RE.match(name) and os.path.isdir(os.path.join(users_root, name)):
-                rep = seeder.seed_user(name)
+                rep = seeder.seed_user(name, course_group=group)
                 done = [r["release_id"] for r in rep["releases"] if r["status"] == "delivered"]
                 print(f"{name}: {', '.join(done) if done else rep.get('status', 'ok')}")

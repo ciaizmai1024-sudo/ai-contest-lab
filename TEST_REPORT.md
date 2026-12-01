@@ -559,3 +559,16 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：临时Portal+PostgreSQL HTTP integration验证默认第一题np-01、分页顺序、下一题一致、分组/评级筛选和官方Notebook跳转。
 - PASS：最新host unit 149项，144 PASS、5因宿主缺SQLAlchemy而SKIP；`tools/publish_course --check` 38 releases/220 Notebook。
 - PASS：生产Portal image `sha256:1135a4e9e564267e4e05787dcf736294853e4e01390cf1b5c6e3d50341a7a8bb` healthy；公网首页v0.7.2、healthz HTTP 200。仅Portal服务重建，无数据库迁移、Hub/Nginx/Postgres/学生Notebook重启。
+
+## Day06图表显示入口修复（开发中）
+- PASS：已发布V2 inline讲解Notebook离线执行产生6个有效`image/png`，0 error outputs。
+- PASS：主页课程选择单测3项；host完整unit 152项，147 PASS、5因宿主缺SQLAlchemy SKIP；manifest 38 releases checksum PASS。
+- NOT RUN：生产部署、本次报告学生账号实际验证；旧学生文件未修改。
+
+## 职工组选手账号与课程 v0.7.3
+- PASS：host unit 158项，153 PASS、5因宿主缺SQLAlchemy而SKIP；worker角色/course access与Seeder分组隔离测试。
+- PASS：候选Portal+临时PostgreSQL HTTP smoke创建职工组选手账号；课程按角色隔离，跨组课程和题目访问404。
+- PASS：职工组模块一/二/三完整讲解Notebook隔离镜像执行10/9/12 cells，0 error outputs；模块三PNG MIME 6张。临时副本填齐8个PDF空位后输出虚构卡号`1234 5678 9012 3456`。
+- PASS：`tools/publish_course.py --check` 41 published releases。
+- PASS：生产Portal v0.7.3/Hub healthy，公网首页v0.7.3、`healthz` 200。仅Portal/JupyterHub更新，Postgres/Nginx未重启、无DB迁移；nb-stu01/02/03容器ID保持一致。
+- NOT RUN：实际职工账号Hub服务器启动/下发、四人并发、生产浏览器图片节点；未创建真实职工账号。教师逐空审核/grader仍未完成；三个release quality gate保持UNVERIFIED。

@@ -24,12 +24,12 @@
 </div>
 <p><button>创建账号</button></p>
 </form>
-<p class="hint">教师只能创建学生账号；管理员可以创建学生、教师和管理员账号。</p>
+<p class="hint">教师可以创建和管理学生组/职工组选手账号；管理员可以创建学生、职工选手、教师和管理员账号。职工组选手登录后仅显示职工组任务书对应课程。</p>
 
 <h3>账号列表（{{ users|length }}）</h3>
 <div class="table-wrap"><table><thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>GPU</th><th>状态</th><th>设置</th></tr></thead><tbody>
 {% for u in users %}
-<tr><td>{{ u.username }}</td><td>{{ u.display_name }}</td><td><span class="pill {{ 'warn' if u.role != 'student' else 'mute' }}">{{ role_label[u.role] }}</span></td>
+<tr><td>{{ u.username }}</td><td>{{ u.display_name }}</td><td><span class="pill {{ 'warn' if u.role not in ('student','worker') else 'mute' }}">{{ role_label[u.role] }}</span></td>
 <td>{{ '允许' if u.gpu_allowed else '不允许' }}</td>
 <td>{% if u.active %}<span class="pill ok">启用</span>{% else %}<span class="pill bad">禁用</span>{% endif %}</td>
 <td>{% if can_manage(user, u.role) and u.id != user.id %}

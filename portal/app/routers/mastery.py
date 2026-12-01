@@ -37,7 +37,7 @@ def create_router(current_user, render, session_factory, registry_path: str | Pa
 
     @router.get("/student/mastery/", response_class=HTMLResponse)
     def student_mastery(request: Request, user=Depends(current_user)):
-        redirect = role_gate(user, ("student", "teacher", "admin"))
+        redirect = role_gate(user, ("student", "worker", "teacher", "admin"))
         if redirect:
             return redirect
         with session_factory() as db:
@@ -51,7 +51,7 @@ def create_router(current_user, render, session_factory, registry_path: str | Pa
             return redirect
         with session_factory() as db:
             students = list(db.scalars(select(models.User).where(
-                models.User.active.is_(True), models.User.role == "student").order_by(
+                models.User.active.is_(True), models.User.role.in_(("student", "worker"))).order_by(
                     models.User.display_name, models.User.username)))
             rows = []
             point_scores = {}
@@ -99,7 +99,7 @@ def create_router(current_user, render, session_factory, registry_path: str | Pa
             return redirect
         with session_factory() as db:
             student = db.get(models.User, student_id)
-            if student is None or student.role != "student" or not student.active:
+            if student is None or student.role not in ("student", "worker") or not student.active:
                 raise HTTPException(status_code=404)
             data = compute(db, student.id)
             recent = list(db.scalars(select(models.PracticeAction).where(

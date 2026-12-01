@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block title %}训练课程{% endblock %}{% block content %}
 <section class="card"><h1>训练课程</h1>
-<p class="hint">建议按模块一 → 模块三 → 模块二的顺序学习。点课程卡片进入后可以选择具体 Notebook；
+<p class="hint">{% if user.role == 'worker' %}以下仅显示职工组任务书对应课程；点课程卡片进入后选择 Notebook。{% else %}建议按模块一 → 模块三 → 模块二的顺序学习。点课程卡片进入后可以选择具体 Notebook；{% endif %}
 课程文件在首次登录实验环境时下发。</p>
 <p class="hint">全部为已发布课程：共 {{ courses|length }} 门。学习完成情况由教师核验，不按打开次数计算。</p>
 

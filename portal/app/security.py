@@ -4,7 +4,8 @@ import secrets
 import bcrypt
 
 USERNAME_RE = re.compile(r"^[a-z0-9_]{3,32}$")
-ROLES = ("student", "teacher", "admin")
+ROLES = ("student", "worker", "teacher", "admin")
+LEARNER_ROLES = ("student", "worker")
 _ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
 

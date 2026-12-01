@@ -307,6 +307,12 @@ def load_courses(module: str = "") -> list:
     return [c for c in items if not module or c.get("module") == module]
 
 
+def courses_for_user(user) -> list:
+    """Role-scoped curriculum: worker accounts only see worker/shared taskbook releases."""
+    from .services.course_access import visible_courses
+    return visible_courses(load_courses(), user.role)
+
+
 def _lab_link(user, course) -> str:
     """One click into the first course notebook (the Hub starts the server if needed)."""
     from urllib.parse import quote
@@ -315,8 +321,9 @@ def _lab_link(user, course) -> str:
 
 def course_schedule(user) -> list:
     """(day label, title, status, notebook link) for the student home page."""
-    courses = load_courses("module1")
-    by_day = {c.get("day"): c for c in courses if c.get("day")}
+    courses = [c for c in courses_for_user(user) if c.get("module") == "module1"]
+    from .services.course_selection import module1_course_by_day
+    by_day = module1_course_by_day(courses)
     rows = []
     for label, title in MODULE1_PLAN:
         day = int(label[4:])
@@ -331,7 +338,7 @@ def course_schedule(user) -> list:
 def published_training(user, module: str) -> list:
     """Published module 2/3 lesson links; returns only entries present in manifest."""
     rows = []
-    for course in load_courses(module):
+    for course in (c for c in courses_for_user(user) if c.get("module") == module):
         if not course.get("day"):
             continue
         rows.append((course.get("day"), course.get("title", ""), course.get("estimated_minutes", 0),
@@ -343,7 +350,7 @@ def published_training(user, module: str) -> list:
 def courses_page(request: Request, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
-    courses = sorted(load_courses(), key=lambda c: (0 if c.get("module") == "module1" else
+    courses = sorted(courses_for_user(user), key=lambda c: (0 if c.get("module") == "module1" else
                      1 if c.get("module") == "module3" else 2, c.get("day", 0)))
     return render(request, "courses.html", user=user, courses=courses)
 
@@ -352,7 +359,7 @@ def courses_page(request: Request, user=Depends(current_user)):
 def course_detail(release_id: str, request: Request, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
-    course = next((c for c in load_courses() if c.get("release_id") == release_id), None)
+    course = next((c for c in courses_for_user(user) if c.get("release_id") == release_id), None)
     if course is None:
         raise HTTPException(status_code=404)
     notebooks = []
@@ -367,7 +374,12 @@ def course_detail(release_id: str, request: Request, user=Depends(current_user))
     from .services import course_materials
     root = os.environ.get("COURSE_MATERIALS_DIR", "")
     materials = course_materials.list_for(root, release_id, user.role in ("teacher", "admin")) if root else []
-    return render(request, "course_detail.html", user=user, course=course, notebooks=notebooks, materials=materials)
+    inline_replacement = next((c for c in load_courses("module1")
+                               if c.get("release_id") == "day06-matplotlib-v2-inline"), None)
+    if release_id != "day06-matplotlib":
+        inline_replacement = None
+    return render(request, "course_detail.html", user=user, course=course, notebooks=notebooks,
+                  materials=materials, inline_replacement=inline_replacement)
 
 
 @app.post("/courses/{release_id}/materials")
@@ -439,6 +451,11 @@ def student_home(request: Request, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
     courses = load_courses()
+    if user.role == "worker":
+        worker_courses = courses_for_user(user)
+        return render(request, "worker_home.html", user=user,
+                      courses=sorted(worker_courses, key=lambda c: (c.get("module", ""), c.get("day", 0))))
+    courses = courses_for_user(user)
     samples = [{"title": c.get("title", ""), "module": c.get("module", ""),
                 "minutes": c.get("estimated_minutes", 0), "difficulty": c.get("difficulty", ""),
                 "kp": ", ".join(c.get("knowledge_points", [])[:6]),
@@ -497,7 +514,7 @@ def student_connect(request: Request, user=Depends(current_user)):
                   if hub_self else "")
 
 
-ROLE_LABEL = {"student": "学生", "teacher": "教师", "admin": "管理员"}
+ROLE_LABEL = {"student": "学生组选手", "worker": "职工组选手", "teacher": "教师", "admin": "管理员"}
 
 
 QUESTION_BANK_FILE = os.environ.get("QUESTION_BANK_FILE", "")
@@ -591,7 +608,8 @@ def practice_list(request: Request, day: int = 0, topic: str = "", level: str = 
                   tier: str = "foundation", group: str = "student", unmastered: bool = False,
                   mistakes: bool = False, page: int = 1, user=Depends(current_user)):
     if user is None:return RedirectResponse("/", status_code=303)
-    if group not in {'student','worker'}:group='student'
+    if group not in {'student','worker'}:group='worker' if user.role == 'worker' else 'student'
+    elif user.role == 'worker':group='worker'
     alignment=load_alignment()
     with SessionLocal() as db:
         Q,A=models.Question,models.PracticeAction
@@ -630,6 +648,8 @@ def practice_list(request: Request, day: int = 0, topic: str = "", level: str = 
 @app.get("/practice/official", response_class=HTMLResponse)
 def practice_official_points(request: Request, user=Depends(current_user)):
     if user is None:return RedirectResponse('/',status_code=303)
+    if user.role == "worker":
+        raise HTTPException(status_code=404)
     manifest=Path(CURRICULUM_MANIFEST) if CURRICULUM_MANIFEST else None
     points=load_module1_points()
     if manifest and points:
@@ -657,7 +677,8 @@ def practice_next(request: Request, day: int = 0, topic: str = "", tier: str='fo
             stmt = stmt.where(models.Question.day == day)
         if topic:stmt=stmt.where(models.Question.topic==topic)
         alignment=load_alignment()
-        if group not in {'student','worker'}:group='student'
+        if group not in {'student','worker'}:group='worker' if user.role == 'worker' else 'student'
+        elif user.role == 'worker':group='worker'
         if alignment:stmt=_apply_practice_alignment_filters(stmt,models.Question,models.PracticeAction,user,alignment,group,tier,unmastered,mistakes)
         candidates=list(db.scalars(stmt))
         if alignment:
@@ -685,8 +706,18 @@ def practice_mistakes(request: Request, user=Depends(current_user)):
             .order_by(models.ReviewState.qid))
         rows = []
         for _,q in results:
+            if not _question_visible_to_role(q.qid, user.role):
+                continue
             ctx=_question_ctx(q);ctx['alignment']=question_alignment(q.qid);rows.append(ctx)
         return render(request, "practice_mistakes.html", user=user, rows=rows)
+
+
+def _question_visible_to_role(qid: str, role: str) -> bool:
+    if role in ("teacher", "admin"):
+        return True
+    alignment = question_alignment(qid)
+    group = alignment.get("group", "student")
+    return group == ("worker" if role == "worker" else "student")
 
 
 @app.get("/practice/{qid}", response_class=HTMLResponse)
@@ -695,7 +726,7 @@ def practice_question(request: Request, qid: str, user=Depends(current_user)):
         return RedirectResponse("/", status_code=303)
     with SessionLocal() as db:
         q = db.get(models.Question, qid)
-        if q is None:
+        if q is None or not _question_visible_to_role(qid, user.role):
             raise HTTPException(status_code=404)
         # Username-only historical records are not safe to expose to a recreated account.
         history = list(db.scalars(select(models.PracticeAction)
@@ -733,7 +764,7 @@ def practice_submit(qid: str, request: Request, answer: str = Form(""), csrf: st
     check_csrf(request, csrf)
     with SessionLocal() as db:
         q = db.get(models.Question, qid)
-        if q is None:
+        if q is None or not _question_visible_to_role(qid, user.role):
             raise HTTPException(status_code=404)
         ok = grade(q, answer)
         db.add(models.PracticeAttempt(username=user.username, qid=qid, given=answer[:500], correct=ok))
@@ -858,7 +889,7 @@ def review_queue(request: Request, user=Depends(current_user)):
         now = datetime.now(timezone.utc)
         items = [{"qid": q.qid, "topic": q.topic, "state": state.state,
                   "due_at": state.due_at, "due": state.due_at <= now, "streak": state.streak}
-                 for state, q in rows]
+                 for state, q in rows if _question_visible_to_role(q.qid, user.role)]
     return render(request, "review.html", user=user, items=items)
 
 
@@ -866,7 +897,7 @@ def review_queue(request: Request, user=Depends(current_user)):
 def teacher_learning(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
     if not _require_teacher(user):
         return RedirectResponse("/", status_code=303)
-    students = list(db.scalars(select(models.User).where(models.User.role == "student", models.User.active.is_(True))
+    students = list(db.scalars(select(models.User).where(models.User.role.in_(("student", "worker")), models.User.active.is_(True))
                                .order_by(models.User.username)))
     assignments = list(db.scalars(select(models.LearningAssignment).order_by(models.LearningAssignment.assigned_at.desc())))
     courses = [c for c in load_courses() if c.get("day")]
@@ -885,9 +916,10 @@ def teacher_learning_assign(request: Request, student_id: int = Form(...), relea
         raise HTTPException(status_code=403)
     check_csrf(request, csrf)
     student = db.get(models.User, student_id)
-    if not student or not student.active or student.role != "student":
+    if not student or not student.active or student.role not in ("student", "worker"):
         raise HTTPException(status_code=404)
-    if not any(c.get("release_id") == release_id and c.get("day") for c in load_courses()):
+    course = next((c for c in load_courses() if c.get("release_id") == release_id and c.get("day")), None)
+    if course is None or (student.role == "worker" and "worker" not in course.get("groups", [])):
         raise HTTPException(status_code=404)
     assignment = db.get(models.LearningAssignment, (student_id, release_id))
     if assignment is None:
@@ -907,7 +939,7 @@ def teacher_learning_verify(request: Request, student_id: int = Form(...), relea
     check_csrf(request, csrf)
     student = db.get(models.User, student_id)
     assignment = db.get(models.LearningAssignment, (student_id, release_id))
-    if not student or student.role != "student" or not student.active or assignment is None:
+    if not student or student.role not in ("student", "worker") or not student.active or assignment is None:
         raise HTTPException(status_code=404)
     assignment.completed = True
     assignment.verified_at = datetime.now(timezone.utc)
@@ -1088,7 +1120,7 @@ def download_own_submission(assignment_id: str, submission_id: str, stored_name:
 @app.get("/teacher/assignments", response_class=HTMLResponse)
 def teacher_assignments(request: Request, user=Depends(current_user), db: Session = Depends(get_db)):
     if not _require_teacher(user): return RedirectResponse("/", status_code=303)
-    students = list(db.scalars(select(models.User).where(models.User.role == "student", models.User.active.is_(True)).order_by(models.User.username)))
+    students = list(db.scalars(select(models.User).where(models.User.role.in_(("student", "worker")), models.User.active.is_(True)).order_by(models.User.username)))
     listing = select(models.HomeworkAssignment)
     if user.role == "teacher":
         # a teacher only sees the assignments they created; admin sees all
@@ -1122,7 +1154,7 @@ def create_assignment(request: Request, student_ids: str = Form(""), title: str 
     students=[]
     for sid in ids:
         student=db.get(models.User,sid)
-        if not student or not student.active or student.role!="student":
+        if not student or not student.active or student.role not in ("student", "worker"):
             raise HTTPException(status_code=404,detail=f"学生账号无效：{sid}")
         students.append(student)
     if mode not in ("homework","practice_exam"): raise HTTPException(status_code=400)
@@ -1270,12 +1302,12 @@ def teacher_practice(request: Request, user=Depends(current_user), db: Session =
                  .outerjoin(counts, counts.c.uid == U.id).outerjoin(first_stats, first_stats.c.uid == U.id)
                  .outerjoin(final_stats, final_stats.c.uid == U.id).outerjoin(independent, independent.c.uid == U.id)
                  .outerjoin(hints, hints.c.uid == U.id).outerjoin(due, due.c.uid == U.id)
-                 .where(U.active.is_(True), U.role == "student").order_by(U.username))
+                 .where(U.active.is_(True), U.role.in_(("student", "worker"))).order_by(U.username))
     rows = [dict(r._mapping) for r in db.execute(statement)]
     hard = db.execute(select(A.qid, models.Question.topic, func.count().label("count"))
                       .join(models.Question, models.Question.qid == A.qid)
                       .join(U, U.id == A.user_id)
-                      .where(A.action == "submit", A.correct.is_(False), U.active.is_(True), U.role == "student")
+                      .where(A.action == "submit", A.correct.is_(False), U.active.is_(True), U.role.in_(("student", "worker")))
                       .group_by(A.qid, models.Question.topic).order_by(func.count().desc(), A.qid).limit(10))
     hard_rows = [dict(r._mapping) for r in hard]
     total_q = db.scalar(select(func.count()).select_from(models.Question)) or 0
@@ -1290,14 +1322,14 @@ def can_manage(actor, target_role: str) -> bool:
     """Admin manages every account. A teacher manages students only."""
     if actor.role == "admin":
         return True
-    return actor.role == "teacher" and target_role == "student"
+    return actor.role == "teacher" and target_role in ("student", "worker")
 
 
 def can_assign(actor, role: str) -> bool:
     """Admin may create/assign any role. A teacher may create students only."""
     if actor.role == "admin":
         return role in ROLES
-    return actor.role == "teacher" and role == "student"
+    return actor.role == "teacher" and role in ("student", "worker")
 
 
 def _admin_count(db) -> int:
@@ -1455,7 +1487,7 @@ def teacher_toggle_gpu(username: str, request: Request, csrf: str = Form(""),
         return RedirectResponse("/", status_code=303)
     check_csrf(request, csrf)
     target = db.scalar(select(models.User).where(models.User.username == username))
-    if target and target.role == "student" and can_manage(user, target.role):
+    if target and target.role in ("student", "worker") and can_manage(user, target.role):
         target.gpu_allowed = not target.gpu_allowed
         rotate_nonce(target)      # GPU permission is re-checked at the next Hub request
         audit(db, user.username, "gpu_grant" if target.gpu_allowed else "gpu_revoke", username)

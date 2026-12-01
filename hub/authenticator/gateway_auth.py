@@ -15,7 +15,7 @@ from jupyterhub.handlers.base import BaseHandler
 USER_RE = re.compile(r"^[a-z0-9_]{3,32}$")
 
 
-def _deliver_new_releases(username):
+def _deliver_new_releases(username, role="student"):
     """Give the student any course published since their last visit (idempotent, self-healing).
     Runs at Hub login so a new course reaches students without restarting their notebooks."""
     try:
@@ -24,7 +24,7 @@ def _deliver_new_releases(username):
         if not users_dir or users_dir == "users":
             return
         os.makedirs(users_dir, exist_ok=True)
-        report = seeder_for(users_dir).seed_user(username)
+        report = seeder_for(users_dir).seed_user(username, course_group="worker" if role == "worker" else "student")
         if report.get("status") != "ok":
             import logging
             logging.getLogger("gateway_auth").warning("delivery %s: %s", username, report)
@@ -37,7 +37,8 @@ class GatewayLoginHandler(BaseHandler):
     async def get(self):
         user = await self.login_user(None)
         if user:
-            await asyncio.to_thread(_deliver_new_releases, user.name)
+            state = await user.get_auth_state() or {}
+            await asyncio.to_thread(_deliver_new_releases, user.name, state.get("role", "student"))
             self._jupyterhub_user = user
             self.redirect(self.get_next_url(user))
         else:

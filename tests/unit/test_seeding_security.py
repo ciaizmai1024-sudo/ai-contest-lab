@@ -52,6 +52,30 @@ class Seeding(unittest.TestCase):
         # delivery log written outside the student folder
         self.assertTrue(os.path.isfile(os.path.join(tmp, ".seed_state", "deliveries.jsonl")))
 
+    def test_worker_delivery_is_group_scoped(self):
+        tmp, users, src, seeder = make_env()
+        worker_dir = os.path.join(src, "worker")
+        os.makedirs(worker_dir)
+        with open(os.path.join(worker_dir, "training.ipynb"), "w") as fh:
+            fh.write("worker-course")
+        manifest = os.path.join(tmp, "manifest.json")
+        entries = [
+            {"release_id":"day01","module":"m","day":1,"title":"student","version":"1",
+             "notebooks":[],"published":True,"destination":"student/course",
+             "checksum":cm.tree_checksum(os.path.join(src,"day01"))},
+            {"release_id":"worker","module":"m","day":1,"title":"worker","version":"1",
+             "notebooks":[],"published":True,"destination":"worker/course","groups":["worker"],
+             "checksum":cm.tree_checksum(worker_dir)},
+        ]
+        cm.save(manifest, entries)
+        scoped = seeding.Seeder(src_root=src,welcome_src=os.path.join(tmp,"welcome"),manifest=manifest,
+                                uid=os.getuid(),gid=os.getgid(),users_root=users)
+        os.makedirs(os.path.join(users,"wrk"))
+        report = scoped.seed_user("wrk", course_group="worker")
+        self.assertEqual([x["release_id"] for x in report["releases"]], ["worker"])
+        self.assertTrue(os.path.isfile(os.path.join(users,"wrk","worker","course","training.ipynb")))
+        self.assertFalse(os.path.exists(os.path.join(users,"wrk","student")))
+
     def test_02_deleted_files_come_back_and_reclaim_works(self):
         tmp, users, _, seeder = make_env()
         os.makedirs(os.path.join(users, "stu"))

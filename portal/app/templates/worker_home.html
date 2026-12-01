@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}职工组训练{% endblock %}{% block content %}
+<section class="card"><h1>职工组训练工作台</h1>
+<p>课程依据职工组官方任务书组织。任务书未提供官方 task*.tar，以下课程为依据公开PDF制作的教学练习，使用合成数据，不代表官方原始资源。</p>
+<div class="actions"><a class="btn" href="/hub/">进入 Notebook 实验环境</a><a class="btn btn-ghost" href="/courses/">查看职工组训练课程</a><a class="btn btn-ghost" href="/practice/?group=worker">职工组专项练习</a><a href="/password">修改密码</a></div>
+</section>
+{% for module, title, points in [
+('module1','模块一 · 通信文本预处理','数据集构造、文本清理、NLTK分词、停用词、词干与词形还原、N-gram、可视化与CSV'),
+('module2','模块二 · 垃圾短信分类','TSV清洗、TF-IDF、Dataset/DataLoader、PyTorch分类训练、混淆矩阵与ROC-AUC'),
+('module3','模块三 · 银行卡号检测','二值化、外轮廓、ROI缩放、形态学、Sobel、闭运算、轮廓绘制与模板匹配') ] %}
+<section class="card"><h2>{{ title }}</h2><p>{{ points }}</p>
+{% set group = courses|selectattr('module','equalto',module)|list %}
+{% if group %}<div class="course-grid">{% for c in group %}<a class="course-card" href="/courses/{{ c.release_id|urlencode }}"><span class="badge">模块 {{ c.day }}</span><h3>{{ c.title }}</h3><p>{{ c.knowledge_points|join(' · ') }}</p><small>{{ c.estimated_minutes }} 分钟 · {{ c.difficulty }} · 已发布</small></a>{% endfor %}</div>
+{% else %}<p class="empty">课程尚未发布。</p>{% endif %}</section>
+{% endfor %}
+<p class="hint">职工组独有的在线题库和自动评分尚未完成；请按任务书及教师安排自查，不会把学生组练习算作职工组完成。</p>
+{% endblock %}

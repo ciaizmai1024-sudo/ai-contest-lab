@@ -85,7 +85,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
 
     def daily_rows(db,day):
         start,end=_day_range(day)
-        students=list(db.scalars(select(models.User).where(models.User.active.is_(True),models.User.role=="student").order_by(models.User.display_name,models.User.username)))
+        students=list(db.scalars(select(models.User).where(models.User.active.is_(True),models.User.role.in_(("student","worker"))).order_by(models.User.display_name,models.User.username)))
         all_progress=list(db.scalars(select(models.NotebookProgress)));rows=[]
         for student in students:
             p=[x for x in all_progress if x.user_id==student.id]
@@ -107,7 +107,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
 
     @router.get("/student/notebooks/",response_class=HTMLResponse)
     def student_notebooks(request:Request,user=Depends(current_user)):
-        response=gate(user,("student","teacher","admin"))
+        response=gate(user,("student","worker","teacher","admin"))
         if response:return response
         defs=all_notebooks()
         with session_factory() as db:
@@ -125,7 +125,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
 
     @router.post("/student/notebooks/{notebook_id}/request-grade")
     def request_notebook_grade(notebook_id:str,request:Request,csrf:str=Form(""),user=Depends(current_user)):
-        response=gate(user,("student",))
+        response=gate(user,("student","worker"))
         if response:return response
         check_csrf(request,csrf)
         d=next((x for x in definitions() if x["notebook_id"]==notebook_id),None)
@@ -147,7 +147,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
 
     @router.get("/student/notebooks/{notebook_id}",response_class=HTMLResponse)
     def student_notebook_detail(notebook_id:str,request:Request,user=Depends(current_user)):
-        response=gate(user,("student","teacher","admin"))
+        response=gate(user,("student","worker","teacher","admin"))
         if response:return response
         if not NOTEBOOK_ID.fullmatch(notebook_id):raise HTTPException(status_code=404)
         d=next((x for x in definitions() if x["notebook_id"]==notebook_id),None)
@@ -181,7 +181,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
         chosen=chosen_day(day)
         with session_factory() as db:
             student=db.get(models.User,student_id)
-            if student is None or student.role!="student" or not student.active:raise HTTPException(status_code=404)
+            if student is None or student.role not in ("student","worker") or not student.active:raise HTTPException(status_code=404)
             rows=daily_rows(db,chosen);row=next(x for x in rows if x["id"]==student_id)
             tasks=list(db.scalars(select(models.NotebookGradeTask).where(models.NotebookGradeTask.user_id==student_id).order_by(models.NotebookGradeTask.created_at.desc()).limit(100)))
         return render(request,"teacher_daily_student.html",user=user,day=chosen.isoformat(),student=student,row=row,tasks=tasks)
@@ -195,7 +195,7 @@ def create_router(current_user,render,session_factory,check_csrf,curriculum_root
         if d is None:raise HTTPException(status_code=404)
         with session_factory() as db:
             student=db.get(models.User,student_id)
-            if student is None or student.role!="student" or not student.active:raise HTTPException(status_code=404)
+            if student is None or student.role not in ("student","worker") or not student.active:raise HTTPException(status_code=404)
             progress=db.scalar(select(models.NotebookProgress).where(models.NotebookProgress.user_id==student.id,models.NotebookProgress.notebook_id==notebook_id))
             tasks=list(db.scalars(select(models.NotebookGradeTask).where(models.NotebookGradeTask.user_id==student.id,models.NotebookGradeTask.notebook_id==notebook_id).order_by(models.NotebookGradeTask.created_at.desc()).limit(20)))
         result=json.loads(progress.latest_result_json or "{}") if progress else {}

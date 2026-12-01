@@ -122,3 +122,9 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D54 v0.7.1官方对齐经用户审核后允许add-only发布，质量门仍不冒充PASS
 用户明确确认评级审核通过并要求直接发布。将对齐侧车/Portal评级筛选及15个V2 release以独立ID和destination增量发布（manifest 38 published/220 notebooks）；旧release不覆盖，Seeder只在后续正常登录时add-only下发。人工审核授权不等于自动评分/参考解等价性/四人并发PASS，新release的quality gate保持UNVERIFIED；职工组专属题库缺失在UI明确提示，不计入学生组。回滚使用发布前manifest备份并保留所有释放文件和个人目录。
+
+## D55 职工组用独立账号role、课程group标签和Seeder过滤
+职工组选手是学习者账号（role=`worker`），与教师role分离。Portal目录及Hub Seeder均按manifest `groups`标签过滤，未标worker的旧release不自动下发给职工账号；不同组直接访问对方课程/练习应拒绝。新建职工组课程保持published=false，直到教师确认PDF逐点映射、课程和评分验收，且用户明确授权Portal+Hub联合部署。官方PDF没有task*.tar时，课程必须说明合成数据/参数推断，不得冒称官方训练资源。
+
+## D56 用户授权发布职工组课程，质量门维持UNVERIFIED
+2026-12-01用户明确要求补齐模块三并发布职工组课程。Portal/Hub role-aware过滤与3个独立worker release已按授权部署/发布，manifest 41 published。旧学生release与学生目录保留，Seeder add-only且按role隔离。人工执行验证不等于参考解评分/真实Hub并发或浏览器验收；三项课程质量门仍UNVERIFIED。

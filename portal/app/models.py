@@ -17,7 +17,7 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(32), unique=True, index=True)
     display_name: Mapped[str] = mapped_column(String(64), default="")
     password_hash: Mapped[str] = mapped_column(String(128))
-    role: Mapped[str] = mapped_column(String(16), default="student")  # student / teacher / admin
+    role: Mapped[str] = mapped_column(String(16), default="student")  # student / worker / teacher / admin
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     gpu_allowed: Mapped[bool] = mapped_column(Boolean, default=False)
     must_change_password: Mapped[bool] = mapped_column(Boolean, default=True)

@@ -132,7 +132,7 @@ def _persist_resource_snapshot(snapshot):
         logging.getLogger("ai_contest.hub").warning("resource snapshot not published: %s", exc)
 
 
-def _prepare_user_dir(spawner):
+def _prepare_user_dir(spawner, course_group="student"):
     """Create the per-user persistent directory with the notebook uid/gid (never shared)."""
     import re
     if not re.fullmatch(r"[a-z0-9_]{3,32}", spawner.user.name):
@@ -140,7 +140,7 @@ def _prepare_user_dir(spawner):
     path = os.path.join(USERS_DIR, spawner.user.name)
     os.makedirs(path, mode=0o750, exist_ok=True)
     os.chown(path, NB_UID, NB_GID)
-    report = SEEDER.seed_user(spawner.user.name)
+    report = SEEDER.seed_user(spawner.user.name, course_group=course_group)
     if report.get("status") != "ok":
         spawner.log.warning("course delivery for %s: %s", spawner.user.name, report)
 
@@ -191,7 +191,9 @@ async def _choose_device(spawner):
 async def _pre_spawn(spawner):
     try:
         await _choose_device(spawner)
-        await asyncio.to_thread(_prepare_user_dir, spawner)
+        state = await spawner.user.get_auth_state() or {}
+        course_group = "worker" if state.get("role") == "worker" else "student"
+        await asyncio.to_thread(_prepare_user_dir, spawner, course_group)
     except BaseException:
         GPU_SLOTS.release(spawner.user.name)
         raise

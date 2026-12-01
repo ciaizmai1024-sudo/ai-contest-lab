@@ -18,6 +18,8 @@ import test_phase1 as t  # noqa: E402
 ADMIN_PW_FILE = os.path.join(t.ROOT, "data", "secrets", "initial_admin.txt")
 TEACH = "adm_tch_t"
 STU = "adm_stu_t"
+WORKER = "adm_wkr_t"
+PW_W = "WorkerPw-2026"
 PW_T = "TeachPw-2026"
 PW_S = "StudentPw-2026"
 
@@ -37,6 +39,14 @@ def session(user, pw):
 def csrf_of(op):
     html = op.open(t.BASE + "/teacher/", timeout=20).read().decode()
     return re.search(r'name="csrf" value="([^"]+)"', html).group(1)
+
+
+def get_status(op, url):
+    try:
+        with op.open(url, timeout=20) as response:
+            return response.status, response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", "replace")
 
 
 def post(op, path, data):
@@ -68,7 +78,7 @@ class AdminAccounts(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        for name in (TEACH, STU, "adm_del_t", "adm_dt_t", "adm_dt2_t", "adm_pw_t", "adm_ext_t"):
+        for name in (TEACH, STU, WORKER, "adm_del_t", "adm_dt_t", "adm_dt2_t", "adm_pw_t", "adm_ext_t"):
             t.sh(f"docker compose exec -T portal python -m app.cli delete-user --username {name}", check=False)
 
     def test_01_admin_creates_teacher_with_chosen_password(self):
@@ -91,7 +101,29 @@ class AdminAccounts(unittest.TestCase):
         op, st, _ = session(STU, PW_S)
         self.assertEqual(st, 200)
 
-    def test_03_teacher_cannot_create_teacher_or_admin(self):
+    def test_03_teacher_can_create_worker_with_worker_only_curriculum(self):
+        teacher, st, _ = session(TEACH, PW_T)
+        self.assertEqual(st, 200)
+        st, body = post(teacher, "/teacher/users", {"username": WORKER, "display_name": "职工组选手",
+            "role": "worker", "password": PW_W, "csrf": csrf_of(teacher)})
+        self.assertEqual(st, 200, body[:300])
+        self.assertIn("职工组选手", body)
+        self.assertTrue(db_user(WORKER).startswith("worker|False|True"))
+        worker, st, _ = session(WORKER, PW_W)
+        self.assertEqual(st, 200)
+        home = worker.open(t.BASE + "/student/", timeout=20).read().decode("utf-8", "replace")
+        self.assertIn("职工组训练工作台", home)
+        self.assertIn("通信文本预处理", home)
+        self.assertIn("垃圾短信分类", home)
+        self.assertIn("职工组模块三", home)
+        self.assertNotIn("学生组样题", home)
+        catalog = worker.open(t.BASE + "/courses/", timeout=20).read().decode("utf-8", "replace")
+        self.assertIn("职工组模块一", catalog)
+        self.assertNotIn("NumPy 基础", catalog)
+        st, _ = get_status(worker, t.BASE + "/courses/day01-numpy-v1")
+        self.assertEqual(st, 404)
+
+    def test_04_teacher_cannot_create_teacher_or_admin(self):
         teacher, st, _ = session(TEACH, PW_T)
         self.assertEqual(st, 200)
         st, _ = post(teacher, "/teacher/users", {"username": "adm_x_t", "role": "teacher",

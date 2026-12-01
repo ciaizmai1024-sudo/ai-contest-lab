@@ -2,6 +2,8 @@
 <section class="card">
 <p class="crumb"><a href="/courses/">← 返回课程列表</a></p>
 <h1>{{ course.title }}</h1>
+{% if inline_replacement %}<p class="hint">此旧版 Notebook 使用非交互式 Agg 后端，可能不显示图表。请使用<a href="/courses/{{ inline_replacement.release_id }}">Day06 inline 图表显示版</a>。旧文件和已写答案会保留；若新目录尚未下发，请先保存工作并重新启动个人 Notebook 服务器。</p>{% endif %}
+{% if course.release_id == 'day06-matplotlib-v2-inline' %}<p class="hint">若之前运行过旧版 Agg Notebook，请在本 Notebook 中选择「内核 → 重启内核」，然后从第一个单元依次运行；如果此目录尚不存在，请先保存工作并重新启动个人 Notebook 服务器以接收新版本。</p>{% endif %}
 <p><span class="badge">{% if course.day %}Day {{ '%02d'|format(course.day) }}{% else %}样题训练{% endif %}</span>
    <span class="pill mute">{{ course.difficulty }}</span>
    <span class="pill mute">约 {{ course.estimated_minutes }} 分钟</span></p>

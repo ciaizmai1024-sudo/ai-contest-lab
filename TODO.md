@@ -170,7 +170,11 @@
 - [x] Day19严格接口V2：`predict_image(image_path, model)`只返回类别索引；logit不称confidence。
 - [x] Matplotlib/Seaborn/OpenCV PNG MIME及本地JupyterLab浏览器显示通过；11个inline backend overlay已作为独立V2发布，覆盖65处Agg硬编码，旧release不覆盖。
 - [x] Day09官方步骤复刻与无泄漏工程实践分开；Day01核心/拓展分层、Day05 40题、Day06/07 18题、Day19精确接口V2均已版本化发布。训练Notebook无自动评分，release quality gate保持UNVERIFIED。
-- [ ] 完成职工组专属Notebook/题库注册和组别完成率隔离；核实学生/职工全考点参数、参考解等价答案、grader与变式覆盖。职工组映射仍PARTIAL、目前没有worker专属线上题。
+- [x] 职工组选手worker role、角色隔离课程与Hub Seeder过滤已在v0.7.3生产部署；三个课程已发布，详情见`reports/v073/production_release.md`。
+- [ ] 创建首个职工组选手后验收真实Hub登录/首次改密/工作目录/add-only下发；当前尚无真实worker账号。
+- [ ] 完成职工组逐空教师审核、参考解/等价答案/grader和变式覆盖；worker专属在线题库仍为空，映射仍PARTIAL。
 - [ ] Day06/Day07直接考点题库、Day09至少三套完整综合变式、OpenCV/PyTorch官方参数训练、职工组NLTK/分类训练。
 - [ ] Day05/Day06/Day07 40/18题参考答案、等价/错误答案验证及网页Bank逐题接入；当前无答案键/无自动评分。
 - [ ] 四学生并发与真实JupyterHub浏览器图表验收；正式课程质量门/明确授权之前不部署。
+- [x] Day06图表显示入口修复随v0.7.3 Portal部署（主页优先inline V2、旧版迁移提示），未覆盖现有学生Notebook。
+- [ ] 由报告问题学生确认其既有Notebook内核重启后实际图表显示；浏览器现场验证仍NOT RUN。

@@ -243,6 +243,46 @@
       "approval_note": "User-approved additive release; old Day01 release/destination preserved."
     },
     {
+      "release_id": "worker-module1-text-preprocess-v1",
+      "module": "module1",
+      "day": 1,
+      "title": "职工组模块一：通信文本预处理",
+      "description": "职工组官方样题考点训练路线；使用合成教学数据，不含官方 task*.tar 或成绩判定。",
+      "version": "1",
+      "destination": "职工组训练/模块一_文本预处理",
+      "groups": [
+        "worker"
+      ],
+      "knowledge_points": [
+        "NLTK",
+        "文本清理",
+        "词干与词形还原",
+        "N-gram",
+        "Matplotlib"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "01_职工组模块一训练.ipynb"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "入门",
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "User authorized worker-track publication; synthetic teaching notebook executes, but official per-blank teacher review/reference-answer/grader verification remains UNVERIFIED."
+        }
+      ],
+      "published": true,
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "ae1395be7460bf5a66b9b6fec2e24a0078aed738aee047ba957283e8af02042f",
+        "files": 1
+      },
+      "approval_note": "开发候选，未授权生产发布；职工组账号/下发过滤需随Portal+Hub代码一起部署。",
+      "datasets": []
+    },
+    {
       "release_id": "day02-pandas-v1",
       "module": "module1",
       "day": 2,
@@ -1027,6 +1067,47 @@
         }
       ],
       "published": true
+    },
+    {
+      "release_id": "worker-module2-sms-classification-v1",
+      "module": "module2",
+      "day": 2,
+      "title": "职工组模块二：垃圾短信分类",
+      "description": "职工组官方样题考点训练路线；使用合成教学数据，不含官方 task*.tar 或成绩判定。",
+      "version": "1",
+      "destination": "职工组训练/模块二_短信分类",
+      "groups": [
+        "worker"
+      ],
+      "knowledge_points": [
+        "TSV",
+        "TF-IDF",
+        "PyTorch Dataset",
+        "DataLoader",
+        "MLP",
+        "ROC-AUC"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "01_职工组模块二训练.ipynb"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "入门",
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "User authorized worker-track publication; synthetic SMS notebook executes, but official per-blank teacher review/reference-answer/grader verification remains UNVERIFIED."
+        }
+      ],
+      "published": true,
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "f818eda6ee939af065ebc28a2bf89e08b1931a9d76686fc5a3cdce29adcfa988",
+        "files": 1
+      },
+      "approval_note": "开发候选，未授权生产发布；职工组账号/下发过滤需随Portal+Hub代码一起部署。",
+      "datasets": []
     },
     {
       "release_id": "day14-pytorch-tensor",
@@ -1909,6 +1990,51 @@
         }
       ],
       "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
+      "release_id": "sample-worker-m3-v1",
+      "module": "module3",
+      "day": 13,
+      "title": "职工组模块三：银行卡号检测",
+      "description": "职工组PDF模块三与学生组任务要求一致；使用合成教学数据，独立下发，不是官方 task3.tar。",
+      "version": "1",
+      "destination": "职工组训练/模块三_银行卡检测",
+      "groups": [
+        "worker"
+      ],
+      "knowledge_points": [
+        "二值化",
+        "轮廓",
+        "ROI",
+        "形态学",
+        "Sobel",
+        "模板匹配"
+      ],
+      "prerequisites": [],
+      "notebooks": [
+        "00_职工组模块三八个考点讲解.ipynb",
+        "模块三_银行卡号识别_职工版.ipynb"
+      ],
+      "datasets": [
+        "data/card_demo_01.png",
+        "data/digits_template.png"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "入门",
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "User authorized worker-track publication; complete walkthrough and answer-filled sample execute against synthetic card image, but teacher grading/security and real Hub browser validation remain UNVERIFIED."
+        }
+      ],
+      "published": true,
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "8e42d32c4758c1cb758e69aa7962732e05576a41f4d30e7bb37ebad3a51c75a6",
+        "files": 5
+      },
+      "approval_note": "开发候选，未授权生产发布；职工组账号/下发过滤需随Portal+Hub代码一起部署。"
     }
   ]
 }

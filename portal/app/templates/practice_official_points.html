@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}官方样题必考点{% endblock %}{% block content %}
+<section class="card"><p class="crumb"><a href="/practice/">专项练习</a></p>
+<h2>学生组 Module1 官方53个必考编号</h2>
+<p>每项对应学生组任务书页码、编号及样题Notebook cell。这里是直接考点清单；高频API标签另见练习题评分。当前只展开已逐项映射的Module1。</p>
+<div class="table-wrap"><table><thead><tr><th>官方编号</th><th>PDF页</th><th>原始要求</th><th>学习位置</th><th>操作</th></tr></thead><tbody>
+{% for p in points %}<tr><td><span class="pill warn">必考</span> 步骤{{ p.official_step_label }} {{ p.blank_id }}</td>
+<td>{{ p.pdf_page }}</td><td>{{ p.official_requirement }}</td>
+<td><code>{{ p.cell_id }}</code><br>{{ p.notebook|replace('curriculum/releases/sample-student-m1-v1/','') }}</td>
+<td>{% if p.notebook_url %}<a class="btn btn-sm btn-ghost" href="{{ p.notebook_url }}" target="_blank" rel="noopener">打开对应Notebook单元</a>{% else %}<span class="pill mute">链接未下发</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="hint">Module2/3及职工组考点登记仍在完成中；未登记部分不会被误计为已覆盖。</p>
+</section>{% endblock %}

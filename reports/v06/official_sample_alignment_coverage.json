@@ -1,0 +1,323 @@
+{
+  "status": "PARTIAL",
+  "source_of_direct_requirements": "Official student/worker task-book PDFs only; course names and topic tags are not evidence of an official direct point.",
+  "sources": [
+    {
+      "group": "student",
+      "file": "references/学生组样题.pdf",
+      "pages": 11,
+      "sha256": "a2bed55d3176fd4b6a3a9e4aebcd12107824ade92e1c782b8d4c2398c1dd1113"
+    },
+    {
+      "group": "worker",
+      "file": "references/职工组样题.pdf",
+      "pages": 8,
+      "sha256": "3fe9a0d5e79622d5cc38c18f4993dd684f589f7eaa38f94ac69da870d58eaf25"
+    }
+  ],
+  "extension_question_ids_not_direct": [
+    {
+      "question_id": "pd-74",
+      "topics": [
+        "pct_change"
+      ],
+      "classification": "D extension; excluded from official direct coverage"
+    },
+    {
+      "question_id": "pd-75",
+      "topics": [
+        "rolling"
+      ],
+      "classification": "D extension; excluded from official direct coverage"
+    },
+    {
+      "question_id": "pd-78",
+      "topics": [
+        "cumsum"
+      ],
+      "classification": "D extension; excluded from official direct coverage"
+    },
+    {
+      "question_id": "pd-79",
+      "topics": [
+        "clip"
+      ],
+      "classification": "D extension; excluded from official direct coverage"
+    },
+    {
+      "question_id": "pd-80",
+      "topics": [
+        "to_datetime"
+      ],
+      "classification": "D extension; excluded from official direct coverage"
+    }
+  ],
+  "published_and_linked_training_sets": [
+    {
+      "group": "student",
+      "module": 1,
+      "day_range": "1-9",
+      "question_count": 53,
+      "path": "reports/v06/student_module1_53_point_mapping.json",
+      "status": "all official sample blanks linked to source Notebook cell IDs/lines; practice/web mappings, variants and grading pending"
+    },
+    {
+      "group": "student",
+      "module": 1,
+      "day": 5,
+      "question_count": 40,
+      "path": "curriculum/releases/day05-feature-engineering-official-v2/01_官方考点专项.ipynb",
+      "status": "published ungraded; 4 A-direct prompts, remaining B/C; web question ID/grading validation pending"
+    },
+    {
+      "group": "student",
+      "module": 1,
+      "day": 6,
+      "question_count": 18,
+      "path": "curriculum/releases/module1-official-visualization-v2/01_官方图表考点专项.ipynb",
+      "status": "published ungraded; 18 A-direct visual tasks from PDF steps 6.1-6.7, 10, 11, 13; grader/answer equivalence pending"
+    },
+    {
+      "group": "student",
+      "module": 1,
+      "day": 9,
+      "path": "curriculum/releases/day09-module1-mock-v2-inline/02A_官方13步复刻.ipynb",
+      "status": "official-order demonstration; intentionally exposes leakage in original order; not engineering recommendation"
+    },
+    {
+      "group": "student",
+      "module": 1,
+      "day": 9,
+      "path": "curriculum/releases/day09-module1-mock-v2-inline/02B_无泄漏工程流程.ipynb",
+      "status": "train/test split before scaler fit; engineering practice"
+    }
+  ],
+  "counts": {
+    "student_module1_official_blanks": {
+      "count": 53,
+      "status": "PDF-derived"
+    },
+    "student_module1_blanks_linked_to_sample_cells": {
+      "count": 53,
+      "map": "reports/v06/student_module1_53_point_mapping.json",
+      "status": "source sample Notebook IDs/lines mapped; web IDs, variants and grading still pending"
+    },
+    "worker_official_blanks": {
+      "count": null,
+      "status": "NOT COUNTED YET"
+    },
+    "direct_points_with_staged_practice_drafts": 24,
+    "fully_mapped_direct_points": 0,
+    "direct_points_with_published_ungraded_training": 24
+  },
+  "candidate_tier_matrix": {
+    "file": "reports/v06/official_notebook_tier_matrix.json",
+    "published_notebooks": 220,
+    "question_bank_questions": 285,
+    "status": "user-approved v0.7.1 ratings; worker-specific points remain absent and overall official coverage is PARTIAL"
+  },
+  "coverage_metrics": {
+    "direct_point_explanation": null,
+    "direct_point_practice": null,
+    "independent_variants": null,
+    "automatic_grading": null,
+    "uncertain_source_parameters": null,
+    "non_direct_required_time_share": null,
+    "status": "NOT RUN; do not report a completion percentage until all official blanks are registered"
+  },
+  "initial_direct_point_records": [
+    {
+      "record_id": "STU-M1-S5.1-AVGCHARGES",
+      "group": "student",
+      "module": 1,
+      "step": "5.1 构造用户价值特征",
+      "blank_id": "<1>",
+      "pdf_page": 3,
+      "official_requirement": "计算AvgCharges = TotalCharges / (tenure + 1)，赋值到新列AvgCharges。",
+      "api": [
+        "DataFrame column assignment",
+        "Series arithmetic"
+      ],
+      "required_parameters": [
+        "denominator is tenure+1 exactly"
+      ],
+      "prerequisites": [
+        "numeric TotalCharges and tenure",
+        "column assignment"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/day09-module1-mock-v2-inline/02_知识点详细讲解.ipynb",
+      "cell_id": "3ceda2fa",
+      "variant_coverage": false,
+      "auto_grading_coverage": false,
+      "classification": "A official direct point",
+      "evidence_status": "DIRECT from PDF",
+      "quality": "V2 lesson demonstrates; no matched web question set yet"
+    },
+    {
+      "record_id": "STU-M1-S5.2-SERVICECOUNT-COLS",
+      "group": "student",
+      "module": 1,
+      "step": "5.2 服务数量统计",
+      "blank_id": "<1>",
+      "pdf_page": 3,
+      "official_requirement": "定义service_cols，恰含PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies。",
+      "api": [
+        "Python list",
+        "DataFrame column selection"
+      ],
+      "required_parameters": [
+        "the nine explicitly listed service column names"
+      ],
+      "prerequisites": [
+        "column names and list syntax"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/day09-module1-mock-v2-inline/02_知识点详细讲解.ipynb",
+      "cell_id": "3ceda2fa",
+      "variant_coverage": false,
+      "auto_grading_coverage": false,
+      "classification": "A official direct point",
+      "evidence_status": "DIRECT from PDF",
+      "quality": "V2 lesson demonstrates; no matched web question set yet"
+    },
+    {
+      "record_id": "STU-M1-S5.2-SERVICECOUNT-APPLY",
+      "group": "student",
+      "module": 1,
+      "step": "5.2 服务数量统计",
+      "blank_id": "<2>",
+      "pdf_page": 3,
+      "official_requirement": "以apply按行统计九个服务列中不等于字符串No的数量，axis=1，写入ServiceCount。",
+      "api": [
+        "DataFrame.apply",
+        "lambda",
+        "Series comparison",
+        "sum"
+      ],
+      "required_parameters": [
+        "axis=1",
+        "row != 'No'"
+      ],
+      "prerequisites": [
+        "boolean Series sum counts True",
+        "row-wise apply"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/day09-module1-mock-v2-inline/02_知识点详细讲解.ipynb",
+      "cell_id": "3ceda2fa",
+      "variant_coverage": false,
+      "auto_grading_coverage": false,
+      "classification": "A official direct point",
+      "evidence_status": "DIRECT from PDF",
+      "quality": "Literal != 'No' rule retained; values such as 'No internet service' count as not equal under the explicit rubric"
+    },
+    {
+      "record_id": "STU-M1-S5.3-ISLONGTERM",
+      "group": "student",
+      "module": 1,
+      "step": "5.3 合约风险特征",
+      "blank_id": "<1>",
+      "pdf_page": 3,
+      "official_requirement": "以apply创建IsLongTerm；Contract不等于Month-to-month记1，否则记0。",
+      "api": [
+        "Series.apply",
+        "lambda",
+        "comparison",
+        "conditional expression"
+      ],
+      "required_parameters": [
+        "Contract != 'Month-to-month'"
+      ],
+      "prerequisites": [
+        "lambda input is one Series value"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/day09-module1-mock-v2-inline/02_知识点详细讲解.ipynb",
+      "cell_id": "3ceda2fa",
+      "variant_coverage": false,
+      "auto_grading_coverage": false,
+      "classification": "A official direct point",
+      "evidence_status": "DIRECT from PDF",
+      "quality": "V2 lesson demonstrates; no matched web question set yet"
+    },
+    {
+      "record_id": "STU-M2-S13-PREDICT-API",
+      "group": "student",
+      "module": 2,
+      "step": "13 封装预测函数",
+      "blank_id": null,
+      "pdf_page": 8,
+      "official_requirement": "编写predict_image，接收image_path（图片路径）和model（模型对象）；读取图片，使用preprocess并添加batch维，在禁用梯度下推理，获取最大值及其索引，返回预测结果的索引值。",
+      "api": [
+        "PIL.Image.open",
+        "preprocess",
+        "Tensor.unsqueeze",
+        "torch.no_grad",
+        "model",
+        "torch.argmax"
+      ],
+      "required_parameters": [
+        "predict_image(image_path, model) exactly two parameters"
+      ],
+      "prerequisites": [
+        "RGB image",
+        "preprocess matches training",
+        "NCHW batch dimension",
+        "logits and class index"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/day19-pytorch-predict-v2/07_独立实训.ipynb",
+      "cell_id": "78161b21",
+      "variant_coverage": false,
+      "auto_grading_coverage": false,
+      "classification": "A official direct point",
+      "evidence_status": "DIRECT from PDF",
+      "quality": "STAGING; reference notebook smoke only"
+    },
+    {
+      "record_id": "STU-M2-S14-PREDICT-CALL",
+      "group": "student",
+      "module": 2,
+      "step": "14 预测数据",
+      "blank_id": "<3>",
+      "pdf_page": 8,
+      "official_requirement": "调用predict_image获得预测索引，再通过class_names列表映射为类别名称。",
+      "api": [
+        "predict_image",
+        "list.__getitem__"
+      ],
+      "required_parameters": [
+        "predict_image(image_path, model)"
+      ],
+      "prerequisites": [
+        "Day19 step13 returns integer class index",
+        "class_names order agrees with ImageFolder class order"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/day19-pytorch-predict-v2/08_限时测试.ipynb",
+      "cell_id": "91d6eee9",
+      "variant_coverage": false,
+      "auto_grading_coverage": false,
+      "classification": "A official direct point",
+      "evidence_status": "DIRECT from PDF",
+      "quality": "STAGING; reference notebook smoke only"
+    }
+  ],
+  "pending_scope": [
+    "all other student Module1 53 blanks and matching cell/question IDs",
+    "direct Day06/Day07 task-linked practice",
+    "student Module2 remaining tasks",
+    "student Module3 eight OpenCV tasks",
+    "all worker-group explicit tasks",
+    "stable web question IDs and Notebook cell IDs",
+    "equivalent/incorrect-answer assessment",
+    "student group versus worker group completion separation"
+  ],
+  "release": "v0.7.1",
+  "production_release": {
+    "published_releases": 38,
+    "new_additive_releases": 15,
+    "quality_gate": "UNVERIFIED for answer/grader/concurrency coverage"
+  }
+}

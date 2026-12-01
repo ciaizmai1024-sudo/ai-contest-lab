@@ -1,0 +1,1671 @@
+{
+  "status": "PARTIAL: 53/53 official student Module1 blanks linked to the official sample Notebook source cells; practice web IDs, variants and grading not yet linked",
+  "source_pdf": "references/学生组样题.pdf",
+  "module1_official_blank_count": 53,
+  "records": [
+    {
+      "point_id": "STU-M1-S01-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 1,
+      "substep": 0,
+      "official_step_label": "1",
+      "blank_id": "<1>",
+      "pdf_page": 2,
+      "official_requirement": "读取指定CSV文件WA_Fn-UseC_-Telco-Customer-Churn.csv。",
+      "api": [
+        "pandas.read_csv"
+      ],
+      "required_parameters": [
+        "filepath"
+      ],
+      "prerequisites": [
+        "CSV path"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "92ec9c91",
+      "cell_index": 3,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df = ____"
+    },
+    {
+      "point_id": "STU-M1-S01-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 1,
+      "substep": 0,
+      "official_step_label": "1",
+      "blank_id": "<2>",
+      "pdf_page": 2,
+      "official_requirement": "打印DataFrame的行数和列数。",
+      "api": [
+        "DataFrame.shape"
+      ],
+      "required_parameters": [],
+      "prerequisites": [
+        "DataFrame"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "92ec9c91",
+      "cell_index": 3,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "print(____)"
+    },
+    {
+      "point_id": "STU-M1-S01-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 1,
+      "substep": 0,
+      "official_step_label": "1",
+      "blank_id": "<3>",
+      "pdf_page": 2,
+      "official_requirement": "打印前几行，默认5行。",
+      "api": [
+        "DataFrame.head"
+      ],
+      "required_parameters": [
+        "n defaults to 5"
+      ],
+      "prerequisites": [
+        "DataFrame"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "92ec9c91",
+      "cell_index": 3,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S01-B04",
+      "official_group": "student",
+      "module": 1,
+      "step": 1,
+      "substep": 0,
+      "official_step_label": "1",
+      "blank_id": "<4>",
+      "pdf_page": 2,
+      "official_requirement": "输出列名、非空计数和数据类型基本信息。",
+      "api": [
+        "DataFrame.info"
+      ],
+      "required_parameters": [],
+      "prerequisites": [
+        "DataFrame"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "92ec9c91",
+      "cell_index": 3,
+      "source_line": 8,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S02-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 2,
+      "substep": 0,
+      "official_step_label": "2",
+      "blank_id": "<1>",
+      "pdf_page": 2,
+      "official_requirement": "计算每列缺失值数量。",
+      "api": [
+        "DataFrame.isnull",
+        "DataFrame.sum"
+      ],
+      "required_parameters": [],
+      "prerequisites": [
+        "NaN semantics"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "0a418d65",
+      "cell_index": 5,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "missing = ____"
+    },
+    {
+      "point_id": "STU-M1-S02-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 2,
+      "substep": 0,
+      "official_step_label": "2",
+      "blank_id": "<2>",
+      "pdf_page": 2,
+      "official_requirement": "仅显示缺失数大于0的列。",
+      "api": [
+        "boolean Series filtering"
+      ],
+      "required_parameters": [
+        "count > 0"
+      ],
+      "prerequisites": [
+        "missing count"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "0a418d65",
+      "cell_index": 5,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "print(____)"
+    },
+    {
+      "point_id": "STU-M1-S02-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 2,
+      "substep": 0,
+      "official_step_label": "2",
+      "blank_id": "<3>",
+      "pdf_page": 2,
+      "official_requirement": "统计TotalCharges列中空字符串' '的数量。",
+      "api": [
+        "Series.str.count",
+        "Series.eq",
+        "Series.sum"
+      ],
+      "required_parameters": [
+        "literal blank ' '"
+      ],
+      "prerequisites": [
+        "string missing differs from NaN"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "0a418d65",
+      "cell_index": 5,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "print(____)"
+    },
+    {
+      "point_id": "STU-M1-S03-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 3,
+      "substep": 0,
+      "official_step_label": "3",
+      "blank_id": "<1>",
+      "pdf_page": 2,
+      "official_requirement": "将TotalCharges中的空字符串' '替换为NaN。",
+      "api": [
+        "Series.replace"
+      ],
+      "required_parameters": [
+        "to_replace=' '",
+        "value=np.nan"
+      ],
+      "prerequisites": [
+        "replace"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "820ea0bd",
+      "cell_index": 7,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df['TotalCharges'] = ____"
+    },
+    {
+      "point_id": "STU-M1-S03-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 3,
+      "substep": 0,
+      "official_step_label": "3",
+      "blank_id": "<2>",
+      "pdf_page": 2,
+      "official_requirement": "将TotalCharges列转换为数值类型。",
+      "api": [
+        "pandas.to_numeric"
+      ],
+      "required_parameters": [
+        "column TotalCharges"
+      ],
+      "prerequisites": [
+        "numeric conversion"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "820ea0bd",
+      "cell_index": 7,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df['TotalCharges'] = ____"
+    },
+    {
+      "point_id": "STU-M1-S03-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 3,
+      "substep": 0,
+      "official_step_label": "3",
+      "blank_id": "<3>",
+      "pdf_page": 2,
+      "official_requirement": "删除任何含缺失值的行。",
+      "api": [
+        "DataFrame.dropna"
+      ],
+      "required_parameters": [
+        "default rows / axis=0"
+      ],
+      "prerequisites": [
+        "missing values"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "820ea0bd",
+      "cell_index": 7,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df = ____"
+    },
+    {
+      "point_id": "STU-M1-S03-B04",
+      "official_group": "student",
+      "module": 1,
+      "step": 3,
+      "substep": 0,
+      "official_step_label": "3",
+      "blank_id": "<4>",
+      "pdf_page": 2,
+      "official_requirement": "删除customerID列，axis=1表示列。",
+      "api": [
+        "DataFrame.drop"
+      ],
+      "required_parameters": [
+        "labels='customerID'",
+        "axis=1"
+      ],
+      "prerequisites": [
+        "axis"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "820ea0bd",
+      "cell_index": 7,
+      "source_line": 8,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df = ____"
+    },
+    {
+      "point_id": "STU-M1-S04-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 4,
+      "substep": 0,
+      "official_step_label": "4",
+      "blank_id": "<1>",
+      "pdf_page": 2,
+      "official_requirement": "定义异常检测数值列，恰为tenure、MonthlyCharges、TotalCharges。",
+      "api": [
+        "Python list"
+      ],
+      "required_parameters": [
+        "three named columns"
+      ],
+      "prerequisites": [
+        "column selection"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "b237e52a",
+      "cell_index": 9,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "num_cols = ____"
+    },
+    {
+      "point_id": "STU-M1-S04-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 4,
+      "substep": 0,
+      "official_step_label": "4",
+      "blank_id": "<2>",
+      "pdf_page": 2,
+      "official_requirement": "计算当前数值列Q1。",
+      "api": [
+        "Series.quantile"
+      ],
+      "required_parameters": [
+        "q=0.25"
+      ],
+      "prerequisites": [
+        "quartiles"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "b237e52a",
+      "cell_index": 9,
+      "source_line": 5,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "Q1 = ____"
+    },
+    {
+      "point_id": "STU-M1-S04-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 4,
+      "substep": 0,
+      "official_step_label": "4",
+      "blank_id": "<3>",
+      "pdf_page": 2,
+      "official_requirement": "计算当前数值列Q3。",
+      "api": [
+        "Series.quantile"
+      ],
+      "required_parameters": [
+        "q=0.75"
+      ],
+      "prerequisites": [
+        "quartiles"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "b237e52a",
+      "cell_index": 9,
+      "source_line": 7,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "Q3 = ____"
+    },
+    {
+      "point_id": "STU-M1-S04-B04",
+      "official_group": "student",
+      "module": 1,
+      "step": 4,
+      "substep": 0,
+      "official_step_label": "4",
+      "blank_id": "<4>",
+      "pdf_page": 2,
+      "official_requirement": "计算IQR。",
+      "api": [
+        "arithmetic"
+      ],
+      "required_parameters": [
+        "IQR=Q3-Q1"
+      ],
+      "prerequisites": [
+        "Q1/Q3"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "b237e52a",
+      "cell_index": 9,
+      "source_line": 9,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "IQR = ____"
+    },
+    {
+      "point_id": "STU-M1-S04-B05",
+      "official_group": "student",
+      "module": 1,
+      "step": 4,
+      "substep": 0,
+      "official_step_label": "4",
+      "blank_id": "<5>",
+      "pdf_page": 2,
+      "official_requirement": "计算异常值下限。",
+      "api": [
+        "arithmetic"
+      ],
+      "required_parameters": [
+        "lower=Q1-1.5*IQR"
+      ],
+      "prerequisites": [
+        "IQR"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "b237e52a",
+      "cell_index": 9,
+      "source_line": 11,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "lower = ____"
+    },
+    {
+      "point_id": "STU-M1-S04-B06",
+      "official_group": "student",
+      "module": 1,
+      "step": 4,
+      "substep": 0,
+      "official_step_label": "4",
+      "blank_id": "<6>",
+      "pdf_page": 2,
+      "official_requirement": "计算异常值上限。",
+      "api": [
+        "arithmetic"
+      ],
+      "required_parameters": [
+        "upper=Q3+1.5*IQR"
+      ],
+      "prerequisites": [
+        "IQR"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "b237e52a",
+      "cell_index": 9,
+      "source_line": 13,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "upper = ____"
+    },
+    {
+      "point_id": "STU-M1-S04-B07",
+      "official_group": "student",
+      "module": 1,
+      "step": 4,
+      "substep": 0,
+      "official_step_label": "4",
+      "blank_id": "<7>",
+      "pdf_page": 2,
+      "official_requirement": "保留当前值大于等于lower且小于等于upper的数据行。",
+      "api": [
+        "boolean filtering"
+      ],
+      "required_parameters": [
+        "inclusive lower and upper bounds"
+      ],
+      "prerequisites": [
+        "boolean masks"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "b237e52a",
+      "cell_index": 9,
+      "source_line": 15,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df = ____"
+    },
+    {
+      "point_id": "STU-M1-S05.1-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 5,
+      "substep": 1,
+      "official_step_label": "5.1",
+      "blank_id": "<1>",
+      "pdf_page": 3,
+      "official_requirement": "创建AvgCharges=TotalCharges/(tenure+1)。",
+      "api": [
+        "Series arithmetic",
+        "DataFrame column assignment"
+      ],
+      "required_parameters": [
+        "denominator tenure+1"
+      ],
+      "prerequisites": [
+        "numeric columns"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "81254d08",
+      "cell_index": 11,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df['AvgCharges'] = ____"
+    },
+    {
+      "point_id": "STU-M1-S05.2-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 5,
+      "substep": 2,
+      "official_step_label": "5.2",
+      "blank_id": "<1>",
+      "pdf_page": 3,
+      "official_requirement": "定义9个指定service_cols字段。",
+      "api": [
+        "Python list",
+        "DataFrame column selection"
+      ],
+      "required_parameters": [
+        "nine official service columns"
+      ],
+      "prerequisites": [
+        "column names"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "81254d08",
+      "cell_index": 11,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "service_cols = ____"
+    },
+    {
+      "point_id": "STU-M1-S05.2-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 5,
+      "substep": 2,
+      "official_step_label": "5.2",
+      "blank_id": "<2>",
+      "pdf_page": 3,
+      "official_requirement": "按行apply统计9列中不等于字符串'No'的数量，axis=1，写入ServiceCount。",
+      "api": [
+        "DataFrame.apply",
+        "lambda",
+        "Series.sum"
+      ],
+      "required_parameters": [
+        "row != 'No'",
+        "axis=1"
+      ],
+      "prerequisites": [
+        "boolean sum",
+        "row-wise apply"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "81254d08",
+      "cell_index": 11,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df['ServiceCount'] = ____"
+    },
+    {
+      "point_id": "STU-M1-S05.3-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 5,
+      "substep": 3,
+      "official_step_label": "5.3",
+      "blank_id": "<1>",
+      "pdf_page": 3,
+      "official_requirement": "apply创建IsLongTerm：Contract不等于'Month-to-month'为1，否则为0。",
+      "api": [
+        "Series.apply",
+        "lambda",
+        "conditional expression"
+      ],
+      "required_parameters": [
+        "Contract != 'Month-to-month'"
+      ],
+      "prerequisites": [
+        "lambda"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "81254d08",
+      "cell_index": 11,
+      "source_line": 8,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df['IsLongTerm'] = ____"
+    },
+    {
+      "point_id": "STU-M1-S06.1-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 1,
+      "official_step_label": "6.1",
+      "blank_id": "<1>",
+      "pdf_page": 4,
+      "official_requirement": "统计Churn各类数量并命名churn_counts。",
+      "api": [
+        "Series.value_counts"
+      ],
+      "required_parameters": [
+        "Churn categories No/Yes"
+      ],
+      "prerequisites": [
+        "categorical counts"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "63551a0e",
+      "cell_index": 13,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "churn_counts = ____"
+    },
+    {
+      "point_id": "STU-M1-S06.1-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 1,
+      "official_step_label": "6.1",
+      "blank_id": "<2>",
+      "pdf_page": 4,
+      "official_requirement": "使用bar绘制['No','Yes']及churn_counts对应高度。",
+      "api": [
+        "matplotlib.pyplot.bar"
+      ],
+      "required_parameters": [
+        "x=['No','Yes']",
+        "height=churn_counts"
+      ],
+      "prerequisites": [
+        "Matplotlib figure"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "63551a0e",
+      "cell_index": 13,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.1-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 1,
+      "official_step_label": "6.1",
+      "blank_id": "<3>",
+      "pdf_page": 4,
+      "official_requirement": "设置x轴标签为'Churn'。",
+      "api": [
+        "matplotlib.pyplot.xlabel"
+      ],
+      "required_parameters": [
+        "xlabel='Churn'"
+      ],
+      "prerequisites": [
+        "axis labels"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "63551a0e",
+      "cell_index": 13,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.1-B04",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 1,
+      "official_step_label": "6.1",
+      "blank_id": "<4>",
+      "pdf_page": 4,
+      "official_requirement": "设置y轴标签为'Count'。",
+      "api": [
+        "matplotlib.pyplot.ylabel"
+      ],
+      "required_parameters": [
+        "ylabel='Count'"
+      ],
+      "prerequisites": [
+        "axis labels"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "63551a0e",
+      "cell_index": 13,
+      "source_line": 8,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.2-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 2,
+      "official_step_label": "6.2",
+      "blank_id": "<1>",
+      "pdf_page": 4,
+      "official_requirement": "从df选择tenure、MonthlyCharges、TotalCharges并调用DataFrame.hist，figsize=(10,4)。",
+      "api": [
+        "DataFrame.hist"
+      ],
+      "required_parameters": [
+        "three named columns",
+        "figsize=(10,4)"
+      ],
+      "prerequisites": [
+        "histogram"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "234150d0",
+      "cell_index": 15,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.2-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 2,
+      "official_step_label": "6.2",
+      "blank_id": "<2>",
+      "pdf_page": 4,
+      "official_requirement": "调用matplotlib.pyplot.tight_layout自动调整子图间距。",
+      "api": [
+        "matplotlib.pyplot.tight_layout"
+      ],
+      "required_parameters": [],
+      "prerequisites": [
+        "subplots"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "234150d0",
+      "cell_index": 15,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.3-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 3,
+      "official_step_label": "6.3",
+      "blank_id": "<1>",
+      "pdf_page": 4,
+      "official_requirement": "Seaborn countplot：x=InternetService，hue=Churn，data=df。",
+      "api": [
+        "seaborn.countplot"
+      ],
+      "required_parameters": [
+        "x='InternetService'",
+        "hue='Churn'",
+        "data=df"
+      ],
+      "prerequisites": [
+        "categorical plot"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "110046d0",
+      "cell_index": 17,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.4-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 4,
+      "official_step_label": "6.4",
+      "blank_id": "<1>",
+      "pdf_page": 4,
+      "official_requirement": "Seaborn boxplot：x=Churn，y=MonthlyCharges，data=df。",
+      "api": [
+        "seaborn.boxplot"
+      ],
+      "required_parameters": [
+        "x='Churn'",
+        "y='MonthlyCharges'",
+        "data=df"
+      ],
+      "prerequisites": [
+        "box plot"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "cbd7a1e8",
+      "cell_index": 19,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.5-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 5,
+      "official_step_label": "6.5",
+      "blank_id": "<1>",
+      "pdf_page": 5,
+      "official_requirement": "pd.crosstab按Contract和Churn分组并按行归一化，得到每合同流失比例。",
+      "api": [
+        "pandas.crosstab"
+      ],
+      "required_parameters": [
+        "normalize='index'"
+      ],
+      "prerequisites": [
+        "contingency table"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "8ae0c3ec",
+      "cell_index": 21,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "ct = ____"
+    },
+    {
+      "point_id": "STU-M1-S06.5-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 5,
+      "official_step_label": "6.5",
+      "blank_id": "<2>",
+      "pdf_page": 5,
+      "official_requirement": "对交叉表绘制bar堆叠图，figsize=(6,4)。",
+      "api": [
+        "DataFrame.plot"
+      ],
+      "required_parameters": [
+        "kind='bar'",
+        "stacked=True",
+        "figsize=(6,4)"
+      ],
+      "prerequisites": [
+        "crosstab"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "8ae0c3ec",
+      "cell_index": 21,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.6-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 6,
+      "official_step_label": "6.6",
+      "blank_id": "<1>",
+      "pdf_page": 5,
+      "official_requirement": "Seaborn kdeplot：x=tenure，hue=Churn，data=df，fill=True。",
+      "api": [
+        "seaborn.kdeplot"
+      ],
+      "required_parameters": [
+        "x='tenure'",
+        "hue='Churn'",
+        "fill=True"
+      ],
+      "prerequisites": [
+        "kernel density"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "d5ebf0a6",
+      "cell_index": 23,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S06.7-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 6,
+      "substep": 7,
+      "official_step_label": "6.7",
+      "blank_id": "<1>",
+      "pdf_page": 5,
+      "official_requirement": "Seaborn boxplot：x=Churn，y=ServiceCount，data=df。",
+      "api": [
+        "seaborn.boxplot"
+      ],
+      "required_parameters": [
+        "x='Churn'",
+        "y='ServiceCount'",
+        "data=df"
+      ],
+      "prerequisites": [
+        "feature ServiceCount"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "6e376710",
+      "cell_index": 25,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S07-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 7,
+      "substep": 0,
+      "official_step_label": "7",
+      "blank_id": "<1>",
+      "pdf_page": 5,
+      "official_requirement": "用map将Churn的No/Yes映射为0/1并赋回Churn列。",
+      "api": [
+        "Series.map"
+      ],
+      "required_parameters": [
+        "{'No':0,'Yes':1}"
+      ],
+      "prerequisites": [
+        "label encoding"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "bd486c08",
+      "cell_index": 27,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df['Churn'] = ____"
+    },
+    {
+      "point_id": "STU-M1-S08-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 8,
+      "substep": 0,
+      "official_step_label": "8",
+      "blank_id": "<1>",
+      "pdf_page": 5,
+      "official_requirement": "用pandas.get_dummies对df独热编码并赋回df。",
+      "api": [
+        "pandas.get_dummies"
+      ],
+      "required_parameters": [
+        "apply to df"
+      ],
+      "prerequisites": [
+        "categorical encoding"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "9e98ec85",
+      "cell_index": 29,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "df = ____"
+    },
+    {
+      "point_id": "STU-M1-S09-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 9,
+      "substep": 0,
+      "official_step_label": "9",
+      "blank_id": "<1>",
+      "pdf_page": 5,
+      "official_requirement": "分离X为df除Churn以外所有列。",
+      "api": [
+        "DataFrame.drop"
+      ],
+      "required_parameters": [
+        "columns=['Churn']"
+      ],
+      "prerequisites": [
+        "features vs label"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "37ee6f6f",
+      "cell_index": 31,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "X = ____"
+    },
+    {
+      "point_id": "STU-M1-S09-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 9,
+      "substep": 0,
+      "official_step_label": "9",
+      "blank_id": "<2>",
+      "pdf_page": 5,
+      "official_requirement": "分离y为df的Churn列。",
+      "api": [
+        "DataFrame column selection"
+      ],
+      "required_parameters": [
+        "y=df['Churn']"
+      ],
+      "prerequisites": [
+        "target label"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "37ee6f6f",
+      "cell_index": 31,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "y = ____"
+    },
+    {
+      "point_id": "STU-M1-S09-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 9,
+      "substep": 0,
+      "official_step_label": "9",
+      "blank_id": "<3>",
+      "pdf_page": 5,
+      "official_requirement": "创建StandardScaler对象。",
+      "api": [
+        "sklearn.preprocessing.StandardScaler"
+      ],
+      "required_parameters": [],
+      "prerequisites": [
+        "standardization"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "37ee6f6f",
+      "cell_index": 31,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "scaler = ____"
+    },
+    {
+      "point_id": "STU-M1-S09-B04",
+      "official_group": "student",
+      "module": 1,
+      "step": 9,
+      "substep": 0,
+      "official_step_label": "9",
+      "blank_id": "<4>",
+      "pdf_page": 5,
+      "official_requirement": "对X调用fit_transform，结果赋给X_scaled。",
+      "api": [
+        "StandardScaler.fit_transform"
+      ],
+      "required_parameters": [
+        "fit and transform X"
+      ],
+      "prerequisites": [
+        "scaling"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "37ee6f6f",
+      "cell_index": 31,
+      "source_line": 8,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "X_scaled = ____"
+    },
+    {
+      "point_id": "STU-M1-S10-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 10,
+      "substep": 0,
+      "official_step_label": "10",
+      "blank_id": "<1>",
+      "pdf_page": 5,
+      "official_requirement": "将X_scaled以X.columns构造DataFrame并计算相关矩阵corr。",
+      "api": [
+        "pandas.DataFrame",
+        "DataFrame.corr"
+      ],
+      "required_parameters": [
+        "columns=X.columns"
+      ],
+      "prerequisites": [
+        "scaled matrix"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "59bc5e6d",
+      "cell_index": 33,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "corr = ____"
+    },
+    {
+      "point_id": "STU-M1-S10-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 10,
+      "substep": 0,
+      "official_step_label": "10",
+      "blank_id": "<2>",
+      "pdf_page": 5,
+      "official_requirement": "用sns.heatmap画corr，cmap='coolwarm'、center=0。",
+      "api": [
+        "seaborn.heatmap"
+      ],
+      "required_parameters": [
+        "cmap='coolwarm'",
+        "center=0"
+      ],
+      "prerequisites": [
+        "correlation"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "59bc5e6d",
+      "cell_index": 33,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S11-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 11,
+      "substep": 0,
+      "official_step_label": "11",
+      "blank_id": "<1>",
+      "pdf_page": 6,
+      "official_requirement": "第一个子图画标准化前MonthlyCharges直方图，bins=30。",
+      "api": [
+        "matplotlib.pyplot.hist"
+      ],
+      "required_parameters": [
+        "column='MonthlyCharges'",
+        "bins=30"
+      ],
+      "prerequisites": [
+        "histogram",
+        "subplots"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "78ce84c4",
+      "cell_index": 35,
+      "source_line": 5,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S11-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 11,
+      "substep": 0,
+      "official_step_label": "11",
+      "blank_id": "<2>",
+      "pdf_page": 6,
+      "official_requirement": "第二个子图从X_scaled定位MonthlyCharges列后画hist，bins=30。",
+      "api": [
+        "scaled feature column lookup",
+        "matplotlib.pyplot.hist"
+      ],
+      "required_parameters": [
+        "feature='MonthlyCharges'",
+        "bins=30"
+      ],
+      "prerequisites": [
+        "feature names",
+        "histogram"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "78ce84c4",
+      "cell_index": 35,
+      "source_line": 9,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S12-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 12,
+      "substep": 0,
+      "official_step_label": "12",
+      "blank_id": "<1>",
+      "pdf_page": 6,
+      "official_requirement": "设置train_test_split测试集比例0.2。",
+      "api": [
+        "sklearn.model_selection.train_test_split"
+      ],
+      "required_parameters": [
+        "test_size=0.2"
+      ],
+      "prerequisites": [
+        "data split"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "0d9a5a98",
+      "cell_index": 37,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "test_size=____,"
+    },
+    {
+      "point_id": "STU-M1-S12-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 12,
+      "substep": 0,
+      "official_step_label": "12",
+      "blank_id": "<2>",
+      "pdf_page": 6,
+      "official_requirement": "设置train_test_split随机种子42。",
+      "api": [
+        "sklearn.model_selection.train_test_split"
+      ],
+      "required_parameters": [
+        "random_state=42"
+      ],
+      "prerequisites": [
+        "reproducibility"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "0d9a5a98",
+      "cell_index": 37,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "random_state=____,"
+    },
+    {
+      "point_id": "STU-M1-S12-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 12,
+      "substep": 0,
+      "official_step_label": "12",
+      "blank_id": "<3>",
+      "pdf_page": 6,
+      "official_requirement": "设置分层抽样以保持y类别比例。",
+      "api": [
+        "sklearn.model_selection.train_test_split"
+      ],
+      "required_parameters": [
+        "stratify=y"
+      ],
+      "prerequisites": [
+        "classification split"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "0d9a5a98",
+      "cell_index": 37,
+      "source_line": 8,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "stratify=____)"
+    },
+    {
+      "point_id": "STU-M1-S13-B01",
+      "official_group": "student",
+      "module": 1,
+      "step": 13,
+      "substep": 0,
+      "official_step_label": "13",
+      "blank_id": "<1>",
+      "pdf_page": 6,
+      "official_requirement": "创建RandomForestClassifier对象。",
+      "api": [
+        "sklearn.ensemble.RandomForestClassifier"
+      ],
+      "required_parameters": [
+        "PDF未明确的参数需标inferred/not specified"
+      ],
+      "prerequisites": [
+        "classifier"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "de77aec4",
+      "cell_index": 39,
+      "source_line": 2,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "rf = ____"
+    },
+    {
+      "point_id": "STU-M1-S13-B02",
+      "official_group": "student",
+      "module": 1,
+      "step": 13,
+      "substep": 0,
+      "official_step_label": "13",
+      "blank_id": "<2>",
+      "pdf_page": 6,
+      "official_requirement": "使用训练集拟合随机森林。",
+      "api": [
+        "RandomForestClassifier.fit"
+      ],
+      "required_parameters": [
+        "training split"
+      ],
+      "prerequisites": [
+        "model fit"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "de77aec4",
+      "cell_index": 39,
+      "source_line": 4,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S13-B03",
+      "official_group": "student",
+      "module": 1,
+      "step": 13,
+      "substep": 0,
+      "official_step_label": "13",
+      "blank_id": "<3>",
+      "pdf_page": 6,
+      "official_requirement": "读取训练后feature_importances_。",
+      "api": [
+        "feature_importances_"
+      ],
+      "required_parameters": [],
+      "prerequisites": [
+        "feature importance"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "de77aec4",
+      "cell_index": 39,
+      "source_line": 6,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "importances = ____"
+    },
+    {
+      "point_id": "STU-M1-S13-B04",
+      "official_group": "student",
+      "module": 1,
+      "step": 13,
+      "substep": 0,
+      "official_step_label": "13",
+      "blank_id": "<4>",
+      "pdf_page": 6,
+      "official_requirement": "用np.argsort排序重要性并选前10个索引。",
+      "api": [
+        "numpy.argsort"
+      ],
+      "required_parameters": [
+        "top 10"
+      ],
+      "prerequisites": [
+        "ranking"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "de77aec4",
+      "cell_index": 39,
+      "source_line": 8,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "indices = ____"
+    },
+    {
+      "point_id": "STU-M1-S13-B05",
+      "official_group": "student",
+      "module": 1,
+      "step": 13,
+      "substep": 0,
+      "official_step_label": "13",
+      "blank_id": "<5>",
+      "pdf_page": 6,
+      "official_requirement": "用barh画前10个索引范围与重要性值。",
+      "api": [
+        "matplotlib.pyplot.barh"
+      ],
+      "required_parameters": [
+        "range(len(indices))",
+        "importances[indices]"
+      ],
+      "prerequisites": [
+        "horizontal bar"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "de77aec4",
+      "cell_index": 39,
+      "source_line": 11,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    },
+    {
+      "point_id": "STU-M1-S13-B06",
+      "official_group": "student",
+      "module": 1,
+      "step": 13,
+      "substep": 0,
+      "official_step_label": "13",
+      "blank_id": "<6>",
+      "pdf_page": 6,
+      "official_requirement": "用yticks把前10个位置标为X.columns对应特征名。",
+      "api": [
+        "matplotlib.pyplot.yticks"
+      ],
+      "required_parameters": [
+        "X.columns[indices]"
+      ],
+      "prerequisites": [
+        "feature labels"
+      ],
+      "web_question_ids": [],
+      "notebook": "curriculum/releases/sample-student-m1-v1/模块一_电信客户流失分析_学生版.ipynb",
+      "cell_id": "de77aec4",
+      "cell_index": 39,
+      "source_line": 13,
+      "classification": "必考",
+      "frequency": "未标高频（需跨PDF重复证据）",
+      "variant_coverage": false,
+      "automatic_grading": false,
+      "mapping_status": "exact official sample blank -> source cell; web-practice mapping pending",
+      "source_line_context": "____"
+    }
+  ]
+}

@@ -5,7 +5,10 @@
 <h2>{{ q.qid }} · {{ q.topic }}</h2>
 <p><span class="badge">Day {{ q.day }}</span>
    <span class="pill mute">{{ q.level }}</span>
-   <span class="pill mute">{{ '看代码写输出' if q.kind == 'output' else '补全代码' }}</span></p>
+   <span class="pill mute">{{ '看代码写输出' if q.kind == 'output' else '补全代码' }}</span>
+   {% if q.alignment %}<span class="pill {% if q.alignment.rating in ('必考','高频') %}warn{% else %}mute{% endif %}">{{ q.alignment.rating }}</span>{% endif %}</p>
+{% if q.alignment and q.alignment.official_point_ids %}<p>官方考点：{% for point in q.alignment.official_point_ids %}<code>{{ point }}</code> {% endfor %}</p>{% endif %}
+{% if q.alignment and q.alignment.related_release_ids %}<p class="hint">对应学习内容：{% for rid in q.alignment.related_release_ids %}<a href="/courses/{{ rid }}">{{ rid }}</a> {% endfor %}</p>{% endif %}
 
 <p><b>{{ q.prompt }}</b>{% if q.blank_hint %} <span class="hint">{{ q.blank_hint }}</span>{% endif %}</p>
 <pre class="code">{{ q.code }}</pre>

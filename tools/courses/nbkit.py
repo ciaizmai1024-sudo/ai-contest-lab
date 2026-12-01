@@ -54,12 +54,30 @@ def build(path, cells, meta):
     return path
 
 
+INLINE_BACKEND = '''if os.environ.get("AI_CONTEST_HEADLESS_TEST") != "1":
+    from IPython import get_ipython
+    _ip = get_ipython()
+    if _ip is not None:
+        _ip.run_line_magic("matplotlib", "inline")'''
+
+
+def _interactive_backend(src):
+    # Generators historically embedded Agg in lesson/exercise cells, hiding figures in JupyterLab.
+    # Interactive notebooks use IPython's inline backend; headless quality tests set
+    # AI_CONTEST_HEADLESS_TEST=1 and MPLBACKEND=Agg before kernel startup.
+    for call in ("matplotlib.use('Agg')", 'matplotlib.use("Agg")'):
+        if call in src:
+            src=src.replace(call,INLINE_BACKEND)
+            src="import os\n"+src
+    return src
+
+
 def student_cells(cells):
-    return [(k, render(t, False) if k == "code" else t) for k, t in cells]
+    return [(k, _interactive_backend(render(t, False)) if k == "code" else t) for k, t in cells]
 
 
 def teacher_cells(cells):
-    return [(k, render(t, True) if k == "code" else t) for k, t in cells]
+    return [(k, _interactive_backend(render(t, True)) if k == "code" else t) for k, t in cells]
 
 
 def count_blanks(cells):

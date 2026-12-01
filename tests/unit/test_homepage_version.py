@@ -5,7 +5,7 @@ class HomepageVersionTests(unittest.TestCase):
     def test_visible_homepage_and_document_title_show_v07(self):
         base=(ROOT/'portal/app/templates/base.html').read_text(encoding='utf-8')
         home=(ROOT/'portal/app/templates/student_home.html').read_text(encoding='utf-8')
-        self.assertIn('竞赛实训平台 v0.7</title>',base)
-        self.assertIn('AI Contest Lab v0.7',base)
-        self.assertIn('竞赛训练工作台 <span class="pill mute">v0.7</span>',home)
+        self.assertIn('竞赛实训平台 v0.7.1</title>',base)
+        self.assertIn('AI Contest Lab v0.7.1',base)
+        self.assertIn('竞赛训练工作台 <span class="pill mute">v0.7.1</span>',home)
 if __name__=='__main__':unittest.main()

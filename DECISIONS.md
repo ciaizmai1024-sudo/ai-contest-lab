@@ -110,3 +110,12 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D50 模块一V2暂以九课整合草稿迭代，不发布、不评分
 在63本题目逐题审核未完成前，Day01–Day09所有新增/改写内容只进入`staging/v06/module1-autonomy-v2/`独立release set（9 entries均`published=false`）。各课新增无代码骨架独立编程任务，Day02–Day08另有渐进API讲解；现阶段隔离执行只验证教学示例与空白Notebook无错误，不验证未提供的参考答案或学习者解法。教师评分rubric/题目边界/参考答案验证和学生试读未完成；root旧release、生产manifest与学生Home保持不动。课程发布必须逐题审核、完成质量门并获得明确授权，不由staging smoke隐式授权。
+
+## D51 官方样题直接考点只以两份PDF为依据，细分A/B/C/D且允许部分状态
+课程标题、教材章节和旧题库topic不能证明是官方直接考点。V0.6专项注册表必须引用学生组/职工组原始PDF页码与要求，区分A直接点、B必要基础、C同类变式、D拓展；未能从原始代码确认的参数标推断/待确认。覆盖率只按已注册、已链接、已验证考点统计；空白Notebooksmoke不等于答案/评分通过。旧release与学生副本不覆盖，所有对齐V2放staging且未经授权不部署。
+
+## D52 交互式课程图表用IPython inline；自动测试通过环境显式选择Agg
+课程生成层对旧`matplotlib.use('Agg')`模板在Notebook输出中改为IPython inline；测试/无头执行设置`MPLBACKEND=Agg AI_CONTEST_HEADLESS_TEST=1`以跳过inline切换。旧published release不覆盖，逐版本stage overlay标`published=false`。验收分两层：Kernel输出必须含有效`image/png` MIME，JupyterLab前端还须实际见到非空图片节点；只过MIME不能代替浏览器验收。
+
+## D53 v0.7首页标题只发布Portal镜像，保留Compose默认tag与回滚
+首页版本标识发布时只重建Portal；不触碰curriculum bind mount、数据库、Hub/Nginx/Postgres或学生Home。为不改宿主`.env`，候选镜像`ai-contest-portal:v0.7`retag为Compose当前默认`ai-contest-portal:dev`后仅更新Portal服务；保留部署前镜像rollback tag。生产标题、健康检查与公网HTTP确认后结束发布。

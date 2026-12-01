@@ -151,11 +151,13 @@ class Test02StudentPractice(unittest.TestCase):
     def test_02_list_and_question_pages(self):
         code, page = self.s.get("/practice/")
         self.assertEqual(code, 200)
-        self.assertEqual(page.count("<tr>") - 1, 25)
+        first_rows=page.count("<tr>") - 1
+        self.assertEqual(first_rows,min(25,int(re.search(r'当前筛选 <b>(\d+)</b> 题',page).group(1))))
+        filtered=int(re.search(r'当前筛选 <b>(\d+)</b> 题',page).group(1))
         self.assertIn('下一页', page)
         code, second = self.s.get('/practice/?page=2')
         self.assertEqual(code, 200)
-        self.assertEqual(second.count('<tr>') - 1, 25)
+        self.assertEqual(second.count('<tr>') - 1, max(0, min(25,filtered-25)))
         self.assertNotEqual(re.search(r'href="/practice/([a-z]+-\d+)"', page).group(1),
                             re.search(r'href="/practice/([a-z]+-\d+)"', second).group(1))
         qid = re.search(r'href="/practice/([a-z]+-\d+)"', page).group(1)

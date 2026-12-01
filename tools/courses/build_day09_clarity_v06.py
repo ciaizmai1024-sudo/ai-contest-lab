@@ -66,6 +66,17 @@ def stable_id(name,index,text):
 
 
 def notebook(name,cells):
+    inline_setup='''if os.environ.get("AI_CONTEST_HEADLESS_TEST") != "1":
+    from IPython import get_ipython
+    _ip=get_ipython()
+    if _ip is not None: _ip.run_line_magic("matplotlib", "inline")'''
+    prepared=[]
+    for kind,text in cells:
+        if kind=='code' and ("matplotlib.use('Agg')" in text or 'matplotlib.use("Agg")' in text):
+            text=text.replace("matplotlib.use('Agg')",inline_setup).replace('matplotlib.use("Agg")',inline_setup)
+            text='import os\n'+text
+        prepared.append((kind,text))
+    cells=prepared
     out=[make_cell(k,stable_id(name,i,t),t) for i,(k,t) in enumerate(cells)]
     return {'cells':out,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
         'ai_contest':{'release':NEW_ID,'version':'v06-preview','day':9,'module':'module1'}},

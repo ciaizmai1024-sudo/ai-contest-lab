@@ -5,8 +5,8 @@
    <a class="btn btn-ghost" href="/review/">复习队列</a>
    <a class="btn btn-ghost" href="/practice/next">继续下一道未做的题 →</a></p>
 {% if rows %}
-<div class="table-wrap"><table><thead><tr><th>题号</th><th>知识点</th><th>题型</th><th>难度</th><th>状态</th><th>重做</th></tr></thead><tbody>
-  {% for m in rows %}<tr><td>{{ m.qid }}</td><td>{{ m.topic }}</td>
+<div class="table-wrap"><table><thead><tr><th>题号</th><th>评级</th><th>知识点</th><th>题型</th><th>难度</th><th>状态</th><th>重做</th></tr></thead><tbody>
+  {% for m in rows %}<tr><td>{{ m.qid }}</td><td>{% if m.alignment %}<span class="pill mute">{{ m.alignment.rating }}</span>{% endif %}</td><td>{{ m.topic }}</td>
   <td><span class="pill mute">{{ '看代码写输出' if m.kind == 'output' else '补全代码' }}</span></td>
   <td>{{ m.level }}</td><td><span class="pill bad">未订正</span></td>
   <td><a class="btn btn-sm btn-ghost" href="/practice/{{ m.qid }}">重做题 {{ m.qid }}</a></td></tr>{% endfor %}

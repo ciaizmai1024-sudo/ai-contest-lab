@@ -1,7 +1,8 @@
 {% extends "base.html" %}{% block title %}专项练习{% endblock %}{% block content %}
 <section class="card"><h2>专项练习（{{ total }} 题）</h2>
 <div class="actions">
-  <a class="btn" href="/practice/next{% if day %}?day={{ day }}{% endif %}">继续下一道未做的题 →</a>
+  <a class="btn" href="/practice/next?group={{ group }}&amp;tier={{ tier }}{% if day %}&amp;day={{ day }}{% endif %}{% if unmastered %}&amp;unmastered=true{% endif %}{% if mistakes %}&amp;mistakes=true{% endif %}">继续下一道未做的题 →</a>
+  <a class="btn btn-ghost" href="/practice/official">查看官方53个编号</a>
   <a class="btn btn-ghost" href="/practice/mistakes">我的错题本</a>
   <a class="btn btn-ghost" href="/review/">复习队列</a>
   <a href="/student/">返回工作台</a>
@@ -9,6 +10,17 @@
 <p>已完成 <b>{{ done }}</b> 题，做对 <b>{{ correct }}</b> 题；当前筛选 <b>{{ filtered_total }}</b> 题。</p>
 
 <form method="get" class="filters">
+  <label>组别<select name="group"><option value="student" {% if group == 'student' %}selected{% endif %}>学生组</option><option value="worker" {% if group == 'worker' %}selected{% endif %}>职工组</option></select></label>
+  <label>考点评级<select name="tier">
+    <option value="mandatory" {% if tier == 'mandatory' %}selected{% endif %}>必考（含高频）</option>
+    <option value="high" {% if tier == 'high' %}selected{% endif %}>高频</option>
+    <option value="foundation" {% if tier == 'foundation' %}selected{% endif %}>必要基础</option>
+    <option value="variant" {% if tier == 'variant' %}selected{% endif %}>变式强化</option>
+    <option value="extension" {% if tier == 'extension' %}selected{% endif %}>扩展</option>
+    <option value="review" {% if tier == 'review' %}selected{% endif %}>待审核</option>
+    <option value="" {% if not tier %}selected{% endif %}>全部评级</option></select></label>
+  <label><input type="checkbox" name="unmastered" value="true" {% if unmastered %}checked{% endif %}> 未掌握考点</label>
+  <label><input type="checkbox" name="mistakes" value="true" {% if mistakes %}checked{% endif %}> 错题专项</label>
   <label>按天筛选<select name="day"><option value="0">全部天数</option>
     {% for d in days %}<option value="{{ d }}" {% if d == day %}selected{% endif %}>Day{{ d }}</option>{% endfor %}</select></label>
   <label>按知识点筛选<select name="topic"><option value="">全部知识点</option>
@@ -19,8 +31,9 @@
   <a class="btn btn-ghost" href="/practice/">清空筛选</a>
 </form>
 
-<div class="table-wrap"><table><thead><tr><th>题号</th><th>知识点</th><th>题型</th><th>难度</th><th>状态</th><th>做题</th></tr></thead><tbody>
-{% for r in rows %}<tr><td>{{ r.qid }}</td><td>{{ r.topic }}</td>
+<p class="hint">{% if group == 'worker' and not worker_available %}职工组独有题库尚未登记；学生组题目不会计入职工组必修率。{% elif alignment_available %}当前评级来自官方样题对齐表；遇到“待审核”请以教师通知为准。{% else %}官方评级文件尚未加载，暂显示原题库。{% endif %}</p>
+<div class="table-wrap"><table><thead><tr><th>题号</th><th>评级/官方点</th><th>知识点</th><th>题型</th><th>难度</th><th>状态</th><th>做题</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.qid }}</td><td>{% if r.alignment %}<span class="pill {% if r.alignment.rating in ('必考','高频') %}warn{% else %}mute{% endif %}">{{ r.alignment.rating }}</span>{% for point in r.alignment.official_point_ids %}<div><small>{{ point }}</small></div>{% endfor %}{% endif %}</td><td>{{ r.topic }}</td>
 <td><span class="pill mute">{{ '看代码写输出' if r.kind == 'output' else '补全代码' }}</span></td>
 <td>{{ r.level }}</td>
 <td>{% if r.state.startswith('对') %}<span class="pill ok">{{ r.state }}</span>
@@ -30,8 +43,8 @@
 </tbody></table></div>
 
 <p class="pager">第 {{ page }} / {{ pages }} 页
-{% if page > 1 %}<a href="?day={{ day }}&amp;topic={{ topic|urlencode }}&amp;level={{ level|urlencode }}&amp;page={{ page-1 }}">← 上一页</a>{% endif %}
-{% if page < pages %}<a href="?day={{ day }}&amp;topic={{ topic|urlencode }}&amp;level={{ level|urlencode }}&amp;page={{ page+1 }}">下一页 →</a>{% endif %}</p>
+{% if page > 1 %}<a href="?group={{ group }}&amp;tier={{ tier }}&amp;unmastered={{ 'true' if unmastered else 'false' }}&amp;mistakes={{ 'true' if mistakes else 'false' }}&amp;day={{ day }}&amp;topic={{ topic|urlencode }}&amp;level={{ level|urlencode }}&amp;page={{ page-1 }}">← 上一页</a>{% endif %}
+{% if page < pages %}<a href="?group={{ group }}&amp;tier={{ tier }}&amp;unmastered={{ 'true' if unmastered else 'false' }}&amp;mistakes={{ 'true' if mistakes else 'false' }}&amp;day={{ day }}&amp;topic={{ topic|urlencode }}&amp;level={{ level|urlencode }}&amp;page={{ page+1 }}">下一页 →</a>{% endif %}</p>
 <p class="hint">题库内容已在教学镜像里逐题运行验证（tools/check_question_bank.py）。历史答题记录不自动归属到新账号。</p>
 </section>
 {% endblock %}

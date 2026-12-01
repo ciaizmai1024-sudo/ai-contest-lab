@@ -24,6 +24,7 @@ from .rate_limit import limiter
 from .security import (ROLES, generate_password, hash_password, valid_username,
                        validate_new_password, verify_password)
 from .services.notebook_urls import user_lab_file, user_lab_root
+from .services.official_alignment import load_alignment, load_module1_points, question_alignment
 
 BASE = Path(__file__).parent
 CURRICULUM_MANIFEST = os.environ.get("CURRICULUM_MANIFEST", "")
@@ -563,47 +564,85 @@ def _question_ctx(q_row) -> dict:
             "blank_hint": "代码里有一个 ____。" if q_row.kind == "blank" else ""}
 
 
+def _apply_practice_alignment_filters(stmt, Q, A, user, alignment, group, tier, unmastered, mistakes):
+    if alignment:
+        group_ids=[qid for qid,meta in alignment.items() if meta.get('group')==group]
+        stmt=stmt.where(Q.qid.in_(group_ids))
+        if tier:
+            accepted_tiers={'必考','高频'} if tier=='mandatory' else {
+                'high':'高频','foundation':'必要基础','variant':'变式强化','extension':'扩展','review':'待审核'
+            }.get(tier,{tier})
+            tier_ids=[qid for qid,meta in alignment.items() if meta.get('group')==group and meta.get('rating') in accepted_tiers]
+            stmt=stmt.where(Q.qid.in_(tier_ids))
+    if unmastered:
+        mastered=select(models.ReviewState.qid).where(models.ReviewState.user_id==user.id,
+                                                       models.ReviewState.state=='mastered')
+        stmt=stmt.where(Q.qid.not_in(mastered))
+    if mistakes:
+        wrong=select(A.qid).where(A.user_id==user.id,A.action=='submit',A.correct.is_(False))
+        right=select(A.qid).where(A.user_id==user.id,A.action=='submit',A.correct.is_(True))
+        stmt=stmt.where(Q.qid.in_(wrong),Q.qid.not_in(right))
+    return stmt
+
+
 @app.get("/practice/", response_class=HTMLResponse)
 def practice_list(request: Request, day: int = 0, topic: str = "", level: str = "",
-                  page: int = 1, user=Depends(current_user)):
-    if user is None:
-        return RedirectResponse("/", status_code=303)
+                  tier: str = "mandatory", group: str = "student", unmastered: bool = False,
+                  mistakes: bool = False, page: int = 1, user=Depends(current_user)):
+    if user is None:return RedirectResponse("/", status_code=303)
+    if group not in {'student','worker'}:group='student'
+    alignment=load_alignment()
     with SessionLocal() as db:
-        Q, A = models.Question, models.PracticeAction
-        stmt = select(Q)
-        if day:
-            stmt = stmt.where(Q.day == day)
-        if topic:
-            stmt = stmt.where(Q.topic == topic)
-        if level:
-            stmt = stmt.where(Q.level == level)
-        filtered_total = db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
-        page_size = 25
-        pages = max(1, (filtered_total + page_size - 1) // page_size)
-        page = max(1, min(page, pages))
-        questions = list(db.scalars(stmt.order_by(Q.qid).offset((page - 1) * page_size).limit(page_size)))
-        ids = [q.qid for q in questions]
-        status = db.execute(select(A.qid, func.max(case((A.correct.is_(True), 1), else_=0)).label("best"))
-                            .where(A.user_id == user.id, A.action == "submit", A.qid.in_(ids))
-                            .group_by(A.qid))
-        best = {qid: bool(correct) for qid, correct in status}
-        done = db.scalar(select(func.count(func.distinct(A.qid))).where(A.user_id == user.id,
-                                                                           A.action == "submit")) or 0
-        correct = db.scalar(select(func.count(func.distinct(A.qid))).where(A.user_id == user.id,
-                                       A.action == "submit", A.correct.is_(True))) or 0
-        total = db.scalar(select(func.count()).select_from(Q)) or 0
-        days = list(db.scalars(select(Q.day).distinct().order_by(Q.day)))
-        topics = list(db.scalars(select(Q.topic).distinct().order_by(Q.topic)))
-        levels = list(db.scalars(select(Q.level).distinct().order_by(Q.level)))
-        rows = [{**_question_ctx(q), "state": "对" if best.get(q.qid) else
-                 ("错" if q.qid in best else "未做")} for q in questions]
-        return render(request, "practice_list.html", user=user, rows=rows, days=days, topics=topics,
-                      levels=levels, day=day, topic=topic, level=level, page=page, pages=pages,
-                      filtered_total=filtered_total, done=done, total=total, correct=correct)
+        Q,A=models.Question,models.PracticeAction
+        stmt=select(Q)
+        if day:stmt=stmt.where(Q.day==day)
+        if topic:stmt=stmt.where(Q.topic==topic)
+        if level:stmt=stmt.where(Q.level==level)
+        if alignment:stmt=_apply_practice_alignment_filters(stmt,Q,A,user,alignment,group,tier,unmastered,mistakes)
+        filtered_total=db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
+        page_size=25;pages=max(1,(filtered_total+page_size-1)//page_size);page=max(1,min(page,pages))
+        questions=list(db.scalars(stmt.order_by(Q.qid).offset((page-1)*page_size).limit(page_size)))
+        ids=[q.qid for q in questions]
+        status=db.execute(select(A.qid,func.max(case((A.correct.is_(True),1),else_=0)).label('best'))
+                          .where(A.user_id==user.id,A.action=='submit',A.qid.in_(ids)).group_by(A.qid))
+        best={qid:bool(ok) for qid,ok in status}
+        done=db.scalar(select(func.count(func.distinct(A.qid))).where(A.user_id==user.id,A.action=='submit')) or 0
+        correct=db.scalar(select(func.count(func.distinct(A.qid))).where(A.user_id==user.id,A.action=='submit',A.correct.is_(True))) or 0
+        total=db.scalar(select(func.count()).select_from(Q)) or 0
+        days=list(db.scalars(select(Q.day).distinct().order_by(Q.day)))
+        topics=list(db.scalars(select(Q.topic).distinct().order_by(Q.topic)))
+        levels=list(db.scalars(select(Q.level).distinct().order_by(Q.level)))
+        rows=[]
+        for q in questions:
+            ctx=_question_ctx(q);ctx['state']='对' if best.get(q.qid) else ('错' if q.qid in best else '未做')
+            ctx['alignment']=question_alignment(q.qid) if alignment else {}
+            rows.append(ctx)
+        return render(request,'practice_list.html',user=user,rows=rows,days=days,topics=topics,levels=levels,
+            day=day,topic=topic,level=level,tier=tier,group=group,unmastered=unmastered,mistakes=mistakes,
+            page=page,pages=pages,filtered_total=filtered_total,done=done,total=total,correct=correct,
+            alignment_available=bool(alignment),worker_available=any(m.get('group')=='worker' for m in alignment.values()))
+
+
+@app.get("/practice/official", response_class=HTMLResponse)
+def practice_official_points(request: Request, user=Depends(current_user)):
+    if user is None:return RedirectResponse('/',status_code=303)
+    manifest=Path(CURRICULUM_MANIFEST) if CURRICULUM_MANIFEST else None
+    points=load_module1_points()
+    if manifest and points:
+        try:
+            releases={r['release_id']:r for r in json.loads(manifest.read_text(encoding='utf-8')).get('releases',[])}
+            release=releases.get('sample-student-m1-v1',{})
+            for point in points:
+                path=f"{release.get('destination','')}/{Path(point.get('notebook','')).name}"
+                point['notebook_url']=user_lab_file(user.username,path)+f"#id={point.get('cell_id','')}"
+        except Exception:
+            for point in points:point['notebook_url']=''
+    return render(request,'practice_official_points.html',user=user,points=points,point_count=len(points))
 
 
 @app.get("/practice/next", response_class=HTMLResponse)
-def practice_next(request: Request, day: int = 0, topic: str = "", user=Depends(current_user)):
+def practice_next(request: Request, day: int = 0, topic: str = "", tier: str='mandatory', group: str='student',
+                  unmastered: bool=False, mistakes: bool=False, user=Depends(current_user)):
     if user is None:
         return RedirectResponse("/", status_code=303)
     with SessionLocal() as db:
@@ -612,8 +651,10 @@ def practice_next(request: Request, day: int = 0, topic: str = "", user=Depends(
         stmt = select(models.Question).where(models.Question.qid.not_in(tried)).order_by(models.Question.qid)
         if day:
             stmt = stmt.where(models.Question.day == day)
-        if topic:
-            stmt = stmt.where(models.Question.topic == topic)
+        if topic:stmt=stmt.where(models.Question.topic==topic)
+        alignment=load_alignment()
+        if group not in {'student','worker'}:group='student'
+        if alignment:stmt=_apply_practice_alignment_filters(stmt,models.Question,models.PracticeAction,user,alignment,group,tier,unmastered,mistakes)
         q = db.scalar(stmt.limit(1))
         if q:
             return RedirectResponse(f"/practice/{q.qid}", status_code=303)
@@ -632,7 +673,9 @@ def practice_mistakes(request: Request, user=Depends(current_user)):
             models.Question, models.Question.qid == models.ReviewState.qid).where(
             models.ReviewState.user_id == user.id, models.ReviewState.state == "new")
             .order_by(models.ReviewState.qid))
-        rows = [{**_question_ctx(q)} for _, q in results]
+        rows = []
+        for _,q in results:
+            ctx=_question_ctx(q);ctx['alignment']=question_alignment(q.qid);rows.append(ctx)
         return render(request, "practice_mistakes.html", user=user, rows=rows)
 
 
@@ -665,7 +708,8 @@ def practice_question(request: Request, qid: str, user=Depends(current_user)):
                 3: "相似思路：先在 Notebook 中用一个最小示例验证输入、输出和边界条件，再填写本题。",
             }.get(requested_hint.get("level"), "")
         latest = history[0] if history else None
-        return render(request, "practice_question.html", user=user, q=_question_ctx(q),
+        qctx=_question_ctx(q);qctx['alignment']=question_alignment(qid)
+        return render(request, "practice_question.html", user=user, q=qctx,
                       answer=q.answer if reveal else "", why=q.why if reveal else "",
                       feedback=("正确" if latest.correct else "不对，请再试一次") if latest else "",
                       correct="1" if latest and latest.correct else "0", history=history[:5], hint=hint)

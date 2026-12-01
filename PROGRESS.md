@@ -213,3 +213,13 @@
 - 隔离Notebook镜像：Day01–Day08的讲解Notebook各0 error outputs，Day09详细讲解32 cell/0 errors；9份空白独立任务Notebook均运行0 errors（只验证空白Notebook，不是题目参考解正确性）。Day03清洗示例含可用数值断言。模块一V2九个release全部published=false、rubric/人工评分标准NOT RUN。
 - 逐题审计脚本按同一注释适用于连续多个空位改进：当前63本共331个code blank，115处启发式flags、76处同代码行未识别提示（含官方PDF另有题意的样题空位）；不是已确认缺陷清单。
 - 最新host unit完整运行132项，127 PASS、5因宿主缺SQLAlchemy而SKIP；`git diff --check`通过，生产`curriculum/`无本轮修改。63本逐题人工审核/所有独立任务参考解/学生试读/正式质量门仍NOT RUN，未发布。
+
+## V0.6官方样题专项对齐首轮（未发布）
+- 根据`references/学生组样题.pdf`和`职工组样题.pdf`登记PDF SHA-256、页数与初始考点状态；学生组Module1明确13步53个填空编号。覆盖总表`reports/v06/official_sample_alignment_coverage.json`当前PARTIAL，只有Day05四个直接点和Day19两项部分映射，不能宣称完成考点注册。
+- Day19 generator与V2 staging按PDF步骤13–14修正：两个形参`image_path, model`，返回类别索引；输出logit不再称confidence。教师端8本隔离执行0 errors；原release未改。
+- Matplotlib backend审计发现当前published学生Notebook65处Agg。创建11个未发布V2 overlay覆盖全部65处；生成层`nbkit`为交互运行选择inline，`MPLBACKEND=Agg AI_CONTEST_HEADLESS_TEST=1`保留后台测试。实际Matplotlib/Seaborn/OpenCV PNG MIME均出现，Playwright在一次性本地JupyterLab打开并显示3图，浏览器截图在`reports/v06/screenshots/`。生产旧Notebook未改。
+- Day09新增官方步骤顺序复刻与无泄漏工程实践两模式；复刻仅演示PDF顺序并标示泄漏风险。Day01拆分NumPy核心与CSV/linspace/NaN选学；Day05增加40道A/B/C草稿题（4道A直接要求、36道必要基础/变式）；Day06/07增加18道PDF图表直接考点空白练习。两套均未提供答案键、未接题库/grader。
+- 本轮host全量unit 148项（143 PASS、5 SQLAlchemy缺失SKIP）；新专项测试PASS。真实Hub、四学生并发及Day06/07完整题库对齐仍NOT RUN；无生产课程manifest改动/课程部署。
+- 随后按授权只发布首页版本标识v0.7：Portal模板浏览器title/品牌/工作台标题更新。Portal image `sha256:ea759ffcdd89398f969629ce147f49a1357b460682bdb61967210c46ccbfddd4` healthy；本机/公网首页版本标识Smoke PASS。仅Portal重建，JupyterHub/Nginx/Postgres/运行中学生Notebook未重启；无DB迁移、学生目录/课程manifest未改。回滚tag `ai-contest-portal:rollback-home-title-v07-20261130T160000Z`。
+- 随后按用户明确要求把4个运行中的Compose服务(Postgres→Portal→JupyterHub→Nginx)逐个重启；重启前无运行中的nb-*学生容器。四服务恢复、Postgres/Portal/Hub healthy，Nginx healthz 200；公网首页重启后仍显示v0.7。无卷/用户数据清理。
+- 应“Notebook全部对应/按必考、高频、基础、扩展评级”要求，学生组Module1 53个官方空位一对一链接样题Notebook cell/source line；当前manifest全部220本Notebook和285题有评级/point-ref矩阵。用户审核批准后，Portal v0.7.1已发布题库筛选及官方53点直达页；Manifest 38 published releases/220 notebooks，含15个add-only v2 release。职工组专属题库仍为空，参考解/自动评分/变式全量覆盖未验收。

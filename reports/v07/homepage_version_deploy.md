@@ -18,6 +18,10 @@
 - 回滚tag：`ai-contest-portal:rollback-home-title-v07-20261130T160000Z`，对应部署前镜像`sha256:57a89948e83eba53c7e9efc8824fb3d10b121091a56e9bcfb512bd8d4a28182e`。
 - 无数据库迁移/Seeder运行/学生文件改动。部署前后课程manifest及数据目录保持不变。
 
+## 后续“全部重启”操作
+
+用户随后明确要求全部重启。操作前`docker ps`显示仅4个Compose服务运行，未发现`nb-*`学生Notebook容器；按Postgres → Portal → JupyterHub → Nginx顺序逐项重启并等待健康检查。四项均恢复运行；Postgres、Portal、JupyterHub为healthy，Nginx经本机`/healthz` HTTP 200确认。公网首页重启后仍显示v0.7。没有清理/删除容器卷或数据，也未重建学生Home。
+
 ## 回滚
 
 ```bash

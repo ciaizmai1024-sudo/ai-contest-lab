@@ -163,3 +163,14 @@
 - [x] `staging/v06/module1-autonomy-v2/`建立Day01–Day09九个未发布V2 release，每课新增无代码骨架独立编程Notebook；Day02–Day08追加API示例、参数/返回/错误讲解。任务评分标准/参考解尚未审核，不计质量通过。
 - [ ] 对63份Notebook逐题审校任务目标、输入输出、分类边界和先修API；避免将结构清点等同于完整审计。
 - [ ] 完成Day05其他练习、Day01–Day09逐点讲解和练习，教师审核及参考答案运行；按版本化方式发布，不覆盖已有学生文件。
+
+## 官方样题专项对齐（staging，PARTIAL）
+- [x] 以学生组/职工组任务书PDF作为直接考点来源，登记页数/SHA；学生组Module1识别13步、53编号空位并逐个链接到官方样题Notebook cell/source line。
+- [x] 枚举当前220本published Notebook和285道题库题，为每个Notebook cell/题库题记录必考/高频/必要基础/变式/扩展评级、证据与point refs；用户明确审核批准并通过v0.7.1 Portal发布。
+- [x] Day19严格接口V2：`predict_image(image_path, model)`只返回类别索引；logit不称confidence。
+- [x] Matplotlib/Seaborn/OpenCV PNG MIME smoke和一次性本地JupyterLab浏览器显示通过；11个未发布inline backend overlay覆盖65处Agg硬编码。
+- [x] Day09官方步骤复刻与无泄漏工程实践分开；Day05新增40道分层空白练习，Day06/07新增18道官方图表参数空白题草稿。题库接入和参考答案评分仍未做。
+- [ ] 完成职工组专属Notebook/题库注册和组别完成率隔离；核实学生/职工全考点参数、参考解等价答案、grader与变式覆盖。职工组映射仍PARTIAL、目前没有worker专属线上题。
+- [ ] Day06/Day07直接考点题库、Day09至少三套完整综合变式、OpenCV/PyTorch官方参数训练、职工组NLTK/分类训练。
+- [ ] Day05 40题人工审核、参考答案/等价/错误答案验证及网页题库接入；当前无答案键/无自动评分。
+- [ ] 四学生并发与真实JupyterHub浏览器图表验收；正式课程质量门/明确授权之前不部署。

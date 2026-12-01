@@ -113,6 +113,43 @@
       "published": true
     },
     {
+      "module": "module1",
+      "day": 0,
+      "knowledge_points": [
+        "缺失值",
+        "IQR",
+        "特征工程",
+        "随机森林"
+      ],
+      "prerequisites": [],
+      "datasets": [
+        "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "进阶",
+      "release_id": "sample-student-m1-v1-v2-inline",
+      "version": "2",
+      "title": "样题复刻: 电信客户流失分析 (流程版A) V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/sample-student-m1-v1",
+      "notebooks": [
+        "模块一_电信客户流失分析_学生版.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "3e3f7d41e31741f967e96d292d14e588d505b1813863fa647abeb70a62907bea",
+        "files": 3
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
       "release_id": "day01-numpy-v1",
       "module": "module1",
       "day": 1,
@@ -160,6 +197,50 @@
         }
       ],
       "published": true
+    },
+    {
+      "module": "module1",
+      "day": 1,
+      "knowledge_points": [
+        "numpy数组",
+        "索引切片",
+        "axis聚合",
+        "布尔筛选",
+        "np.nan",
+        "argsort"
+      ],
+      "prerequisites": [],
+      "datasets": [
+        "data/day01_scores.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "release_id": "day01-numpy-v1-v2-core",
+      "version": "2.1",
+      "title": "Day01 NumPy核心与选学拓展V2",
+      "description": "核心训练聚焦数组/索引/切片/布尔条件/argsort；非样题直接要求的CSV/linspace/NaN工程技巧单列选学。",
+      "destination": "官方样题专项训练V2/学生组/Day01_NumPy核心",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_代码填空.ipynb",
+        "05_错误修复.ipynb",
+        "07_限时测试.ipynb",
+        "09_独立编程.ipynb",
+        "13_选学拓展.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "d2710a45e5adc4d3a4dd70c595e7cf59d1484fb3b2929fc3dfcd9076234993f2",
+        "files": 11
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User-approved core/extension split; selected optional CSV notebook contains unfilled practice and no auto-grader"
+        }
+      ],
+      "approval_note": "User-approved additive release; old Day01 release/destination preserved."
     },
     {
       "release_id": "day02-pandas-v1",
@@ -376,6 +457,44 @@
       "published": true
     },
     {
+      "module": "module1",
+      "day": 5,
+      "knowledge_points": [
+        "apply",
+        "lambda",
+        "map",
+        "str方法",
+        "特征工程"
+      ],
+      "prerequisites": [
+        "day04-boolean-iqr"
+      ],
+      "datasets": [],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "release_id": "day05-feature-engineering-official-v2",
+      "version": "2",
+      "title": "Day05官方特征工程考点专项V2",
+      "description": "40项A/B/C分层无骨架练习草稿；依据学生组PDF第3页步骤5.1–5.3。",
+      "destination": "官方样题专项训练V2/学生组/Day05",
+      "notebooks": [
+        "01_官方考点专项.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "d7f586b0c6ccb439b587bd95d5077f0bfcd45776afd8395a32f41ac29a4e23b8",
+        "files": 2
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
       "release_id": "day06-matplotlib",
       "module": "module1",
       "day": 6,
@@ -428,6 +547,93 @@
         }
       ],
       "published": true
+    },
+    {
+      "module": "module1",
+      "day": 6,
+      "knowledge_points": [
+        "bar",
+        "hist",
+        "plot",
+        "subplots",
+        "savefig",
+        "图例"
+      ],
+      "prerequisites": [
+        "day05-feature-engineering"
+      ],
+      "datasets": [
+        "data/day06_sales.csv",
+        "data/day06_scores.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "release_id": "day06-matplotlib-v2-inline",
+      "version": "2",
+      "title": "Matplotlib 条形图、直方图与折线图 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day06-matplotlib",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "6bd1ae03fbe3f2447bf6f1fc6dd057503439e29b50a5a33621879c254dbae575",
+        "files": 10
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
+      "module": "module1",
+      "day": 6,
+      "knowledge_points": [
+        "bar",
+        "hist",
+        "plot",
+        "subplots",
+        "savefig",
+        "图例"
+      ],
+      "prerequisites": [
+        "day05-feature-engineering"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "release_id": "module1-official-visualization-v2",
+      "version": "2",
+      "title": "学生组官方Matplotlib/Seaborn任务V2",
+      "description": "18个官方图表直接考点空白训练草稿。",
+      "destination": "官方样题专项训练V2/学生组/Day06-Day07",
+      "notebooks": [
+        "01_官方图表考点专项.ipynb"
+      ],
+      "datasets": [],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "4c59cef1491a9302746bde40e09f395ae47dfc126e0bdbb2a759fe827ffb6801",
+        "files": 2
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
     },
     {
       "release_id": "day07-seaborn",
@@ -484,6 +690,54 @@
       ]
     },
     {
+      "module": "module1",
+      "day": 7,
+      "knowledge_points": [
+        "countplot",
+        "hue",
+        "boxplot",
+        "histplot",
+        "crosstab",
+        "heatmap"
+      ],
+      "prerequisites": [
+        "day06-matplotlib"
+      ],
+      "datasets": [
+        "data/day07_scores.csv",
+        "data/day07_telco.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "进阶",
+      "release_id": "day07-seaborn-v2-inline",
+      "version": "2",
+      "title": "Seaborn 计数图、箱线图、密度图与交叉表 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day07-seaborn",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "496535c3554d8dfb9b7ba9b3b865eb343ee0c0ece49d7f36b0d7749d72773f57",
+        "files": 10
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
       "release_id": "day08-sklearn",
       "module": "module1",
       "day": 8,
@@ -534,6 +788,52 @@
           "teacher_answers_validated": true
         }
       ]
+    },
+    {
+      "module": "module1",
+      "day": 8,
+      "knowledge_points": [
+        "get_dummies",
+        "train_test_split",
+        "StandardScaler",
+        "RandomForest",
+        "feature_importances_"
+      ],
+      "prerequisites": [
+        "day07-seaborn"
+      ],
+      "datasets": [
+        "data/day08_customers.csv"
+      ],
+      "estimated_minutes": 260,
+      "difficulty": "进阶",
+      "release_id": "day08-sklearn-v2-inline",
+      "version": "2",
+      "title": "One-Hot 编码、标准化、数据划分与随机森林 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day08-sklearn",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "2e7f4fb28b68f79e01dd01ed92d26b710bd613febeb4614e6cc1087b32d38f7c",
+        "files": 9
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
     },
     {
       "release_id": "day09-module1-mock",
@@ -587,6 +887,58 @@
           "teacher_answers_validated": true
         }
       ]
+    },
+    {
+      "module": "module1",
+      "day": 9,
+      "knowledge_points": [
+        "完整流程",
+        "IQR",
+        "apply",
+        "crosstab",
+        "RandomForest",
+        "feature_importances_"
+      ],
+      "prerequisites": [
+        "day08-sklearn"
+      ],
+      "datasets": [
+        "data/day09_customers.csv"
+      ],
+      "estimated_minutes": 300,
+      "difficulty": "综合",
+      "release_id": "day09-module1-mock-v2-inline",
+      "version": "2",
+      "title": "模块一综合模拟：13 个步骤完整流程（清洗→特征→可视化→建模） V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day09-module1-mock",
+      "notebooks": [
+        "01_前置知识复习.ipynb",
+        "02A_官方13步复刻.ipynb",
+        "02B_无泄漏工程流程.ipynb",
+        "02_知识点详细讲解.ipynb",
+        "03_代码阅读与输出预测.ipynb",
+        "04_函数名专项填空.ipynb",
+        "05_参数专项填空.ipynb",
+        "06_完整代码补全.ipynb",
+        "07_错误诊断与修复.ipynb",
+        "08_引导式实训.ipynb",
+        "09_独立编程.ipynb",
+        "10_竞赛限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "22859f7160a0d0250f678ab8906f653448c010c1764ec3be5e906f5439c717c3",
+        "files": 17
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
     },
     {
       "release_id": "sample-student-m2-v1",
@@ -779,6 +1131,52 @@
         }
       ],
       "published": true
+    },
+    {
+      "module": "module2",
+      "day": 15,
+      "knowledge_points": [
+        "PIL",
+        "transforms",
+        "ImageFolder",
+        "class_to_idx",
+        "random_split",
+        "DataLoader",
+        "batch"
+      ],
+      "prerequisites": [
+        "day14-pytorch-tensor"
+      ],
+      "datasets": [],
+      "estimated_minutes": 190,
+      "difficulty": "基础",
+      "release_id": "day15-pytorch-dataset-v2-inline",
+      "version": "2",
+      "title": "PyTorch图像数据集、transforms、ImageFolder与DataLoader V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day15-pytorch-dataset",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "ee073122938d9b9a3f16d931b577bec16d9e8b9e30346b12fc54a6f0dcc8d123",
+        "files": 8
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
     },
     {
       "release_id": "day16-pytorch-cnn",
@@ -993,6 +1391,54 @@
       "published": true
     },
     {
+      "module": "module2",
+      "day": 19,
+      "knowledge_points": [
+        "Image.open",
+        "RGB",
+        "preprocess",
+        "unsqueeze",
+        "device",
+        "eval",
+        "no_grad",
+        "torch.max",
+        "item"
+      ],
+      "prerequisites": [
+        "day18-pytorch-save-eval"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "release_id": "day19-pytorch-predict-v2",
+      "version": "2",
+      "title": "Day19官方单图预测接口V2",
+      "description": "依据学生组样题PDF步骤13–14修订：函数仅接image_path/model并返回类别索引。",
+      "destination": "官方样题专项训练V2/学生组/Day19",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "0367913b4fc70cbe4fbbf9932265ece8ef537f5fa41232c6cb51e62b63135aee",
+        "files": 8
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
       "release_id": "sample-student-m3-v1",
       "module": "module3",
       "day": 0,
@@ -1029,6 +1475,44 @@
         }
       ],
       "published": true
+    },
+    {
+      "module": "module3",
+      "day": 0,
+      "knowledge_points": [
+        "OpenCV",
+        "阈值分割",
+        "轮廓",
+        "OCR模板匹配"
+      ],
+      "prerequisites": [],
+      "datasets": [
+        "data/card_demo_01.png",
+        "data/digits_template.png"
+      ],
+      "estimated_minutes": 180,
+      "difficulty": "进阶",
+      "release_id": "sample-student-m3-v1-v2-inline",
+      "version": "2",
+      "title": "样题复刻: OpenCV 银行卡号识别 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/sample-student-m3-v1",
+      "notebooks": [
+        "模块三_银行卡号识别_学生版.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "d4adb15ea2c4c28d84370367e686fe9c0e31f44f0ec1178562a735797ea8a528",
+        "files": 4
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
     },
     {
       "release_id": "day10-opencv-basics",
@@ -1080,6 +1564,51 @@
         }
       ],
       "published": true
+    },
+    {
+      "module": "module3",
+      "day": 10,
+      "knowledge_points": [
+        "imread",
+        "imwrite",
+        "shape",
+        "dtype",
+        "BGR_RGB",
+        "resize",
+        "ROI",
+        "cvtColor"
+      ],
+      "prerequisites": [],
+      "datasets": [],
+      "estimated_minutes": 180,
+      "difficulty": "基础",
+      "release_id": "day10-opencv-basics-v2-inline",
+      "version": "2",
+      "title": "OpenCV图像基础：NumPy数组、颜色空间、ROI与缩放 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day10-opencv-basics",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "2949ebcc4be45f65f75f565ec263e0db752662ddacc29f4c637f48800524795a",
+        "files": 8
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
     },
     {
       "release_id": "day11-opencv-morphology",
@@ -1136,6 +1665,54 @@
       "published": true
     },
     {
+      "module": "module3",
+      "day": 11,
+      "knowledge_points": [
+        "threshold",
+        "THRESH_BINARY_INV",
+        "erode",
+        "dilate",
+        "morphologyEx",
+        "TOPHAT",
+        "CLOSE",
+        "Sobel",
+        "Scharr"
+      ],
+      "prerequisites": [
+        "day10-opencv-basics"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "release_id": "day11-opencv-morphology-v2-inline",
+      "version": "2",
+      "title": "OpenCV二值化、形态学操作与Sobel梯度 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day11-opencv-morphology",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "661637c66d997039b7850afe0be6d5c7d7cc323a75eac4a166ed417d250058e3",
+        "files": 8
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
       "release_id": "day12-opencv-contours-template",
       "module": "module3",
       "day": 12,
@@ -1189,6 +1766,53 @@
       "published": true
     },
     {
+      "module": "module3",
+      "day": 12,
+      "knowledge_points": [
+        "findContours",
+        "RETR_EXTERNAL",
+        "CHAIN_APPROX_SIMPLE",
+        "boundingRect",
+        "drawContours",
+        "matchTemplate",
+        "TM_CCOEFF_NORMED",
+        "minMaxLoc"
+      ],
+      "prerequisites": [
+        "day11-opencv-morphology"
+      ],
+      "datasets": [],
+      "estimated_minutes": 210,
+      "difficulty": "进阶",
+      "release_id": "day12-opencv-contours-template-v2-inline",
+      "version": "2",
+      "title": "OpenCV轮廓检测、ROI字符分割与模板匹配 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day12-opencv-contours-template",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "5ea1d3b658d91656953ac4a4fc4939c3f9af4feeea003ad199d4d334a1f8016e",
+        "files": 8
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
       "release_id": "day13-opencv-card-digits",
       "module": "module3",
       "day": 13,
@@ -1239,6 +1863,52 @@
         }
       ],
       "published": true
+    },
+    {
+      "module": "module3",
+      "day": 13,
+      "knowledge_points": [
+        "二值化",
+        "findContours",
+        "ROI",
+        "字符排序",
+        "模板匹配",
+        "TM_CCOEFF_NORMED",
+        "minMaxLoc"
+      ],
+      "prerequisites": [
+        "day12-opencv-contours-template"
+      ],
+      "datasets": [],
+      "estimated_minutes": 240,
+      "difficulty": "综合",
+      "release_id": "day13-opencv-card-digits-v2-inline",
+      "version": "2",
+      "title": "模块三综合实训：合成银行卡号轮廓分割与模板匹配识别 V2 inline",
+      "description": "Staging-only copy: interactive Jupyter inline rendering; headless tests select Agg by env.",
+      "destination": "官方样题专项训练V2/day13-opencv-card-digits",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "b4031820995154033c7d1209973f105edb0e6c0ec7f36fd7d8726b0dc8b78ccf",
+        "files": 8
+      },
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "UNVERIFIED",
+          "reason": "User explicitly approved v0.7.1; content review approved; reference-answer equivalence/grader and four-student concurrency are not claimed PASS"
+        }
+      ],
+      "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
     }
   ]
 }

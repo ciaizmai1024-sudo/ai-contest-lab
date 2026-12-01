@@ -1,0 +1,3493 @@
+{
+  "version": 1,
+  "release": "v0.7.1",
+  "approval_status": "user-approved in conversation",
+  "rating_labels": [
+    "必考",
+    "高频",
+    "必要基础",
+    "变式强化",
+    "扩展",
+    "待审核"
+  ],
+  "default_group": "student",
+  "worker_question_ids": [],
+  "worker_status": "worker-specific question mapping not yet present; keep student ratings separate",
+  "counts": {
+    "questions": 285,
+    "student": 285,
+    "worker": 0
+  },
+  "questions": {
+    "np-01": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-02": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-03": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-04": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-05": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-06": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-07": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-08": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-09": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-10": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-11": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-12": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-13": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-14": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-15": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-16": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-17": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-18": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-19": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-20": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-21": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-22": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-23": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-24": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S13"
+      ],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "np-25": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day01-numpy-v1",
+        "day01-numpy-v1-v2-core"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-01": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-02": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-03": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-04": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-05": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-06": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-07": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-08": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-09": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-10": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-11": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-12": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-13": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-14": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-15": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-16": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-17": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-18": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-19": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-20": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-21": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-22": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-23": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-24": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-25": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-26": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-27": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-28": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-29": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-30": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-31": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-32": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-33": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-34": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-35": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-36": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-37": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-38": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-39": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-40": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-41": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-42": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day02-pandas-v1"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-43": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-44": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-45": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day04-boolean-iqr"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-46": {
+      "rating": "待审核",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-47": {
+      "rating": "待审核",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-48": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.5"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-49": {
+      "rating": "必考",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.5"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-50": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-51": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-52": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-53": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-54": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "supports official Module1 step5 API; not itself one of the three official feature formulas unless exact official fields appear",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-55": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "supports official Module1 step5 API; not itself one of the three official feature formulas unless exact official fields appear",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-56": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "supports official Module1 step5 API; not itself one of the three official feature formulas unless exact official fields appear",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-57": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day05-feature-engineering"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-58": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-59": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-60": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-61": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-62": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-63": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-64": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-65": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-66": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day03-data-cleaning"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [
+        "student M1 step1 and worker SMS M2 step2 both explicitly request CSV read"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-67": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-68": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-69": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-70": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-71": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-72": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-73": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-74": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-75": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-76": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-77": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-78": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-79": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pd-80": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day09-module1-mock"
+      ],
+      "evidence": "explicitly outside the official student Module1 task-book requirements",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-01": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-02": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-03": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-05": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-06": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1",
+        "STU-M1-S13"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches student Module1 step13 API family; exact value/feature task still needs review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-07": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-08": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-09": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-10": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.2"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.2"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-12": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-13": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-14": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-15": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-16": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-17": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-18": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-19": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "mp-20": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.1"
+      ],
+      "related_release_ids": [
+        "day06-matplotlib"
+      ],
+      "evidence": "matches official Module1 step6.1 chart API; exact labels/data still need review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-01": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-02": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-03": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-05": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-06": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-07": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-08": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-09": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-10": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.6"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.6"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-12": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-13": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-14": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-15": {
+      "rating": "待审核",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-16": {
+      "rating": "待审核",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-17": {
+      "rating": "待审核",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-18": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.3"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-19": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.3",
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "se-20": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S06.3",
+        "STU-M1-S06.4",
+        "STU-M1-S06.7"
+      ],
+      "related_release_ids": [
+        "day07-seaborn"
+      ],
+      "evidence": "matches official Module1 visualization API family; exact parameter match is reviewed separately",
+      "frequency_evidence": [
+        "student M1 step11 and worker M1 visualization step7.1 both explicitly request subplots"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-01": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-02": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-03": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-04": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S08"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-05": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S08"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-06": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S08"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-07": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-08": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-09": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-10": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-11": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-12": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-13": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-14": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-15": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-16": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-17": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-18": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-19": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches official Module1 encoding/split/model steps; exact parameter match is reviewed separately",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "sk-20": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M1-S09",
+        "STU-M1-S12",
+        "STU-M1-S13"
+      ],
+      "related_release_ids": [
+        "day08-sklearn"
+      ],
+      "evidence": "matches student Module1 step13 API family; exact value/feature task still needs review",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-01": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-02": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-03": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-04": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-05": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-06": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-07": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-08": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-09": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-10": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-11": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-12": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-03"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request resize(60,100)"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-13": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-14": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-15": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-16": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-03"
+      ],
+      "related_release_ids": [
+        "day10-opencv-basics"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request resize(60,100)"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-17": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-18": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-19": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-20": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-21": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-22": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-01"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request binary threshold"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-23": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-24": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-25": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-26": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-06"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-27": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-28": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-29": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-04"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-30": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-31": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 morphology tasks and worker M3 tasks repeat morphology operations"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-32": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-33": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-34": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-35": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-36": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-05"
+      ],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both specify CV_32F/dx=1/dy=0/ksize=-1"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-37": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day11-opencv-morphology"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-38": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-39": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-40": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-41": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-02",
+        "STU-M3-07"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours",
+        "student M3 and worker M3 both request drawing all contours"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-42": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-43": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-44": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-02"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 task and worker M3 task both explicitly request contours"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-45": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-46": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-47": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-48": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-49": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "cv-50": {
+      "rating": "高频",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M3-08"
+      ],
+      "related_release_ids": [
+        "day12-opencv-contours-template"
+      ],
+      "evidence": "matches student/worker Module3 OpenCV task API family; exact task/parameter mapping remains pending",
+      "frequency_evidence": [
+        "student M3 and worker M3 both request correlation coefficient matching"
+      ],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-01": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-02": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-03": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-04": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-05": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-06": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-07": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-08": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-09": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-10": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-11": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-12": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-13": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-14": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-15": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-16": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-17": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-18": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-19": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-20": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-21": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-22": {
+      "rating": "必要基础",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day14-pytorch-tensor"
+      ],
+      "evidence": "candidate prerequisite for completing one or more official tasks; not itself named as a direct blank",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-23": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-24": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-25": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S06"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-26": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-27": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-28": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-29": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-30": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-31": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-32": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S05"
+      ],
+      "related_release_ids": [
+        "day15-pytorch-dataset"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-33": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-34": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-35": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-36": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-37": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-38": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-39": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-40": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-41": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-42": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-43": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-44": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day16-pytorch-cnn"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-45": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-46": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-47": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S08"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-48": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-49": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-50": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-51": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-52": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-53": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S08"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-54": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-55": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-56": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-57": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S08",
+        "STU-M2-S09"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-58": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-59": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S08"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-60": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day17-pytorch-training"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-61": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S11"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-62": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S11"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-63": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07",
+        "STU-M2-S11"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-64": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-65": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day18-pytorch-save-eval"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-66": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-67": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-68": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-69": {
+      "rating": "扩展",
+      "group": "student",
+      "official_point_ids": [],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "no explicit direct task-book match found in the first-pass scan; review before making optional",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    },
+    "pt-70": {
+      "rating": "变式强化",
+      "group": "student",
+      "official_point_ids": [
+        "STU-M2-S07"
+      ],
+      "related_release_ids": [
+        "day19-pytorch-predict"
+      ],
+      "evidence": "matches student Module2 weather workflow API family; exact official step/argument mapping remains pending",
+      "frequency_evidence": [],
+      "mapping_status": "user-approved for v0.7.1 release"
+    }
+  }
+}

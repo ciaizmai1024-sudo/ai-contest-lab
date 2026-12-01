@@ -588,3 +588,9 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：宿主unit 161项，156 PASS、5因host缺SQLAlchemy SKIP；manifest 36 published releases。
 - PASS：生产Portal v0.7.5 healthy、公网首页和healthz 200；仅Portal重建，无Hub/DB/Nginx/Notebook重启。worker V2文件已存在且UID1000可读。
 - NOT RUN：用真实worker浏览器确认Hub spawn成功并打开Notebook；检查时无该worker对应的运行server。
+
+## V0.7.6 Module1 `plt.show()`断言顺序
+- PASS：Day06/Day09 current V3 inline release修正，所有当前published Module1 notebooks静态扫描无`assert`位于`plt.show()`之后。
+- PASS：Day06 V3 full course quality gates全通过；Day09 V3无泄漏讲解0 errors/10 PNG，临时填齐限时题0 errors。
+- PASS：host unit 162项，157 PASS、5 SKIP；manifest 36 published；7活跃学生账号2个V3 course release Seeder状态共14项up-to-date，不覆盖旧文件。
+- NOT RUN：真实学生浏览器图像节点检查；已运行Notebook容器未重启。报告`reports/v076/plt_show_assert_order.md`。

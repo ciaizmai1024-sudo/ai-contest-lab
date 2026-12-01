@@ -190,8 +190,8 @@ BUGS = [
 sales = pd.read_csv('data/day06_sales.csv')
 plt.figure(figsize=(6, 3))
 plt.bar(sales['month'], sales['amout'])     # 少了一个 n
-plt.show()
 assert len(plt.gca().patches) > 0
+plt.show()
 print('错误1已修复')"""),
 ("md", "### 错误 2：x 和 y 长度不一致"),
 ("code", """import pandas as pd
@@ -236,8 +236,8 @@ FIXED = [
 sales = pd.read_csv('data/day06_sales.csv')
 plt.figure(figsize=(6, 3))
 plt.bar(sales['month'], sales['amount'])
-plt.show()
 assert len(plt.gca().patches) > 0
+plt.show()
 print('错误1已修复')"""),
 ("md", ""),
 ("code", """import pandas as pd
@@ -292,15 +292,15 @@ plt.figure(figsize=(6, 3))
 plt.xlabel('城市')
 plt.title('各城市销售额')
 plt.savefig('city.png')
-plt.show()
-assert os.path.exists('city.png')"""),
+assert os.path.exists('city.png')
+plt.show()"""),
 ("code", """# <3> 画金额分布直方图（分 12 组，带标题），保存 hist.png
 plt.figure(figsize=(6, 3))
 ⟦plt.hist(sales['amount'], bins=12)⟧
 plt.title('订单金额分布')
 plt.savefig('hist.png')
-plt.show()
-assert os.path.exists('hist.png')"""),
+assert os.path.exists('hist.png')
+plt.show()"""),
 ("code", """# <4> 按月份汇总金额，结果为 by_month
 by_month = ⟦sales.groupby('month')['amount'].sum()⟧
 # <5> 画趋势折线图，带图例（label='销售额'）与网格，保存 trend.png
@@ -309,8 +309,8 @@ plt.figure(figsize=(6, 3))
 plt.legend()
 plt.grid(True)
 plt.savefig('trend.png')
-plt.show()
 assert os.path.exists('trend.png')
+plt.show()
 print('Day06 实训完成')"""),
 ]
 
@@ -324,19 +324,19 @@ sc = pd.read_csv('data/day06_scores.csv')
 plt.figure(figsize=(5, 3))
 ⟦plt.hist(sc['math'].dropna(), bins=10)⟧
 plt.title('数学成绩分布')
-plt.show()
 # 第2题：保存图片 chart1.png
 ⟦plt.savefig('chart1.png')⟧
-assert os.path.exists('chart1.png')"""),
+assert os.path.exists('chart1.png')
+plt.show()"""),
 ("code", """# 第3题：统计各班数学平均分，结果为 avg
 avg = ⟦sc.groupby('class')['math'].mean()⟧
 # 第4题：画班级对比柱状图
 plt.figure(figsize=(5, 3))
 ⟦plt.bar(avg.index.tolist(), avg.values)⟧
 plt.title('各班数学平均分')
-plt.show()
 ⟦plt.savefig('chart2.png')⟧
 assert os.path.exists('chart2.png')
+plt.show()
 print('Day06 测试完成')"""),
 ]
 

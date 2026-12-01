@@ -26,7 +26,8 @@ class InlineBackendOverlayTests(unittest.TestCase):
         root=json.loads((ROOT/'curriculum/manifest.json').read_text(encoding='utf-8'))
         entries={e['release_id']:e for e in root['releases']}
         self.assertFalse(entries['day06-matplotlib']['published'])
-        self.assertTrue(entries['day06-matplotlib-v2-inline']['published'])
+        self.assertFalse(entries['day06-matplotlib-v2-inline']['published'])
+        self.assertTrue(entries['day06-matplotlib-v3-inline']['published'])
         self.assertNotEqual(entries['day06-matplotlib']['destination'],entries['day06-matplotlib-v2-inline']['destination'])
         self.assertTrue(entries['day19-pytorch-predict-v2']['published'])
         self.assertEqual(entries['day19-pytorch-predict-v2']['quality_gates'][0]['result'],'UNVERIFIED')

@@ -197,10 +197,10 @@ df['IsLongTerm'] = ____
 assert set(df['IsLongTerm'].unique()) == {0,1}"""),
       ('code',"""# 10. 画InternetService类别与Churn分组计数图，标题说明图意
 ____
-plt.show()
 # 11. 生成Contract×Churn的按行归一化交叉表；每行比例和为1
 churn_rate = ____
-assert (churn_rate.sum(axis=1).round(6) == 1).all()"""),
+assert (churn_rate.sum(axis=1).round(6) == 1).all()
+plt.show()"""),
       ('code',"""# 12. 对df做One-Hot编码，结果enc
 enc = ____
 # 13. y取Churn_Yes；X必须删除Churn_Yes、Churn_No和重复标签ChurnFlag，避免目标泄漏
@@ -267,10 +267,10 @@ df['IsLongTerm'] = ____
 assert set(df['IsLongTerm'].unique()) == {0,1}"""),
       ('code',"""# <10> 画InternetService类别计数图，并按Churn颜色分组；写标题并显示
 ____
-plt.show()
 # <11> 生成Contract×Churn交叉表，按每行归一化，每行和应为1
 churn_rate = ____
-assert (churn_rate.sum(axis=1).round(6) == 1).all()"""),
+assert (churn_rate.sum(axis=1).round(6) == 1).all()
+plt.show()"""),
       ('code',"""# <12> 对df中类别列做One-Hot，返回enc
 enc = ____
 # <13> y取Churn_Yes；X删除Churn_Yes/No两列。若自己额外创建ChurnFlag，也必须排除，不能把目标副本当特征

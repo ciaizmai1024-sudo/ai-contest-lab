@@ -647,7 +647,7 @@
         "data/day06_scores.csv"
       ],
       "estimated_minutes": 240,
-      "difficulty": "进阶",
+      "difficulty": "入门",
       "release_id": "day06-matplotlib-v2-inline",
       "version": "2",
       "title": "Matplotlib 条形图、直方图与折线图 V2 inline",
@@ -667,7 +667,7 @@
         "value": "6bd1ae03fbe3f2447bf6f1fc6dd057503439e29b50a5a33621879c254dbae575",
         "files": 10
       },
-      "published": true,
+      "published": false,
       "quality_gates": [
         {
           "result": "UNVERIFIED",
@@ -675,6 +675,64 @@
         }
       ],
       "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
+      "module": "module1",
+      "day": 6,
+      "knowledge_points": [
+        "bar",
+        "hist",
+        "plot",
+        "subplots",
+        "savefig",
+        "图例"
+      ],
+      "prerequisites": [
+        "day05-feature-engineering"
+      ],
+      "datasets": [
+        "data/day06_sales.csv",
+        "data/day06_scores.csv"
+      ],
+      "estimated_minutes": 240,
+      "difficulty": "入门",
+      "release_id": "day06-matplotlib-v3-inline",
+      "title": "Day06 Matplotlib V3 inline（断言先于show）",
+      "description": "V2 inline断言顺序修订版；图表状态断言/保存断言在plt.show()前执行。旧release与个人文件保留。",
+      "version": "3-inline",
+      "destination": "官方样题专项训练V2/day06-matplotlib-v3-inline",
+      "notebooks": [
+        "01_知识点讲解.ipynb",
+        "03_函数名填空.ipynb",
+        "04_参数填空.ipynb",
+        "05_完整代码补全.ipynb",
+        "06_错误修复.ipynb",
+        "07_独立实训.ipynb",
+        "08_限时测试.ipynb"
+      ],
+      "groups": [
+        "student"
+      ],
+      "published": true,
+      "quality_gates": [
+        {
+          "result": "PASS",
+          "report": "reports/courses/day06-matplotlib-v3-inline_gates.json",
+          "report_sha256": "e485e2037bb062f932f78fb375871bc7faaed96958a2002462a738598097147f",
+          "release_checksum": "dc0bbdf9ee887fb79ba89a6af8ca3d52c6ef99a38c4f0b3c2eca35f05957f957",
+          "notebook_image": "ai-contest-notebook:stable",
+          "notebook_image_id": "sha256:469eabb3a7719deba121a78959b266f60bbe44424b0a018f5a75f56d9a2dc51d",
+          "executed_at_utc": "2026-12-01T13:09:54.335011+00:00",
+          "required_test_count": 9,
+          "teacher_answers_validated": true
+        }
+      ],
+      "approval_note": "Add-only assertion-order fix; preserve V2 release and all personal files.",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "dc0bbdf9ee887fb79ba89a6af8ca3d52c6ef99a38c4f0b3c2eca35f05957f957",
+        "files": 10
+      }
     },
     {
       "module": "module1",
@@ -1029,7 +1087,7 @@
         "data/day09_customers.csv"
       ],
       "estimated_minutes": 300,
-      "difficulty": "综合",
+      "difficulty": "入门",
       "release_id": "day09-module1-mock-v2-inline",
       "version": "2",
       "title": "模块一综合模拟：13 个步骤完整流程（清洗→特征→可视化→建模） V2 inline",
@@ -1054,7 +1112,7 @@
         "value": "22859f7160a0d0250f678ab8906f653448c010c1764ec3be5e906f5439c717c3",
         "files": 17
       },
-      "published": true,
+      "published": false,
       "quality_gates": [
         {
           "result": "UNVERIFIED",
@@ -1062,6 +1120,62 @@
         }
       ],
       "approval_note": "User-approved additive v0.7.1 official sample alignment release; no old release replacement."
+    },
+    {
+      "module": "module1",
+      "day": 9,
+      "knowledge_points": [
+        "完整流程",
+        "IQR",
+        "apply",
+        "crosstab",
+        "RandomForest",
+        "feature_importances_"
+      ],
+      "prerequisites": [
+        "day08-sklearn"
+      ],
+      "datasets": [
+        "data/day09_customers.csv"
+      ],
+      "estimated_minutes": 300,
+      "difficulty": "入门",
+      "release_id": "day09-module1-mock-v3-inline",
+      "title": "模块一综合模拟 V3 inline（断言先于show）",
+      "description": "V2 inline断言顺序修订版；图表状态断言/保存断言在plt.show()前执行。旧release与个人文件保留。",
+      "version": "3-inline",
+      "destination": "官方样题专项训练V2/day09-module1-mock-v3-inline",
+      "notebooks": [
+        "01_前置知识复习.ipynb",
+        "02A_官方13步复刻.ipynb",
+        "02B_无泄漏工程流程.ipynb",
+        "02_知识点详细讲解.ipynb",
+        "03_代码阅读与输出预测.ipynb",
+        "04_函数名专项填空.ipynb",
+        "05_参数专项填空.ipynb",
+        "06_完整代码补全.ipynb",
+        "07_错误诊断与修复.ipynb",
+        "08_引导式实训.ipynb",
+        "09_独立编程.ipynb",
+        "10_竞赛限时测试.ipynb"
+      ],
+      "groups": [
+        "student"
+      ],
+      "published": true,
+      "quality_gates": [
+        {
+          "pair": "none",
+          "result": "UNVERIFIED",
+          "reason": "Plot-show assertions moved to the end of visual exercise cells; no assert follows show. Engineering lesson clean-kernel/MIME and temporary filled limit-test execution pass. Full teacher-answer equivalence remains UNVERIFIED."
+        }
+      ],
+      "approval_note": "Add-only assertion-order fix; preserve V2 release and all personal files.",
+      "checksum": {
+        "algorithm": "sha256-tree-v1",
+        "value": "3ea1d648d10055b08b66a4ed8d954a82e21b9c79e260881439c6019401151b6a",
+        "files": 17
+      }
     },
     {
       "release_id": "sample-student-m2-v1",

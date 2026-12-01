@@ -137,3 +137,6 @@ V0.6开发期间生产保持不变；由于`curriculum/`是Portal/Hub的bind mou
 
 ## D59 Notebook链接经Hub spawn保证server停止时可打开文件
 课程/进度Notebook链接使用`/hub/spawn?next=<same-host /user/...>`；JupyterHub的SpawnHandler已运行时直接跳转，server停止时先spawn再跳转。只修正链接，不由Portal访问或操作学生目录；`/user/`用于实际文件服务，`/hub/`仍为控制面。
+
+## D60 断言检查当前figure必须早于show；release修复采用V3 add-only
+涉及`plt.gca()`/图文件的断言必须在`plt.show()`前执行；如果断言依赖之后才计算的数据，保持逻辑依赖并把show移到所有断言之后。已发布release不可改写：Day06/Day09发布V3 inline、将V2撤出当前目录，历史release/个人副本保留；Seeder只补充新目的路径，不覆盖旧文件。静态扫描仅对当前published Module1 release执行，不改写staging/历史副本。

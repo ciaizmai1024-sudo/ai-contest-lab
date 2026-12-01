@@ -100,13 +100,13 @@ df['ServiceCount']=df[services].apply(lambda row:(row!='No').sum(),axis=1)
 df['IsLongTerm']=df['Contract'].apply(lambda value:0 if value=='Month-to-month' else 1)
 # Step 6: same visual tasks; figures remain inline in Jupyter
 counts=df['Churn'].value_counts().reindex(['No','Yes'],fill_value=0)
-plt.bar(['No','Yes'],counts.values); plt.xlabel('Churn'); plt.ylabel('Count'); plt.show()
-df[['tenure','MonthlyCharges','TotalCharges']].hist(figsize=(10,4)); plt.tight_layout(); plt.show()
-sns.countplot(x='InternetService',hue='Churn',data=df); plt.show()
-sns.boxplot(x='Churn',y='MonthlyCharges',data=df); plt.show()
-rate=pd.crosstab(df['Contract'],df['Churn'],normalize='index'); rate.plot(kind='bar',stacked=True,figsize=(6,4)); plt.show()
-sns.kdeplot(x='tenure',hue='Churn',data=df,fill=True); plt.show()
-sns.boxplot(x='Churn',y='ServiceCount',data=df); plt.show()
+plt.bar(['No','Yes'],counts.values); plt.xlabel('Churn'); plt.ylabel('Count')
+df[['tenure','MonthlyCharges','TotalCharges']].hist(figsize=(10,4)); plt.tight_layout()
+plt.figure(); sns.countplot(x='InternetService',hue='Churn',data=df)
+plt.figure(); sns.boxplot(x='Churn',y='MonthlyCharges',data=df)
+rate=pd.crosstab(df['Contract'],df['Churn'],normalize='index'); rate.plot(kind='bar',stacked=True,figsize=(6,4))
+plt.figure(); sns.kdeplot(x='tenure',hue='Churn',data=df,fill=True)
+plt.figure(); sns.boxplot(x='Churn',y='ServiceCount',data=df)
 # Steps 7–8: labels and one-hot encoding
 df['Churn']=df['Churn'].map({'No':0,'Yes':1}); df=pd.get_dummies(df,dtype=int)
 y=df['Churn']; X=df.drop(columns=['Churn'])
@@ -116,15 +116,17 @@ Xtr,Xte,ytr,yte=train_test_split(X,y,test_size=.2,random_state=42,stratify=y)
 scaler=StandardScaler(); Xtr_s=scaler.fit_transform(Xtr); Xte_s=scaler.transform(Xte)
 # Step 10: correlation heatmap from training-only standardized data
 Xtr_s_df=pd.DataFrame(Xtr_s,columns=X.columns,index=Xtr.index); corr=Xtr_s_df.corr()
-sns.heatmap(corr,cmap='coolwarm',center=0); plt.show()
+plt.figure(); sns.heatmap(corr,cmap='coolwarm',center=0)
 # Step 11: compare distributions using training rows only
-fig,axes=plt.subplots(1,2); axes[0].hist(Xtr['MonthlyCharges'],bins=30); axes[1].hist(Xtr_s_df['MonthlyCharges'],bins=30); plt.show()
+fig,axes=plt.subplots(1,2); axes[0].hist(Xtr['MonthlyCharges'],bins=30); axes[1].hist(Xtr_s_df['MonthlyCharges'],bins=30)
 # Step 13: train only on train split and show top ten importance
 model=RandomForestClassifier(n_estimators=40,random_state=42).fit(Xtr_s,ytr)
 importance=model.feature_importances_; indices=np.argsort(importance)[-10:]
-plt.barh(range(len(indices)),importance[indices]); plt.yticks(range(len(indices)),X.columns[indices]); plt.show()
+plt.figure(); plt.barh(range(len(indices)),importance[indices]); plt.yticks(range(len(indices)),X.columns[indices])
 print('train/test',Xtr.shape,Xte.shape,'test accuracy',round(model.score(Xte_s,yte),3))
-assert len(Xtr_s)==len(ytr) and len(Xte_s)==len(yte)'''
+assert len(Xtr_s)==len(ytr) and len(Xte_s)==len(yte)
+# Assert all data/model invariants before emitting any figure.
+plt.show()'''
     write_nb(RELEASE/'02A_官方13步复刻.ipynb',rid,[('markdown',official),('code',"%matplotlib inline\n"+official_code)])
     write_nb(RELEASE/'02B_无泄漏工程流程.ipynb',rid,[('markdown',engineering),('code',"%matplotlib inline\n"+engineering_code)])
     p=ROOT/'staging/v06/official-sample-alignment/curriculum/manifest.json'

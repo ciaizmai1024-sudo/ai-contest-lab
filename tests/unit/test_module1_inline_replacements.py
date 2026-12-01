@@ -5,10 +5,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STUDENT_PAIRS = [
     ('sample-student-m1-v1', 'sample-student-m1-v1-v2-inline'),
-    ('day06-matplotlib', 'day06-matplotlib-v2-inline'),
+    ('day06-matplotlib', 'day06-matplotlib-v3-inline'),
+    ('day06-matplotlib-v2-inline', 'day06-matplotlib-v3-inline'),
     ('day07-seaborn', 'day07-seaborn-v2-inline'),
     ('day08-sklearn', 'day08-sklearn-v2-inline'),
-    ('day09-module1-mock', 'day09-module1-mock-v2-inline'),
+    ('day09-module1-mock', 'day09-module1-mock-v3-inline'),
+    ('day09-module1-mock-v2-inline', 'day09-module1-mock-v3-inline'),
     ('module1-official-visualization-v2', 'module1-official-visualization-v2-inline'),
 ]
 

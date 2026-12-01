@@ -179,5 +179,7 @@
 - [x] Day06图表显示入口修复随v0.7.3 Portal部署（主页优先inline V2、旧版迁移提示），未覆盖现有学生Notebook。
 - [x] 职工组模块一图表课发布独立inline V2；学生组/职工组模块一V2 inline已成为课程目录当前版本，旧release保留但撤下显示；Seeder add-only补发，不覆盖个人文件。
 - [ ] 由职工组选手确认其JupyterLab浏览器里图像节点实际显示；浏览器现场验证仍NOT RUN。
+- [x] Module1当前发布的Day06/Day09 inline Notebook已修复`plt.show()`之后的绘图/保存断言顺序；V3替代V2目录，旧文件保留。静态测试覆盖所有当前published Module1 Notebook。
+- [ ] 真实学生浏览器逐账号确认图片显示；历史V1/V2个人副本仍保留，打开历史副本仍按旧代码行为。
 - [x] Notebook课程链接404修复：Portal v0.7.5通过`/hub/spawn?next=`启动server后打开文件。
 - [ ] 真实职工浏览器完成Hub spawn→V2 Notebook文件打开端到端验证。

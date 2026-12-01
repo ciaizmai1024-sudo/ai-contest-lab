@@ -459,10 +459,10 @@ df['IsLongTerm'] = ⟦df['Contract'].apply(lambda x: 0 if x == 'Month-to-month' 
 assert set(df['IsLongTerm'].unique()) == {0, 1}"""),
 ("code", """# <10>
 ⟦sns.countplot(x='InternetService', hue='Churn', data=df)⟧
-plt.show()
 # <11>
 churn_rate = ⟦pd.crosstab(df['Contract'], df['Churn'], normalize='index')⟧
-assert (churn_rate.sum(axis=1).round(6) == 1).all()"""),
+assert (churn_rate.sum(axis=1).round(6) == 1).all()
+plt.show()"""),
 ("code", """# <12>
 enc = ⟦pd.get_dummies(df, dtype=int)⟧
 # <13>

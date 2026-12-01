@@ -1,0 +1,301 @@
+customerID,gender,SeniorCitizen,Partner,Dependents,tenure,PhoneService,MultipleLines,InternetService,OnlineSecurity,OnlineBackup,DeviceProtection,TechSupport,StreamingTV,StreamingMovies,Contract,PaperlessBilling,PaymentMethod,MonthlyCharges,TotalCharges,Churn
+C0000,Female,1,Yes,Yes,1,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,19.5,NA,Yes
+C0001,Male,0,Yes,No,8,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,23.2,205.6,No
+C0002,Female,0,No,Yes,15,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),26.9,423.5,No
+C0003,Male,0,Yes,Yes,22,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,30.6,693.2,No
+C0004,Female,0,Yes,No,29,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,34.3,1014.7,No
+C0005,Male,1,No,Yes,36,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),38.0,1388.0,No
+C0006,Female,0,Yes,Yes,43,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,41.7,1813.1,No
+C0007,Male,0,Yes,No,50,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,45.4,2290.0,No
+C0008,Female,0,No,Yes,57,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),49.1,2818.7,No
+C0009,Male,0,Yes,Yes,64,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,52.8,3399.2,Yes
+C0010,Female,1,Yes,No,71,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,56.5,4031.5,No
+C0011,Male,0,No,Yes,6,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),60.2,381.2,No
+C0012,Female,0,Yes,Yes,13,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,63.9,850.7,No
+C0013,Male,0,Yes,No,20,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,67.6,1372.0,No
+C0014,Female,0,No,Yes,27,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),71.3,1945.1,No
+C0015,Male,1,Yes,Yes,34,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,75.0,2570.0,No
+C0016,Female,0,Yes,No,41,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,78.7,3246.7,No
+C0017,Male,0,No,Yes,48,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),82.4,3975.2,No
+C0018,Female,0,Yes,Yes,55,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,86.1,4755.5,Yes
+C0019,Male,0,Yes,No,62,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,89.8,5587.6,No
+C0020,Female,1,No,Yes,69,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),93.5,6471.5,No
+C0021,Male,0,Yes,Yes,4,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,21.2,104.8,Yes
+C0022,Female,0,Yes,No,11,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,24.9,293.9,No
+C0023,Male,0,No,Yes,18,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),28.6,NA,No
+C0024,Female,0,Yes,Yes,25,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,32.3,827.5,No
+C0025,Male,1,Yes,No,32,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,36.0,1172.0,No
+C0026,Female,0,No,Yes,39,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),39.7,1568.3,No
+C0027,Male,0,Yes,Yes,46,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,43.4,2016.4,Yes
+C0028,Female,0,Yes,No,53,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,47.1,2516.3,No
+C0029,Male,0,No,Yes,60,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),50.8,3068.0,No
+C0030,Female,1,Yes,Yes,67,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,54.5,3671.5,No
+C0031,Male,0,Yes,No,2,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,58.2,,No
+C0032,Female,0,No,Yes,9,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),61.9,577.1,No
+C0033,Male,0,Yes,Yes,16,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,65.6,1069.6,No
+C0034,Female,0,Yes,No,23,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,69.3,1613.9,No
+C0035,Male,1,No,Yes,30,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),73.0,2210.0,No
+C0036,Female,0,Yes,Yes,37,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,76.7,2857.9,Yes
+C0037,Male,0,Yes,No,44,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,80.4,3557.6,No
+C0038,Female,0,No,Yes,51,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),84.1,4309.1,No
+C0039,Male,0,Yes,Yes,58,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,87.8,5112.4,No
+C0040,Female,1,Yes,No,65,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,91.5,5967.5,No
+C0041,Male,0,No,Yes,72,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),95.2,6874.4,No
+C0042,Female,0,Yes,Yes,7,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,22.9,180.3,Yes
+C0043,Male,0,Yes,No,14,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,26.6,392.4,No
+C0044,Female,0,No,Yes,21,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),30.3,656.3,No
+C0045,Male,1,Yes,Yes,28,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,34.0,972.0,Yes
+C0046,Female,0,Yes,No,35,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,37.7,NA,No
+C0047,Male,0,No,Yes,42,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),41.4,1758.8,No
+C0048,Female,0,Yes,Yes,49,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,45.1,2229.9,No
+C0049,Male,0,Yes,No,56,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,48.8,2752.8,No
+C0050,Female,1,No,Yes,63,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),52.5,3327.5,No
+C0051,Male,0,Yes,Yes,70,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,56.2,3954.0,No
+C0052,Female,0,Yes,No,5,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,59.9,319.5,No
+C0053,Male,0,No,Yes,12,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),63.6,783.2,No
+C0054,Female,0,Yes,Yes,19,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,67.3,1298.7,Yes
+C0055,Male,1,Yes,No,26,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,71.0,1866.0,No
+C0056,Female,0,No,Yes,33,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),74.7,2485.1,No
+C0057,Male,0,Yes,Yes,40,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,78.4,3156.0,No
+C0058,Female,0,Yes,No,47,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,82.1,3878.7,No
+C0059,Male,0,No,Yes,54,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),85.8,4653.2,No
+C0060,Female,1,Yes,Yes,61,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,89.5,5479.5,No
+C0061,Male,0,Yes,No,68,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,93.2,6357.6,No
+C0062,Female,0,No,Yes,3,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),20.9,,No
+C0063,Male,0,Yes,Yes,10,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,24.6,266.0,Yes
+C0064,Female,0,Yes,No,17,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,28.3,501.1,No
+C0065,Male,1,No,Yes,24,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),32.0,788.0,No
+C0066,Female,0,Yes,Yes,31,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,35.7,1126.7,No
+C0067,Male,0,Yes,No,38,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,39.4,1517.2,No
+C0068,Female,0,No,Yes,45,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),43.1,1959.5,No
+C0069,Male,0,Yes,Yes,52,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,46.8,NA,No
+C0070,Female,1,Yes,No,59,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,50.5,2999.5,No
+C0071,Male,0,No,Yes,66,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),54.2,3597.2,No
+C0072,Female,0,Yes,Yes,1,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,57.9,77.9,Yes
+C0073,Male,0,Yes,No,8,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,61.6,512.8,No
+C0074,Female,0,No,Yes,15,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),65.3,999.5,No
+C0075,Male,1,Yes,Yes,22,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,69.0,1538.0,No
+C0076,Female,0,Yes,No,29,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,72.7,2128.3,No
+C0077,Male,0,No,Yes,36,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),76.4,2770.4,No
+C0078,Female,0,Yes,Yes,43,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,80.1,3464.3,No
+C0079,Male,0,Yes,No,50,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,83.8,4210.0,No
+C0080,Female,1,No,Yes,57,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),87.5,5007.5,No
+C0081,Male,0,Yes,Yes,64,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,91.2,5856.8,Yes
+C0082,Female,0,Yes,No,71,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,94.9,6757.9,No
+C0083,Male,0,No,Yes,6,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),22.6,155.6,No
+C0084,Female,0,Yes,Yes,13,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,26.3,361.9,No
+C0085,Male,1,Yes,No,20,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,30.0,620.0,No
+C0086,Female,0,No,Yes,27,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),33.7,929.9,No
+C0087,Male,0,Yes,Yes,34,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,37.4,1291.6,No
+C0088,Female,0,Yes,No,41,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,41.1,1705.1,No
+C0089,Male,0,No,Yes,48,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),44.8,2170.4,No
+C0090,Female,1,Yes,Yes,55,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,48.5,2687.5,Yes
+C0091,Male,0,Yes,No,62,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,52.2,3256.4,No
+C0092,Female,0,No,Yes,69,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),55.9,NA,No
+C0093,Male,0,Yes,Yes,4,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,59.6,,Yes
+C0094,Female,0,Yes,No,11,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,63.3,716.3,No
+C0095,Male,1,No,Yes,18,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),67.0,1226.0,No
+C0096,Female,0,Yes,Yes,25,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,70.7,1787.5,No
+C0097,Male,0,Yes,No,32,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,74.4,2400.8,No
+C0098,Female,0,No,Yes,39,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),78.1,3065.9,No
+C0099,Male,0,Yes,Yes,46,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,81.8,3782.8,Yes
+C0100,Female,1,Yes,No,53,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,85.5,4551.5,No
+C0101,Male,0,No,Yes,60,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),89.2,5372.0,No
+C0102,Female,0,Yes,Yes,67,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,92.9,6244.3,No
+C0103,Male,0,Yes,No,2,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,20.6,61.2,No
+C0104,Female,0,No,Yes,9,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),24.3,238.7,No
+C0105,Male,1,Yes,Yes,16,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,28.0,468.0,No
+C0106,Female,0,Yes,No,23,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,31.7,749.1,No
+C0107,Male,0,No,Yes,30,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),35.4,1082.0,No
+C0108,Female,0,Yes,Yes,37,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,39.1,1466.7,Yes
+C0109,Male,0,Yes,No,44,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,42.8,1903.2,No
+C0110,Female,1,No,Yes,51,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),46.5,2391.5,No
+C0111,Male,0,Yes,Yes,58,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,50.2,2931.6,No
+C0112,Female,0,Yes,No,65,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,53.9,3523.5,No
+C0113,Male,0,No,Yes,72,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),57.6,4167.2,No
+C0114,Female,0,Yes,Yes,7,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,61.3,449.1,Yes
+C0115,Male,1,Yes,No,14,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,65.0,NA,No
+C0116,Female,0,No,Yes,21,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),68.7,1462.7,No
+C0117,Male,0,Yes,Yes,28,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,72.4,2047.2,Yes
+C0118,Female,0,Yes,No,35,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,76.1,2683.5,No
+C0119,Male,0,No,Yes,42,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),79.8,3371.6,No
+C0120,Female,1,Yes,Yes,49,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,83.5,4111.5,No
+C0121,Male,0,Yes,No,56,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,87.2,4903.2,No
+C0122,Female,0,No,Yes,63,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),90.9,5746.7,No
+C0123,Male,0,Yes,Yes,70,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,94.6,6642.0,No
+C0124,Female,0,Yes,No,5,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,22.3,,No
+C0125,Male,1,No,Yes,12,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),26.0,332.0,No
+C0126,Female,0,Yes,Yes,19,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,29.7,584.3,Yes
+C0127,Male,0,Yes,No,26,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,33.4,888.4,No
+C0128,Female,0,No,Yes,33,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),37.1,1244.3,No
+C0129,Male,0,Yes,Yes,40,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,40.8,1652.0,No
+C0130,Female,1,Yes,No,47,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,44.5,2111.5,No
+C0131,Male,0,No,Yes,54,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),48.2,2622.8,No
+C0132,Female,0,Yes,Yes,61,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,51.9,3185.9,No
+C0133,Male,0,Yes,No,68,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,55.6,3800.8,No
+C0134,Female,0,No,Yes,3,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),59.3,197.9,No
+C0135,Male,1,Yes,Yes,10,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,63.0,650.0,Yes
+C0136,Female,0,Yes,No,17,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,66.7,1153.9,No
+C0137,Male,0,No,Yes,24,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),70.4,1709.6,No
+C0138,Female,0,Yes,Yes,31,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,74.1,NA,No
+C0139,Male,0,Yes,No,38,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,77.8,2976.4,No
+C0140,Female,1,No,Yes,45,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),81.5,3687.5,No
+C0141,Male,0,Yes,Yes,52,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,85.2,4450.4,No
+C0142,Female,0,Yes,No,59,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,88.9,5265.1,No
+C0143,Male,0,No,Yes,66,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),92.6,6131.6,No
+C0144,Female,0,Yes,Yes,1,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,20.3,40.3,Yes
+C0145,Male,1,Yes,No,8,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,24.0,212.0,No
+C0146,Female,0,No,Yes,15,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),27.7,435.5,No
+C0147,Male,0,Yes,Yes,22,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,31.4,710.8,No
+C0148,Female,0,Yes,No,29,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,35.1,1037.9,No
+C0149,Male,0,No,Yes,36,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),38.8,1416.8,No
+C0150,Female,1,Yes,Yes,43,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,42.5,1847.5,No
+C0151,Male,0,Yes,No,50,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,46.2,2330.0,No
+C0152,Female,0,No,Yes,57,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),49.9,2864.3,No
+C0153,Male,0,Yes,Yes,64,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,53.6,3450.4,Yes
+C0154,Female,0,Yes,No,71,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,57.3,4088.3,No
+C0155,Male,1,No,Yes,6,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),61.0,,No
+C0156,Female,0,Yes,Yes,13,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,64.7,861.1,No
+C0157,Male,0,Yes,No,20,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,68.4,1388.0,No
+C0158,Female,0,No,Yes,27,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),72.1,1966.7,No
+C0159,Male,0,Yes,Yes,34,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,75.8,2597.2,No
+C0160,Female,1,Yes,No,41,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,79.5,3279.5,No
+C0161,Male,0,No,Yes,48,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),83.2,NA,No
+C0162,Female,0,Yes,Yes,55,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,86.9,4799.5,Yes
+C0163,Male,0,Yes,No,62,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,90.6,5637.2,No
+C0164,Female,0,No,Yes,69,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),94.3,6526.7,No
+C0165,Male,1,Yes,Yes,4,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,22.0,108.0,Yes
+C0166,Female,0,Yes,No,11,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,25.7,302.7,No
+C0167,Male,0,No,Yes,18,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),29.4,549.2,No
+C0168,Female,0,Yes,Yes,25,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,33.1,847.5,No
+C0169,Male,0,Yes,No,32,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,36.8,1197.6,No
+C0170,Female,1,No,Yes,39,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),40.5,1599.5,No
+C0171,Male,0,Yes,Yes,46,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,44.2,2053.2,Yes
+C0172,Female,0,Yes,No,53,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,47.9,2558.7,No
+C0173,Male,0,No,Yes,60,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),51.6,3116.0,No
+C0174,Female,0,Yes,Yes,67,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,55.3,3725.1,No
+C0175,Male,1,Yes,No,2,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,59.0,138.0,No
+C0176,Female,0,No,Yes,9,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),62.7,584.3,No
+C0177,Male,0,Yes,Yes,16,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,66.4,1082.4,No
+C0178,Female,0,Yes,No,23,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,70.1,1632.3,No
+C0179,Male,0,No,Yes,30,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),73.8,2234.0,No
+C0180,Female,1,Yes,Yes,37,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,77.5,2887.5,Yes
+C0181,Male,0,Yes,No,44,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,81.2,3592.8,No
+C0182,Female,0,No,Yes,51,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),84.9,4349.9,No
+C0183,Male,0,Yes,Yes,58,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,88.6,5158.8,No
+C0184,Female,0,Yes,No,65,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,92.3,NA,No
+C0185,Male,1,No,Yes,72,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),20.0,1460.0,No
+C0186,Female,0,Yes,Yes,7,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,23.7,,Yes
+C0187,Male,0,Yes,No,14,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,27.4,403.6,No
+C0188,Female,0,No,Yes,21,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),31.1,673.1,No
+C0189,Male,0,Yes,Yes,28,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,34.8,994.4,Yes
+C0190,Female,1,Yes,No,35,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,38.5,1367.5,No
+C0191,Male,0,No,Yes,42,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),42.2,1792.4,No
+C0192,Female,0,Yes,Yes,49,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,45.9,2269.1,No
+C0193,Male,0,Yes,No,56,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,49.6,2797.6,No
+C0194,Female,0,No,Yes,63,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),53.3,3377.9,No
+C0195,Male,1,Yes,Yes,70,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,57.0,4010.0,No
+C0196,Female,0,Yes,No,5,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,60.7,323.5,No
+C0197,Male,0,No,Yes,12,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),64.4,792.8,No
+C0198,Female,0,Yes,Yes,19,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,68.1,1313.9,Yes
+C0199,Male,0,Yes,No,26,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,71.8,1886.8,No
+C0200,Female,1,No,Yes,33,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),75.5,2511.5,No
+C0201,Male,0,Yes,Yes,40,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,79.2,3188.0,No
+C0202,Female,0,Yes,No,47,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,82.9,3916.3,No
+C0203,Male,0,No,Yes,54,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),86.6,4696.4,No
+C0204,Female,0,Yes,Yes,61,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,90.3,5528.3,No
+C0205,Male,1,Yes,No,68,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,94.0,6412.0,No
+C0206,Female,0,No,Yes,3,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),21.7,85.1,No
+C0207,Male,0,Yes,Yes,10,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,25.4,NA,Yes
+C0208,Female,0,Yes,No,17,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,29.1,514.7,No
+C0209,Male,0,No,Yes,24,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),32.8,807.2,No
+C0210,Female,1,Yes,Yes,31,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,36.5,1151.5,No
+C0211,Male,0,Yes,No,38,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,40.2,1547.6,No
+C0212,Female,0,No,Yes,45,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),43.9,1995.5,No
+C0213,Male,0,Yes,Yes,52,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,47.6,2495.2,No
+C0214,Female,0,Yes,No,59,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,51.3,3046.7,No
+C0215,Male,1,No,Yes,66,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),55.0,3650.0,No
+C0216,Female,0,Yes,Yes,1,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,58.7,78.7,Yes
+C0217,Male,0,Yes,No,8,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,62.4,,No
+C0218,Female,0,No,Yes,15,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),66.1,1011.5,No
+C0219,Male,0,Yes,Yes,22,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,69.8,1555.6,No
+C0220,Female,1,Yes,No,29,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,73.5,2151.5,No
+C0221,Male,0,No,Yes,36,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),77.2,2799.2,No
+C0222,Female,0,Yes,Yes,43,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,80.9,3498.7,No
+C0223,Male,0,Yes,No,50,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,84.6,4250.0,No
+C0224,Female,0,No,Yes,57,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),88.3,5053.1,No
+C0225,Male,1,Yes,Yes,64,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,92.0,5908.0,Yes
+C0226,Female,0,Yes,No,71,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,19.7,1418.7,No
+C0227,Male,0,No,Yes,6,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),23.4,160.4,No
+C0228,Female,0,Yes,Yes,13,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,27.1,372.3,No
+C0229,Male,0,Yes,No,20,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,30.8,636.0,No
+C0230,Female,1,No,Yes,27,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),34.5,NA,No
+C0231,Male,0,Yes,Yes,34,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,38.2,1318.8,No
+C0232,Female,0,Yes,No,41,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,41.9,1737.9,No
+C0233,Male,0,No,Yes,48,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),45.6,2208.8,No
+C0234,Female,0,Yes,Yes,55,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,49.3,2731.5,Yes
+C0235,Male,1,Yes,No,62,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,53.0,3306.0,No
+C0236,Female,0,No,Yes,69,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),56.7,3932.3,No
+C0237,Male,0,Yes,Yes,4,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,60.4,261.6,Yes
+C0238,Female,0,Yes,No,11,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,64.1,725.1,No
+C0239,Male,0,No,Yes,18,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),67.8,1240.4,No
+C0240,Female,1,Yes,Yes,25,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,71.5,1807.5,No
+C0241,Male,0,Yes,No,32,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,75.2,2426.4,No
+C0242,Female,0,No,Yes,39,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),78.9,3097.1,No
+C0243,Male,0,Yes,Yes,46,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,82.6,3819.6,Yes
+C0244,Female,0,Yes,No,53,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,86.3,4593.9,No
+C0245,Male,1,No,Yes,60,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),90.0,5420.0,No
+C0246,Female,0,Yes,Yes,67,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,93.7,6297.9,No
+C0247,Male,0,Yes,No,2,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,21.4,62.8,No
+C0248,Female,0,No,Yes,9,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),25.1,,No
+C0249,Male,0,Yes,Yes,16,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,28.8,480.8,No
+C0250,Female,1,Yes,No,23,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,32.5,767.5,No
+C0251,Male,0,No,Yes,30,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),36.2,1106.0,No
+C0252,Female,0,Yes,Yes,37,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,39.9,1496.3,Yes
+C0253,Male,0,Yes,No,44,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,43.6,NA,No
+C0254,Female,0,No,Yes,51,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),47.3,2432.3,No
+C0255,Male,1,Yes,Yes,58,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,51.0,2978.0,No
+C0256,Female,0,Yes,No,65,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,54.7,3575.5,No
+C0257,Male,0,No,Yes,72,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),58.4,4224.8,No
+C0258,Female,0,Yes,Yes,7,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,62.1,454.7,Yes
+C0259,Male,0,Yes,No,14,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,65.8,941.2,No
+C0260,Female,1,No,Yes,21,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),69.5,1479.5,No
+C0261,Male,0,Yes,Yes,28,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,73.2,2069.6,Yes
+C0262,Female,0,Yes,No,35,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,76.9,2711.5,No
+C0263,Male,0,No,Yes,42,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),80.6,3405.2,No
+C0264,Female,0,Yes,Yes,49,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,84.3,4150.7,No
+C0265,Male,1,Yes,No,56,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,88.0,4948.0,No
+C0266,Female,0,No,Yes,63,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),91.7,5797.1,No
+C0267,Male,0,Yes,Yes,70,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,95.4,6698.0,No
+C0268,Female,0,Yes,No,5,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,23.1,135.5,No
+C0269,Male,0,No,Yes,12,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),26.8,341.6,No
+C0270,Female,1,Yes,Yes,19,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,30.5,599.5,Yes
+C0271,Male,0,Yes,No,26,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,34.2,909.2,No
+C0272,Female,0,No,Yes,33,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),37.9,1270.7,No
+C0273,Male,0,Yes,Yes,40,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,41.6,1684.0,No
+C0274,Female,0,Yes,No,47,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,45.3,2149.1,No
+C0275,Male,1,No,Yes,54,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),49.0,2666.0,No
+C0276,Female,0,Yes,Yes,61,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,52.7,NA,No
+C0277,Male,0,Yes,No,68,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,56.4,3855.2,No
+C0278,Female,0,No,Yes,3,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),60.1,200.3,No
+C0279,Male,0,Yes,Yes,10,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,63.8,,Yes
+C0280,Female,1,Yes,No,17,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,67.5,1167.5,No
+C0281,Male,0,No,Yes,24,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),71.2,1728.8,No
+C0282,Female,0,Yes,Yes,31,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,74.9,2341.9,No
+C0283,Male,0,Yes,No,38,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,78.6,3006.8,No
+C0284,Female,0,No,Yes,45,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),82.3,3723.5,No
+C0285,Male,1,Yes,Yes,52,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,86.0,4492.0,No
+C0286,Female,0,Yes,No,59,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,89.7,5312.3,No
+C0287,Male,0,No,Yes,66,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),93.4,6184.4,No
+C0288,Female,0,Yes,Yes,1,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,21.1,41.1,Yes
+C0289,Male,0,Yes,No,8,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,24.8,218.4,No
+C0290,Female,1,No,Yes,15,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),28.5,447.5,No
+C0291,Male,0,Yes,Yes,22,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,32.2,728.4,No
+C0292,Female,0,Yes,No,29,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,35.9,1061.1,No
+C0293,Male,0,No,Yes,36,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),39.6,1445.6,No
+C0294,Female,0,Yes,Yes,43,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,43.3,1881.9,No
+C0295,Male,1,Yes,No,50,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,47.0,2370.0,No
+C0296,Female,0,No,Yes,57,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),50.7,2909.9,No
+C0297,Male,0,Yes,Yes,64,Yes,No,DSL,Yes,Yes,No,Yes,Yes,No,Month-to-month,Yes,Electronic check,54.4,3501.6,Yes
+C0298,Female,0,Yes,No,71,Yes,Yes,Fiber optic,Yes,No,Yes,Yes,No,Yes,One year,Yes,Mailed check,58.1,4145.1,No
+C0299,Male,0,No,Yes,6,Yes,Yes,No,No,No,No,No,No,No,Two year,No,Bank transfer (automatic),61.8,NA,No

@@ -1,0 +1,1 @@
+# Day09 模块一综合流程 V3 inline（断言顺序修复）\n\n10本Notebook按V3结构编号；原release `day09-module1-mock`保留不变，详细映射见stage根目录`legacy_course_id_map.json`。V3在保留V2 inline内容基础上将绘图后的数据断言提前，并把所有图像集中在相关断言之后显示。先划分训练/测试再fit scaler，以避免目标泄漏/数据泄漏。限时题有明确题干；独立编程无代码骨架但没有自动评分。质量门NOT RUN。\n

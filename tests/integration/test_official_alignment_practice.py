@@ -45,7 +45,13 @@ def run():
     assert status==200 and '职工组独有题库尚未登记' in worker
     status,points=s.get('/practice/official')
     assert status==200 and points.count('打开对应Notebook单元')==53
-    assert '步骤1 &lt;1&gt;' in points and '#id=' in points
+    assert '步骤1 &lt;1&gt;' in points
+    links = re.findall(r'href="([^"]+)">打开对应Notebook单元', points)
+    assert links
+    for link in links:
+        spawn = urllib.parse.parse_qs(urllib.parse.urlsplit(link).query)['next'][0]
+        target = urllib.parse.parse_qs(urllib.parse.urlsplit(spawn).query)['next'][0]
+        assert urllib.parse.urlsplit(target).fragment.startswith('id=')
     status,course=s.get('/courses/day01-numpy-v1-v2-core')
     assert status==200 and '核心与选学拓展' in course and '单元评级' in course
     assert '必要基础' in course or '必考' in course

@@ -616,3 +616,11 @@ After adding report metadata (`release tree SHA256`, test report SHA256, executi
 - PASS：Portal worker course list集成smoke；当前worker账号Seeder对3个新bundle均up-to-date，旧工作文件未覆盖/删除。
 - PASS：`tools/publish_course.py --check` 36 published；host unit 168项，163 PASS、5 host缺SQLAlchemy SKIP。
 - NOT RUN：实际worker浏览器逐本运行、grader/参考答案等价性审定及并发。答案速查未随学生课程发布。
+
+## 教师发布练习包
+- PASS：170 单测（165 通过、5 跳过）；隔离 Nginx 320 MiB ZIP 上传、分组和 add-only 下发；实际 ZIP 本机生产入口 HTTP 201，7 份各 79 文件。
+- FAIL：首次公网尝试实际 ZIP 超时且未发布；公网大文件及浏览器端验收 NOT RUN。详见 `reports/practice_package_publication.md`。
+
+- PASS：练习包按名称下发/删除隔离 HTTP 验证；旧副本保留，学生与无 CSRF 删除 403。单测 174 项（169 PASS、5 SKIP），生产健康检查通过。当前学生组包按名称创建工作目录。
+
+- PASS：账号切换隔离集成模拟同一浏览器残留旧 Hub Cookie，实际 Hub 已切到新账号，工作目录目标正确，旧目录请求 403；174 单测（169 PASS、5 SKIP）、生产本机/公网健康检查 PASS。stu03 浏览器实际重试 NOT RUN。

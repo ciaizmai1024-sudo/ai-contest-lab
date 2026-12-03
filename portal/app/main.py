@@ -23,7 +23,7 @@ from .db import Base, SessionLocal, engine
 from .rate_limit import limiter
 from .security import (ROLES, generate_password, hash_password, valid_username,
                        validate_new_password, verify_password)
-from .services.notebook_urls import user_lab_file, user_lab_root
+from .services.notebook_urls import HUB_ENTRY, clear_hub_cookies, user_lab_file, user_lab_root
 from .services.official_alignment import load_alignment, load_module1_points, load_notebook_alignment, question_alignment
 
 BASE = Path(__file__).parent
@@ -234,9 +234,17 @@ def login(request: Request, username: str = Form(""), password: str = Form(""),
     request.session["nonce"] = user.session_nonce
     audit(db, uname, "login_ok", detail=client)
     db.commit()
+    target = safe_next(next)
     if user.must_change_password:
-        return RedirectResponse("/password", status_code=303)
-    return RedirectResponse(safe_next(next), status_code=303)
+        target = '/password'
+    elif target.startswith(('/user/', '/hub/user/', '/hub/spawn')):
+        # A login prompted by an old tab must not lead the new account back to the old user server.
+        target = user_lab_root(user.username)
+    elif target in ('/hub', '/hub/'):
+        target = HUB_ENTRY
+    response = RedirectResponse(target, status_code=303)
+    clear_hub_cookies(response, user.username)
+    return response
 
 
 @app.post("/logout")
@@ -253,12 +261,7 @@ def logout(request: Request, csrf: str = Form("")):
             logging.getLogger("portal.logout").warning("Hub server stop unavailable (%s)", reason)
     request.session.clear()
     resp = RedirectResponse("/", status_code=303)
-    # Hub cookies are host-wide; without a live portal session nginx denies /hub/ and /user/, but
-    # clearing them removes the leftover JupyterHub session as well.
-    for cookie in ("jupyterhub-hub-login", "jupyterhub-session", "username--server-cookie",
-                   f"{name}--server-cookie" if name else "", "_xsrf"):
-        if cookie:
-            resp.delete_cookie(cookie, path="/")
+    clear_hub_cookies(resp, name)
     return resp
 
 
@@ -515,7 +518,7 @@ def student_connect(request: Request, user=Depends(current_user)):
     return render(request, "student_connect.html", user=user, ide_enabled=IDE_ENABLED,
                   server_base=f"{scheme}://{host}/user/{user.username}/", running_url=running_url,
                   state=state, lab_link=user_lab_root(user.username),
-                  token_page="/hub/token", last_activity=hub_self.get("last_activity", "")
+                  token_page="/hub/login?next=%2Fhub%2Ftoken", last_activity=hub_self.get("last_activity", "")
                   if hub_self else "")
 
 
@@ -1661,6 +1664,13 @@ app.include_router(_create_material_library_router(current_user, render, Path(CU
 from .routers.mastery import create_router as _create_mastery_router
 app.include_router(_create_mastery_router(current_user, render, SessionLocal,
                                            Path(CURRICULUM_MANIFEST).parent / "knowledge/registry.json"))
+from .routers.practice_packages import create_router as _create_practice_packages_router
+try:
+    from shared import practice_packages as _package_store  # repository execution
+except ModuleNotFoundError:
+    sys.path.insert(0, str(BASE.parent / 'shared'))
+    import practice_packages as _package_store  # Compose mount
+app.include_router(_create_practice_packages_router(current_user, render, check_csrf, _package_store))
 from .routers.notebook_progress import create_router as _create_notebook_progress_router
 app.include_router(_create_notebook_progress_router(current_user, render, SessionLocal, check_csrf,
                                                      Path(CURRICULUM_MANIFEST).parent))

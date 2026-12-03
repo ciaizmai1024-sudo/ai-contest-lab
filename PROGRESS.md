@@ -232,3 +232,9 @@
 - stu03空白Notebook根因已定位为`nb-stu03`的pids_limit 512被Python/BLAS线程耗尽（pids.current 513），Jupyter `/api/contents`返回500 `RuntimeError: can't start new thread`。未停止/重启容器，临时将该容器限额调至768后API status/contents恢复200（复查pids.current=564/768）。v0.7.6 Hub对新spawn的Notebook设置BLAS/OpenMP/NumExpr等线程池为1，默认PIDs安全限额仍512。等stu03保存后自行重启才应用新环境；真实浏览器确认NOT RUN。Portal/Hub healthy。详见`reports/v076/stu03_blank_notebook.md`。
 - V0.7.8 Portal logout同步停止本人Notebook：Portal通过Hub内部stop-self路由，用共享internal token停止签名Portal session当前用户的默认server，不使用管理员API token；退出前提醒保存，用户目录不删。Portal/Hub healthy，仅Portal+Hub重建，现有Notebook未重启。候选Portal+PG/fake Hub HTTP及生产route无token403通过；unit 166（161 PASS、5 SKIP）。实际生产Hub授权stop E2E NOT RUN。详见`reports/v078/logout_stop_server.md`。
 - V0.7.9职工组任务书ZIP导入：将用户提供的三份task1/2/3 Notebook和资产改为JupyterHub相对路径，移除预存outputs、inline backend及README说明；答案速查留在gitignored teacher_resources。三门worker bundle已发布并在1个worker Home add-only确认up-to-date；旧worker课程撤下当前目录但未删release/个人文件。Notebook隔离执行19/24/20 cells均0 errors，PNG 1/1/9。host unit 168（163 PASS、5 SKIP），manifest 36 published。详见`reports/v079/worker_zip_import.md`。
+
+- 教师网页练习包发布已上线：按学生/职工组选择性下发，上传上限 512 MiB；隔离 320 MiB 测试及分组/保留文件验证通过。用户提供的学生组 ZIP 已通过本机生产入口发布并下发给 7 个学生账号，详见 `reports/practice_package_publication.md`。
+
+- 练习包增加教师删除与按名称下发，已部署；旧包路径和个人副本保留。详见 `reports/practice_package_publication.md`。
+
+- 已上线账号切换修复：Portal 登录/退出按路径清理 Hub Cookie，工作目录和课程入口先绑定门户身份再按用户名启动，旧账号直链触发登录时转往新账号工作目录。仅更新 Portal/Nginx，运行中的 Notebook 容器 ID 未变。

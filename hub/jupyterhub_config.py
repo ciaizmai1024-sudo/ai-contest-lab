@@ -196,7 +196,7 @@ async def _pre_spawn(spawner):
     try:
         await _choose_device(spawner)
         state = await spawner.user.get_auth_state() or {}
-        course_group = "worker" if state.get("role") == "worker" else "student"
+        course_group = state.get("role", "student")
         await asyncio.to_thread(_prepare_user_dir, spawner, course_group)
     except BaseException:
         GPU_SLOTS.release(spawner.user.name)

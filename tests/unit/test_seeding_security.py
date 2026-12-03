@@ -8,6 +8,8 @@ import sys
 import tempfile
 import threading
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "hub"))
@@ -35,6 +37,31 @@ def make_env():
 
 
 class Seeding(unittest.TestCase):
+    def test_named_package_does_not_merge_with_personal_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, home = Path(tmp) / 'source', Path(tmp) / 'users'
+            source.mkdir()
+            (source / 'new.txt').write_text('package')
+            personal = home / 'stu' / '同名练习'
+            personal.mkdir(parents=True)
+            (personal / 'mine.txt').write_text('work')
+            manifest = Path(tmp) / 'manifest.json'
+            manifest.write_text('{"releases": []}')
+            s = seeding.Seeder(src_root=tmp, welcome_src='', manifest=str(manifest),
+                               uid=os.getuid(), gid=os.getgid(), users_root=str(home))
+            pkg = {'id': 'pack-example', 'group': 'student', 'title': '同名练习', 'layout': 'named', 'bytes': 7}
+            with patch.dict(os.environ, {'PRACTICE_PACKAGES_DIR': tmp}), \
+                    patch('practice_packages.packages', return_value=[pkg]), \
+                    patch('practice_packages.active_payload', return_value=seeding.contextlib.nullcontext(source)), \
+                    patch('practice_packages.MIN_FREE', 0):
+                self.assertEqual(s.seed_user('stu')['releases'][0]['status'], 'skipped')
+                self.assertEqual(sorted(f.name for f in personal.iterdir()), ['mine.txt'])
+                self.assertEqual(s.seed_user('stu2')['releases'][0]['status'], 'delivered')
+                target = home / 'stu2' / '同名练习' / 'new.txt'
+                target.write_text('edited')
+                self.assertEqual(s.seed_user('stu2')['releases'][0]['status'], 'up-to-date')
+                self.assertEqual(target.read_text(), 'edited')
+
     def test_01_delivery_and_no_overwrite(self):
         tmp, users, _, seeder = make_env()
         os.makedirs(os.path.join(users, "stu"))

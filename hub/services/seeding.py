@@ -18,7 +18,9 @@ import json
 import logging
 import os
 import re
+import shutil
 import stat
+import uuid
 import sys
 import time
 
@@ -80,6 +82,33 @@ def _ensure_dir(parent_fd, name, uid, gid):
     return fd, created
 
 
+def _copy_new_file(dir_fd, name, source, uid, gid):
+    """Stream into an exclusive temporary file; atomically install without replacing a target."""
+    try:
+        os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
+        return False
+    except FileNotFoundError:
+        pass
+    temp = '.seed-copy-' + uuid.uuid4().hex
+    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | O_NOFOLLOW, 0o600, dir_fd=dir_fd)
+    try:
+        with os.fdopen(fd, 'wb') as handle:
+            shutil.copyfileobj(source, handle, 1024**2)
+            handle.flush()
+            os.fchown(handle.fileno(), uid, gid)
+            os.fchmod(handle.fileno(), 0o644)
+            try:
+                os.link(temp, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd, follow_symlinks=False)
+            except FileExistsError:
+                return False
+        return True
+    finally:
+        try:
+            os.unlink(temp, dir_fd=dir_fd)
+        except FileNotFoundError:
+            pass
+
+
 def _write_new_file(dir_fd, name, data, uid, gid):
     """Create a file only if it does not exist. Returns True when written."""
     try:
@@ -128,7 +157,7 @@ class Seeder:
         return None, path
 
     # ---------------- delivery ----------------
-    def seed_user(self, username, *, releases=None, reclaim=None, course_group="student"):
+    def seed_user(self, username, *, releases=None, reclaim=None, course_group="student", package_id=None):
         """Add-only delivery scoped to the learner's taskbook group."""
         if not USERNAME_RE.match(username):
             return {"username": username, "status": "rejected", "reason": "bad username"}
@@ -146,11 +175,28 @@ class Seeder:
                 entries = releases if releases is not None else self.releases()
                 if course_group == "worker":
                     entries = [e for e in entries if "worker" in e.get("groups", [])]
-                elif course_group == "student":
+                else:
                     entries = [e for e in entries if "worker" not in e.get("groups", [])]
                 self._welcome(ufd)
                 for entry in entries:
                     report["releases"].append(self._seed_one(ufd, entry, reclaim))
+                if (releases is None or package_id) and course_group in ('student', 'worker'):
+                    import practice_packages
+                    package_root = os.environ.get('PRACTICE_PACKAGES_DIR', '')
+                    for pack in practice_packages.packages(package_root):
+                        ident = pack['id']
+                        if pack['group'] == course_group and (not package_id or package_id == ident):
+                            if shutil.disk_usage(self.users_root).free < pack['bytes'] + practice_packages.MIN_FREE:
+                                report['releases'].append({'release_id': ident, 'status': 'skipped',
+                                                           'reason': 'insufficient free space'})
+                                continue
+                            with practice_packages.active_payload(package_root, ident) as payload:
+                                if payload is None:
+                                    continue
+                                entry = {'release_id': ident,
+                                         'destination': practice_packages.delivery_destination(pack)}
+                                report['releases'].append(self._seed_one(
+                                    ufd, entry, None, source=payload, named=pack.get('layout') == 'named'))
         except SeedError as exc:
             report["status"] = "error"
             report["reason"] = str(exc)
@@ -177,10 +223,10 @@ class Seeder:
             except OSError:
                 log.warning("welcome %s unreadable", name)
 
-    def _seed_one(self, ufd, entry, reclaim):
+    def _seed_one(self, ufd, entry, reclaim, *, source=None, named=False):
         rid, dest_rel = entry["release_id"], entry["destination"]
         out = {"release_id": rid, "status": "up-to-date", "files": 0}
-        src_root_entry = os.path.join(self.src_root, rid)
+        src_root_entry = source or os.path.join(self.src_root, rid)
         if not os.path.isdir(src_root_entry):
             out.update(status="skipped", reason="release files missing")
             return out
@@ -198,8 +244,28 @@ class Seeder:
                         opened.append(fd)
                 return fd
 
-            dir_fd = descend(ufd, dest_rel.split("/"))
             marker = f".seeded_{rid}"
+            if named:
+                try:
+                    os.mkdir(dest_rel, 0o700, dir_fd=ufd)
+                    created = True
+                except FileExistsError:
+                    created = False
+                dir_fd = os.open(dest_rel, os.O_RDONLY | os.O_DIRECTORY | O_NOFOLLOW, dir_fd=ufd)
+                opened.append(dir_fd)
+                if created:
+                    _write_new_file(dir_fd, marker, (rid + '\n').encode(), self.uid, self.gid)
+                    os.fchown(dir_fd, self.uid, self.gid)
+                    os.fchmod(dir_fd, 0o755)
+                else:
+                    try:
+                        metadata = os.stat(marker, dir_fd=dir_fd, follow_symlinks=False)
+                        if not stat.S_ISREG(metadata.st_mode):
+                            raise FileNotFoundError(marker)
+                    except FileNotFoundError:
+                        raise SeedError('工作目录已有同名文件夹，未覆盖或合并') from None
+            else:
+                dir_fd = descend(ufd, dest_rel.split("/"))
             if reclaim and rid in reclaim:
                 try:
                     # only our own marker, never a student file; the link itself is removed, not its target
@@ -215,7 +281,7 @@ class Seeder:
                     if name.startswith(".seeded_"):
                         continue
                     with open(os.path.join(dirpath, name), "rb") as fh:
-                        if _write_new_file(target, name, fh.read(), self.uid, self.gid):
+                        if _copy_new_file(target, name, fh, self.uid, self.gid):
                             written += 1
             _write_new_file(dir_fd, marker, (rid + "\n").encode(), self.uid, self.gid)
             out.update(status="delivered" if written else "up-to-date", files=written)

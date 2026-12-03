@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}发布练习包{% endblock %}
+{% block content %}
+<section class="card">
+<h1>发布练习包到 JupyterHub</h1>
+<p>上传 ZIP（最大 512 MiB，解压后最大 2 GiB）。请确认包中不含教师答案、个人信息或凭据。平台只解包，不运行包内代码。</p>
+<p>新练习包会按所填「名称」在所选组的工作目录根目录下建文件夹，保留 ZIP 内部结构。如已有同名文件夹，系统不会覆盖或合并。选手可点击「领取教师练习包」，无需停止内核。</p>
+<form id="package-upload" data-csrf="{{ csrf }}">
+<label>名称 <input name="title" required maxlength="80"></label>
+<label>发布组别 <select name="group" required><option value="">请选择</option>{% for key, label in groups.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+<label>ZIP 文件 <input name="archive" type="file" accept=".zip,application/zip" required></label>
+<button class="btn" type="submit">上传并发布</button>
+<output id="package-status" role="status"></output>
+</form>
+<noscript>大文件上传需要启用 JavaScript。</noscript>
+</section>
+<section class="card"><h2>已发布练习包</h2>
+<p>删除后停止下发；选手已经领取的副本及作答保留。</p>
+<output id="package-delete-status" role="status"></output>
+<ul>{% for pack in packages %}<li>{{ pack.title }} · {{ groups[pack.group] }} · {{ pack.files }} 个文件 · 发布人 {{ pack.actor }}<br><code>{{ pack.destination }}</code> <button type="button" class="btn btn-sm" data-delete-package="{{ pack.id }}">删除</button></li>{% else %}<li>暂无练习包。</li>{% endfor %}</ul>
+</section>
+<script src="/static/practice-packages.js?v={{ static_version }}" defer></script>
+{% endblock %}

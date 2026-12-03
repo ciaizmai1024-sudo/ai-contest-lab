@@ -190,3 +190,9 @@
 - [x] v0.7.8 Portal logout通过Hub内部stop-self endpoint停止当前账号Notebook，退出前提示保存；不删除个人文件。
 - [ ] 实际用户切换账号确认logout停止旧server且新账号spawn成功（生产Hub认证stop E2E未运行）。
 - [x] 职工组ZIP三模块Notebook已做JupyterHub相对路径适配并作为3个worker课程bundle发布；答案速查/预存outputs留在学生目录之外。
+
+- [ ] 公网练习包上传首次超时后，另行验证公网链路的稳定性和大包实际吞吐；现阶段大包使用局域网。
+
+- [x] 教师可删除练习包；新包使用填写的名称作为工作目录，旧副本不覆盖。
+
+- [ ] 请报告问题的 stu03 从门户工作台重开工作目录，确认实际浏览器恢复。

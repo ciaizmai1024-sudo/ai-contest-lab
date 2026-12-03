@@ -24,7 +24,7 @@ def _deliver_new_releases(username, role="student"):
         if not users_dir or users_dir == "users":
             return
         os.makedirs(users_dir, exist_ok=True)
-        report = seeder_for(users_dir).seed_user(username, course_group="worker" if role == "worker" else "student")
+        report = seeder_for(users_dir).seed_user(username, course_group=role)
         if report.get("status") != "ok":
             import logging
             logging.getLogger("gateway_auth").warning("delivery %s: %s", username, report)

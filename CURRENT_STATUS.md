@@ -130,3 +130,5 @@ Last observed: 2026-11-28. V0.3 baseline HEAD: `78b5d6fbccbf69c7870d51ab7b1cdd20
 - V0.7.7 Portal logout会使用当前账号Hub cookie/XSRF停止本人Notebook server后清Portal/Hub cookies，并提示先保存工作；不删除个人文件。Portal healthy，仅Portal重建；真实生产Hub API停服端到端验证NOT RUN，未停止现有用户server。见`reports/v077/logout_stop_server.md`。
 - V0.7.8取代v0.7.7的logout尝试：Portal logout改调Hub内部最小权限stop-self路由，以签名session用户名和共享内部token停止本人server，Hub校验授权。Portal/Hub healthy，无DB迁移，未主动停止现有server。候选fake-Hub测试PASS；生产真实授权停服E2E NOT RUN。见`reports/v078/logout_stop_server.md`。
 - V0.7.9已将用户提供的职工组ZIP三份Notebook导入模块一/二/三bundle，统一为JupyterHub相对路径；去掉预存输出，inline运行，reference answer速查不进入学生目录。36 published；当前worker Home Seeder显示3项up-to-date。Notebook镜像19/24/20 cells 0 errors；真实浏览器/评分审核NOT RUN。见`reports/v079/worker_zip_import.md`。
+
+- 教师账号后台可发布/删除 ZIP（512 MiB上限），按选定组别add-only解压到填写名称目录；同名已有个人目录不合并。隔离320 MiB上传/分组/删除测试PASS；生产实际包已发布，收到的用户副本删除不影响。公网大包上传NOT RUN，大包建议局域网。

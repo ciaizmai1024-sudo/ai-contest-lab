@@ -6,6 +6,7 @@ volumes:
   course_materials: {}
   assignment_files: {}
   grading_snapshots: {}
+  practice_packages: {}
 
 networks:
   ai-contest-network:
@@ -50,6 +51,7 @@ services:
       PUBLIC_HTTPS_HOSTS: ${PUBLIC_HTTPS_HOSTS:-858144.xyz}
       RESOURCE_STATUS_FILE: /srv/portal/resource_status/latest.json
       COURSE_MATERIALS_DIR: /srv/portal/course_materials
+      PRACTICE_PACKAGES_DIR: /srv/portal/practice_packages
       ASSIGNMENT_FILES_DIR: /srv/portal/assignment_files
       GRADING_SNAPSHOT_DIR: /srv/portal/grading_snapshots
       # IDE token auth (see docs/IDE连接教程.md). HUB_API_URL is internal only; IDE_ENABLED=0 during
@@ -61,6 +63,7 @@ services:
       - ./shared:/srv/portal/shared:ro
       - resource_status:/srv/portal/resource_status:ro
       - course_materials:/srv/portal/course_materials:rw
+      - practice_packages:/srv/portal/practice_packages:rw
       - assignment_files:/srv/portal/assignment_files:rw
       - grading_snapshots:/srv/portal/grading_snapshots:ro
     networks: [ai-contest-network]
@@ -122,6 +125,7 @@ services:
       CURRICULUM_MANIFEST: /srv/curriculum/manifest.json
       RELEASES_SRC_DIR: /srv/curriculum/releases
       WELCOME_SRC_DIR: /srv/curriculum/welcome
+      PRACTICE_PACKAGES_DIR: /srv/practice_packages
       NOTEBOOK_IMAGE: ai-contest-notebook:stable   # single unified student image
       GPU_CONCURRENCY: ${GPU_CONCURRENCY:-4}
       MIN_HOST_MEMORY_AVAILABLE_MB: ${MIN_HOST_MEMORY_AVAILABLE_MB:-4096}
@@ -154,6 +158,7 @@ services:
       # rebuilding the hub or notebook image. Teacher answers live outside this tree.
       - ./curriculum:/srv/curriculum:ro
       - resource_status:/run/ai-contest-resource-status:rw
+      - practice_packages:/srv/practice_packages:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/hub/health', timeout=3)"]
       interval: 10s

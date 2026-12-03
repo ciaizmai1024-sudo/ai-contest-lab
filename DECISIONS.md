@@ -152,3 +152,12 @@ v0.7.8由Portal向Hub内部`/hub/internal/portal-stop-server`发POST，带Portal
 
 ## D64 职工组ZIP按组增量导入，答案表与运行输出不随包发布
 用户提供的ZIP可作为职工组选手训练课程来源；只迁移Notebook、任务数据、任务书PDF及辅助指南，并将宿主绝对路径改为学生工作目录相对路径。预存outputs不下发，包含逐空答案的速查表保留在gitignored teacher_resources，不复制进学生Home。三模块使用独立release/destination、`groups=['worker']`、Seeder add-only；旧release/个人文件不覆盖。官方task*.tar缺失时须继续标注这是重建训练包，grader/答案验收不得冒称PASS。
+
+## D65 教师练习包独立存储、按组补发
+Portal 通过认证/CSRF 校验后流式接收 ZIP，仅解包不执行，使用独立发布卷，只读挂载给 Hub。发布以原子重命名提交。Hub 以当前认证组别匹配并流式复制到独立目标目录，不覆盖个人文件。入口限制 512 MiB，不放大全站上传额度。
+
+## D66 按名称下发与删除练习包
+新版练习包直接创建工作目录下的同名目录；不同来源的同名目录不合并，已删除包名称不复用。删除移除发布源、不操作个人文件；Hub 和 Portal 通过发布记录锁避免下发中删除。旧包路径不迁移。
+
+## D67 Hub 工作目录先同步门户身份再启动
+Notebook 链接经 `/hub/login` 绑定认证网关身份，再进入实名 `/hub/spawn/<username>`。门户登录与退出按 `/hub/`、`/user/<username>/` 等路径清理 Cookie；不关停他人的服务，也不跨账号复用工作目录。

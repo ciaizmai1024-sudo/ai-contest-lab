@@ -70,6 +70,8 @@ server {
 
     # JupyterHub: students log in once at the portal. The identity is passed to the hub
     # together with a gateway secret that only nginx knows (notebook containers cannot forge it).
+    # Bare Hub bookmarks must refresh the gateway identity even if the browser has an old Hub cookie.
+    location = /hub/ { rewrite ^ /hub/login last; }
     location /hub/ {
         auth_request /_portal_auth;
         auth_request_set $portal_user $upstream_http_x_portal_user;
@@ -192,6 +194,19 @@ server {
         default_type text/html;
         add_header Retry-After 3 always;
         return 503 '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验环境启动中</title><body style="font:16px sans-serif;max-width:42rem;margin:4rem auto;padding:1rem"><h2>Notebook正在启动或暂时不可用</h2><p>新环境启动时JupyterLab可能需要短暂初始化。系统不会因此删除你的文件。</p><p>页面将自动重试；如果超过2分钟仍未恢复，请返回<a href="/hub/">实验环境控制面板</a>检查启动状态，或联系教师。不要在多个标签页重复点击启动。</p><meta http-equiv="refresh" content="3"></body></html>';
+    }
+
+    location = /teacher/practice-packages {
+        client_max_body_size 512m;
+        client_body_timeout 120s;
+        proxy_request_buffering off;
+        proxy_pass http://portal;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_send_timeout 300s;
+        proxy_read_timeout 300s;
     }
 
     location / {

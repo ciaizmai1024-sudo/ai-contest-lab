@@ -47,6 +47,7 @@
 
   <span class="nav-title">实验环境</span>
   <a href="/hub/" class="{{ 'active' if active == 'hub' }}"><span class="ico">Lab</span>进入 Notebook</a>
+  {% if user.role in ('student', 'worker') %}<a href="/hub/login?next=/hub/home">领取教师练习包</a>{% endif %}
   <a href="/student/connect" class="{{ 'active' if active == 'connect' }}"><span class="ico">IDE</span>电脑连接（IDE）</a>
 
   {% if user.role in ('teacher', 'admin') %}
